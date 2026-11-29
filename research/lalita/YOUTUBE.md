@@ -4,11 +4,12 @@ Video `out/lalita/lalita-sahasranamam.mp4` (32:08, 1920×1080) · subtitles `out
 
 ## Title (pick one, ≤100 characters)
 ```
-Śrī Lalitā Sahasranāmam | All 1000 Names, Chanted Slowly in Sanskrit with English Meanings
+Lalitha Sahasranamam Full | All 1000 Names with English Meaning | Slow & Clear Sanskrit
 ```
+(Plain spelling first: people search "Lalitha Sahasranamam", not the diacritic form. Kubera got only 1.1% of views from search.)
 Alternatives:
 ```
-Lalitha Sahasranamam Full | Slow, Clear Sanskrit Chanting with the Meaning of Every Name
+Śrī Lalitā Sahasranāmam | All 1000 Names, Chanted Slowly in Sanskrit with English Meanings
 ```
 ```
 The 1000 Names of the Divine Mother | Lalitā Sahasranāmam with English Meaning
