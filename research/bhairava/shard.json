@@ -1,0 +1,110 @@
+[
+ {
+  "id": "kb_short_s60",
+  "meter": "gadya",
+  "padas": [
+   "ॐ कालभैरवाय नमः"
+  ],
+  "seed": 60,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_short_s61",
+  "meter": "gadya",
+  "padas": [
+   "ॐ कालभैरवाय नमः"
+  ],
+  "seed": 61,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_short_s62",
+  "meter": "gadya",
+  "padas": [
+   "ॐ कालभैरवाय नमः"
+  ],
+  "seed": 62,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_short_s63",
+  "meter": "gadya",
+  "padas": [
+   "ॐ कालभैरवाय नमः"
+  ],
+  "seed": 63,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_short_s64",
+  "meter": "gadya",
+  "padas": [
+   "ॐ कालभैरवाय नमः"
+  ],
+  "seed": 64,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_short_s65",
+  "meter": "gadya",
+  "padas": [
+   "ॐ कालभैरवाय नमः"
+  ],
+  "seed": 65,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_gayatri_s60",
+  "meter": "anuṣṭubh",
+  "padas": [
+   "ॐ कालकालाय विद्महे कालातीताय धीमहि तन्नो कालभैरवः प्रचोदयात्"
+  ],
+  "seed": 60,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_gayatri_s61",
+  "meter": "anuṣṭubh",
+  "padas": [
+   "ॐ कालकालाय विद्महे कालातीताय धीमहि तन्नो कालभैरवः प्रचोदयात्"
+  ],
+  "seed": 61,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_gayatri_s62",
+  "meter": "anuṣṭubh",
+  "padas": [
+   "ॐ कालकालाय विद्महे कालातीताय धीमहि तन्नो कालभैरवः प्रचोदयात्"
+  ],
+  "seed": 62,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_gayatri_s63",
+  "meter": "anuṣṭubh",
+  "padas": [
+   "ॐ कालकालाय विद्महे कालातीताय धीमहि तन्नो कालभैरवः प्रचोदयात्"
+  ],
+  "seed": 63,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_gayatri_s64",
+  "meter": "anuṣṭubh",
+  "padas": [
+   "ॐ कालकालाय विद्महे कालातीताय धीमहि तन्नो कालभैरवः प्रचोदयात्"
+  ],
+  "seed": 64,
+  "no_sandhi": true
+ },
+ {
+  "id": "kb_gayatri_s65",
+  "meter": "anuṣṭubh",
+  "padas": [
+   "ॐ कालकालाय विद्महे कालातीताय धीमहि तन्नो कालभैरवः प्रचोदयात्"
+  ],
+  "seed": 65,
+  "no_sandhi": true
+ }
+]
