@@ -155,6 +155,8 @@ export const LalitaFilm: React.FC = () => {
           <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 600, fontSize: 46, color: CREAM, marginTop: 10, textShadow: '0 3px 12px #000' }}>śrī mātre namaḥ</div>
         </AbsoluteFill>
       )}
+      {/* channel watermark, throughout */}
+      <Img src={staticFile('lalita/watermark.png')} style={{ position: 'absolute', left: -10, top: -12, height: 230, opacity: 0.95 }} />
       <AbsoluteFill style={{ background: '#000', opacity: smooth((t - (tl.total - 1.5)) / 1.4) }} />
       <Audio src={staticFile(tl.audio)} />
     </AbsoluteFill>
