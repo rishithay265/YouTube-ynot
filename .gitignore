@@ -30,3 +30,6 @@ research/kubera/excerpts/MM_*_trans.txt
 research/kubera/excerpts/buhnemann*
 research/kubera/excerpts/mantra_maharnava*
 public/kubera/mix*.wav
+
+# Lalita: the creator's paintings and the mix (rebuilt by research/lalita/build.py)
+public/lalita/

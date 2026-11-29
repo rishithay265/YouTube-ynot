@@ -1,0 +1,182 @@
+# Śrī Lalitā Sahasranāmam: name division (Bhāskararāya, Saubhāgyabhāskara) and English meanings.
+# Format: <verse><a|b>: iast = English | iast = English ...
+1a: śrīmātā = the Holy Mother | śrīmahārājñī = the Great Empress | śrīmatsiṃhāsaneśvarī = Queen of the glorious lion-throne
+1b: cidagnikuṇḍasambhūtā = born from the fire-altar of pure Consciousness | devakāryasamudyatā = risen to fulfil the purpose of the gods
+2a: udyadbhānusahasrābhā = radiant as a thousand rising suns | caturbāhusamanvitā = four-armed
+2b: rāgasvarūpapāśāḍhyā = holding the noose that is desire | krodhākārāṅkuśojjvalā = blazing with the goad that is anger
+3a: manorūpekṣukodaṇḍā = whose sugarcane bow is the mind | pañcatanmātrasāyakā = whose five arrows are the five subtle elements
+3b: nijāruṇaprabhāpūramajjadbrahmāṇḍamaṇḍalā = who bathes the whole universe in her rosy radiance
+4a: campakāśokapunnāgasaugandhikalasatkacā = her hair shining with campaka, aśoka, punnāga and saugandhika flowers
+4b: kuruvindamaṇiśreṇīkanatkoṭīramaṇḍitā = adorned with a crown glittering with rows of rubies
+5a: aṣṭamīcandravibhrājadalikasthalaśobhitā = her forehead shining like the half-moon of the eighth night
+5b: mukhacandrakalaṅkābhamṛganābhiviśeṣakā = her musk tilaka like the mark upon the moon of her face
+6a: vadanasmaramāṅgalyagṛhatoraṇacillikā = her brows the arched gateway to the house of beauty that is her face
+6b: vaktralakṣmīparīvāhacalanmīnābhalocanā = her eyes like fish darting in the stream of her face's loveliness
+7a: navacampakapuṣpābhanāsādaṇḍavirājitā = her nose graceful as a fresh campaka bud
+7b: tārākāntitiraskārināsābharaṇabhāsurā = her nose-jewel outshining the stars
+8a: kadambamañjarīklṛptakarṇapūramanoharā = lovely with kadamba blossoms tucked over her ears
+8b: tāṭaṅkayugalībhūtatapanoḍupamaṇḍalā = the sun and moon her pair of earrings
+9a: padmarāgaśilādarśaparibhāvikapolabhūḥ = her cheeks surpassing mirrors of ruby
+9b: navavidrumabimbaśrīnyakkāriradanacchadā = her lips lovelier than fresh coral and the bimba fruit
+10a: śuddhavidyāṅkurākāradvijapaṅktidvayojjvalā = her two rows of teeth shining like sprouts of pure Knowledge
+10b: karpūravīṭikāmodasamākarṣidigantarā = the fragrance of her camphor betel drawing all the quarters
+11a: nijasallāpamādhuryavinirbhartsitakacchapī = the sweetness of her speech putting Sarasvatī's vīṇā to shame
+11b: mandasmitaprabhāpūramajjatkāmeśamānasā = Kāmeśvara's mind immersed in the light of her gentle smile
+12a: anākalitasādṛśyacubukaśrīvirājitā = her chin of beauty beyond compare
+12b: kāmeśabaddhamāṅgalyasūtraśobhitakandharā = her neck adorned with the sacred thread tied by Kāmeśvara
+13a: kanakāṅgadakeyūrakamanīyabhujānvitā = her arms lovely with golden armlets
+13b: ratnagraiveyacintākalolamuktāphalānvitā = wearing a jewelled necklace with a swaying pendant of pearls
+14a: kāmeśvarapremaratnamaṇipratipaṇastanī = whose heart is her answer to Kāmeśvara's jewel of love
+14b: nābhyālavālaromālilatāphalakucadvayī = whose nourishing bosom is the fruit of the fine creeper rising from her navel
+15a: lakṣyaromalatādhāratāsamunneyamadhyamā = so slender her waist is known only by the line upon it
+15b: stanabhāradalanmadhyapaṭṭabandhavalitrayā = whose waist is girded with a band in three graceful folds
+16a: aruṇāruṇakausumbhavastrabhāsvatkaṭītaṭī = her hips shining in a robe of deep red
+16b: ratnakiṅkiṇikāramyaraśanādāmabhūṣitā = adorned with a girdle of tinkling jewelled bells
+17a: kāmeśajñātasaubhāgyamārdavorudvayānvitā = whose grace and gentleness are known to Kāmeśvara alone
+17b: māṇikyamukuṭākārajānudvayavirājitā = her knees like crowns of ruby
+18a: indragopaparikṣiptasmaratūṇābhajaṅghikā = her calves like the quivers of the god of love, studded with red gems
+18b: gūḍhagulphā = her ankles hidden | kūrmapṛṣṭhajayiṣṇuprapadānvitā = her insteps curved finer than a tortoise's back
+19a: nakhadīdhitisañchannanamajjanatamoguṇā = the light of her toenails dispels the darkness of those who bow
+19b: padadvayaprabhājālaparākṛtasaroruhā = her two feet outshining the lotus
+20a: śiñjānamaṇimañjīramaṇḍitaśrīpadāmbujā = her lotus feet adorned with chiming jewelled anklets
+20b: marālīmandagamanā = moving gently as a swan | mahālāvaṇyaśevadhiḥ = treasure-house of supreme beauty
+21a: sarvāruṇā = wholly rosy-red | anavadyāṅgī = flawless in every limb | sarvābharaṇabhūṣitā = adorned with every ornament
+21b: śivakāmeśvarāṅkasthā = seated on the lap of Śiva-Kāmeśvara | śivā = the Auspicious | svādhīnavallabhā = whose Beloved is ever hers
+22a: sumerumadhyaśṛṅgasthā = dwelling on the central peak of Meru | śrīmannagaranāyikā = Queen of the glorious city
+22b: cintāmaṇigṛhāntasthā = within the palace of wish-fulfilling gems | pañcabrahmāsanasthitā = seated on the throne of the five Brahmas
+23a: mahāpadmāṭavīsaṃsthā = in the great forest of lotuses | kadambavanavāsinī = dwelling in the kadamba grove
+23b: sudhāsāgaramadhyasthā = in the midst of the ocean of nectar | kāmākṣī = whose eyes awaken love | kāmadāyinī = granter of every wish
+24a: devarṣigaṇasaṅghātastūyamānātmavaibhavā = whose glory is sung by hosts of gods and sages
+24b: bhaṇḍāsuravadhodyuktaśaktisenāsamanvitā = leading the army of Śaktis risen to slay Bhaṇḍāsura
+25a: sampatkarīsamārūḍhasindhuravrajasevitā = attended by the elephant host led by Sampatkarī
+25b: aśvārūḍhādhiṣṭhitāśvakoṭikoṭibhirāvṛtā = surrounded by millions of horses led by Aśvārūḍhā
+26a: cakrarājarathārūḍhasarvāyudhapariṣkṛtā = riding the Śrīcakra chariot, armed with every weapon
+26b: geyacakrarathārūḍhamantriṇīparisevitā = served by Mantriṇī in the Geyacakra chariot
+27a: kiricakrarathārūḍhadaṇḍanāthāpuraskṛtā = led by Daṇḍanāthā in the Kiricakra chariot
+27b: jvālāmālinikākṣiptavahniprākāramadhyagā = within the wall of fire raised by Jvālāmālinī
+28a: bhaṇḍasainyavadhodyuktaśaktivikramaharṣitā = delighted by the valour of the Śaktis destroying Bhaṇḍa's army
+28b: nityāparākramāṭopanirīkṣaṇasamutsukā = eager to watch the might of the Nityā goddesses
+29a: bhaṇḍaputravadhodyuktabālāvikramananditā = rejoicing at Bālā's valour against the sons of Bhaṇḍa
+29b: mantriṇyambāviracitaviṣaṅgavadhatoṣitā = pleased when Mantriṇī slays Viṣaṅga
+30a: viśukraprāṇaharaṇavārāhīvīryananditā = rejoicing in Vārāhī's might as she ends Viśukra
+30b: kāmeśvaramukhālokakalpitaśrīgaṇeśvarā = who brings forth Gaṇeśa with one glance at Kāmeśvara's face
+31a: mahāgaṇeśanirbhinnavighnayantrapraharṣitā = delighted as Mahāgaṇeśa shatters the engine of obstacles
+31b: bhaṇḍāsurendranirmuktaśastrapratyastravarṣiṇī = raining counter-weapons on every weapon of Bhaṇḍāsura
+32a: karāṅgulinakhotpannanārāyaṇadaśākṛtiḥ = from whose fingernails spring the ten avatāras of Nārāyaṇa
+32b: mahāpāśupatāstrāgninirdagdhāsurasainikā = burning the demon army with the fire of the Mahāpāśupata weapon
+33a: kāmeśvarāstranirdagdhasabhaṇḍāsuraśūnyakā = burning Bhaṇḍāsura and his city Śūnyaka with the Kāmeśvara weapon
+33b: brahmopendramahendrādidevasaṃstutavaibhavā = whose glory is praised by Brahmā, Viṣṇu, Indra and all the gods
+34a: haranetrāgnisandagdhakāmasañjīvanauṣadhiḥ = the life-giving herb for Kāma, burnt by the fire of Śiva's eye
+34b: śrīmadvāgbhavakūṭaikasvarūpamukhapaṅkajā = whose lotus face is the Vāgbhava-kūṭa of her mantra
+35a: kaṇṭhādhaḥkaṭiparyantamadhyakūṭasvarūpiṇī = whose body from neck to waist is the middle kūṭa
+35b: śaktikūṭaikatāpannakaṭyadhobhāgadhāriṇī = whose form below the waist is the Śakti-kūṭa
+36a: mūlamantrātmikā = the root mantra itself | mūlakūṭatrayakalebarā = whose body is the three kūṭas of the root mantra
+36b: kulāmṛtaikarasikā = who delights in the nectar of Kula | kulasaṅketapālinī = guardian of the secret code of Kula
+37a: kulāṅganā = the noble lady of the Kula | kulāntasthā = dwelling within the Kula | kaulinī = the Kaulinī | kulayoginī = the yoginī of the Kula
+37b: akulā = beyond the Kula | samayāntasthā = dwelling within Samaya worship | samayācāratatparā = devoted to the Samaya way
+38a: mūlādhāraikanilayā = whose seat is the Mūlādhāra | brahmagranthivibhedinī = who pierces the knot of Brahmā
+38b: maṇipūrāntaruditā = rising within the Maṇipūra | viṣṇugranthivibhedinī = who pierces the knot of Viṣṇu
+39a: ājñācakrāntarālasthā = dwelling in the Ājñā cakra | rudragranthivibhedinī = who pierces the knot of Rudra
+39b: sahasrārāmbujārūḍhā = ascending to the thousand-petalled lotus | sudhāsārābhivarṣiṇī = showering streams of nectar
+40a: taḍillatāsamaruciḥ = brilliant as a streak of lightning | ṣaṭcakroparisaṃsthitā = dwelling above the six cakras
+40b: mahāśaktiḥ = the great Power | kuṇḍalinī = the coiled Kuṇḍalinī | bisatantutanīyasī = finer than a lotus fibre
+41a: bhavānī = Bhavānī, consort of Bhava | bhāvanāgamyā = reached by inner meditation | bhavāraṇyakuṭhārikā = the axe that clears the forest of worldly life
+41b: bhadrapriyā = lover of all that is good | bhadramūrtiḥ = auspiciousness embodied | bhaktasaubhāgyadāyinī = giver of good fortune to her devotees
+42a: bhaktipriyā = who loves devotion | bhaktigamyā = reached through devotion | bhaktivaśyā = won over by devotion | bhayāpahā = remover of fear
+42b: śāmbhavī = consort of Śambhu | śāradārādhyā = worshipped by Sarasvatī | śarvāṇī = consort of Śarva | śarmadāyinī = giver of bliss
+43a: śāṅkarī = consort of Śaṅkara | śrīkarī = bestower of prosperity | sādhvī = the chaste | śaraccandranibhānanā = her face like the autumn moon
+43b: śātodarī = slender-waisted | śāntimatī = full of peace | nirādhārā = needing no support | nirañjanā = stainless
+44a: nirlepā = untouched | nirmalā = pure | nityā = eternal | nirākārā = formless | nirākulā = untroubled
+44b: nirguṇā = beyond qualities | niṣkalā = without parts | śāntā = tranquil | niṣkāmā = desireless | nirupaplavā = indestructible
+45a: nityamuktā = ever free | nirvikārā = changeless | niṣprapañcā = beyond the world of forms | nirāśrayā = depending on nothing
+45b: nityaśuddhā = ever pure | nityabuddhā = ever awake | niravadyā = blameless | nirantarā = all-pervading, without break
+46a: niṣkāraṇā = without cause | niṣkalaṅkā = spotless | nirupādhiḥ = unconditioned | nirīśvarā = with none above her
+46b: nīrāgā = free of craving | rāgamathanī = destroyer of craving | nirmadā = free of pride | madanāśinī = destroyer of pride
+47a: niścintā = free of anxiety | nirahaṅkārā = free of ego | nirmohā = free of delusion | mohanāśinī = destroyer of delusion
+47b: nirmamā = free of 'mine' | mamatāhantrī = destroyer of possessiveness | niṣpāpā = sinless | pāpanāśinī = destroyer of sin
+48a: niṣkrodhā = free of anger | krodhaśamanī = queller of anger | nirlobhā = free of greed | lobhanāśinī = destroyer of greed
+48b: niḥsaṃśayā = free of doubt | saṃśayaghnī = slayer of doubt | nirbhavā = unborn | bhavanāśinī = ender of the cycle of birth
+49a: nirvikalpā = beyond all thought-forms | nirābādhā = untroubled | nirbhedā = undivided | bhedanāśinī = destroyer of division
+49b: nirnāśā = imperishable | mṛtyumathanī = destroyer of death | niṣkriyā = actionless | niṣparigrahā = possessing nothing
+50a: nistulā = incomparable | nīlacikurā = dark-haired | nirapāyā = unfailing | niratyayā = beyond all danger
+50b: durlabhā = hard to attain | durgamā = hard to approach | durgā = Durgā | duḥkhahantrī = destroyer of sorrow | sukhapradā = giver of happiness
+51a: duṣṭadūrā = far from the wicked | durācāraśamanī = queller of wrong conduct | doṣavarjitā = free of every fault
+51b: sarvajñā = all-knowing | sāndrakaruṇā = dense with compassion | samānādhikavarjitā = with none equal or greater
+52a: sarvaśaktimayī = all-powerful | sarvamaṅgalā = all-auspicious | sadgatipradā = giver of the right path
+52b: sarveśvarī = sovereign of all | sarvamayī = present in all | sarvamantrasvarūpiṇī = the form of every mantra
+53a: sarvayantrātmikā = the soul of every yantra | sarvatantrarūpā = the form of every tantra | manonmanī = beyond the mind
+53b: māheśvarī = consort of Maheśvara | mahādevī = the Great Goddess | mahālakṣmīḥ = the great Lakṣmī | mṛḍapriyā = beloved of Mṛḍa (Śiva)
+54a: mahārūpā = of vast form | mahāpūjyā = supremely worshipful | mahāpātakanāśinī = destroyer of the gravest sins
+54b: mahāmāyā = the great Māyā | mahāsattvā = of great being | mahāśaktiḥ = of great power | mahāratiḥ = boundless delight
+55a: mahābhogā = of vast enjoyment | mahaiśvaryā = of supreme sovereignty | mahāvīryā = of great valour | mahābalā = of great strength
+55b: mahābuddhiḥ = of great wisdom | mahāsiddhiḥ = of great attainment | mahāyogeśvareśvarī = Queen of the great masters of yoga
+56a: mahātantrā = the great Tantra | mahāmantrā = the great Mantra | mahāyantrā = the great Yantra | mahāsanā = on the great seat
+56b: mahāyāgakramārādhyā = worshipped by the great sacrificial rite | mahābhairavapūjitā = worshipped by Mahābhairava
+57a: maheśvaramahākalpamahātāṇḍavasākṣiṇī = witness of Maheśvara's great dance at the end of the great age
+57b: mahākāmeśamahiṣī = queen of Mahākāmeśvara | mahātripurasundarī = Mahātripurasundarī, great Beauty of the three worlds
+58a: catuḥṣaṣṭyupacārāḍhyā = honoured with the sixty-four offerings | catuḥṣaṣṭikalāmayī = embodying the sixty-four arts
+58b: mahācatuḥṣaṣṭikoṭiyoginīgaṇasevitā = served by the sixty-four crore yoginīs
+59a: manuvidyā = the Vidyā of Manu | candravidyā = the Vidyā of Candra | candramaṇḍalamadhyagā = dwelling in the orb of the moon
+59b: cārurūpā = of lovely form | cāruhāsā = of lovely smile | cārucandrakalādharā = wearing the lovely crescent moon
+60a: carācarajagannāthā = sovereign of all that moves and stays | cakrarājaniketanā = whose home is the Śrīcakra
+60b: pārvatī = daughter of the mountain | padmanayanā = lotus-eyed | padmarāgasamaprabhā = radiant as the ruby
+61a: pañcapretāsanāsīnā = seated on the five gods, who are lifeless without her | pañcabrahmasvarūpiṇī = the form of the five Brahmas
+61b: cinmayī = pure Consciousness | paramānandā = supreme Bliss | vijñānaghanarūpiṇī = Knowledge in its densest form
+62a: dhyānadhyātṛdhyeyarūpā = meditation, meditator and the meditated | dharmādharmavivarjitā = beyond right and wrong
+62b: viśvarūpā = the universal form | jāgariṇī = the waking state | svapantī = the dreaming state | taijasātmikā = the soul of the dreamer
+63a: suptā = deep sleep | prājñātmikā = the soul of the sleeper | turyā = the fourth state | sarvāvasthāvivarjitā = beyond every state
+63b: sṛṣṭikartrī = the Creator | brahmarūpā = in the form of Brahmā | goptrī = the Protector | govindarūpiṇī = in the form of Govinda
+64a: saṃhāriṇī = the Destroyer | rudrarūpā = in the form of Rudra | tirodhānakarī = who veils | īśvarī = the Sovereign
+64b: sadāśivā = Sadāśiva | anugrahadā = giver of grace | pañcakṛtyaparāyaṇā = devoted to the five divine acts
+65a: bhānumaṇḍalamadhyasthā = dwelling in the orb of the sun | bhairavī = Bhairavī | bhagamālinī = garlanded with the six glories
+65b: padmāsanā = seated on the lotus | bhagavatī = the Blessed One | padmanābhasahodarī = sister of Viṣṇu
+66a: unmeṣanimiṣotpannavipannabhuvanāvaliḥ = worlds arise and dissolve as she opens and closes her eyes
+66b: sahasraśīrṣavadanā = thousand-headed, thousand-faced | sahasrākṣī = thousand-eyed | sahasrapāt = thousand-footed
+67a: ābrahmakīṭajananī = mother of all, from Brahmā to the worm | varṇāśramavidhāyinī = who ordained the order of society
+67b: nijājñārūpanigamā = whose command is the Veda | puṇyāpuṇyaphalapradā = who gives the fruits of good and evil deeds
+68a: śrutisīmantasindūrīkṛtapādābjadhūlikā = the dust of whose feet is the vermilion in the parting of the Vedas
+68b: sakalāgamasandohaśuktisampuṭamauktikā = the pearl within the shell of all the scriptures
+69a: puruṣārthapradā = giver of life's four aims | pūrṇā = the Whole | bhoginī = the Enjoyer | bhuvaneśvarī = Queen of the worlds
+69b: ambikā = the Mother | anādinidhanā = without beginning or end | haribrahmendrasevitā = served by Viṣṇu, Brahmā and Indra
+70a: nārāyaṇī = Nārāyaṇī | nādarūpā = the form of primal sound | nāmarūpavivarjitā = beyond name and form
+70b: hrīṅkārī = the syllable hrīṃ | hrīmatī = full of modesty | hṛdyā = dwelling in the heart | heyopādeyavarjitā = beyond rejecting and accepting
+71a: rājarājārcitā = worshipped by the King of kings | rājñī = the Queen | ramyā = the Lovely | rājīvalocanā = lotus-eyed
+71b: rañjanī = who delights | ramaṇī = who gives joy | rasyā = to be relished | raṇatkiṅkiṇimekhalā = her girdle of tinkling bells
+72a: ramā = Lakṣmī | rākenduvadanā = her face like the full moon | ratirūpā = the form of delight | ratipriyā = dear to Rati
+72b: rakṣākarī = the Protector | rākṣasaghnī = slayer of demons | rāmā = the Beloved | ramaṇalampaṭā = devoted to her Lord
+73a: kāmyā = the Desirable | kāmakalārūpā = the form of Kāmakalā | kadambakusumapriyā = fond of kadamba flowers
+73b: kalyāṇī = the Auspicious | jagatīkandā = the root of the world | karuṇārasasāgarā = ocean of compassion
+74a: kalāvatī = mistress of the arts | kalālāpā = sweet of speech | kāntā = the Beautiful | kādambarīpriyā = fond of mead
+74b: varadā = giver of boons | vāmanayanā = of lovely eyes | vāruṇīmadavihvalā = rapt in the ecstasy of divine nectar
+75a: viśvādhikā = transcending the universe | vedavedyā = known through the Vedas | vindhyācalanivāsinī = dwelling on the Vindhya mountains
+75b: vidhātrī = the Sustainer | vedajananī = mother of the Vedas | viṣṇumāyā = the Māyā of Viṣṇu | vilāsinī = the Playful
+76a: kṣetrasvarūpā = whose body is the field | kṣetreśī = Lady of the field | kṣetrakṣetrajñapālinī = guardian of the field and its knower
+76b: kṣayavṛddhivinirmuktā = free of decay and growth | kṣetrapālasamarcitā = worshipped by the guardians of the field
+77a: vijayā = the Victorious | vimalā = the Pure | vandyā = the Adorable | vandārujanavatsalā = tender to those who bow
+77b: vāgvādinī = who speaks through all speech | vāmakeśī = of lovely hair | vahnimaṇḍalavāsinī = dwelling in the circle of fire
+78a: bhaktimatkalpalatikā = the wish-fulfilling vine for devotees | paśupāśavimocinī = who frees souls from bondage
+78b: saṃhṛtāśeṣapāṣaṇḍā = who destroys every false path | sadācārapravartikā = who sets right conduct in motion
+79a: tāpatrayāgnisantaptasamāhlādanacandrikā = moonlight to those scorched by the three fires of suffering
+79b: taruṇī = ever young | tāpasārādhyā = worshipped by ascetics | tanumadhyā = slender-waisted | tamo'pahā = dispeller of darkness
+80a: citiḥ = Consciousness | tatpadalakṣyārthā = the meaning of 'That' in 'Thou art That' | cidekarasarūpiṇī = of the one essence of Consciousness
+80b: svātmānandalavībhūtabrahmādyānandasantatiḥ = beside whose bliss the bliss of Brahmā and the gods is a mere drop
+81a: parā = the Supreme Word | pratyakcitīrūpā = the inward Consciousness | paśyantī = the seeing Word | paradevatā = the supreme Deity
+81b: madhyamā = the middle Word | vaikharīrūpā = the spoken Word | bhaktamānasahaṃsikā = the swan in the lake of her devotees' minds
+82a: kāmeśvaraprāṇanāḍī = the very life of Kāmeśvara | kṛtajñā = who knows every deed | kāmapūjitā = worshipped by Kāma
+82b: śṛṅgārarasasampūrṇā = full of the essence of love and beauty | jayā = the Victorious | jālandharasthitā = dwelling in the Jālandhara seat
+83a: oḍyāṇapīṭhanilayā = dwelling in the Oḍyāṇa seat | bindumaṇḍalavāsinī = dwelling in the Bindu
+83b: rahoyāgakramārādhyā = worshipped in the secret inner sacrifice | rahastarpaṇatarpitā = pleased by secret offerings
+84a: sadyaḥprasādinī = who grants grace at once | viśvasākṣiṇī = witness of the universe | sākṣivarjitā = with no witness of her own
+84b: ṣaḍaṅgadevatāyuktā = with the deities of the six limbs | ṣāḍguṇyaparipūritā = full of the six excellences
+85a: nityaklinnā = ever moist with compassion | nirupamā = without equal | nirvāṇasukhadāyinī = giver of the bliss of liberation
+85b: nityāṣoḍaśikārūpā = the form of the sixteen Nityā goddesses | śrīkaṇṭhārdhaśarīriṇī = half of Śiva's body
+86a: prabhāvatī = the Radiant | prabhārūpā = Radiance itself | prasiddhā = the Renowned | parameśvarī = the Supreme Sovereign
+86b: mūlaprakṛtiḥ = primal Nature | avyaktā = the Unmanifest | vyaktāvyaktasvarūpiṇī = both manifest and unmanifest
+87a: vyāpinī = all-pervading | vividhākārā = of many forms | vidyāvidyāsvarūpiṇī = both knowledge and ignorance
+87b: mahākāmeśanayanakumudāhlādakaumudī = moonlight that gladdens the lily-eyes of Mahākāmeśvara
+88a: bhaktahārdatamobhedabhānumadbhānusantatiḥ = sunlight that breaks the darkness in devotees' hearts
+88b: śivadūtī = who made Śiva her messenger | śivārādhyā = worshipped by Śiva | śivamūrtiḥ = auspiciousness embodied | śivaṅkarī = bestower of good
+89a: śivapriyā = beloved of Śiva | śivaparā = devoted to Śiva | śiṣṭeṣṭā = dear to the virtuous | śiṣṭapūjitā = worshipped by the virtuous
+89b: aprameyā = immeasurable | svaprakāśā = self-luminous | manovācāmagocarā = beyond mind and speech
+90a: cicchaktiḥ = the power of Consciousness | cetanārūpā = awareness itself | jaḍaśaktiḥ = the power within matter | jaḍātmikā = matter itself
+90b: gāyatrī = the Gāyatrī | vyāhṛtiḥ = the sacred utterances | sandhyā = the twilight prayer | dvijavṛndaniṣevitā = served by the twice-born
