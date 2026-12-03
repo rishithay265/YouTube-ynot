@@ -1,0 +1,394 @@
+Vastu-purusa-mandala paper -- verification log
+python: Python 3.13.18; numpy 2.5.3; matplotlib 3.11.2
+
+################################################################
+# schemes.py
+################################################################
+
+============================================================================
+S1. Every allocation is a partition of the grid; totals and deity counts
+============================================================================
+BS81: n=9  partition=True  deities=45  total padas=81  (n^2=81)
+       holding sizes (padas x number of gods): 1x20, 2x20, 3x4, 9
+SS81: n=9  partition=True  deities=45  total padas=81  (n^2=81)
+       holding sizes (padas x number of gods): 1x32, 2x8, 6x4, 9
+MM81: n=9  partition=True  deities=45  total padas=81  (n^2=81)
+       holding sizes (padas x number of gods): 1x32, 2x8, 6x4, 9
+BS64: n=8  partition=True  deities=45  total padas=64  (n^2=64)
+       holding sizes (padas x number of gods): 1/2x16, 3/2x8, 2x20, 4
+MM64: n=8  partition=True  deities=45  total padas=64  (n^2=64)
+       holding sizes (padas x number of gods): 1/2x16, 1x8, 2x16, 3x4, 4
+AP64: n=8  partition=True  deities=45  total padas=64  (n^2=64)
+       holding sizes (padas x number of gods): 1/2x8, 1x24, 2x8, 4x5
+
+============================================================================
+S2. Brhatsamhita 81: the counts stated in 52.42, 52.46, 52.49-50
+============================================================================
+inner gods (52.42 'antas trayodasa'): 13  outer gods ('dvatrimsad bahya'): 32
+Brahma padas (52.46 'navakosthakadhipa'): 9
+tripada directional gods (52.50cd): ['Aryaman', 'Vivasvat', 'Mitra', 'Prthividhara']
+single-pada (padika) gods (52.49, five per corner): 20
+   ['Ahi', 'Anila', 'Antariksa', 'Apa', 'Apavatsa', 'Dauvarika', 'Diti', 'Jaya', 'Mrga', 'Papayaksman', 'Parjanya', 'Pitr', 'Pusan', 'Rajayaksman', 'Roga', 'Rudra', 'Savitr', 'Savitra', 'Sikhin', 'Vibudhadhipati']
+two-pada outer gods (52.50ab 'vimsatih'): 20
+NE corner group named in 52.49 (apah, apavatsa, parjanya, agni[=Sikhin], diti): True
+area of the 13 inner gods: 29   area of the 32 outer gods: 52
+8 + 12 + 4x3 + 4 + 4 + 20x2 + 9 = 81 (i.e. 9 Brahma + 12 tripada + 8 inner singles + 12 outer singles + 40 dvipada = 81)
+
+============================================================================
+S3. Brhatsamhita 64: counts of 52.55-56 and the karna-sutra geometry
+============================================================================
+Brahma: 4 padas (catuspada)
+half-pada gods: 16 ['Anila', 'Antariksa', 'Apa', 'Apavatsa', 'Diti', 'Jaya', 'Mrga', 'Papayaksman', 'Pitr', 'Rajayaksman', 'Roga', 'Rudra', 'Savitr', 'Savitra', 'Sikhin', 'Vibudhadhipati']
+sesquipada (sardha) gods: 8 ['Aditi', 'Ahi', 'Bhrngaraja', 'Bhrsa', 'Dauvarika', 'Parjanya', 'Pusan', 'Sosa']
+two-pada gods: 20 (52.56cd 'dvipada vimsatih')
+4 + 16x1/2 + 8x3/2 + 20x2 = 64
+padas split between two gods: 12
+they are exactly the diagonal padas outside Brahma's square: True
+area of the 13 inner gods: 16 ; they fill the central 4x4 exactly: True
+
+============================================================================
+S4. Dihedral symmetry of each allocation (as a partition, names ignored)
+============================================================================
+BS81: partition stabiliser |G|=8 ['id', 'rot90', 'rot180', 'rot270', 'refl N-S axis', 'refl NE-SW diag', 'refl E-W axis', 'refl NW-SE diag']
+       size-field stabiliser |G|=8
+SS81: partition stabiliser |G|=8 ['id', 'rot90', 'rot180', 'rot270', 'refl N-S axis', 'refl NE-SW diag', 'refl E-W axis', 'refl NW-SE diag']
+       size-field stabiliser |G|=8
+MM81: partition stabiliser |G|=4 ['id', 'rot90', 'rot180', 'rot270']
+       size-field stabiliser |G|=8
+BS64: partition stabiliser |G|=8 ['id', 'rot90', 'rot180', 'rot270', 'refl N-S axis', 'refl NE-SW diag', 'refl E-W axis', 'refl NW-SE diag']
+       size-field stabiliser |G|=8
+MM64: partition stabiliser |G|=8 ['id', 'rot90', 'rot180', 'rot270', 'refl N-S axis', 'refl NE-SW diag', 'refl E-W axis', 'refl NW-SE diag']
+       size-field stabiliser |G|=8
+AP64: partition stabiliser |G|=8 ['id', 'rot90', 'rot180', 'rot270', 'refl N-S axis', 'refl NE-SW diag', 'refl E-W axis', 'refl NW-SE diag']
+       size-field stabiliser |G|=8
+
+============================================================================
+S5. Body of the Vastupurusa (BS 52.51-54): head NE, face down; the 'left side similarly' (52.54ab) is the reflection in the NE-SW diagonal
+============================================================================
+sigma maps every god's padas onto one god's padas: True
+gods fixed by sigma (on the NE-SW diagonal): ['Sikhin', 'Pitr', 'Brahma', 'Vibudhadhipati', 'Apavatsa', 'Apa', 'Jaya']
+organs the text assigns to these gods:
+   Sikhin           -> head (siras)
+   Pitr             -> feet (anghri)
+   Brahma           -> heart (hrdaya)
+   Vibudhadhipati   -> penis (medhra; 'sakra')
+   Apavatsa         -> chest (uras)
+   Apa              -> face (mukha)
+   Jaya             -> penis (medhra)
+all are midline organs; every other god is paired with its mirror image:
+   right Parjanya     <-> left Diti
+   right Jayanta      <-> left Aditi
+   right Indra        <-> left Bhujaga
+   right Surya        <-> left Soma
+   right Satya        <-> left Bhallata
+   right Bhrsa        <-> left Mukhya
+   right Antariksa    <-> left Ahi
+   right Anila        <-> left Roga
+   right Pusan        <-> left Papayaksman
+   right Savitr       <-> left Rajayaksman
+   right Savitra      <-> left Rudra
+   right Vitatha      <-> left Sosa
+   right Brhatksata   <-> left Asura
+   right Vivasvat     <-> left Mitra
+   right Yama         <-> left Ambupati
+   right Gandharva    <-> left Kusumadanta
+   right Bhrngaraja   <-> left Sugriva
+   right Mrga         <-> left Dauvarika
+   right Aryaman      <-> left Prthividhara
+Head NE + face down => right arm toward SE (cross product check): right = front x up = (0,0,-1) x (1,1,0)/sqrt2 = (1,-1,0)/sqrt2 = SE
+
+################################################################
+# gridtypes.py
+################################################################
+
+============================================================================
+G1. The 32 grid types: k-th type has k x k padas (Manasara VII.2-50; Kamikagama 17.1-13 ordinal list)
+============================================================================
+  k   k^2  Kamikagama 17.1-13           Manasara VII (Acharya)
+  1     1  sakala                       Sakala                
+  2     4  pecaka                       Pecaka                
+  3     9  pitha                        Pitha                 
+  4    16  mahapitha                    Mahapitha             
+  5    25  upapitha                     Upapitha              
+  6    36  ugrapitha                    Ugrapitha             
+  7    49  sthandila                    Sthandila             
+  8    64  manduka                      Candita               
+  9    81  paramisa (paramasayika)      Paramasayika          
+ 10   100  asana                        Asana                 
+ 11   121  sthaniya                     Sthaniya              
+ 12   144  desiya                       Desya                 
+ 13   169  ubhayacandika                Ubhaya-candita        
+ 14   196  bhadra-mahasana              Bhadra                
+ 15   225  padmagarbha                  Mahasana              
+ 16   256  triyuta                      Padmagarbha           
+ 17   289  vrttabhoga                   Triyuta               
+ 18   324  karnastaka                   Karnastaka            
+ 19   361  ganitapadaka                 Ganita                  <- translation prints 369
+ 20   400  suryavisala                  Surya-visalaka        
+ 21   441  susamhita                    Susamhita             
+ 22   484  supratikantaka               Supratikanta          
+ 23   529  visala                       Visalaka              
+ 24   576  vipragarbha                  Vipragarbha           
+ 25   625  visvesa                      Visvesa               
+ 26   676  vipulabhoga                  Vipula-bhoga          
+ 27   729  vipratikantaka               Viprakanta            
+ 28   784  visalaksa                    Visalaksa             
+ 29   841  viprabhuktika                Viprabhakti           
+ 30   900  visvasara                    Visvesa-sara          
+ 31   961  isvarakantaka                Isvara-kanta          
+ 32  1024  indrakanta                   Candra-kanta          
+positions where the two name lists differ (first 5 letters): [8, 12, 15, 16, 17, 30, 32]
+sum of all 32 grids' padas = sum k^2 = 11440 = 32*33*65/6 = 11440
+
+============================================================================
+G2. Kamikagama 17: Brahma's share and the cardinal gods' share
+============================================================================
+  k verse       Brahma  (k-6)^2  A stated  2k-12  status
+  4 17.20            4     None      None   None  
+  5 17.22            1     None         1   None  
+  6 17.28-29         4     None         2   None  
+  7 17.38-39         9     None         3   None  
+  8 17.46-47         4        4         3   None  B ok
+  9 17.50            9        9         6      6  B ok; A ok
+ 10 17.62           16       16         8      8  B ok; A ok
+ 11 17.65-66        25       25        10     10  B ok; A ok
+ 12 17.69           36       36        12     12  B ok; A ok
+ 13 17.71-73        49       49        14     14  B ok; A ok
+ 15 17.76-77        81       81        18     18  B ok; A ok
+ 17 17.80-81       121      121        22     22  B ok; A ok
+ 19 17.84-85        69      169        36     26  B differs (69 vs 169); A differs (36 vs 26)
+ 21 17.88          225      225        30     30  B ok; A ok
+ 23 17.93-94       289      289        34     34  B ok; A ok
+ 25 17.96          361      361      None     38  B ok
+ 27 17.99          441      441      None     42  B ok
+ 29 17.101-102     529      529        46     46  B ok; A ok
+ 31 17.105         625      625        50     50  B ok; A ok
+
+Reading: for every grid k >= 8 whose numbers the Kamikagama states, Brahma holds
+(k-6)^2 padas, i.e. a central square with exactly three rings of padas around it;
+for k >= 9 each of the four cardinal gods (Aryaman, Vivasvat, Mitra, Prthividhara)
+holds 2k-12 = 2(k-6) padas, i.e. a 2 x (k-6) strip along one side of Brahma's
+square.  The only two departures occur at k = 19 (ganita), where the text reads
+'ekonasaptati' (69) for Brahma and 'sattrimsati' (36) for the cardinal gods; the
+rule predicts 169 and 26.  Both look like scribal slips (loss of 'sata'; sat-
+trimsati for sad-vimsati), but this is our inference.
+
+============================================================================
+G3. Conservation: the two inner rings hold 4A + 8x2 padas; the outer ring holds 4(k-1) padas shared by the 32 border gods
+============================================================================
+identity (k-2)^2 - (k-6)^2 = 4(2k-12) + 16 holds for all k (it is 8k-32 on both sides)
+k=13 (17.72   ) outer ring 4(k-1)= 48; stated shares sum to  48 OK   [others 1 each (implied)]
+k=15 (17.77   ) outer ring 4(k-1)= 56; stated shares sum to  56 OK   [others 1 each (implied)]
+k=17 (17.81   ) outer ring 4(k-1)= 64; stated shares sum to  64 OK   [8 lokapalas 5 each; others 1 (implied)]
+k=19 (17.85   ) outer ring 4(k-1)= 72; stated shares sum to  72 OK   [lokapalas tripada, antarastha dvibhagin]
+k=21 (17.89-90) outer ring 4(k-1)= 80; stated shares sum to  80 OK   [corners 5, Aditya etc. 3, Parjanya etc. 2]
+k=23 (17.94   ) outer ring 4(k-1)= 88; stated shares sum to  88 OK   [text: 'pancasal lokapalah'; rule needs 5 each]
+k=25 (17.97   ) outer ring 4(k-1)= 96; stated shares sum to  96 OK   [bahye devas tribhaginah]
+k=27 (17.100  ) outer ring 4(k-1)=104; stated shares sum to 104 OK   [konasthah pancabhagah, anye tripada]
+k=29 (17.103  ) outer ring 4(k-1)=112; stated shares sum to 112 OK   [text: 'pancasal lokapalah'; rule needs 5 each]
+k=31 (17.106  ) outer ring 4(k-1)=120; stated shares sum to 120 OK   [lokapalas 3 each, Parjanya etc. 4 each]
+
+============================================================================
+G4. Parity (Mayamata 7.30; Manasara VII.71-76): even grids follow the 64, odd grids the 81
+============================================================================
+odd k: the centre of the site is the centre of a pada (Brahma's square has a central pada) -> 'sakala';
+even k: the centre is a grid vertex where the two axial sutras cross -> 'niskala'.
+Brahma's share as a fraction of the site, (k-6)^2/k^2, for k = 8, 9, 16, 32: ['1/16', '1/9', '25/64', '169/256'] ['0.062', '0.111', '0.391', '0.660']
+
+################################################################
+# marma.py
+################################################################
+
+============================================================================
+M1. The six vamsas of BS 52.61 drawn through the centres of the named border padas (convention C1)
+============================================================================
+  Roga     pada (0, 0) -> Anila      pada (8, 8):  x - y = 0
+  Pitr     pada (8, 0) -> Sikhin     pada (0, 8):  x + y = 9
+  Sosa     pada (2, 0) -> Vitatha    pada (8, 6):  x - y = -2
+  Mukhya   pada (0, 2) -> Bhrsa      pada (6, 8):  x - y = 2
+  Jayanta  pada (2, 8) -> Bhrngaraja pada (8, 2):  x + y = 11
+  Aditi    pada (0, 6) -> Sugriva    pada (6, 0):  x + y = 7
+number of distinct crossing points inside the site: 9 (52.62 'tat-sampata nava')
+crossing points (x east, y south), the pada they fall in, and its god:
+   ( 9/2, 5/2)  pada (r=2, c=4)  pada centre: True  god: Prthividhara
+   ( 7/2, 7/2)  pada (r=3, c=3)  pada centre: True  god: Brahma
+   (11/2, 7/2)  pada (r=3, c=5)  pada centre: True  god: Brahma
+   ( 5/2, 9/2)  pada (r=4, c=2)  pada centre: True  god: Mitra
+   ( 9/2, 9/2)  pada (r=4, c=4)  pada centre: True  god: Brahma
+   (13/2, 9/2)  pada (r=4, c=6)  pada centre: True  god: Aryaman
+   ( 7/2,11/2)  pada (r=5, c=3)  pada centre: True  god: Brahma
+   (11/2,11/2)  pada (r=5, c=5)  pada centre: True  god: Brahma
+   ( 9/2,13/2)  pada (r=6, c=4)  pada centre: True  god: Vivasvat
+
+============================================================================
+M2. Equivalent vertex reading (Kramrisch 1946: lines from the 3rd perpendicular, counting the border line) and the alternative (4th)
+============================================================================
+  lines from vertex index 2 on each side: x-y in [-2, 0, 2], x+y in [7, 9, 11]
+     same nine points as C1: True;  points: [('9/2', '5/2'), ('7/2', '7/2'), ('11/2', '7/2'), ('5/2', '9/2'), ('9/2', '9/2'), ('13/2', '9/2'), ('7/2', '11/2'), ('11/2', '11/2'), ('9/2', '13/2')]
+     gods/locations: ['Prthividhara', 'Brahma', 'Brahma', 'Mitra', 'Brahma', 'Aryaman', 'Brahma', 'Brahma', 'Vivasvat']
+  lines from vertex index 3 on each side: x-y in [-3, 0, 3], x+y in [6, 9, 12]
+     same nine points as C1: False;  points: [('9/2', '3/2'), ('3', '3'), ('6', '3'), ('3/2', '9/2'), ('9/2', '9/2'), ('15/2', '9/2'), ('3', '6'), ('6', '6'), ('9/2', '15/2')]
+     gods/locations: ['Soma', 'vertex', 'vertex', 'Ambupati', 'Brahma', 'Surya', 'vertex', 'vertex', 'Yama']
+
+============================================================================
+M3. Parity theorem: where do the atimarmas fall?
+============================================================================
+For an n x n grid with the two corner diagonals and their parallels at offset k (k counted in padas):
+  checked n = 4..32 and every offset 1 <= k < n/2:
+   all nine crossings are PADA CENTRES  iff n odd and k even: True
+   all nine crossings are GRID VERTICES iff n even and k even: True
+   for k odd the nine points are mixed (centres, vertices and edge midpoints): True
+  BS 81 (n=9, k=2): pada centres.  64-grid with k=2: grid vertices.
+
+============================================================================
+M4. Pada centres lying on the six vamsas (Iyer's 1884 reading of 52.57 takes 'the middles of the padas' as marmas)
+============================================================================
+pada centres on at least one vamsa: 37 of 81
+pada centres on two vamsas (= atimarmas): 9
+
+============================================================================
+M5. Junction census (Kamikagama 18.16-17: catuska = meeting of 4 sutras, satka = 6, astaka = 8)
+============================================================================
+64-grid with the two karna-sutras only: catuska 36, satka 12, astaka 1; boundary junctions 28 (+4 corners)
+   (Mayamata 7.42, OCR: '...sat-sat-sankhyabhis catuskaih ... astakenaikam' -- 6x6 = 36 catuskas and one astaka agree with this count)
+64-grid with six vamsas (offset 2): catuska 24, satka 16, astaka 9
+81-grid with the six vamsas of BS 52.61: catuska 24, satka 40, astaka 0  (no vertex lies on two vamsas: the atimarmas are pada centres, M3)
+81-grid with the two karna-sutras only: catuska 48, satka 16, astaka 0
+
+============================================================================
+M6. Size of a marma (52.62cd 'padasya astamsah'; Kamikagama 18.17)
+============================================================================
+marma area = 1/8 pada; nine atimarmas cover 9/8 pada = 9/8 of 81 padas = 1.39% of the site
+as a disc centred on the crossing: radius = sqrt(1/(8 pi)) pada = 0.1995 pada
+as a square: side = 1/sqrt(8) = 0.3536 pada
+
+################################################################
+# temple.py
+################################################################
+
+============================================================================
+T1. Sanctum (garbha) = half the breadth = the central 4 x 4 of the 64-pada temple
+============================================================================
+garbha area: 16 padas = 1/4 of the plan; wall zone: 48 padas
+BS64: 13 inner gods hold 16 padas; 16 of them inside the garbha; outer gods inside the garbha: 0.  garbha == inner-13 region: True
+MM64: 13 inner gods hold 20 padas; 16 of them inside the garbha; outer gods inside the garbha: 0.  garbha == inner-13 region: False
+AP64: 13 inner gods hold 28 padas; 16 of them inside the garbha; outer gods inside the garbha: 0.  garbha == inner-13 region: False
+=> Only under the Brhatsamhita's own 64-pada allocation (52.55-56) does the
+   sanctum prescribed in 55.12 coincide exactly with the territory of the 13 inner
+   gods (Brahma and his twelve attendants); the walls then stand exactly on the
+   32 pada-devatas.
+
+============================================================================
+T2. Door: width = garbha/4 = 1 pada; height = 2 padas (55.12cd)
+============================================================================
+door width in padas: 1 ; on an 8-pada side the axis is a grid line (n even),
+so a door 'in the middle' straddles two padas, half on each side of the axial sutra.
+   east door straddles the border padas of: ['Indra', 'Surya']
+   north door straddles the border padas of: ['Bhallata', 'Soma']
+
+################################################################
+# apartment.py
+################################################################
+
+============================================================================
+A1. Which room occupies the Isana zone (theta = 0: walls cardinal)
+============================================================================
+A: 2BHK, NE bedroom   (10.0 m x 11.0 m; one pada = 1.11 m x 1.22 m)
+    Z1 NE pada       area  1.32 m2 : Bedroom 2 100%
+    Z2 NE padika x5  area  6.77 m2 : Bedroom 2 100%
+    Z3 NE ninth      area 12.23 m2 : Bedroom 2 100%
+    Z4 NE octant     area 16.06 m2 : Bedroom 2 80%, Living/dining 19%, Bath 2 1%
+B: 2BHK, NE bath   (10.0 m x 11.0 m; one pada = 1.11 m x 1.22 m)
+    Z1 NE pada       area  1.32 m2 : Bath 2 100%
+    Z2 NE padika x5  area  6.77 m2 : Bath 2 59%, Bedroom 2 35%, Living/dining 6%
+    Z3 NE ninth      area 12.23 m2 : Bedroom 2 45%, Bath 2 33%, Living/dining 22%
+    Z4 NE octant     area 16.06 m2 : Bedroom 2 55%, Bath 2 25%, Living/dining 20%
+C: 3BHK, NE kitchen   (12.0 m x 13.0 m; one pada = 1.33 m x 1.44 m)
+    Z1 NE pada       area  1.96 m2 : Kitchen 100%
+    Z2 NE padika x5  area  9.64 m2 : Kitchen 84%, Living/dining 16%
+    Z3 NE ninth      area 17.40 m2 : Kitchen 66%, Living/dining 25%, Utility 9%
+    Z4 NE octant     area 22.80 m2 : Kitchen 51%, Living/dining 39%, Utility 7%, Bedroom 2 3%
+
+============================================================================
+A2. Rotated flats: the NE octant (Z4) as the plan turns (plan C)
+============================================================================
+ theta  corner nearest bearing 45   its angular distance  2nd corner distance   rooms in NE octant
+     0   top-right                  2.3              87.7            Kitchen 51%, Living/dining 39%, Utility 7%
+    15   top-right                 12.7              72.7            Living/dining 53%, Kitchen 45%, Pooja niche 2%
+    30   top-right                 27.7              57.7            Living/dining 76%, Kitchen 20%, Pooja niche 4%
+    40   top-right                 37.7              47.7            Living/dining 92%, Pooja niche 5%, Kitchen 3%
+    45   top-left                  42.7              42.7            Living/dining 92%, Pooja niche 5%, Bedroom 3 3%
+    50   top-left                  37.7              47.7            Living/dining 85%, Bedroom 3 10%, Pooja niche 5%
+    60   top-left                  27.7              57.7            Living/dining 68%, Bedroom 3 31%, Pooja niche 2%
+    75   top-left                  12.7              72.7            Bedroom 3 59%, Living/dining 41%
+    90   top-left                   2.3              87.7            Bedroom 3 68%, Living/dining 28%, Bath 2 5%
+Reading: each top corner of a W x H flat lies phi = atan(W/H) = 42.7 deg either side
+of the plan's 'up' direction, so at theta = 45 deg (for ANY rectangle) the top-left and
+top-right corners are equally far (42.7 deg) from true NE: 'the NE corner of the flat' is
+undefined, and the NE octant falls on the middle of a wall.
+
+============================================================================
+A3. How much of a square site the NE octant takes, by rotation
+============================================================================
+  theta=  0.0  NE octant area / site area = 0.1464   (1/8 = 0.1250)
+  theta= 10.0  NE octant area / site area = 0.1427   (1/8 = 0.1250)
+  theta= 22.5  NE octant area / site area = 0.1250   (1/8 = 0.1250)
+  theta= 30.0  NE octant area / site area = 0.1124   (1/8 = 0.1250)
+  theta= 45.0  NE octant area / site area = 0.1036   (1/8 = 0.1250)
+Exact values: theta=0 (octant centred on the corner): (2 - sqrt 2)/4 = 0.1464;  theta=45 (centred on a wall): (sqrt 2 - 1)/4 = 0.1036;
+the NE ninth (Z3) is always 1/9 = 0.1111.  The octant is not a fixed share of the site.
+
+################################################################
+# iast2deva.py
+################################################################
+BS 52.2
+  IAST: kim api kila bhūtam abhavad rundhānaṃ rodasī śarīreṇa/ tad amaragaṇena sahasā vinigṛhyādhomukhaṃ nyastam//
+  Deva: किमपि किल भूतमभवद्रुन्धानं रोदसी शरीरेण। तदमरगणेन सहसा विनिगृह्याधोमुखं न्यस्तम्॥
+BS 52.42
+  IAST: ekāśītivibhāge daśa daśa pūrvottarāyatā rekhāḥ/ antas trayodaśa surā dvātriṃśadbāhyakoṣṭhasthāḥ//
+  Deva: एकाशीतिविभागे दश दश पूर्वोत्तरायता रेखाः। अन्तस्त्रयोदश सुरा द्वात्रिंशद्बाह्यकोष्ठस्थाः॥
+BS 52.43ab
+  IAST: śikhiparjanyajayantendrasūryasatyā bhṛśo 'ntarikṣaś ca/
+  Deva: शिखिपर्जन्यजयन्तेन्द्रसूर्यसत्या भृशोऽन्तरिक्षश्च।
+BS 52.46ab
+  IAST: madhye brahmā navakoṣṭhakādhipo 'syāryamā sthitaḥ prācyām/
+  Deva: मध्ये ब्रह्मा नवकोष्ठकाधिपोऽस्यार्यमा स्थितः प्राच्याम्।
+BS 52.51ab
+  IAST: pūrvottaradigmūrdhā puruṣo 'yam avāṅmukho 'sya śirasi śikhī/
+  Deva: पूर्वोत्तरदिग्मूर्धा पुरुषोऽयमवाङ्मुखोऽस्य शिरसि शिखी।
+BS 52.55
+  IAST: aṣṭāṣṭakapadam atha vā kṛtvā rekhāś ca koṇagās tiryak/ brahmā catuṣpado 'sminn ardhapadā brahmakoṇasthāḥ//
+  Deva: अष्टाष्टकपदमथ वा कृत्वा रेखाश्च कोणगास्तिर्यक्। ब्रह्मा चतुष्पदोऽस्मिन्नर्धपदा ब्रह्मकोणस्थाः॥
+BS 52.57
+  IAST: sampātā vaṃśānāṃ madhyāni samāni yāni ca padānām/ marmāṇi tāni vindyān na tāni paripīḍayet prājñaḥ//
+  Deva: सम्पाता वंशानां मध्यानि समानि यानि च पदानाम्। मर्माणि तानि विन्द्यान्न तानि परिपीडयेत्प्राज्ञः॥
+BS 52.62
+  IAST: tatsampātā nava ye tāny atimarmāṇi sampradiṣṭāni/ yaś ca padasyāṣṭāṃśas tat proktaṃ marmaparimāṇam//
+  Deva: तत्सम्पाता नव ये तान्यतिमर्माणि सम्प्रदिष्टानि। यश्च पदस्याष्टांशस्तत्प्रोक्तं मर्मपरिमाणम्॥
+BS 52.64ab
+  IAST: sukham icchan brahmāṇaṃ yatnād rakṣed gṛhī gṛhāntaḥstham/
+  Deva: सुखमिच्छन्ब्रह्माणं यत्नाद्रक्षेद्गृही गृहान्तःस्थम्।
+BS 52.116
+  IAST: aiśānyāṃ devagṛhaṃ mahānasaṃ yadi cāpi kāryam āgneyyām/ nairṛtyāṃ bhāṇḍopaskaro 'rthadhānyāni mārutyām//
+  Deva: ऐशान्यां देवगृहं महानसं यदि चापि कार्यमाग्नेय्याम्। नैरृत्यां भाण्डोपस्करोऽर्थधान्यानि मारुत्याम्॥
+BS 55.10ab
+  IAST: catuḥṣaṣṭipadaṃ kāryaṃ devatāyatanaṃ sadā/
+  Deva: चतुःषष्टिपदं कार्यं देवतायतनं सदा।
+BS 55.12ab
+  IAST: vistārārdhaṃ bhaved garbho bhittayo 'nyāḥ samantataḥ/
+  Deva: विस्तारार्धं भवेद्गर्भो भित्तयोऽन्याः समन्ततः।
+AP 40.2ab
+  IAST: catuḥṣaṣṭipade kṣetre īśaṃ koṇārdhasaṃsthitaṃ
+  Deva: चतुःषष्टिपदे क्षेत्रे ईशं कोणार्धसंस्थितं
+
+################################################################
+# figures.py
+################################################################
+figures written to /home/user/youtube-ynot/research/vastu/paper/figs
+   fig_apartment.pdf
+   fig_bs64.pdf
+   fig_bs81.pdf
+   fig_kamika.pdf
+   fig_marma.pdf
+   fig_purusha.pdf
+   fig_schemes.pdf

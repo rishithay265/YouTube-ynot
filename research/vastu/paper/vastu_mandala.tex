@@ -1,0 +1,429 @@
+% !TEX program = lualatex
+% Compile: lualatex vastu_mandala && bibtex vastu_mandala && lualatex vastu_mandala && lualatex vastu_mandala
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[journal]{IEEEtran}
+
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+  ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\newfontfamily\deva[Script=Devanagari,Renderer=HarfBuzz,Extension=.ttf,
+  Path=/usr/share/fonts/truetype/noto/]{NotoSerifDevanagari-Regular}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{cite}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{hypothesis}{Hypothesis}
+
+% epistemic labels
+\newcommand{\Fact}{\textsf{[F]}}
+\newcommand{\Schol}{\textsf{[S]}}
+\newcommand{\Hyp}{\textsf{[H]}}
+% a quoted verse: Devanagari line, then IAST
+\newcommand{\skverse}[3]{\par\smallskip\noindent\hangindent=1em\hangafter=0{\deva #1}\par
+  \noindent\hangindent=1em\hangafter=0\emph{#2}\hfill{\footnotesize #3}\par\smallskip}
+
+\begin{document}
+
+\title{The Hidden Grid Under Every Shrine: The Vāstu-Puruṣa Maṇḍala from Temple to Apartment}
+
+\author{Sangaraju~Vikram~Varma%
+\thanks{S.~V.~Varma is an independent researcher, Bangalore, India (ORCID: \href{https://orcid.org/0009-0000-5368-503X}{0009-0000-5368-503X}).}%
+\thanks{Preprint, December 2026. DOI: to be assigned. % TODO: add Zenodo DOI after deposit
+All computations can be reproduced with the Python scripts deposited with this paper (\texttt{code/}; full output in \texttt{code/results.txt}).}}
+
+\markboth{Preprint}{The Hidden Grid Under Every Shrine}
+
+\maketitle
+
+\begin{abstract}
+Indian temples and, today, many Indian homes are planned on a grid of $9\times9$ or $8\times8$ cells (\emph{pada}) shared by 45 deities, with Brahmā at the centre and a prostrate being, the Vāstupuruṣa, beneath. We read the grid in its earliest datable full statement, Varāhamihira's Bṛhatsaṃhitā (6th century; ch.~52 Tripathi, 53 Kern), and compare it with the Samarāṅgaṇasūtradhāra, Mayamata, Mānasāra, Kāmikāgama and Agnipurāṇa. Six allocations are formalised as exact partitions and machine-checked. All give 45 gods and fill the square, but they divide the cells in three different ways for each grid size. In the Bṛhatsaṃhitā the gods on the north-east to south-west diagonal are exactly those assigned to the body's midline organs. In its 64-cell grid the halved cells are exactly those cut by the corner diagonals. Its nine atimarmas fall on cell centres by a parity argument. The Kāmikāgama's larger grids obey Brahmā $=(k-6)^2$ and each cardinal god $=2k-12$, which exposes two probable scribal errors. For temples (55.10--12) the sanctum coincides with the field of the thirteen inner gods. For homes the text puts the shrine in the north-east (52.116). Overlaying the grid on stylised flats, some rotated, shows where that rule becomes ill-defined. Text, modern practice and reconstruction are labelled separately; no efficacy is claimed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Vāstu-puruṣa-maṇḍala, Vāstuśāstra, Bṛhatsaṃhitā, Mayamata, Mānasāra, Kāmikāgama, Hindu temple architecture, history of mathematics, combinatorics, digital humanities, reproducible research.
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+\IEEEPARstart{A}{n} Indian architect who lays out a temple, and an Indian family that asks where to put the household shrine in a new flat, appeal to the same diagram: a square divided into $9\times9=81$ or $8\times8=64$ cells (\emph{pada}), each cell owned by a deity, Brahmā in the middle, and beneath it the prostrate body of the \emph{Vāstupuruṣa}, the ``person of the site''. The diagram is reproduced in countless manuals and websites. Its sources are seldom quoted, and the differences between them are almost never shown.
+
+This paper does three things. It reads the grid in the oldest complete statement we could access, the \emph{vāstuvidyā} chapter of Varāhamihira's Bṛhatsaṃhitā (BS), verse by verse and cell by cell \cite{gretil_bs,kern1865,iyer1884}. It compares that statement with five later texts: the Samarāṅgaṇasūtradhāra (SS), the Mayamata (MM), the Mānasāra (MS), the Kāmikāgama (KA) and the Agnipurāṇa (AP) \cite{samarangana1924,mayamata1919,acharya1934,kamika_etext,gretil_agni}. And it formalises the six allocations as exact partitions of the square, so that every count, symmetry and coincidence can be checked by machine (Sec.~\ref{sec:math}). The same apparatus is then applied to the temple sanctum (Sec.~\ref{sec:temple}) and to the domestic shrine in modern flats (Sec.~\ref{sec:apartment}).
+
+\paragraph*{Epistemic labels} As in the companion study of the Kubera yantra, every substantive claim carries one of three labels: \Fact{} for a statement read directly in a cited primary text or a verified computation; \Schol{} for an interpretation established in scholarship; \Hyp{} for this paper's own synthesis or proposed reading. Hypotheses are offered for testing and are not findings. The tradition's statements about results (\emph{phala}: wealth, sons, disease) are reported as statements of the texts. This paper neither endorses nor tests them, and it makes no claim that any arrangement of rooms produces health, wealth or any other material benefit.
+
+\paragraph*{Contributions}
+\begin{enumerate}
+\item A verse-located dossier of BS 52 (Tripathi numbering): the myth, the 81- and 64-cell grids, all 45 gods, the body, the marmas, and the domestic rules, with the Kern/Iyer numbering mapped (Sec.~\ref{sec:bs}).
+\item A comparison of six allocations, showing three distinct 81-cell schemes and three distinct 64-cell schemes (Table~\ref{tab:compare}, Fig.~\ref{fig:schemes}).
+\item Propositions with machine-checked proofs: the body's midline lies on the fixed diagonal of a reflection; the 64-cell halves are exactly the diagonal cells; the atimarmas are cell centres by parity; and a closed form for the Kāmikāgama's 32-grid series, which flags two probable scribal errors (Sec.~\ref{sec:math}).
+\item A temple result: in the BS 64-cell scheme the sanctum of BS 55.12 is exactly the territory of the thirteen inner gods (Sec.~\ref{sec:temple}).
+\item A separation of text, modern practice and reconstruction for the domestic shrine, with a geometric analysis of flats whose north-east corner is a bathroom or kitchen, or whose walls are not cardinal (Sec.~\ref{sec:apartment}).
+\end{enumerate}
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+Kramrisch's \emph{The Hindu Temple} (1946) remains the fundamental study of the Vāstupuruṣamaṇḍala \cite{kramrisch1946}. It gathers the myth, the 32 grid types, the marmas and a typology of maṇḍala variants drawn from more than a dozen texts. It also argues that the temple's sanctum corresponds to Brahmā's central field, while its walls stand on the border occupied by the surrounding gods (vol.~1, pp.~78--79). We use her typology (vol.~1, pp.~85--87) as the scholarly frame. Our addition is to make her comparisons exact and checkable, and to locate the places where the texts' own numbers constrain or contradict one another. P.~K. Acharya's translation of the Mānasāra \cite{acharya1934} and T.~Gaṇapati Śāstrī's editions of the Mayamata and the Samarāṅgaṇasūtradhāra \cite{mayamata1919,samarangana1924} are the primary sources we use for those texts. Dagens's critical edition and translation of the Mayamata \cite{dagens1994} is the modern standard; we could not consult it (Sec.~\ref{sec:method}). Meister has examined how the maṇḍala relates to actual Nāgara temple practice and to measurement and proportion \cite{meister1979,meister1985}; we know these articles only bibliographically. General introductions to temple form \cite{michell1977,hardy2007} and a study of contemporary uses of vāstu \cite{chakrabarti1998} exist; we cite them for orientation only. As far as we could determine, no published study tabulates the BS, SS, MM, MS, KA and AP allocations against one another cell by cell, or proves the structural properties we report.
+
+% =====================================================================
+\section{Sources and Method}
+\label{sec:method}
+\emph{Corpus and editions.} (i)~\textbf{Bṛhatsaṃhitā}: GRETIL e-text by M.~Yano and M.~Sugita, based on A.~V.~Tripathi's edition with Kern's variants marked (CC BY-NC-SA 4.0) \cite{gretil_bs}. In this edition the vāstuvidyā is chapter~52. In Kern's 1865 edition \cite{kern1865} and in N.~C.~Iyer's 1884 translation \cite{iyer1884}, both public domain, it is chapter~53. Kern also inserts two verses after 52.60, so Tripathi 52.61--123 corresponds to Kern/Iyer 53.63--125. We cite Tripathi numbers throughout and give Kern/Iyer numbers where they matter. (ii)~\textbf{Agnipurāṇa} 40: GRETIL e-text of R.~Mitra's edition \cite{gretil_agni}. (iii)~\textbf{Kāmikāgama}, Pūrvabhāga, paṭalas 17--18: an e-text in the public GitHub repository \texttt{sanskrit/raw\_etexts} \cite{kamika_etext}. The file names no printed edition and states no licence, so we quote it only briefly. (iv)~\textbf{Mayamata} ch.~7 and \textbf{Samarāṅgaṇasūtradhāra} ch.~11: OCR of Gaṇapati Śāstrī's editions (1919, 1924; public domain) on the Internet Archive \cite{mayamata1919,samarangana1924}. (v)~\textbf{Mānasāra} ch.~VII: Acharya's English translation \cite{acharya1934}, also in OCR. We did not read the Sanskrit of the Mānasāra. We also could not use Dagens's Mayamata \cite{dagens1994}, because the available scans are OCR'd as Hindi and are unreadable, and we did not read the Matsyapurāṇa's vāstu chapters, which lie outside the GRETIL e-text \cite{gretil_matsya}.
+
+\emph{Quotation policy.} Sanskrit is quoted only from these sources. For BS and AP the IAST is GRETIL's, with GRETIL's analytic marks resolved by ordinary sandhi (e.g., \emph{vinigṛhya\^{}adhomukham} $\to$ \emph{vinigṛhyādhomukham}). The Devanāgarī is transliterated mechanically from that IAST by \texttt{iast2deva.py}; no reading has been altered. We cross-checked the readings of BS 52.42--55 against the Devanāgarī OCR of Kern's 1865 edition. MM and SS are quoted only in short phrases. Where we normalise an obvious OCR error, we say so. Translations are ours unless attributed.
+
+\emph{Protocol.} For each claim we (i)~located the passage by string search, (ii)~read its context, (iii)~recorded the edition's numbering, and (iv)~flagged every emendation. Short excerpts and URLs are archived in \texttt{excerpts/} and \texttt{notes/SOURCES.md}.
+
+\emph{Computation.} Each allocation is encoded as a set of quarter-triangles (each cell is cut by both of its diagonals into four triangles), so that half cells are exact. Six scripts check every count, symmetry and identity stated below, and regenerate all figures (Appendix).
+
+% =====================================================================
+\section{The Bṛhatsaṃhitā's Vāstuvidyā}
+\label{sec:bs}
+
+\subsection{The myth (52.2--3)}
+\Fact{} The chapter opens by deriving the science ``from the lotus-born [Brahmā] through a succession of sages'' (52.1). The myth follows:
+\skverse{किमपि किल भूतमभवद्रुन्धानं रोदसी शरीरेण। तदमरगणेन सहसा विनिगृह्याधोमुखं न्यस्तम्॥}
+{kim api kila bhūtam abhavad rundhānaṃ rodasī śarīreṇa / tad amaragaṇena sahasā vinigṛhyādhomukhaṃ nyastam //}{BS 52.2}
+``Once, it is said, there was a certain being, blocking heaven and earth with its body. The host of the immortals seized it at once and laid it face down.'' Each god then remained ``where and by whom it was seized'', and the Creator made this ``man of the site'' (\emph{vāstunara}) consist of the gods (52.3). Two features matter for what follows. The being is \emph{nameless} (\emph{kim api bhūtam}). And it is laid \emph{face down} (\emph{adhomukham}), so that its right and left are fixed once its head is placed. Kramrisch traces the later expansion of this story in the Matsyapurāṇa, where the being is born from Śiva's sweat in the fight with Andhaka (vol.~1, pp.~73--74) \Schol{} \cite{kramrisch1946}. We have not read that passage in the Sanskrit.
+
+\subsection{The 81-cell grid (52.42--50)}
+\skverse{एकाशीतिविभागे दश दश पूर्वोत्तरायता रेखाः। अन्तस्त्रयोदश सुरा द्वात्रिंशद्बाह्यकोष्ठस्थाः॥}
+{ekāśītivibhāge daśa daśa pūrvottarāyatā rekhāḥ / antas trayodaśa surā dvātriṃśad bāhyakoṣṭhasthāḥ //}{BS 52.42}
+\Fact{} ``In the division into eighty-one, ten and ten lines run east and north; inside are thirteen gods, thirty-two stand in the outer cells.'' The outer gods are listed clockwise from the north-east (\emph{aiśānyādi kramaśaḥ}) in 52.43--45:
+\skverse{शिखिपर्जन्यजयन्तेन्द्रसूर्यसत्या भृशोऽन्तरिक्षश्च।}
+{śikhiparjanyajayantendrasūryasatyā bhṛśo 'ntarikṣaś ca /}{BS 52.43ab}
+The east side runs from Śikhin (``the crested one'', i.e.\ Fire) at the north-east corner through Parjanya, Jayanta, Indra, Sūrya, Satya, Bhṛśa and Antarikṣa, and Anila (Wind) takes the south-east corner (52.43cd). The south side runs Pūṣan, Vitatha, Bṛhatkṣata, Yama, Gandharva, Bhṛṅgarāja, Mṛga, with Pitṛ at the south-west corner. The west side runs Dauvārika, Sugrīva, Kusumadanta, Ambupati (Varuṇa), Asura, Śoṣa, Pāpayakṣman, with Roga at the north-west corner. The north side runs Ahi, Mukhya, Bhallāṭa, Soma, Bhujaga, Aditi and Diti (52.44--45).
+
+Inside, ``in the middle is Brahmā, lord of nine cells; Aryaman stands to his east'' (52.46ab). Going clockwise around Brahmā (\emph{brahmaṇaḥ paridhau}) come Savitṛ, Vivasvat, Vibudhādhipati (Indra), Mitra, Rājayakṣman, Pṛthivīdhara and Āpavatsa (52.46cd--47). In the inner corners stand Āpa (north-east), Sāvitra (south-east), Jaya (south-west) and Rudra (north-west) (52.48). The counts are given in 52.49--50. In each corner five gods are single-cell (\emph{padika}); the NE group is named as Āpa, Āpavatsa, Parjanya, Agni [= Śikhin] and Diti. The remaining twenty outer gods hold two cells (\emph{dvipada}). And ``the four others, Aryaman and the rest, in the directions, hold three'' (\emph{tripada}). Fig.~\ref{fig:bs81} draws the resulting allocation. Every cell in it is fixed by these verses, read with one geometric convention: a two-cell outer god holds its border cell and the cell behind it. Iyer's 1884 translation numbers the squares and agrees cell for cell for the single-cell gods \cite{iyer1884}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figs/fig_bs81.pdf}
+\caption{The 81-cell Vāstupuruṣamaṇḍala of Bṛhatsaṃhitā 52.42--50 (Tripathi numbering), north at top. All 45 gods are shown with the cells the text assigns them: Brahmā 9; Aryaman, Vivasvat, Mitra, Pṛthivīdhara 3 each (shaded orange); eight inner single-cell gods (blue); twelve outer single-cell gods (white); twenty outer two-cell gods (grey). Note Śikhin (Fire) at the north-east and Anila (Wind) at the south-east, as in both Tripathi's and Kern's texts. Generated by \texttt{figures.py}.}
+\label{fig:bs81}
+\end{figure*}
+
+\Fact{} Two details of the corner names deserve emphasis. Both Tripathi's text and Kern's 1865 text (checked in the OCR) read \emph{dakṣiṇapūrve 'nilaḥ koṇe}: \emph{Wind} at the south-east, with \emph{Fire} (Śikhin) at the north-east. Yet 52.48 names the corners in the usual way, by their guardians: \emph{hautāśana} (Fire's) for the south-east and \emph{ānila} (Wind's) for the north-west. In the familiar list of quarter-guardians, Agni rules the south-east and Marut the north-west \cite{gretil_amara}. The pada-god at a corner and the guardian of that corner are therefore distinct in BS. \Schol{} Kramrisch notes that in later texts Agni occupies the south-east ``in the place of Anila'' and Wind moves to the north-west; that Roga disappears; that Rājayakṣman is replaced by Rudrajaya; and that Nirṛti takes the south-west (vol.~1, p.~33 n.) \cite{kramrisch1946}. Our reading of MM, MS and KA confirms each of these changes (Table~\ref{tab:compare}).
+
+\subsection{The body (52.51--54)}
+\skverse{पूर्वोत्तरदिग्मूर्धा पुरुषोऽयमवाङ्मुखोऽस्य शिरसि शिखी।}
+{pūrvottaradigmūrdhā puruṣo 'yam avāṅmukho 'sya śirasi śikhī /}{BS 52.51ab}
+\Fact{} ``This person has his head in the north-east and his face downward; on his head is Śikhin.'' Āpa is on the face, Aryaman on the breast and Āpavatsa on the chest. Parjanya and the outer gods after him hold the eye, ear, chest and shoulder. Satya and four more hold the arm, and Savitṛ with Sāvitra the hand. Vitatha and Bṛhatkṣata hold the side, Vivasvat the belly, and Yama and the next three the thigh, knee, shank and buttock (52.51cd--53). ``These are on the right side; in the same way those on the left'' (52.54ab). Śakra and Jaya hold the genitals, Brahmā the heart and Pitṛ the feet (52.54cd). Proposition~\ref{prop:sigma} shows that ``in the same way'' is a precise geometric statement.
+
+\subsection{The 64-cell grid (52.55--56)}
+\skverse{अष्टाष्टकपदमथ वा कृत्वा रेखाश्च कोणगास्तिर्यक्। ब्रह्मा चतुष्पदोऽस्मिन्नर्धपदा ब्रह्मकोणस्थाः॥}
+{aṣṭāṣṭakapadam atha vā kṛtvā rekhāś ca koṇagās tiryak / brahmā catuṣpado 'sminn ardhapadā brahmakoṇasthāḥ //}{BS 52.55}
+\Fact{} ``Or else, making eight-by-eight cells and lines running obliquely to the corners: here Brahmā has four cells, and those at Brahmā's corners have half a cell.'' 52.56 continues: ``and eight at the outer corners have half a cell; those standing on both sides of them have one and a half; the rest of those named have two cells, twenty of them.'' The text names neither the half-cell gods nor the one-and-a-half-cell gods. SS 11.23--24, which has the same counts, names the one-and-a-half-cell gods (\emph{adhyardhapada}) as Parjanya, Bhṛśa, Pūṣan, \emph{mṛga}, Dauvārika, Śoṣa, Nāga [= Ahi] and Aditi \cite{samarangana1924}. \Hyp{} With \emph{mṛga} the counts are inconsistent, because the south-west corner would then have only one god (Pitṛ) for two half cells. With \emph{bhṛṅga} (Bhṛṅgarāja), every corner has exactly two half-cell gods in BS order. The OCR of this word is damaged, and we adopt \emph{bhṛṅga}. Fig.~\ref{fig:bs64}a shows the resulting allocation. Its counts are textual; its names are a reconstruction.
+
+\subsection{Marmas and atimarmas (52.57--63)}
+\skverse{सम्पाता वंशानां मध्यानि समानि यानि च पदानाम्। मर्माणि तानि विन्द्यान्न तानि परिपीडयेत्प्राज्ञः॥}
+{sampātā vaṃśānāṃ madhyāni samāni yāni ca padānām / marmāṇi tāni vindyān na tāni paripīḍayet prājñaḥ //}{BS 52.57}
+\Fact{} ``The meeting points of the lines (\emph{vaṃśa}) and those middles of cells that coincide with them, know these to be the marmas; the wise man should not oppress them.'' Iyer translates the second phrase as ``the exact centres of the several squares'' \cite{iyer1884}. Our reading, ``that coincide'' (\emph{samāni}), is supported by Proposition~\ref{prop:parity} \Hyp. Marmas are ``oppressed'' by impure vessels, pegs, pillars and buried objects (\emph{śalya}), and the householder then suffers ``in the corresponding limb'' (52.58). The lines are named in 52.61: from Roga to Vāyu [= Anila]; from Pitṛ to Hutāśana [= Śikhin]; from Śoṣa to Vitatha; from Mukhya to Bhṛśa; from Jayanta to Bhṛṅga[rāja]; and from Aditi to Sugrīva. Then:
+\skverse{तत्सम्पाता नव ये तान्यतिमर्माणि सम्प्रदिष्टानि। यश्च पदस्याष्टांशस्तत्प्रोक्तं मर्मपरिमाणम्॥}
+{tatsampātā nava ye tāny atimarmāṇi sampradiṣṭāni / yaś ca padasyāṣṭāṃśas tat proktaṃ marmaparimāṇam //}{BS 52.62}
+``Their nine meeting points are declared the atimarmas; an eighth of a cell is the stated size of a marma.'' The verse of protection follows:
+\skverse{सुखमिच्छन्ब्रह्माणं यत्नाद्रक्षेद्गृही गृहान्तःस्थम्।}
+{sukham icchan brahmāṇaṃ yatnād rakṣed gṛhī gṛhāntaḥstham /}{BS 52.64ab}
+``A householder who wants ease should carefully guard Brahmā, who stands inside the house''; 52.64cd adds that the householder suffers when that place is harmed by leavings (\emph{ucchiṣṭa}) and the like. \Fact{} The Kāmikāgama gives the same size of a marma, {\deva पदस्य चाष्टमांशेन मर्ममानं प्रकीर्तितम्} (\emph{padasya cāṣṭamāṃśena marmamānaṃ prakīrtitam}, KA 18.17). It forbids building a temple or anything else on the heart, the lines, the junctions and the marmas, warning that if this is done it destroys the family (KA 18.19--20). Walls, pillars and houses are to be placed so as to avoid an eighth or a ninth part of these (KA 18.21) \cite{kamika_etext}.
+
+\subsection{Domestic rules}
+\Fact{} The rule for the household shrine is one line:
+\skverse{ऐशान्यां देवगृहं महानसं यदि चापि कार्यमाग्नेय्याम्। नैरृत्यां भाण्डोपस्करोऽर्थधान्यानि मारुत्याम्॥}
+{aiśānyāṃ devagṛhaṃ mahānasaṃ yadi cāpi kāryam āgneyyām / nairṛtyāṃ bhāṇḍopaskaro 'rthadhānyāni mārutyām //}{BS 52.116}
+``In the north-east the god-house; the kitchen, if one is to be made, in the south-east; in the south-west vessels and implements; in the north-west wealth and grain'' (Iyer 53.118: ``The apartment for the Devas shall be built in the north-east'' \cite{iyer1884}). The neighbouring rules are these. The first stone is laid at the \emph{south-east} corner after worship, and the others follow clockwise (\emph{dakṣiṇapūrve koṇe \dots\ śilāṃ nyaset prathamam}, 52.110). Iyer's 53.112 renders this as ``north-eastern'', which is an error of the translation. A site raised in the north-east (\emph{prāguttaronnate}) brings loss of wealth and sons (52.113). A house should be enlarged equally on all sides, or else toward the east or north (52.114--115). Water in each of the eight directions has a result: in the east, loss of sons; in the south-east, fear of fire; in the south, fear of enemies; in the south-west, quarrels among women; in the west, wickedness of women; in the north-west, poverty; and in the north, increase of wealth and sons (52.117). One who desires prosperity should not sleep with his head to the north or west (\emph{nottarāparaśirāḥ}, 52.122). Four demonesses, Carakī, Vidārī, Pūtanā and Rākṣasī, stand outside the house at the corners, beginning from the north-east (52.81).
+
+% =====================================================================
+\section{Other Texts Compared}
+\label{sec:compare}
+\Fact{} \emph{Samarāṅgaṇasūtradhāra} 11.1--14 (Bhoja, 11th c.) keeps BS's outer list: Agni at NE, Anila at SE, the Pitṛgaṇa at SW and Roga at NW, with Caraka in place of Bhujaga. It reallocates the cells, however. The four cardinal gods take six cells each (\emph{ṣaṭpada}), the eight inner corner gods one cell each, and only eight outer gods two cells each: Jayanta, Bhṛśa, Vitatha, Bhṛṅga, Sugrīva, Śoṣa, Mukhya and Aditi (11.13). The remaining 24 outer gods take one cell each. Its 64-cell scheme (11.21--25) has the same counts as BS 52.55--56.
+
+\Fact{} \emph{Mayamata} 7 lists the outer gods from Īśa at the north-east: Īśa, Parjanya, Jayanta, Mahendra, Āditya, Satyaka, Bhṛśa and Antarikṣa; Agni at the south-east; then on to the Pitṛs, Dauvārika and so on, with Vāyu at the north-west, ``thirty-two outer deities'' (7.34--37). The inner corners hold the pairs Āpa and Āpavatsa (NE), Savitṛ and Sāvitra (SE), Indra and Indrarāja (SW), and Rudra and Rudrajaya (NW) (7.38--39). Brahmā stands in the middle with four gods at his faces (7.40). In the 64-cell plan, Brahmā has four cells and Āryaka and the other cardinal gods three each, the inner corner gods half a cell each (7.43--44), four gods per side two cells each (7.45), and Jayanta, Antarikṣa, Vitatha, Mṛga, Sugrīva, Roga, Mukhya and Diti one cell each. ``Īśa and the others, the remaining eight'' are half-cell gods at the corners (7.46--47). For the 81-cell plan the closing verse gives Brahmā nine parts, the gods at his faces six, those in the intermediate directions two, and ``outside, all the gods one cell each'' (7.58). Mānasāra VII.83--152 (Acharya's translation) and Kāmikāgama 17.46--58 agree with the Mayamata's counts. The Mānasāra names the corner half-cell pairs Īśa--Parjanya, Agni--Pūṣan, Pitṛ--Dauvārika and Vāyu--Nāga (VII.88--91), as the Mayamata's lists imply \cite{acharya1934,kamika_etext}.
+
+\Fact{} The Mayamata and the Mānasāra also state the parity rule explicitly. MM 7.30 says the even grids are to be handled like the 64 and the odd ones like the 81: \emph{samāni \dots\ catuḥṣaṣṭivad ācaret / asamāny api sarvāṇi caikāśītipadoktavat} (OCR normalised; one word illegible). The Mānasāra calls the even plan \emph{niṣkala} and the odd plan \emph{sakala} (VII.71--76). The Mayamata's Vāstupuruṣa lies face down (\emph{śete tv adhomukhaḥ}, 7.53) with his \emph{head in the east}: \emph{tasyottamāṅgaṃ vijñeyam āryako nāma devatā}, ``his head is known as the deity Āryaka'' (7.50). Savitṛ is his right arm and Āpa with Āpavatsa his left (7.50--51). BS has the head in the north-east (Fig.~\ref{fig:purusha}). The KA adds a statement of use: {\deva चतुष्षष्टिपदं दैवं मानुषं पारमेश्वरम्} (\emph{catuṣṣaṣṭipadaṃ daivaṃ mānuṣaṃ pārameśvaram}, 17.108), ``the sixty-four is for the gods, the pārameśvara [81] for men''. BS 55.10 likewise builds temples on 64 cells.
+
+\Fact{} \emph{Agnipurāṇa} 40.2--18 gives a third 64-cell scheme in the course of a rite of offerings: {\deva चतुःषष्टिपदे क्षेत्रे ईशं कोणार्धसंस्थितं} (\emph{catuḥṣaṣṭipade kṣetre īśaṃ koṇārdhasaṃsthitaṃ}, 40.2ab), ``in the field of sixty-four cells, Īśa standing on half the corner''. Its cardinal gods, Marīci, Vivasvat, Indra and Mahīdhara, take four cells each (\emph{caturaṅghriṣu}, 40.13--17). The inner corner gods take one cell each, and it puts half-cell gods at the outer corners: Īśa (40.2), Vyoma [= Antarikṣa] and Vahni (40.4--5), the Pitṛs (40.7), Pāpa and Roga (40.9), and probably Aditi (40.11, \emph{ardhe ditim athāparam}, ``in the half, the other Diti''). The text is corrupt in places: one god called \emph{bhṛśa} appears twice, and Satya is called ``half-cell'' where the cell count of the east side requires two cells. We therefore use only its counts, not its positions (Table~\ref{tab:compare}).
+
+\begin{table*}[t]
+\caption{Six allocations of the 45 gods compared (cells per god). ``Outer'' = the 32 border gods. Every column is a partition of the square checked by \texttt{schemes.py}; the 81 and 64 types follow Kramrisch's labels where she gives them \cite{kramrisch1946}.}
+\label{tab:compare}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.155\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.125\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+ & BS 52 (6th c.) & SS 11 (11th c.) & MM 7 & MS VII (Acharya) & KA 17 & AP 40\\
+\midrule
+81: Brahmā & 9 & 9 & 9 & 9 & 9 (17.50) & ---\\
+81: 4 cardinal gods & 3 each & 6 each & 6 each & 6 each & 6 each & ---\\
+81: 8 inner corner gods & 1 each & 1 each & 2 each & 2 each & 2 each & ---\\
+81: outer 32 & 20$\times$2 + 12$\times$1 & 8$\times$2 + 24$\times$1 & 32$\times$1 & 32$\times$1 & 32$\times$1 & ---\\
+81 type (Kramrisch) & Paramaśāyin A & Paramaśāyin B & Paramaśāyin C & Paramaśāyin C & Paramaśāyin C & ---\\
+\midrule
+64: Brahmā & 4 & 4 & 4 & 4 & 4 & 4\\
+64: 4 cardinal gods & 2 each & 2 each & 3 each & 3 each & 3 each & 4 each\\
+64: 8 inner corner gods & ½ each & ½ each & ½ each & ½ each & ½ each & 1 each\\
+64: outer 32 & 20 incl.\ cardinals $\times$2; 8$\times$1½; 8$\times$½ & as BS & 16$\times$2 + 8$\times$1 + 8$\times$½ & as MM & as MM & 8$\times$2 + 16$\times$1 + 8$\times$½\\
+64 type (Kramrisch) & Maṇḍūka A & Maṇḍūka A & Maṇḍūka D & Maṇḍūka D & see text & Maṇḍūka B\\
+\midrule
+NE / SE corner god & Śikhin / Anila & Agni / Anila & Īśa / Agni & Īśa / Agni & Īśāna / Vahni & Īśa\,(+\,Aditi?) / Vyoma\,+\,Vahni\\
+SW / NW corner god & Pitṛ / Roga & Pitṛgaṇa / Roga & Pitṛ / Vāyu & Pitṛ / Marut & Nirṛti / Vāyu & Pitṛs\,(+\,?) / Pāpa\,+\,Roga\\
+Head of Vāstupuruṣa & NE (52.51) & not read & E (7.50) & not read & not read & not read\\
+Marma size & $\tfrac18$ cell (52.62) & not read & not read & not read & $\tfrac18$ cell (18.17) & ---\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_schemes.pdf}
+\caption{Cells held by each god in six allocations (numbers = cells; boundaries = territories). Top: three distinct 81-cell schemes. Bottom: three distinct 64-cell schemes. In MM\,81 the split of each inner $2\times2$ corner block between its two gods is schematic; the texts give only the counts. AP\,64 positions of the outer gods are schematic.}
+\label{fig:schemes}
+\end{figure*}
+
+\emph{Comparison} \Schol/\Fact. Kramrisch groups these plans into types (vol.~1, pp.~85--87): Paramaśāyin A (BS), B (SS) and C (MM, MS, KA), and Maṇḍūka A (BS, SS), B (AP) and D (MM, MS) \cite{kramrisch1946}. Our counts confirm her grouping of the 81-cell plans and of the BS, SS, AP and MM 64-cell plans. One discrepancy remains. The OCR of her source list appears to place Kāmikāgama 17.45--47 under Maṇḍūka A, but our reading of KA 17.46--47 gives three cells to each cardinal god and half a cell to sixteen gods, which is the Maṇḍūka-D pattern (Table~\ref{tab:compare}). We list this among the open questions. All six schemes share four invariants: 45 gods, 13 inside and 32 outside, the 32 border gods occupying the whole outermost ring, and Brahmā's central square. They differ in how many cells each god holds, in the names at the four corners, and in the orientation of the body.
+
+% =====================================================================
+\section{Mathematics of the Grid}
+\label{sec:math}
+
+\begin{definition}
+A \emph{pada grid} of order $n$ is the square $[0,n]^2$ divided into $n^2$ unit cells $(r,c)$, with row $r=0$ at the north and column $c=0$ at the west. Each cell is cut by its two diagonals into four quarter-triangles labelled N, E, S, W. An \emph{allocation} is a partition of the $4n^2$ quarter-triangles among named gods. A god's holding, measured in cells, is (number of triangles)$/4$. The dihedral group $D_4$ of the square acts on allocations.
+\end{definition}
+
+\begin{proposition}[Counts]\label{prop:counts}
+Each of the six allocations of Table~\ref{tab:compare} is a partition of its grid among exactly 45 gods. The multisets of holdings are:
+BS\,81 $\{9,3^4,2^{20},1^{20}\}$; SS\,81 and MM\,81 $\{9,6^4,2^8,1^{32}\}$; BS\,64 $\{4,2^{20},\tfrac32^{\,8},\tfrac12^{\,16}\}$; MM\,64 $\{4,3^4,2^{16},1^8,\tfrac12^{\,16}\}$; AP\,64 $\{4^5,2^8,1^{24},\tfrac12^{\,8}\}$.
+In BS\,81 the thirteen inner gods hold 29 cells and the thirty-two outer gods 52.
+\end{proposition}
+\begin{proof}
+Direct check by \texttt{schemes.py} (S1--S2). For BS\,81: $9+4\cdot3+8\cdot1$ inner, and $20\cdot2+12\cdot1$ outer, gives $29+52=81$. For BS\,64: $4+20\cdot2+8\cdot\tfrac32+16\cdot\tfrac12=4+40+12+8=64$.
+\end{proof}
+
+\begin{proposition}[Symmetry]\label{prop:sym}
+Every allocation's \emph{size field} (the holding of the god owning each triangle) is invariant under all of $D_4$. As partitions, BS\,81, SS\,81, BS\,64, MM\,64 and AP\,64 are $D_4$-invariant. The names are never invariant: no non-trivial symmetry maps every god to itself.
+\end{proposition}
+\begin{proof}
+Exhaustive check of the eight group elements (S4). Our drawing of MM\,81 has stabiliser $C_4$ only because we split each inner corner block schematically.
+\end{proof}
+
+\begin{proposition}[The Vāstupuruṣa's midline]\label{prop:sigma}
+Let $\sigma$ be the reflection of the 81-grid in its NE--SW diagonal, $(r,c)\mapsto(8-c,8-r)$. Then $\sigma$ maps the territory of every BS god onto the territory of a single BS god. The gods fixed by $\sigma$ are exactly Śikhin, Āpa, Āpavatsa, Brahmā, Vibudhādhipati, Jaya and Pitṛ. These are exactly the gods to which 52.51--54 assigns head, face, chest, heart, genitals (two gods) and feet. Every other god is paired by $\sigma$ with a distinct god: Parjanya with Diti, Jayanta with Aditi, Indra with Bhujaga, Sūrya with Soma, Satya with Bhallāṭa, and so on through Aryaman with Pṛthivīdhara.
+\end{proposition}
+\begin{proof}
+Computation (S5). Geometrically, a body lying face down with its head toward the NE has its sagittal plane along the NE--SW diagonal. With front $=(0,0,-1)$ and up $=(1,1,0)/\sqrt2$, the right-hand direction is front $\times$ up $=(1,-1,0)/\sqrt2$, which is south-east. This agrees with 52.52, where the arm (Satya \dots\ Pūṣan) and the hand (Savitṛ, Sāvitra) lie around the SE corner.
+\end{proof}
+\noindent \Hyp{} Proposition~\ref{prop:sigma} gives the phrase ``in the same way on the left'' (52.54ab) an exact content: the left-side gods are the $\sigma$-images of the right-side ones. It also shows that the text's \emph{unpaired} organs fall exactly on the fixed line of $\sigma$. The allocation and the anatomy are therefore not two lists placed side by side. They are one design with one bilateral symmetry. In the Mayamata the head lies to the east (7.50), so the corresponding mirror is the E--W axis, and the paired arms (SE and NE) and feet (SW and NW) are consistent with that (Fig.~\ref{fig:purusha}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_purusha.pdf}
+\caption{Orientation of the Vāstupuruṣa. Left: BS 52.51--54, head NE; the body's mirror line (dashed) is the NE--SW diagonal, on which lie exactly the gods of the midline organs (Prop.~\ref{prop:sigma}). Right: Mayamata 7.49--53 (OCR), head E (Āryaka), right arm Savitṛ (SE), left arm Āpa and Āpavatsa (NE), feet SW and NW.}
+\label{fig:purusha}
+\end{figure}
+
+\begin{proposition}[Diagonals in the 64-cell scheme]\label{prop:diag}
+In BS\,64, the twelve cells divided between two gods are exactly the cells crossed by the two corner diagonals, excluding Brahmā's four. Each is split along the diagonal itself: four at the outer corners (eight half-cell outer gods), four in the second ring (completing the eight one-and-a-half-cell gods), and four at Brahmā's corners (eight half-cell inner gods). The thirteen inner gods fill the central $4\times4$ square exactly.
+\end{proposition}
+\begin{proof}
+Computation (S3). The geometry is forced: 52.55 draws the oblique ``corner-going'' lines, 52.56 asks for sixteen half-cell holdings and eight one-and-a-half-cell holdings, and the only cells a corner diagonal can halve are those on it.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig_bs64.pdf}
+\caption{(a) The 64-cell scheme of BS 52.55--56. The counts are textual; the geometry is forced by the corner lines (dashed; Prop.~\ref{prop:diag}); the names of the half- and one-and-a-half-cell gods follow SS 11.23--24 with the emendation \emph{mṛga}$\to$\emph{bhṛṅga} (Sec.~\ref{sec:bs}). (b) BS 55.10--12 applied to it: the sanctum, half the breadth, is exactly the territory of Brahmā and his twelve attendants, and a door a quarter of the sanctum wide is one cell (Prop.~\ref{prop:garbha}).}
+\label{fig:bs64}
+\end{figure*}
+
+\subsection{The thirty-two grid types}
+\Fact{} The KA (17.1--13) and the MS (VII.2--50) both list 32 grid types, the $k$-th having $k\times k$ cells: \emph{sakala} (1), \emph{pecaka} (4), \emph{pīṭha} (9), \dots, \emph{maṇḍūka}/\emph{caṇḍita} (64), \emph{paramaśāyika} (81), \dots, up to \emph{indrakānta} in KA and \emph{candrakānta} in MS (1024). The KA opens with {\deva सकलं पदमेकं स्यात्पेचकं तु द्वितीयकम्} (\emph{sakalaṃ padam ekaṃ syāt pecakaṃ tu dvitīyakam}). The two lists agree except in the middle, where the KA has \emph{bhadra-mahāsana} (14), \emph{padmagarbha} (15), \emph{triyuta} (16) and \emph{vṛttabhoga} (17), and the MS has \emph{bhadra} (14), \emph{mahāsana} (15), \emph{padmagarbha} (16) and \emph{triyuta} (17). The Mayamata's list (7.1--5, OCR) follows the KA order. The sequence is simply $P(k)=k^2$ for $k=1,\dots,32$. Its interest lies in how the gods are spread over larger grids, which the KA states for many $k$ (Table~\ref{tab:kamika}).
+
+\begin{theorem}[Kāmikāgama allocation law]\label{thm:kamika}
+For every grid order $k\ge8$ for which KA 17 states Brahmā's share, the share equals $(k-6)^2$, with one exception ($k=19$). For every $k\ge9$ for which it states the share of the four cardinal gods (Aryaman etc.), the share equals $2k-12$ each, with the same single exception. Consequently, for these $k$:
+\[(k-2)^2-(k-6)^2 \;=\; 4(2k-12)+8\cdot2,\]
+i.e.\ the two rings around Brahmā hold exactly the four cardinal gods (a $2\times(k-6)$ strip each) and the eight inner corner gods at two cells each; and in each of the ten cases where the outer shares are stated, they sum to the outer ring $4(k-1)$.
+\end{theorem}
+\begin{proof}
+Both sides of the identity equal $8k-32$. The data and their checks are in \texttt{gridtypes.py} (G2--G3) and Table~\ref{tab:kamika}.
+\end{proof}
+
+\begin{corollary}[Two probable scribal errors]\label{cor:ganita}
+For \emph{gaṇita} ($k=19$), KA 17.84--85 reads \emph{ekonasaptati} (69) for Brahmā and \emph{ṣaṭtriṃśati} (36) for the cardinal gods. Theorem~\ref{thm:kamika} predicts 169 and 26. Both numbers fit \Hyp{} common slips: the loss of \emph{-śata} (``hundred'') and \emph{ṣaṭtriṃśati} for \emph{ṣaḍviṃśati}. A third slip is likely in 17.94 and 17.102, where the e-text reads \emph{pañcāśal lokapālāḥ} (``fifty'') but the outer ring closes only with five cells for each of the eight guardians (G3).
+\end{corollary}
+
+\begin{table}[t]
+\caption{Kāmikāgama 17: stated shares vs.\ Theorem~\ref{thm:kamika}. B = Brahmā, A = each cardinal god.}
+\label{tab:kamika}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlrrrrl@{}}
+\toprule
+$k$ & name (KA) & B & $(k{-}6)^2$ & A & $2k{-}12$ & verse\\
+\midrule
+9 & paramaśāyika & 9 & 9 & 6 & 6 & 17.50\\
+10 & āsana & 16 & 16 & 8 & 8 & 17.62\\
+11 & sthānīya & 25 & 25 & 10 & 10 & 17.65--66\\
+12 & deśīya & 36 & 36 & 12 & 12 & 17.69\\
+13 & ubhayacaṇḍita & 49 & 49 & 14 & 14 & 17.71--73\\
+15 & padmagarbha & 81 & 81 & 18 & 18 & 17.76--77\\
+17 & vṛttabhoga & 121 & 121 & 22 & 22 & 17.80--81\\
+19 & gaṇita & \textbf{69} & 169 & \textbf{36} & 26 & 17.84--85\\
+21 & susaṃhita & 225 & 225 & 30 & 30 & 17.88\\
+23 & viśāla & 289 & 289 & 34 & 34 & 17.93--94\\
+25 & viśveśa & 361 & 361 & -- & 38 & 17.96\\
+27 & vipratikānta & 441 & 441 & -- & 42 & 17.99\\
+29 & viprabhukti & 529 & 529 & 46 & 46 & 17.101--3\\
+31 & īśvarakānta & 625 & 625 & 50 & 50 & 17.105\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_kamika.pdf}
+\caption{Kāmikāgama 17: Brahmā's share (circles) and each cardinal god's share ($\times10$, squares) against the laws $(k-6)^2$ and $2k-12$ (grey). Orange: the two departures, both at $k=19$.}
+\label{fig:kamika}
+\end{figure}
+
+\noindent \Hyp{} The law has a plain architectural reading. However large the site, the KA keeps exactly three rings around Brahmā, which matches Kramrisch's remark that the two borders together are always three units wide (vol.~1, p.~87) \cite{kramrisch1946}. The centre therefore grows as $(k-6)^2/k^2$: $\tfrac1{16}$ of the site at $k=8$, $\tfrac19$ at $k=9$, $\tfrac{25}{64}$ at $k=16$ and $\tfrac{169}{256}\approx0.66$ at $k=32$. Even and odd $k$ differ in kind. For odd $k$ the site's centre is the centre of a cell (MS \emph{sakala}); for even $k$ it is a vertex where the two axial lines cross (MS \emph{niṣkala}). This is the parity that MM 7.30 uses to sort all grids into the ``64-like'' and the ``81-like''.
+
+\subsection{Where the atimarmas fall}
+\begin{proposition}[Parity of crossings]\label{prop:parity}
+Draw in an $n\times n$ grid the two corner diagonals and their parallels at offset $k$ cells: $x-y\in\{-k,0,k\}$ and $x+y\in\{n-k,n,n+k\}$. The nine crossings all lie at cell centres if and only if $n$ is odd and $k$ is even. They all lie at grid vertices if and only if $n$ is even and $k$ is even. For odd $k$ they are mixed. For BS 52.61 read through the centres of the named border cells ($n=9$, $k=2$), the nine atimarmas are the centres of Brahmā's centre and four corner cells and of the middle cells of Aryaman, Vivasvat, Mitra and Pṛthivīdhara.
+\end{proposition}
+\begin{proof}
+A crossing has $x=(s+d)/2$ and $y=(s-d)/2$ with $s\in n+\{-k,0,k\}$ and $d\in\{-k,0,k\}$. It is a half-integer exactly when $s+d$ is odd. For all nine combinations this requires $n$ odd and $k$ even; vertices similarly require $n$ and $k$ both even. The location list is computed in \texttt{marma.py} (M1, M3; checked for $4\le n\le32$ and all $k$).
+\end{proof}
+\noindent \Fact/\Hyp. Three consequences follow. (i)~The cell-centre reading of 52.61 coincides with Kramrisch's reading, in which the lines start where the third perpendicular (counting the border) meets each side (vol.~1, pp.~55--56) \cite{kramrisch1946}. Both give the same nine points (M2). Her alternative, the fourth perpendicular, moves four of them onto grid vertices at the corners of Brahmā's square and the other four onto the cells of Soma, Varuṇa, Sūrya and Yama. Only the third-perpendicular reading draws each line \emph{through} the cell of the god the verse names. (ii)~In the 81-grid no grid vertex lies on two vaṃśas, so the ``meeting points'' of 52.57 and the cell ``middles that coincide'' with them are the same nine points. This supports reading \emph{samāni} as ``coinciding'' rather than Iyer's ``all centres''. (iii)~The atimarmas fall in Brahmā's field and immediately around it, as Kramrisch states (vol.~1, pp.~55--56). Their total area is $9\times\tfrac18=\tfrac98$ cell, or 1.39\% of the site (M6).
+
+\begin{proposition}[Junction census]\label{prop:census}
+With KA 18.16--17's definitions (a \emph{catuṣka}, \emph{ṣaṭka} or \emph{aṣṭaka} is a meeting of 4, 6 or 8 line-ends), the 64-grid with its two corner diagonals has 36 catuṣkas, 12 ṣaṭkas and one aṣṭaka among its 49 interior vertices. The 81-grid with the six vaṃśas of BS 52.61 has 24 catuṣkas, 40 ṣaṭkas and \emph{no} aṣṭaka.
+\end{proposition}
+\begin{proof}
+Enumeration (M5).
+\end{proof}
+\noindent \Hyp{} The OCR of MM 7.42, in the Maṇḍūka context, seems to speak of catuṣkas ``by six-times-six'' and of ``one aṣṭaka''. These match the first count exactly, but the verse is too damaged to claim more. Fig.~\ref{fig:marma} shows both grids.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig_marma.pdf}
+\caption{Left: BS 52.61--62 on the 81-cell grid. The six vaṃśas join the named border cells; their nine crossings (orange discs, area $\tfrac18$ cell each, 52.62) are cell centres in and around Brahmā's field (Prop.~\ref{prop:parity}). Right: the 64-cell grid with its two corner lines and KA 18.16--17's junction classes (Prop.~\ref{prop:census}).}
+\label{fig:marma}
+\end{figure*}
+
+% =====================================================================
+\section{From Grid to Temple}
+\label{sec:temple}
+\Fact{} BS 55 (Kern/Iyer 56) gives the temple rule:
+\skverse{चतुःषष्टिपदं कार्यं देवतायतनं सदा।}
+{catuḥṣaṣṭipadaṃ kāryaṃ devatāyatanaṃ sadā /}{BS 55.10ab}
+``A house of a god is always to be made on sixty-four cells.'' The door should be ``in the middle, facing a cardinal direction'' (55.10cd). Then:
+\skverse{विस्तारार्धं भवेद्गर्भो भित्तयोऽन्याः समन्ततः।}
+{vistārārdhaṃ bhaved garbho bhittayo 'nyāḥ samantataḥ /}{BS 55.12ab}
+``The sanctum (\emph{garbha}) is half the breadth; the rest, all round, is walls.'' The door is ``a quarter of the sanctum wide and twice as high'' (55.12cd).
+
+\begin{proposition}[Sanctum and gods]\label{prop:garbha}
+On the 64-cell grid the sanctum of BS 55.12 is the central $4\times4$, which is $\tfrac14$ of the plan. Under the BS 64-cell allocation (52.55--56) it is exactly the territory of the thirteen inner gods (Brahmā and his twelve attendants), and the walls stand exactly on the 32 border gods. Under the MM and AP allocations the inner gods spill outside the sanctum (20 and 28 cells against 16). The door, a quarter of the sanctum, is one cell wide. On an eight-cell side the axis is a grid line, so a central door straddles two cells: those of Indra and Sūrya on the east side, or of Bhallāṭa and Soma on the north.
+\end{proposition}
+\begin{proof}
+\texttt{temple.py} (T1--T2), using Proposition~\ref{prop:diag}.
+\end{proof}
+\noindent \Schol{} Kramrisch states that the temple's ground floor ``is planned with the Garbhagṛha in the centre; this as a rule is square and corresponds to the Brahmasthāna'', and that its thick walls ``conform with the border of squares occupied by the divinities who surround the Brahmasthāna'' (vol.~1, pp.~78--79). She also warns that the maṇḍala is the plan's ``programme'' and does not imply ``an identity of the actual plan of the temple, with the maṇḍala'' (vol.~1, p.~57) \cite{kramrisch1946}. \Hyp{} Proposition~\ref{prop:garbha} sharpens her first statement for Varāhamihira's own texts. Read together, chapters 52 and 55 make the sanctum coincide exactly with the field of the thirteen inner gods. That coincidence holds only under BS's own 64-cell allocation, not under the later śilpa allocations. Her warning is borne out by real buildings. For the Gupta temple at Tigawa she reports a sanctum of 8~ft within walls about 12.75~ft long outside (OCR reading; vol.~1, pp.~149--150 n.). That is a ratio near $0.63$, not the $0.5$ of 55.12. A survey of measured plans against these rules is beyond this paper (Sec.~\ref{sec:disc}).
+
+% =====================================================================
+\section{From Temple to Apartment}
+\label{sec:apartment}
+
+\subsection{What the classical texts say}
+\Fact{} The textual basis for the household shrine in the north-east is BS 52.116, \emph{aiśānyāṃ devagṛham}, quoted in Sec.~\ref{sec:bs}. In the Mānasāra's account of a temple compound the plot of Īśa (north-east) is assigned to a shrine of Rudra or a sacrificial hall, the kitchen to the Agni plot (south-east) and the granary to Yama's (south) (MS XXXII.54--65, Acharya) \cite{acharya1934}. Three cautions follow from the texts themselves. (i)~52.116 names a \emph{quarter} (\emph{diś}). It does not name a cell, a ninth of the site or a corner pada. (ii)~The text's strongest purity rule concerns the \emph{centre}, not the north-east: Brahmā's field must be protected from leavings (52.64), and marmas from ``impure vessels'' (52.58). (iii)~The north-east cells belong to Śikhin (Fire), Āpa and Āpavatsa (the Waters), Parjanya (Rain) and Diti. Under the BS anatomy the NE corner group is the Vāstupuruṣa's head, face and chest (Prop.~\ref{prop:sigma}). That is the emic reason the texts give for keeping it clean and light: it is the head of the person of the site, and it is not to be ``oppressed'' (52.57--58, 52.113).
+
+\subsection{Modern popular practice}
+\Fact{} Modern home-advice pages repeat the north-east (or east) rule for the place of worship, sometimes as a ``shelf or small altar'' when no room is available \cite{houzz2019}. They add rules that have no counterpart in BS 52. A toilet in the north-east is called ``the most inauspicious'' and is said to cause ``health problems and financial setbacks''. Remedies are prescribed: a ``Vastu pyramid or copper Swastik'' on the wall, or ``a bowl of sea salt'' in the bathroom \cite{urbancompany2019}. We cite these pages as examples of current practice. We did not survey such practice systematically. Studies of contemporary vāstu exist \cite{chakrabarti1998}, but we have not used them.
+
+\begin{table*}[t]
+\caption{Textual rules (BS, Tripathi numbering; Kern/Iyer $+2$ after v.~60) and modern claims. ``Not in BS 52'' means we found no corresponding statement in the chapter. $^\dagger$Widely repeated advice that we did not source; listed for comparison only.}
+\label{tab:rules}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\toprule
+Topic & Classical text (locus) & Modern popular claim & Relation\\
+\midrule
+Shrine & NE: \emph{aiśānyāṃ devagṛham} (52.116); NE (Īśa) plot for a Rudra shrine in a temple compound (MS XXXII.54--55) & pooja room in the NE or E; shelf if no room \cite{houzz2019} & agrees (E added)\\
+Kitchen & SE ``if one is to be made'' (52.116); Agni plot (MS XXXII.64) & SE kitchen$^\dagger$ & agrees\\
+SW, NW & SW vessels and implements; NW wealth and grain (52.116) & SW master bedroom; NW guests$^\dagger$ & not in BS 52\\
+Toilet & no word for a toilet in BS 52; impure vessels must not press on marmas (52.58); Brahmā's centre is to be kept from leavings (52.64) & NE toilet ``most inauspicious'', causes ill health and financial loss \cite{urbancompany2019} & not in BS 52\\
+Remedies & plant auspicious trees between (52.85); auspicious emblems at the door (52.80) & pyramids, copper swastika, sea salt \cite{urbancompany2019} & not in BS 52\\
+Centre & guard Brahmā inside the house (52.64) & keep the centre open (\emph{brahmasthāna})$^\dagger$ & agrees in spirit\\
+Level of site & NE raised: loss of wealth and sons (52.113); extend E or N (52.114) & NE should be lowest$^\dagger$ & agrees\\
+Water & results for water in each direction; N favourable (52.117) & water tank or water feature in the NE or N$^\dagger$ & partly\\
+Sleeping & not with the head to the N or W (52.122) & do not sleep with the head to the N$^\dagger$ & partly\\
+First stone & SE corner, then clockwise (52.110; Iyer mistranslates as NE) & foundation in the NE$^\dagger$ & differs\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Mapping the grid onto flats: a reconstruction}
+\Hyp{} BS presupposes a free-standing site whose walls face the cardinal directions. A flat violates both assumptions: it is a fragment of a larger building, and it is often rotated relative to north. To make the consequences explicit, we laid the 81-grid on three \emph{stylised} plans invented for this purpose (not surveys): a 2BHK of $10\times11$~m with a bedroom in the north-east (A); the same with a bathroom in the north-east (B); and a 3BHK of $12\times13$~m with the kitchen in the north-east (C). We tested four readings of ``in the north-east'' (Table~\ref{tab:apt}). Z1 is Śikhin's corner cell. Z2 is the five NE \emph{padika} cells (52.49). Z3 is the NE ninth ($3\times3$ block). Z4 is the NE octant of true compass bearings from the centre ($22.5^\circ$--$67.5^\circ$). One cell is then about $1.1\times1.2$~m in A and B and $1.3\times1.4$~m in C.
+
+\begin{table}[t]
+\caption{Share of each ``north-east'' zone occupied by rooms (walls cardinal; \texttt{apartment.py}, A1).}
+\label{tab:apt}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\columnwidth}>{\raggedright\arraybackslash}p{0.255\columnwidth}>{\raggedright\arraybackslash}p{0.255\columnwidth}>{\raggedright\arraybackslash}p{0.255\columnwidth}@{}}
+\toprule
+Zone & A (NE bedroom) & B (NE bath) & C (NE kitchen)\\
+\midrule
+Z1 NE cell & bedroom 100\% & bath 100\% & kitchen 100\%\\
+Z2 5 padika & bedroom 100\% & bath 59\%, bedroom 35\% & kitchen 84\%, living 16\%\\
+Z3 NE ninth & bedroom 100\% & bedroom 45\%, bath 33\%, living 22\% & kitchen 66\%, living 25\%, utility 9\%\\
+Z4 NE octant & bedroom 80\%, living 19\% & bedroom 55\%, bath 25\%, living 20\% & kitchen 51\%, living 39\%, utility 7\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/fig_apartment.pdf}
+\caption{The 81-grid (blue) on three stylised flats with cardinal walls. Orange box: NE ninth (Z3); filled: Śikhin's cell (Z1); dashed wedge: NE octant (Z4). Right: plan C rotated by $\theta=30^\circ$; the NE octant of true bearings no longer contains a corner of the flat. Plans are invented for illustration, not surveys.}
+\label{fig:apartment}
+\end{figure*}
+
+\Hyp{} The results are as follows. (i)~\emph{Which room is ``in the north-east'' depends on the reading.} In B the bathroom holds the whole corner cell, but only a third of the NE ninth and a quarter of the NE octant. A small altar placed in the bedroom part of the NE ninth satisfies the literal \emph{diś} reading of 52.116, although the corner cell is a bathroom. (ii)~\emph{The octant is not a fixed share of the site.} For a square it ranges from $(2-\sqrt2)/4\approx0.146$, when centred on a corner, to $(\sqrt2-1)/4\approx0.104$, when centred on a wall. The NE ninth is always $1/9\approx0.111$ (A3). (iii)~\emph{For rotated flats the ``north-east corner'' can vanish.} The two upper corners of any rectangle lie $\varphi=\arctan(W/H)$ either side of the plan's own ``up''. At a rotation of exactly $45^\circ$ they are therefore equally far from true north-east, $42.7^\circ$ each for plan C. In plan C the octant's share falling in the kitchen drops from 51\% at $\theta=0$ to 20\% at $30^\circ$ and 3\% at $40^\circ$, while the living room's rises to 92\% (A2, Fig.~\ref{fig:apartment}). Any rule stated for ``the NE corner'' must say which reading it uses once a building turns. (iv)~\emph{A text-faithful reconstruction} would proceed as follows: lay the grid on true north; take the NE \emph{quarter} of 52.116; and avoid Brahmā's centre and the marmas, which the text protects explicitly. It would not insist on Śikhin's single cell, because nothing in BS 52 ties the god-house to one cell. We offer this as a reading of the text's own logic, not as advice about outcomes.
+
+% =====================================================================
+\section{Discussion and Limitations}
+\label{sec:disc}
+\emph{What changed between text and practice.} \Hyp{} Three changes stand out. First, the 6th-century grid already had a fixed outline: 45 gods, a 13/32 split and Brahmā in the middle. Its internal shares, however, were redistributed at least three times (Fig.~\ref{fig:schemes}). Second, the corner gods were renamed so that each corner god coincides with the guardian of that quarter: Fire moved from NE to SE, Wind to NW, and Īśa took the NE. Kramrisch already noted this; our tables show it text by text. Third, modern domestic advice keeps the BS rule for the NE shrine but displaces the text's own purity focus. That focus lay on the centre and the marmas; modern advice puts it on the NE corner, and it adds remedies for which we found no basis in BS 52.
+
+\emph{Limitations.} (i)~We could not use Dagens's Mayamata or the Sanskrit Mānasāra, and we read the Mayamata and the Samarāṅgaṇa only in uncorrected OCR. The MM and SS counts are clear in the OCR, but individual names (e.g., Bhaga or Mṛga on the north side of MM, \emph{mṛga} or \emph{bhṛṅga} in SS 11.24) are uncertain. (ii)~The Kāmikāgama e-text names no edition, and its verse numbering may differ from printed editions. (iii)~The Matsyapurāṇa's vāstu chapters, which Kramrisch cites (vol.~1, pp.~73, 85--86), were not read. (iv)~The BS\,64 names are a reconstruction, and the split of the Mayamata's $2\times2$ corner blocks between two gods is schematic. (v)~Kramrisch's page numbers were read from OCR page markers and may be off by one. (vi)~The apartment plans are stylised and the modern sources are two web pages, so no statistical claim about practice is made. (vii)~We did not test any phala claim, and none is endorsed.
+
+% =====================================================================
+\section{Conclusion}
+The grid under the shrine is older and more various than its modern diagram suggests. In its earliest full statement (BS 52) it is an exact partition of 81 or 64 cells among 45 gods. It has a single bilateral symmetry, whose fixed line carries the midline organs of a prone body with its head in the north-east. In the 64-cell form the half cells lie exactly on the corner diagonals. Nine super-vulnerable points sit on cell centres in and around Brahmā's field. Varāhamihira's temple chapter, read with his vāstu chapter, puts the sanctum exactly on the field of the thirteen inner gods. Later texts kept the outline and changed the shares. The Kāmikāgama scaled it to 32 sizes under a simple law, whose two departures are probably scribal. For the household shrine the classical rule is a single line, \emph{aiśānyāṃ devagṛham}. Modern flats test what that line can mean: rotated walls, a bathroom in the corner, and no free-standing site. Open problems include a critical reading of Mayamata 7 and Samarāṅgaṇa 11--12 from good editions, the Matsyapurāṇa vāstu chapters, and a measured survey of temple plans against BS 55.12.
+
+\section*{Acknowledgment}
+AI-based tools assisted with literature search, code and drafting. The author verified the sources, the computations and the text, and takes full responsibility for the content.
+
+\section*{Data and Code Availability}
+The Python scripts, their full output (\texttt{results.txt}), the short source excerpts and the figure sources are deposited with this preprint.
+
+\appendix[Reproducibility]
+\texttt{common.py} (grid, quarter-triangles, $D_4$, the six allocations with verse references); \texttt{schemes.py} (Props.~\ref{prop:counts}--\ref{prop:diag}); \texttt{gridtypes.py} (Thm.~\ref{thm:kamika}, Cor.~\ref{cor:ganita}, Table~\ref{tab:kamika}); \texttt{marma.py} (Props.~\ref{prop:parity}--\ref{prop:census}); \texttt{temple.py} (Prop.~\ref{prop:garbha}); \texttt{apartment.py} (Table~\ref{tab:apt}); \texttt{iast2deva.py} (Devanāgarī of quoted verses); \texttt{figures.py}; \texttt{run\_all.sh} writes \texttt{results.txt}. Python 3, NumPy, Matplotlib; no external data.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

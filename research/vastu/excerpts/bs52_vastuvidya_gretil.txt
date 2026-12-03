@@ -1,0 +1,104 @@
+# Brhatsamhita, ch. 52 vastuvidya (Tripathi ed.; = ch. 53 in Kern 1865 / Iyer 1884)
+# Source: GRETIL, sa_varAhamihira-bRhatsaMhitA.txt (data entry M. Yano & M. Sugita), CC BY-NC-SA 4.0
+# URL: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_varAhamihira-bRhatsaMhitA.txt  (accessed 2026-12-03)
+# Excerpt: 52.1-3, 52.42-68, 52.110-123; and 55.10-12. Variants in [k. ...] are the e-text's notes on Kern's readings.
+
+52.01ab/ vāstujñānam atha^ataḥ kamalabhavān muniparam parāyātam/
+52.01cd/ kriyate +adhunā mayā^idam vidagdha^sāṃvatsara^prītyai//
+52.02ab/ kim api kila bhūtam abhavad rundhānaṃ rodasī śarīreṇa/
+52.02cd/ tad amaragaṇena sahasā vinigṛhya^adhomukhaṃ nyastam//
+52.03ab/ yatra ca yena gṛhītaṃ vibudhena^adhiṣṭhitaḥ sa tatra^eva/
+52.03cd/ tad amaramayaṃ vidhātā vāstunaraṃ kalpayām āsa//
+52.42ab/ ekāśītivibhāge daśa daśa pūrvottarāyatā rekhāḥ/
+52.42cd/ antas trayodaśa surā dvātriṃśad^bāhya^koṣṭhasthāḥ//
+52.43ab/ śikhi^parjanya^jayanta^indra^sūrya^satyā bhṛśo +antarikṣaś ca/
+52.43cd/ *aiśānyādi[k.aiśānyādyāḥ]^kramaśo dakṣiṇapūrve +anilaḥ koṇe//
+52.44ab/ pūṣā vitatha^bṛhatkṣata^yama^gandharva^ākhya^bhṛṅgarāja^mṛgāḥ/
+52.44cd/ pitṛ^dauvārika^sugrīva^kusumadanta^ambupaty^asurāḥ//
+52.45ab/ śoṣo +atha pāpayakṣmā rogaḥ koṇe tato +ahi^mukhyau ca/
+52.45cd/ bhallāṭa^soma^bhujagās tato +aditir ditir iti kramaśaḥ//
+52.46ab/ madhye brahmā navakoṣṭhakādhipo +asya^aryamā sthitaḥ prācyām/
+52.46cd/ ekāntarāt pradakṣiṇam asmāt savitā vivasvāṃś ca//
+52.47ab/ vibudha^adhipatis tasmān mitro +anyo rāja^yakṣma^nāmā ca/
+52.47cd/ *pṛthivī[k.pṛthvī]dharāpavatsāv ity ete brahmaṇaḥ paridhau//
+52.48ab/ āpo nāma^aiśāne koṇe hautāśane ca sāvitraḥ/
+52.48cd/ jaya iti ca nairṛte rudra ānile +abhyantarapadeṣu//
+52.49ab/ āpas tathā^apavatsaḥ parjanyo +agnir ditiś ca vargo +ayam/
+52.49cd/ evaṃ koṇe koṇe padikāḥ syuḥ pañca pañca surāḥ//
+52.50ab/ bāhyā dvipadāḥ śeṣās te vibudhā viṃśati samākhyātāḥ/
+52.50cd/ śeṣāś catvāro +anye tripadā dikṣv aryamādyās te//
+52.51ab/ pūrvottaradig^mūrdhā puruṣo +ayam avāṅ^mukho +asya śirasi śikhī/
+52.51cd/ āpo mukhe stane +asyāryamā hy urasy āpavatsaś ca//
+52.52ab/ parjanyādyā bāhyā dṛkśravaṇa^uraḥsthalāṃsagā devāḥ/
+52.52cd/ satyādyāḥ pañca bhuje haste savitā *ca sāvitraḥ[k.sasāvitraḥ]//
+52.53ab/ vitatho bṛhatkṣatayutaḥ pārśve jaṭhare sthito vivasvāṃś ca/
+52.53cd/ ūrū jānu ca jaṅghe sphig iti yamādyaiḥ parigṛhītāḥ//
+52.54ab/ ete dakṣiṇapārśve sthāneṣv evaṃ ca vāmapārśvasthāḥ/
+52.54cd/ meḍhre śakra^jayantau hṛdaye brahmā pitā^*aṅghrigataḥ[k.aṅgrigataḥ]//
+52.55ab/ aṣṭa^aṣṭakapadam atha vā kṛtvā rekhāś ca koṇagās tiryak/
+52.55cd/ brahmā catuṣpado +asminn ardhapadā brahmakoṇasthāḥ//
+52.56ab/ aṣṭau ca bahiṣkoṇeṣv ardhapadās tad^ubhaya^sthitāḥ sa^ardhāḥ/
+52.56cd/ uktebhyo ye śeṣās te dvipadā viṃśatis te *hi[k.ca]//
+52.57ab/ sampātā vaṃśānāṃ madhyāni samāni yāni ca padānām/
+52.57cd/ marmāṇi tāni *vindyān na tāni paripīḍayet[k.vindyānn aparipīḍayet] prājñaḥ//
+52.58ab/ tāny aśucibhāṇḍa^kīla^stambha^ādyaiḥ pīḍitāni śalyaiś ca/
+52.58cd/ gṛhabhartus tattulye pīḍām aṅge prayacchanti//
+52.59ab/ kaṇḍūyate yad aṅgaṃ *gṛhabhartur[k.gṛhapatinā] yatra vā^amarāhutyām/
+52.59cd/ aśubhaṃ bhaven nimittaṃ vikṛter vā agneḥ saśalyaṃ tat//
+52.60ab/ dhanahānir dārumaye paśupīḍā rugbhayāni cāsthikṛte/
+[k.two verses inserted
+k. 53.60cd/ lohamaye śastra^bhayaṃ kapālakeśeṣu mṛtyuḥ syāt//
+k. 53.61ab/ aṅgāre stenabhayaṃ bhasmani ca vinirdiśet sadāgnibhayam/
+k. 53.61cd/ śalyaṃ hi marmasaṃsthaṃ suvarṇa^rajata^ādṛte +atyaśubham//
+k. 53.62ab/ marmaṇyamarmago vā ruṇaddhy arthāgamaṃ tuṣasamūhaḥ]/
+52.60cd/ api nāgadantako marma^saṃsthito doṣakṛd bhavati//
+52.61ab/ rogād vāyuṃ pitṛto hutāśanaṃ śoṣasūtram api vitathāt/
+52.61cd/ mukhyād bhṛśaṃ jayantāc ca bhṛṅgam aditeś ca sugrīvam//
+52.62ab/ tatsampātā nava ye tāny atimarmāṇi sampradiṣṭāni/
+52.62cd/ yaś ca padasya^aṣṭāṃśas tat proktaṃ marma^parimāṇam//
+52.63ab/ padahasta^saṃkhyayā sammitāni vaṃśo +aṅgulāni vistīrṇaḥ/
+52.63cd/ vaṃśavyāso +adhyardhaḥ śirāpramāṇaṃ vinirdiṣṭam//
+52.64ab/ sukham icchan brahmāṇaṃ yatnād rakṣed gṛhī *gṛhāntaḥstham[k.gṛtāntastham]/
+52.64cd/ ucchiṣṭa^ādy^upaghātād gṛhapatir upatapyate tasmin//
+52.65ab/ dakṣiṇabhujena hīne vāstunare +arthakṣayo *+aṅganādādoṣāḥ[k.aṅganādoṣāḥ]/
+52.65cd/ vāme +arthadhānyahāniḥ śirasi guṇair hīyate sarvaiḥ//
+52.66ab/ strīdoṣāḥ sutamaraṇaṃ preṣyatvaṃ ca^api caraṇavaikalye/
+52.66cd/ avikala^puruṣe vasatāṃ māna^artha^yutāni saukhyāni//
+52.67ab/ gṛha^nagara^grāmeṣu ca sarvatra^evaṃ pratiṣṭhitā devāḥ/
+52.67cd/ teṣu ca yatha^anurūpaṃ varṇā viprādayo vāsyāḥ/
+52.68ab/ vāsagṛhāṇi ca vindyād vipra^ādīnām udagdigādyāni/
+52.68cd/ viśatāṃ ca yathā bhavanaṃ bhavanti tāny eva dakṣiṇataḥ//
+52.110ab/ dakṣiṇapūrve koṇe kṛtvā pūjāṃ śilāṃ nyaset prathamam[k.prathamām]/
+52.110cd/ śeṣāḥ pradakṣiṇena stambhāś ca^evaṃ samutthāpya[k.samutthāpyāḥ]//
+52.111ab/ chatra^srag^ambara^yutaḥ kṛta^dhūpa^vilepanaḥ samutthāpyaḥ/
+52.111cd/ stambhas tatha^eva kāryo dvāra^ucchrāyaḥ prayatnena//
+52.112ab/ vihaga^ādibhir avalīnair ākampita^patita^duḥsthitaiś ca tathā[k.phalam]/
+52.112cd/ śakradhvaja^*sadṛśaphalaṃ tad eva tasmin[k.sadṛśaṃ tasmiṃś ca śubhaṃ] vinirdiṣṭam//
+52.113ab/ prāguttara^unnate dhanasutakṣayaḥ sutavadhaś ca durgandhe/
+52.113cd/ vakre bandhuvināśo na santi garbhāś ca din^mūḍhe//
+52.114ab/ icched yadi gṛha^vṛddhiṃ tataḥ samantād vivardhayet tulyam/
+52.114cd/ eka^uddeśe doṣaḥ prāg atha vā +apy uttare kuryāt//
+52.115ab/ prāg bhavati mitravairaṃ mṛtyubhayaṃ dakṣiṇena yadi vṛddhiḥ/
+52.115cd/ arthavināśaḥ paścād udag^vivṛddhir[k.udag^vivṛddhau] manastāpaḥ//
+52.116ab/ aiśānyāṃ devagṛhaṃ mahānasaṃ yadi ca^api kāryam āgneyyām/
+52.116cd/ nairṛtyāṃ bhāṇḍa^upaskaro +arthadhānyāni mārutyām//
+52.117ab/ prācyādisthe salile sutahāniḥ śikhi^bhayaṃ ripubhayaṃ ca/
+52.117cd/ strīkalahaḥ strīdauṣṭyaṃ naiḥsvyaṃ vittātmaja^vivṛddhiḥ//
+52.118ab/ khaga^nilaya^bhagna^saṃśuṣka^dagdha^devālaya^śmaśāna^sthān/
+52.118cd/ kṣīrataru^dhava^vibhītaka^nimba^araṇi^*varjitān chindyāt[k.varjitāṃś cchindyāt]//
+52.119ab/ rātrau kṛtabalipūjaṃ pradakṣiṇaṃ chedayed divā vṛkṣam/
+52.119cd/ dhanyam udakprākpatataṃ na grāhyo +ato +anyathā patitaḥ//
+52.120ab/ chedo yady avikārī tataḥ śubhaṃ dāru tad^gṛhaupayikam/
+52.120cd/ pīte tu maṇḍale nirdiśet taror madhyagāṃ godhām//
+52.121ab/ mañjiṣṭhābhe bheko nīle sarpas tathā+aruṇe saraṭaḥ/
+52.121cd/ mudgābhe +aśmā kapile tu mūṣako +ambhaś ca khaḍgābhe//
+52.122ab/ dhānya^go^guru^hutāśa^surāṇāṃ na svaped upari nāpy anuvaṃśam/
+52.122cd/ na^uttarāparaśirā na ca nagno naiva cārdracaraṇaḥ śriyam icchan//
+52.123ab/ bhūripuṣpa^vikaraṃ[k.nikaraṃ] satoraṇaṃ toyapūrṇakalaśa^upaśobhitam/
+52.123cd/ dhūpagandha^balipūjitāmaraṃ brāhmaṇadhvaniyutaṃ viśed gṛham//
+55.10ab/ catuḥṣaṣṭi^padaṃ kāryaṃ devatā^āyatanaṃ sadā/
+55.10cd/ dvāraṃ ca madhyamaṃ tasmin[k.tatra] samadiksthaṃ praśasyate//
+55.11ab/ yo vistāro bhaved yasya dviguṇā tatsamunnatiḥ/
+55.11cd/ ucchrāyād yas tṛtīyāṃśas tena tulyā *kaṭiḥ smṛtā[k.kaṭir bhavet]//
+55.12ab/ vistāra^ardhaṃ bhaved garbho bhittayo +anyāḥ samantataḥ/
+55.12cd/ garbha^pādena vistīrṇaṃ dvāraṃ dviguṇam ucchritam//

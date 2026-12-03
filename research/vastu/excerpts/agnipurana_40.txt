@@ -1,0 +1,64 @@
+# Agnipurana 40.1-19 (Mitra ed. 1870-79, via GRETIL sa_agnipurANa.txt, data entry J. Takashima), CC BY-NC-SA 4.0
+# URL: https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/plaintext/sa_agnipurANa.txt (accessed 2026-12-03)
+# Verse labels follow the text they close (the e-text places the marker after the half-verse).
+
+% chapter {40}
+
+:ś atha catvāriṃśo 'dhyāyaḥ
+
+arghyadānavidhānaṃ
+
+bhagavānuvāca
+pūrvamāsit mahadbhūtaṃ sarvabhūtabhayaṅkaraṃ   [ap_40.001ab]
+taddevair nihitaṃ bhumau sa vāstupuruṣaḥ smṛtaḥ /  [ap_40.001cd]
+catuḥṣaṣṭipade kṣetre īśaṃ koṇārdhasaṃsthitaṃ   [ap_40.002ab]
+ghṛtākṣataistarpayettaṃ parjanyaṃ padagataṃ tataḥ /  [ap_40.002cd]
+utpalādibhirjayantañca dvipadasthaṃ patākayā   [ap_40.003ab]
+mahendrañcaikakoṣṭhasthaṃ sarvaraktaiḥ pade raviṃ /  [ap_40.003cd]
+vitānenārdhapadagaṃ satyaṃ pade bhṛśaṃ ghṛtaiḥ   [ap_40.004ab]
+vyoma śākunamāṃsena(2) koṇārdhapadasaṃsthitaṃ /  [ap_40.004cd]
+srucā cārdhapade vahniṃ pūṣāṇaṃ lājayaikataḥ   [ap_40.005ab]
+svarṇena vitathaṃ dviṣṭhaṃ mathanena gṛhākṣataṃ /  [ap_40.005cd]
+māṃsaudanena dharmeśamekaikasmin sthitaṃ dvayaṃ   [ap_40.006ab]
+gandharvaṃ dvipadaṃ gandhair bhṛśaṃ śākunajihvayā /  [ap_40.006cd]
+ekasthamūrdhvasaṃsthañca mṛgaṃ nīlapaṭais tathā   [ap_40.007ab]
+pitṝn kṛśarayārdhasthaṃ dantakāṣṭhaiḥ padasthitaṃ /  [ap_40.007cd]
+
+:n
+
+1 nṛhasta iti kha, cihnitapustakapāṭhaḥ
+
+2 vyoma śākulamāṃseneti kha, cihnitapustakapāṭhaḥ :p 116
+dauvārikaṃ dvisaṃsthañca sugrīvaṃ yāvakena tu   [ap_40.008ab]
+puṣpadantaṃ kuśastambaiḥ padmair varuṇamekataḥ /  [ap_40.008cd]
+asuraṃ surayā dviṣṭhaṃ pade śeṣaṃ ghṛtāmbhasā   [ap_40.009ab]
+yavaiḥ pāpaṃ padārdhasthaṃ rogamardhe ca maṇḍakaiḥ /  [ap_40.009cd]
+nāgapuṣpaiḥ pade nāgaṃ mukhyaṃ bhakṣyair dvisaṃsthitaṃ   [ap_40.010ab]
+mudgaudanena bhallāṭaṃ pade somaṃ pade tathā /  [ap_40.010cd]
+madhunā pāyasenātha śālūkena ṛṣiṃ dvaye   [ap_40.011ab]
+pade ditiṃ lopikābhirardhe ditimathāparaṃ /  [ap_40.011cd]
+pūrikābhistataścāpamīśādhaḥ payasā pade   [ap_40.012ab]
+tatodhaścāpavatsantu dadhnā caikapade sthitaṃ /  [ap_40.012cd]
+laḍḍukaiś ca marīcintu pūrvakoṣṭhacatuṣṭaye(1)   [ap_40.013ab]
+savitre raktapuṣpāṇi brahmādhaḥkoṇakoṣṭhake /  [ap_40.013cd]
+tadadhaḥkoṣṭhake dadyāt sāvitryai ca kuśodakaṃ   [ap_40.014ab]
+vivaste 'ruṇaṃ dadyāccandanañcaturaṅghriṣu /  [ap_40.014cd]
+rakṣodhaḥkoṇakoṣṭhe tu indrāyānnaṃ niśānvitaṃ   [ap_40.015ab]
+indrajayāya tasyādho ghṛtānnaṃ koṇakoṣṭhake /  [ap_40.015cd]
+catuṣpadeṣu dātavyamindrāya guḍapāyasaṃ   [ap_40.016ab]
+vāyvadhaḥkoṇadeśe tu rudrāya pakvamāṃsakaṃ /  [ap_40.016cd]
+tadadhaḥkoṇakoṣṭhe tu yakṣāyārdraṃ phalantathā   [ap_40.017ab]
+mahīdharāya māṃsānnaṃ māghañca caturaṅghriṣu /  [ap_40.017cd]
+madhye catuṣpade sthāpyā brahmaṇe tilataṇḍulāḥ   [ap_40.018ab]
+carakīṃ māṣasarpibhyāṃ skandaṃ kṛśarayāsṛjā /  [ap_40.018cd]
+raktapadmair vidārīñca kandarpañca palodanaiḥ   [ap_40.019ab]
+pūtanāṃ palapittābhyāṃ māṃsāsṛgbhyāñca jambhakaṃ /  [ap_40.019cd]
+
+:n
+
+1 madhyacatuṣṭaye iti kha, cihnitapustakapāṭhaḥ :p 117
+pittāsṛgasthibhiḥ pāpāṃ pilipiñjaṃ(1) srajāsṛjā   [ap_40.020ab]
+īśādyān raktamāṃsena abhāvādakṣatair yajet /  [ap_40.020cd]
+rakṣomātṛgaṇebhyaś ca piśācādibhya eva ca   [ap_40.021ab]
+pitṛbhyaḥ kṣetrapālebhyo balīn dadyāt prakāmataḥ /  [ap_40.021cd]
+āhutvaitānasantarpya prāsādādīnna kārayet   [ap_40.022ab]
