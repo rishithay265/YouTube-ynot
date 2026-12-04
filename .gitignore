@@ -36,3 +36,6 @@ public/lalita/
 
 # Mahalakshmi: image copy + mix (rebuilt)
 public/mahalakshmi/
+
+# Kubera 108: image copy + mix (rebuilt by research/kubera108/build.py)
+public/kubera108/
