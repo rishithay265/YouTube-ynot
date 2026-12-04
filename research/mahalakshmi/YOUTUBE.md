@@ -1,31 +1,31 @@
-# Mahalakshmi Stotram (Indra's hymn): YouTube upload metadata
+# Mahalakshmi Stotram (Indra's mantra): YouTube upload metadata
 
 Video `out/mahalakshmi/mahalakshmi-stotram.mp4` (4:04, 1920×1080) · thumbnail `out/mahalakshmi/thumbnail.jpg` · subtitles `out/mahalakshmi/mahalakshmi-stotram.en.srt` (English letters + meaning of every line).
 
 ## Title (≤100 characters)
 The thumbnail carries the hook ("When money is coming, this mantra finds you"), so the title leads with the search name and adds a second, different hook.
 ```
-Sri Mahalakshmi Stotram | Recite It and Become Equal to Kubera | Indra's Hymn with Lyrics & Meaning
+Sri Mahalakshmi Stotram | Chant It and Become Equal to Kubera | Indra's Mantra with Lyrics & Meaning
 ```
 Alternative:
 ```
-Sri Mahalakshmi Stotram | The Hymn Indra Sang to Get His Wealth Back | With Lyrics & Meaning
+Sri Mahalakshmi Stotram | The Mantra Indra Chanted to Get His Wealth Back | With Lyrics & Meaning
 ```
 
 ## Description
 ```
-If this hymn has reached you today, Mother Lakshmi is calling you. 🙏
+If this mantra has reached you today, Mother Lakshmi is calling you. 🙏
 
-This is Sri Mahalakshmi Stotram, the hymn Lord Indra sang to Goddess Lakshmi when he had lost his kingdom and all his wealth, from the Brahmavaivarta Purana (Prakriti Khanda, chapter 39). Lakshmi was pleased, and Indra's fortune returned.
+This is Sri Mahalakshmi Stotram, the mantra Lord Indra chanted to Goddess Lakshmi when he had lost his kingdom and all his wealth, from the Brahmavaivarta Purana (Prakriti Khanda, chapter 39). Lakshmi was pleased, and Indra's fortune returned.
 
 The Purana itself promises (39.78):
 "इदं स्तोत्रं महापुण्यं त्रिसन्ध्यं यः पठेन्नरः । कुबेरतुल्यः स भवेद्राजराजेश्वरो महान् ॥"
-"Whoever recites this sacred hymn at dawn, noon and dusk becomes equal to Kubera, a great king of kings."
+"Whoever chants this sacred mantra at dawn, noon and dusk becomes equal to Kubera, a great king of kings."
 
 Devotees chant it daily, especially on Fridays and during Diwali and Varalakshmi Vratam, for wealth, prosperity and the blessings of Mahalakshmi. Listen, chant along with the English lyrics on screen, and read the meaning of every line.
 
 ✨ In this video
-• The complete hymn of Indra (21 verses) and its phalashruti, chanted slowly and clearly in Sanskrit
+• The complete mantra of Indra (21 verses) and its phalashruti, chanted slowly and clearly in Sanskrit
 • Lyrics in Sanskrit and in English letters, every line lighting up as it is chanted
 • The English meaning of every line
 • Text checked against the Brahmavaivarta Purana (Prakriti Khanda 39.52–72, 78)
@@ -60,5 +60,5 @@ mahalakshmi stotram,lakshmi mantra for money,mahalakshmi mantra,indra krita laks
 
 ## Pinned comment
 ```
-🙏 If Lakshmi Ma's hymn reached you today, type "Jai Mata Lakshmi" and share it with one person you wish wealth for. Chant it this Friday at dawn, noon and dusk, as Indra did.
+🙏 If Lakshmi Ma's mantra reached you today, type "Jai Mata Lakshmi" and share it with one person you wish wealth for. Chant it this Friday at dawn, noon and dusk, as Indra did.
 ```

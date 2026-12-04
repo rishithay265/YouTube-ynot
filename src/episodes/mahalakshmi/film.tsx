@@ -5,7 +5,7 @@ import { loadFont as loadAbril } from '@remotion/google-fonts/AbrilFatface';
 import { F } from '../raktabija/world';
 import TL from './timeline.json';
 
-// Mahālakṣmī Stotram (Indra's hymn, Brahmavaivarta Purāṇa, Prakṛti Khaṇḍa 39). 1920×1080.
+// Mahālakṣmī Stotram (Indra's prayer, Brahmavaivarta Purāṇa, Prakṛti Khaṇḍa 39). 1920×1080.
 // One painting (the creator's): Lakṣmī on the left, a blank scroll on the right. On the scroll: an English heading, each
 // verse in Devanāgarī with easy English letters under every line (the line being chanted fills with red), and the
 // meaning beneath. The chant starts at once (no title card). The same painting makes the thumbnail (MahalakshmiThumb).
@@ -74,7 +74,7 @@ export const MahalakshmiFilm: React.FC = () => {
         {/* heading on the scroll, in English */}
         <div style={{ position: 'absolute', left: SX, width: SW, top: SY0 + 2, textAlign: 'center' }}>
           <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 44, color: RED, letterSpacing: 1 }}>Sri Mahalakshmi Stotram</div>
-          <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 700, fontSize: 25, color: INK, marginTop: 0 }}>The hymn Indra sang to Lakshmi · Brahmavaivarta Purana</div>
+          <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 700, fontSize: 25, color: INK, marginTop: 0 }}>The mantra Indra chanted to Lakshmi · Brahmavaivarta Purana</div>
           <div style={{ margin: '10px auto 0', width: 440, height: 2, background: 'linear-gradient(90deg, rgba(158,26,16,0), rgba(158,26,16,0.55), rgba(158,26,16,0))' }} />
         </div>
         {/* the verse: Devanāgarī with English letters under each line */}
@@ -87,7 +87,7 @@ export const MahalakshmiFilm: React.FC = () => {
           return (
             <div key={v.n} style={{ position: 'absolute', left: SX - 10, width: SW + 20, top: 316, opacity: o, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 21, letterSpacing: 3, color: RED, marginBottom: 6, height: 26 }}>
-                {phala ? 'THE PROMISE OF THIS HYMN' : v.n === 52 ? 'INDRA SAID' : `VERSE ${v.n - 51} OF 21`}
+                {phala ? 'THE PROMISE OF THIS MANTRA' : v.n === 52 ? 'INDRA SAID' : `VERSE ${v.n - 51} OF 21`}
               </div>
               {texts.map((txt, h) => {
                 const l = ls[h];
@@ -112,7 +112,7 @@ export const MahalakshmiFilm: React.FC = () => {
         {endO > 0.001 && (
           <div style={{ position: 'absolute', left: SX, width: SW, top: 360, opacity: endO, textAlign: 'center' }}>
             <div style={{ fontFamily: F.sanskrit, fontSize: 40, color: RED }}>॥ इति श्रीमहालक्ष्मीस्तोत्रम् ॥</div>
-            <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 42, lineHeight: 1.25, color: INK, marginTop: 34 }}>Share this hymn with someone<br />you wish wealth for</div>
+            <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 42, lineHeight: 1.25, color: INK, marginTop: 34 }}>Share this mantra with someone<br />you wish wealth for</div>
             <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 700, fontSize: 27, color: INK, opacity: 0.85, marginTop: 30 }}>Recite it at dawn, noon and dusk<br />Brahmavaivarta Purana, Prakriti Khanda 39.78</div>
           </div>
         )}
@@ -134,13 +134,13 @@ export const MahalakshmiThumb: React.FC = () => {
       {/* warm glow behind the text so it pops */}
       <div style={{ position: 'absolute', left: 1010, top: 120, width: 860, height: 860, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,236,190,0.75) 0%, rgba(255,226,170,0.35) 45%, rgba(255,226,170,0) 70%)' }} />
       <div style={{ position: 'absolute', left: 1000, width: 880, top: 70, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <div style={{ background: '#9E1A10', color: '#FFE9B0', fontFamily: HEAD, fontWeight: 900, fontSize: 40, letterSpacing: 3, padding: '8px 30px', borderRadius: 6, boxShadow: '0 6px 18px rgba(0,0,0,0.45)', border: '3px solid #E8B84A' }}>INDRA'S HYMN TO LAKSHMI</div>
+        <div style={{ background: '#9E1A10', color: '#FFE9B0', fontFamily: HEAD, fontWeight: 900, fontSize: 40, letterSpacing: 3, padding: '8px 30px', borderRadius: 6, boxShadow: '0 6px 18px rgba(0,0,0,0.45)', border: '3px solid #E8B84A' }}>INDRA'S MANTRA TO LAKSHMI</div>
         <div style={{ height: 22 }} />
         <div style={{ ...big, fontSize: 150, color: '#B3120F', ...stroke('#FFF3D6', 10), textShadow: '0 6px 0 rgba(60,20,0,0.35)' }}>When</div>
         <div style={{ ...big, fontSize: 176, color: '#E0A100', ...stroke('#5A1600', 12), textShadow: '0 0 40px rgba(255,200,60,0.85), 0 6px 0 rgba(60,20,0,0.4)' }}>Money</div>
         <div style={{ ...big, fontSize: 132, color: '#B3120F', ...stroke('#FFF3D6', 10), textShadow: '0 6px 0 rgba(60,20,0,0.35)' }}>Is Coming</div>
         <div style={{ height: 10 }} />
-        <div style={{ ...big, fontSize: 104, color: '#14227F', ...stroke('#FFF3D6', 9), textShadow: '0 5px 0 rgba(0,0,40,0.3)' }}>This Hymn</div>
+        <div style={{ ...big, fontSize: 104, color: '#14227F', ...stroke('#FFF3D6', 9), textShadow: '0 5px 0 rgba(0,0,40,0.3)' }}>This Mantra</div>
         <div style={{ ...big, fontSize: 104, color: '#14227F', ...stroke('#FFF3D6', 9), textShadow: '0 5px 0 rgba(0,0,40,0.3)' }}>Finds You</div>
       </div>
       <Watermark />
