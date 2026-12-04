@@ -2,16 +2,14 @@
 
 Video `out/mahalakshmi/mahalakshmi-stotram.mp4` (4:04, 1920×1080) · thumbnail `out/mahalakshmi/thumbnail.jpg` · subtitles `out/mahalakshmi/mahalakshmi-stotram.en.srt` (English letters + meaning of every line).
 
-## Title (pick one, ≤100 characters)
+## Title (≤100 characters)
+The thumbnail carries the hook ("When money is coming, this mantra finds you"), so the title leads with the search name and adds a second, different hook.
 ```
-When Money Is Coming, This Mantra Finds You | Sri Mahalakshmi Stotram Indra Sang
+Sri Mahalakshmi Stotram | Recite It and Become Equal to Kubera | Indra's Hymn with Lyrics & Meaning
 ```
-(Matches the chosen thumbnail word for word.)
+Alternative:
 ```
-The Hymn That Makes You Equal to Kubera | Mahalakshmi Stotram by Indra | With Meaning
-```
-```
-If This Lakshmi Mantra Reached You, Wealth Is On Its Way | Sri Mahalakshmi Stotram
+Sri Mahalakshmi Stotram | The Hymn Indra Sang to Get His Wealth Back | With Lyrics & Meaning
 ```
 
 ## Description
