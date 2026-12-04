@@ -1,0 +1,65 @@
+# Mahalakshmi Stotram (Indra's hymn): YouTube upload metadata
+
+Video `out/mahalakshmi/mahalakshmi-stotram.mp4` (4:04, 1920×1080) · thumbnail `out/mahalakshmi/thumbnail.jpg` · subtitles `out/mahalakshmi/mahalakshmi-stotram.en.srt` (English letters + meaning of every line).
+
+## Title (pick one, ≤100 characters)
+```
+When Money Is Coming, This Lakshmi Hymn Finds You | Sri Mahalakshmi Stotram Indra Sang
+```
+```
+The Hymn That Makes You Equal to Kubera | Mahalakshmi Stotram by Indra | With Meaning
+```
+```
+If This Lakshmi Mantra Reached You, Wealth Is On Its Way | Sri Mahalakshmi Stotram
+```
+
+## Description
+```
+If this hymn has reached you today, Mother Lakshmi is calling you. 🙏
+
+This is Sri Mahalakshmi Stotram, the hymn Lord Indra sang to Goddess Lakshmi when he had lost his kingdom and all his wealth, from the Brahmavaivarta Purana (Prakriti Khanda, chapter 39). Lakshmi was pleased, and Indra's fortune returned.
+
+The Purana itself promises (39.78):
+"इदं स्तोत्रं महापुण्यं त्रिसन्ध्यं यः पठेन्नरः । कुबेरतुल्यः स भवेद्राजराजेश्वरो महान् ॥"
+"Whoever recites this sacred hymn at dawn, noon and dusk becomes equal to Kubera, a great king of kings."
+
+Devotees chant it daily, especially on Fridays and during Diwali and Varalakshmi Vratam, for wealth, prosperity and the blessings of Mahalakshmi. Listen, chant along with the English lyrics on screen, and read the meaning of every line.
+
+✨ In this video
+• The complete hymn of Indra (21 verses) and its phalashruti, chanted slowly and clearly in Sanskrit
+• Lyrics in Sanskrit and in English letters, every line lighting up as it is chanted
+• The English meaning of every line
+• Text checked against the Brahmavaivarta Purana (Prakriti Khanda 39.52–72, 78)
+
+🛕 Bring Mahalakshmi home: our hand-carved Lotus Crown Lakshmi Mandir → https://sthuthimandir.com/mandirs/
+
+Share this with someone you wish wealth for. 🙏
+
+Credits
+Sanskrit chanting: Vāgdhenu, a Sanskrit chanting model by Prof. Prathosh A.P., IISc Bengaluru (Apache-2.0)
+Music: Saffron Morning (original)
+Painting: created for this channel
+Text: Brahmavaivarta Purana, Prakriti Khanda 39 (Sanskrit Wikisource). English meanings: TheGodmanFiles.
+
+#Mahalakshmi #LakshmiMantra #MahalakshmiStotram
+```
+
+## Tags
+```
+mahalakshmi stotram,lakshmi mantra for money,mahalakshmi mantra,indra krita lakshmi stotram,lakshmi stotram,money mantra,wealth mantra,lakshmi mantra for wealth,mahalakshmi stotram with lyrics,mahalakshmi stotram with meaning,friday lakshmi mantra,brahmavaivarta purana,kubera,lakshmi kubera,diwali lakshmi mantra,varalakshmi,sri mahalakshmi,powerful lakshmi mantra
+```
+
+## Settings
+| Field | Value |
+|---|---|
+| Category | Education (or People & Blogs) |
+| Audience | Not made for kids |
+| Altered or synthetic content | **Yes** (AI chant; AI-assisted painting) |
+| Subtitles | Upload `mahalakshmi-stotram.en.srt` as English |
+| Playlist | Sacred Chants with Meaning |
+| End screen | Subscribe + Lalitha Sahasranamam |
+
+## Pinned comment
+```
+🙏 If Lakshmi Ma's hymn reached you today, type "Jai Mata Lakshmi" and share it with one person you wish wealth for. Chant it this Friday at dawn, noon and dusk, as Indra did.
+```
