@@ -1,0 +1,736 @@
+{
+ "total": 244.056,
+ "len": 7322,
+ "chantEnd": 235.056,
+ "audio": "mahalakshmi/mix.wav",
+ "lines": [
+  {
+   "id": "ml052_1",
+   "verse": 52,
+   "half": 0,
+   "deva": "ॐ नमः कमलवासिन्यै नारायण्यै नमो नमः",
+   "tr": "Om namah kamalavasinyai narayanyai namo namah",
+   "en": "Om, salutations to her who dwells in the lotus, to Nārāyaṇī, again and again",
+   "s": 0.6,
+   "e": 5.53,
+   "vs": 0.622,
+   "ve": 5.518
+  },
+  {
+   "id": "ml052_2",
+   "verse": 52,
+   "half": 1,
+   "deva": "कृष्णप्रियायै सारायै पद्मायै च नमो नमः",
+   "tr": "Krishnapriyayai sarayai padmayai cha namo namah",
+   "en": "To Kṛṣṇa's beloved, the essence of all, to Padmā, salutations",
+   "s": 6.03,
+   "e": 10.72,
+   "vs": 6.057,
+   "ve": 10.693
+  },
+  {
+   "id": "ml053_1",
+   "verse": 53,
+   "half": 0,
+   "deva": "पद्मपत्रेक्षणायै च पद्मास्यायै नमो नमः",
+   "tr": "Padmapatrekshanayai cha padmasyayai namo namah",
+   "en": "To her with eyes like lotus petals and a lotus face, salutations",
+   "s": 11.72,
+   "e": 16.51,
+   "vs": 11.759,
+   "ve": 16.482
+  },
+  {
+   "id": "ml053_2",
+   "verse": 53,
+   "half": 1,
+   "deva": "पद्मासनायै पद्मिन्यै वैष्णव्यै च नमो नमः",
+   "tr": "Padmasanayai padminyai vaishnavyai cha namo namah",
+   "en": "To her seated on the lotus, the lotus goddess, Vaiṣṇavī, salutations",
+   "s": 17.01,
+   "e": 21.8,
+   "vs": 17.042,
+   "ve": 21.785
+  },
+  {
+   "id": "ml054_1",
+   "verse": 54,
+   "half": 0,
+   "deva": "सर्वसम्पत्स्वरूपायै सर्वदात्र्यै नमो नमः",
+   "tr": "Sarvasampatsvarupayai sarvadatryai namo namah",
+   "en": "To her who is all wealth itself, the giver of everything, salutations",
+   "s": 22.8,
+   "e": 27.53,
+   "vs": 22.835,
+   "ve": 27.515
+  },
+  {
+   "id": "ml054_2",
+   "verse": 54,
+   "half": 1,
+   "deva": "सुखदायै मोक्षदायै सिद्धिदायै नमो नमः",
+   "tr": "Sukhadayai mokshadayai siddhidayai namo namah",
+   "en": "To the giver of happiness, liberation and success, salutations",
+   "s": 28.03,
+   "e": 32.56,
+   "vs": 28.064,
+   "ve": 32.541
+  },
+  {
+   "id": "ml055_1",
+   "verse": 55,
+   "half": 0,
+   "deva": "हरिभक्तिप्रदात्र्यै च हर्षदात्र्यै नमो नमः",
+   "tr": "Haribhaktipradatryai cha harshadatryai namo namah",
+   "en": "To her who grants devotion to Hari and gives joy, salutations",
+   "s": 33.56,
+   "e": 38.01,
+   "vs": 33.577,
+   "ve": 37.989
+  },
+  {
+   "id": "ml055_2",
+   "verse": 55,
+   "half": 1,
+   "deva": "कृष्णवक्षस्थितायै च कृष्णेशायै नमो नमः",
+   "tr": "Krishnavakshasthitayai cha krishneshayai namo namah",
+   "en": "To her who rests on Kṛṣṇa's heart, Kṛṣṇa's queen, salutations",
+   "s": 38.51,
+   "e": 43.26,
+   "vs": 38.547,
+   "ve": 43.24
+  },
+  {
+   "id": "ml056_1",
+   "verse": 56,
+   "half": 0,
+   "deva": "कृष्णशोभास्वरूपायै रत्नाढ्यायै नमो नमः",
+   "tr": "Krishnashobhasvarupayai ratnadhyayai namo namah",
+   "en": "To her who is Kṛṣṇa's splendour, rich in jewels, salutations",
+   "s": 44.26,
+   "e": 49.21,
+   "vs": 44.298,
+   "ve": 49.19
+  },
+  {
+   "id": "ml056_2",
+   "verse": 56,
+   "half": 1,
+   "deva": "सम्पत्त्यधिष्ठातृदेव्यै महादेव्यै नमो नमः",
+   "tr": "Sampattyadhishthatridevyai mahadevyai namo namah",
+   "en": "To the goddess who presides over wealth, the Great Goddess, salutations",
+   "s": 49.71,
+   "e": 54.72,
+   "vs": 49.75,
+   "ve": 54.697
+  },
+  {
+   "id": "ml057_1",
+   "verse": 57,
+   "half": 0,
+   "deva": "सस्याधिष्ठातृदेव्यै च सस्यलक्ष्म्यै नमो नमः",
+   "tr": "Sasyadhishthatridevyai cha sasyalakshmyai namo namah",
+   "en": "To the goddess of the harvest, Lakṣmī of the crops, salutations",
+   "s": 55.72,
+   "e": 60.43,
+   "vs": 55.749,
+   "ve": 60.402
+  },
+  {
+   "id": "ml057_2",
+   "verse": 57,
+   "half": 1,
+   "deva": "नमो बुद्धिस्वरूपायै बुद्धिदायै नमो नमः",
+   "tr": "Namo buddhisvarupayai buddhidayai namo namah",
+   "en": "Salutations to her who is wisdom and who gives wisdom",
+   "s": 60.93,
+   "e": 65.34,
+   "vs": 60.951,
+   "ve": 65.324
+  },
+  {
+   "id": "ml058_1",
+   "verse": 58,
+   "half": 0,
+   "deva": "वैकुण्ठे च महालक्ष्मीर्लक्ष्मीः क्षीरोदसागरे",
+   "tr": "Vaikunthe cha mahalakshmirlakshmih kshirodasagare",
+   "en": "In Vaikuṇṭha you are Mahālakṣmī; in the ocean of milk, Lakṣmī",
+   "s": 66.34,
+   "e": 71.15,
+   "vs": 66.38,
+   "ve": 71.128
+  },
+  {
+   "id": "ml058_2",
+   "verse": 58,
+   "half": 1,
+   "deva": "स्वर्गलक्ष्मीरिन्द्रगेहे राजलक्ष्मीर्नृपालये",
+   "tr": "Svargalakshmirindragehe rajalakshmirnripalaye",
+   "en": "in Indra's home, the wealth of heaven; in palaces, the fortune of kings",
+   "s": 71.65,
+   "e": 76.36,
+   "vs": 71.691,
+   "ve": 76.335
+  },
+  {
+   "id": "ml059_1",
+   "verse": 59,
+   "half": 0,
+   "deva": "गृहलक्ष्मीश्च गृहिणां गेहे च गृहदेवता",
+   "tr": "Grihalakshmishcha grihinam gehe cha grihadevata",
+   "en": "in every family's home, the Lakṣmī of the house, its guardian goddess",
+   "s": 77.36,
+   "e": 81.69,
+   "vs": 77.388,
+   "ve": 81.669
+  },
+  {
+   "id": "ml059_2",
+   "verse": 59,
+   "half": 1,
+   "deva": "सुरभिस्सा गवां माता दक्षिणा यज्ञकामिनी",
+   "tr": "Surabhissa gavam mata dakshina yajnakamini",
+   "en": "You are Surabhi, mother of cows; Dakṣiṇā, beloved of the sacrifice",
+   "s": 82.19,
+   "e": 86.72,
+   "vs": 82.21,
+   "ve": 86.703
+  },
+  {
+   "id": "ml060_1",
+   "verse": 60,
+   "half": 0,
+   "deva": "अदितिर्देवमाता त्वं कमला कमलालये",
+   "tr": "Aditirdevamata tvam kamala kamalalaye",
+   "en": "You are Aditi, mother of the gods, and Kamalā in the lotus-abode",
+   "s": 87.72,
+   "e": 91.87,
+   "vs": 87.74,
+   "ve": 91.844
+  },
+  {
+   "id": "ml060_2",
+   "verse": 60,
+   "half": 1,
+   "deva": "स्वाहा त्वं च हविर्दाने कव्यदाने स्वधा स्मृता",
+   "tr": "Svaha tvam cha havirdane kavyadane svadha smrita",
+   "en": "Svāhā in offerings to the gods, Svadhā in offerings to the ancestors",
+   "s": 92.37,
+   "e": 97.196,
+   "vs": 92.405,
+   "ve": 97.176
+  },
+  {
+   "id": "ml061_1",
+   "verse": 61,
+   "half": 0,
+   "deva": "त्वं हि विष्णुस्वरूपा च सर्वाधारा वसुन्धरा",
+   "tr": "Tvam hi vishnusvarupa cha sarvadhara vasundhara",
+   "en": "You are Viṣṇu's own nature, the Earth that holds up all",
+   "s": 98.196,
+   "e": 102.726,
+   "vs": 98.229,
+   "ve": 102.705
+  },
+  {
+   "id": "ml061_2",
+   "verse": 61,
+   "half": 1,
+   "deva": "शुद्धसत्त्वस्वरूपा त्वं नारायणपरायणा",
+   "tr": "Shuddhasattvasvarupa tvam narayanaparayana",
+   "en": "You are pure goodness, wholly devoted to Nārāyaṇa",
+   "s": 103.226,
+   "e": 107.636,
+   "vs": 103.248,
+   "ve": 107.616
+  },
+  {
+   "id": "ml062_1",
+   "verse": 62,
+   "half": 0,
+   "deva": "क्रोधहिंसावर्जिता च वरदा च शुभानना",
+   "tr": "Krodhahimsavarjita cha varada cha shubhanana",
+   "en": "Free of anger and harm, giver of boons, of auspicious face",
+   "s": 108.636,
+   "e": 112.786,
+   "vs": 108.678,
+   "ve": 112.76
+  },
+  {
+   "id": "ml062_2",
+   "verse": 62,
+   "half": 1,
+   "deva": "परमार्थप्रदा त्वं च हरिदास्यप्रदा परा",
+   "tr": "Paramarthaprada tvam cha haridasyaprada para",
+   "en": "You give the highest good, and the supreme gift of serving Hari",
+   "s": 113.286,
+   "e": 117.596,
+   "vs": 113.327,
+   "ve": 117.566
+  },
+  {
+   "id": "ml063_1",
+   "verse": 63,
+   "half": 0,
+   "deva": "यया विना जगत्सर्वं भस्मीभूतमसारकम्",
+   "tr": "Yaya vina jagatsarvam bhasmibhutamasarakam",
+   "en": "Without you the whole world is ash, without substance",
+   "s": 118.596,
+   "e": 123.226,
+   "vs": 118.627,
+   "ve": 123.133
+  },
+  {
+   "id": "ml063_2",
+   "verse": 63,
+   "half": 1,
+   "deva": "जीवन्मृतं च विश्वं च शवतुल्यं यया विना",
+   "tr": "Jivanmritam cha vishvam cha shavatulyam yaya vina",
+   "en": "without you the universe is a living death, like a corpse",
+   "s": 123.726,
+   "e": 128.096,
+   "vs": 123.759,
+   "ve": 128.064
+  },
+  {
+   "id": "ml064_1",
+   "verse": 64,
+   "half": 0,
+   "deva": "सर्वेषां च परा त्वं हि सर्वबान्धवरूपिणी",
+   "tr": "Sarvesham cha para tvam hi sarvabandhavarupini",
+   "en": "You are supreme over all, the kin of every being",
+   "s": 129.096,
+   "e": 133.486,
+   "vs": 129.117,
+   "ve": 133.461
+  },
+  {
+   "id": "ml064_2",
+   "verse": 64,
+   "half": 1,
+   "deva": "यया विना न संभाष्यो बान्धवैर्बान्धवः सदा",
+   "tr": "Yaya vina na sambhashyo bandhavairbandhavah sada",
+   "en": "without you, even one's own family will not speak to one",
+   "s": 133.986,
+   "e": 138.596,
+   "vs": 134.023,
+   "ve": 138.575
+  },
+  {
+   "id": "ml065_1",
+   "verse": 65,
+   "half": 0,
+   "deva": "त्वया हीनो बन्धुहीनस्त्वया युक्तः सबान्धवः",
+   "tr": "Tvaya hino bandhuhinastvaya yuktah sabandhavah",
+   "en": "Without you one has no family; with you, one is surrounded by family",
+   "s": 139.596,
+   "e": 144.226,
+   "vs": 139.634,
+   "ve": 144.206
+  },
+  {
+   "id": "ml065_2",
+   "verse": 65,
+   "half": 1,
+   "deva": "धर्मार्थकाममोक्षाणां त्वं च कारणरूपिणी",
+   "tr": "Dharmarthakamamokshanam tvam cha karanarupini",
+   "en": "You are the cause of dharma, wealth, love and liberation",
+   "s": 144.726,
+   "e": 149.456,
+   "vs": 144.741,
+   "ve": 149.442
+  },
+  {
+   "id": "ml066_1",
+   "verse": 66,
+   "half": 0,
+   "deva": "स्तनन्धयानां त्वं माता शिशूनां शैशवे यथा",
+   "tr": "Stanandhayanam tvam mata shishunam shaishave yatha",
+   "en": "As a mother is to nursing infants in their infancy",
+   "s": 150.456,
+   "e": 155.206,
+   "vs": 150.49,
+   "ve": 155.183
+  },
+  {
+   "id": "ml066_2",
+   "verse": 66,
+   "half": 1,
+   "deva": "तथा त्वं सर्वदा माता सर्वेषां सर्वविश्वतः",
+   "tr": "Tatha tvam sarvada mata sarvesham sarvavishvatah",
+   "en": "so you are forever the mother of all, throughout the universe",
+   "s": 155.706,
+   "e": 160.816,
+   "vs": 155.734,
+   "ve": 160.783
+  },
+  {
+   "id": "ml067_1",
+   "verse": 67,
+   "half": 0,
+   "deva": "त्यक्तस्तनो मातृहीनः स चेज्जीवति दैवतः",
+   "tr": "Tyaktastano matrihinah sa chejjivati daivatah",
+   "en": "A child weaned and motherless may yet survive by fate",
+   "s": 161.816,
+   "e": 166.286,
+   "vs": 161.845,
+   "ve": 166.265
+  },
+  {
+   "id": "ml067_2",
+   "verse": 67,
+   "half": 1,
+   "deva": "त्वया हीनो जनः कोऽपि न जीवत्येव निश्चितम्",
+   "tr": "Tvaya hino janah ko'pi na jivatyeva nishchitam",
+   "en": "but without you no one lives at all, that is certain",
+   "s": 166.786,
+   "e": 171.276,
+   "vs": 166.822,
+   "ve": 171.177
+  },
+  {
+   "id": "ml068_1",
+   "verse": 68,
+   "half": 0,
+   "deva": "सुप्रसन्नस्वरूपा त्वं मे प्रसन्ना भवाम्बिके",
+   "tr": "Suprasannasvarupa tvam me prasanna bhavambike",
+   "en": "You are grace itself: be gracious to me, O Mother",
+   "s": 172.276,
+   "e": 176.826,
+   "vs": 172.299,
+   "ve": 176.8
+  },
+  {
+   "id": "ml068_2",
+   "verse": 68,
+   "half": 1,
+   "deva": "वैरिग्रस्तं च विषयं देहि मह्यं सनातनि",
+   "tr": "Vairigrastam cha vishayam dehi mahyam sanatani",
+   "en": "Give back to me the realm seized by my enemies, O Eternal One",
+   "s": 177.326,
+   "e": 181.516,
+   "vs": 177.354,
+   "ve": 181.492
+  },
+  {
+   "id": "ml069_1",
+   "verse": 69,
+   "half": 0,
+   "deva": "वयं यावत्त्वया हीना बन्धुहीनाश्च भिक्षुकाः",
+   "tr": "Vayam yavattvaya hina bandhuhinashcha bhikshukah",
+   "en": "As long as we are without you, we are friendless beggars",
+   "s": 182.516,
+   "e": 187.066,
+   "vs": 182.55,
+   "ve": 187.045
+  },
+  {
+   "id": "ml069_2",
+   "verse": 69,
+   "half": 1,
+   "deva": "सर्वसंपद्विहीनाश्च तावदेव हरिप्रिये",
+   "tr": "Sarvasampadvihinashcha tavadeva haripriye",
+   "en": "stripped of all wealth, O beloved of Hari",
+   "s": 187.566,
+   "e": 191.876,
+   "vs": 187.602,
+   "ve": 191.853
+  },
+  {
+   "id": "ml070_1",
+   "verse": 70,
+   "half": 0,
+   "deva": "राज्यं देहि श्रियं देहि बलं देहि सुरेश्वरि",
+   "tr": "Rajyam dehi shriyam dehi balam dehi sureshvari",
+   "en": "Give us kingdom, give fortune, give strength, O Queen of the gods",
+   "s": 192.876,
+   "e": 197.206,
+   "vs": 192.899,
+   "ve": 197.183
+  },
+  {
+   "id": "ml070_2",
+   "verse": 70,
+   "half": 1,
+   "deva": "कीर्तिं देहि धनं देहि पुत्रान्मह्यं च देहि वै",
+   "tr": "Kirtim dehi dhanam dehi putranmahyam cha dehi vai",
+   "en": "give fame, give wealth, give me children",
+   "s": 197.706,
+   "e": 202.076,
+   "vs": 197.709,
+   "ve": 202.054
+  },
+  {
+   "id": "ml071_1",
+   "verse": 71,
+   "half": 0,
+   "deva": "कामं देहि मतिं देहि भोगान्देहि हरिप्रिये",
+   "tr": "Kamam dehi matim dehi bhogandehi haripriye",
+   "en": "Give fulfilment, give understanding, give life's joys, O beloved of Hari",
+   "s": 203.076,
+   "e": 207.446,
+   "vs": 203.106,
+   "ve": 207.426
+  },
+  {
+   "id": "ml071_2",
+   "verse": 71,
+   "half": 1,
+   "deva": "ज्ञानं देहि च धर्मं च सर्वसौभाग्यमीप्सितम्",
+   "tr": "Jnanam dehi cha dharmam cha sarvasaubhagyamipsitam",
+   "en": "give knowledge and dharma, and every good fortune we long for",
+   "s": 207.946,
+   "e": 212.636,
+   "vs": 207.98,
+   "ve": 212.534
+  },
+  {
+   "id": "ml072_1",
+   "verse": 72,
+   "half": 0,
+   "deva": "सर्वाधिकारमेवं वै प्रभावं च प्रतापकम्",
+   "tr": "Sarvadhikaramevam vai prabhavam cha pratapakam",
+   "en": "Give authority over all, influence and radiance",
+   "s": 213.636,
+   "e": 218.386,
+   "vs": 213.667,
+   "ve": 218.294
+  },
+  {
+   "id": "ml072_2",
+   "verse": 72,
+   "half": 1,
+   "deva": "जयं पराक्रमं युद्धे परमैश्वर्यमेव च",
+   "tr": "Jayam parakramam yuddhe paramaishvaryameva cha",
+   "en": "victory, courage in battle, and supreme prosperity",
+   "s": 218.886,
+   "e": 223.276,
+   "vs": 218.91,
+   "ve": 223.252
+  },
+  {
+   "id": "ml078_1",
+   "verse": 78,
+   "half": 0,
+   "deva": "इदं स्तोत्रं महापुण्यं त्रिसन्ध्यं यः पठेन्नरः",
+   "tr": "Idam stotram mahapunyam trisandhyam yah pathennarah",
+   "en": "Whoever recites this most sacred hymn at dawn, noon and dusk",
+   "s": 225.076,
+   "e": 229.966,
+   "vs": 225.117,
+   "ve": 229.953
+  },
+  {
+   "id": "ml078_2",
+   "verse": 78,
+   "half": 1,
+   "deva": "कुबेरतुल्यः स भवेद्राजराजेश्वरो महान्",
+   "tr": "Kuberatulyah sa bhavedrajarajeshvaro mahan",
+   "en": "becomes equal to Kubera, a great king of kings",
+   "s": 230.466,
+   "e": 235.056,
+   "vs": 230.489,
+   "ve": 234.966
+  }
+ ],
+ "verses": [
+  {
+   "n": 52,
+   "s": 0.6,
+   "e": 10.72,
+   "deva": [
+    "ॐ नमः कमलवासिन्यै नारायण्यै नमो नमः",
+    "कृष्णप्रियायै सारायै पद्मायै च नमो नमः"
+   ]
+  },
+  {
+   "n": 53,
+   "s": 11.72,
+   "e": 21.8,
+   "deva": [
+    "पद्मपत्रेक्षणायै च पद्मास्यायै नमो नमः",
+    "पद्मासनायै पद्मिन्यै वैष्णव्यै च नमो नमः"
+   ]
+  },
+  {
+   "n": 54,
+   "s": 22.8,
+   "e": 32.56,
+   "deva": [
+    "सर्वसम्पत्स्वरूपायै सर्वदात्र्यै नमो नमः",
+    "सुखदायै मोक्षदायै सिद्धिदायै नमो नमः"
+   ]
+  },
+  {
+   "n": 55,
+   "s": 33.56,
+   "e": 43.26,
+   "deva": [
+    "हरिभक्तिप्रदात्र्यै च हर्षदात्र्यै नमो नमः",
+    "कृष्णवक्षस्थितायै च कृष्णेशायै नमो नमः"
+   ]
+  },
+  {
+   "n": 56,
+   "s": 44.26,
+   "e": 54.72,
+   "deva": [
+    "कृष्णशोभास्वरूपायै रत्नाढ्यायै नमो नमः",
+    "सम्पत्त्यधिष्ठातृदेव्यै महादेव्यै नमो नमः"
+   ]
+  },
+  {
+   "n": 57,
+   "s": 55.72,
+   "e": 65.34,
+   "deva": [
+    "सस्याधिष्ठातृदेव्यै च सस्यलक्ष्म्यै नमो नमः",
+    "नमो बुद्धिस्वरूपायै बुद्धिदायै नमो नमः"
+   ]
+  },
+  {
+   "n": 58,
+   "s": 66.34,
+   "e": 76.36,
+   "deva": [
+    "वैकुण्ठे च महालक्ष्मीर्लक्ष्मीः क्षीरोदसागरे",
+    "स्वर्गलक्ष्मीरिन्द्रगेहे राजलक्ष्मीर्नृपालये"
+   ]
+  },
+  {
+   "n": 59,
+   "s": 77.36,
+   "e": 86.72,
+   "deva": [
+    "गृहलक्ष्मीश्च गृहिणां गेहे च गृहदेवता",
+    "सुरभिस्सा गवां माता दक्षिणा यज्ञकामिनी"
+   ]
+  },
+  {
+   "n": 60,
+   "s": 87.72,
+   "e": 97.196,
+   "deva": [
+    "अदितिर्देवमाता त्वं कमला कमलालये",
+    "स्वाहा त्वं च हविर्दाने कव्यदाने स्वधा स्मृता"
+   ]
+  },
+  {
+   "n": 61,
+   "s": 98.196,
+   "e": 107.636,
+   "deva": [
+    "त्वं हि विष्णुस्वरूपा च सर्वाधारा वसुन्धरा",
+    "शुद्धसत्त्वस्वरूपा त्वं नारायणपरायणा"
+   ]
+  },
+  {
+   "n": 62,
+   "s": 108.636,
+   "e": 117.596,
+   "deva": [
+    "क्रोधहिंसावर्जिता च वरदा च शुभानना",
+    "परमार्थप्रदा त्वं च हरिदास्यप्रदा परा"
+   ]
+  },
+  {
+   "n": 63,
+   "s": 118.596,
+   "e": 128.096,
+   "deva": [
+    "यया विना जगत्सर्वं भस्मीभूतमसारकम्",
+    "जीवन्मृतं च विश्वं च शवतुल्यं यया विना"
+   ]
+  },
+  {
+   "n": 64,
+   "s": 129.096,
+   "e": 138.596,
+   "deva": [
+    "सर्वेषां च परा त्वं हि सर्वबान्धवरूपिणी",
+    "यया विना न संभाष्यो बान्धवैर्बान्धवः सदा"
+   ]
+  },
+  {
+   "n": 65,
+   "s": 139.596,
+   "e": 149.456,
+   "deva": [
+    "त्वया हीनो बन्धुहीनस्त्वया युक्तः सबान्धवः",
+    "धर्मार्थकाममोक्षाणां त्वं च कारणरूपिणी"
+   ]
+  },
+  {
+   "n": 66,
+   "s": 150.456,
+   "e": 160.816,
+   "deva": [
+    "स्तनन्धयानां त्वं माता शिशूनां शैशवे यथा",
+    "तथा त्वं सर्वदा माता सर्वेषां सर्वविश्वतः"
+   ]
+  },
+  {
+   "n": 67,
+   "s": 161.816,
+   "e": 171.276,
+   "deva": [
+    "त्यक्तस्तनो मातृहीनः स चेज्जीवति दैवतः",
+    "त्वया हीनो जनः कोऽपि न जीवत्येव निश्चितम्"
+   ]
+  },
+  {
+   "n": 68,
+   "s": 172.276,
+   "e": 181.516,
+   "deva": [
+    "सुप्रसन्नस्वरूपा त्वं मे प्रसन्ना भवाम्बिके",
+    "वैरिग्रस्तं च विषयं देहि मह्यं सनातनि"
+   ]
+  },
+  {
+   "n": 69,
+   "s": 182.516,
+   "e": 191.876,
+   "deva": [
+    "वयं यावत्त्वया हीना बन्धुहीनाश्च भिक्षुकाः",
+    "सर्वसंपद्विहीनाश्च तावदेव हरिप्रिये"
+   ]
+  },
+  {
+   "n": 70,
+   "s": 192.876,
+   "e": 202.076,
+   "deva": [
+    "राज्यं देहि श्रियं देहि बलं देहि सुरेश्वरि",
+    "कीर्तिं देहि धनं देहि पुत्रान्मह्यं च देहि वै"
+   ]
+  },
+  {
+   "n": 71,
+   "s": 203.076,
+   "e": 212.636,
+   "deva": [
+    "कामं देहि मतिं देहि भोगान्देहि हरिप्रिये",
+    "ज्ञानं देहि च धर्मं च सर्वसौभाग्यमीप्सितम्"
+   ]
+  },
+  {
+   "n": 72,
+   "s": 213.636,
+   "e": 223.276,
+   "deva": [
+    "सर्वाधिकारमेवं वै प्रभावं च प्रतापकम्",
+    "जयं पराक्रमं युद्धे परमैश्वर्यमेव च"
+   ]
+  },
+  {
+   "n": 78,
+   "s": 225.076,
+   "e": 235.056,
+   "deva": [
+    "इदं स्तोत्रं महापुण्यं त्रिसन्ध्यं यः पठेन्नरः",
+    "कुबेरतुल्यः स भवेद्राजराजेश्वरो महान्"
+   ]
+  }
+ ]
+}
