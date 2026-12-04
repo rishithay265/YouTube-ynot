@@ -4,8 +4,9 @@ Video `out/mahalakshmi/mahalakshmi-stotram.mp4` (4:04, 1920×1080) · thumbnail 
 
 ## Title (pick one, ≤100 characters)
 ```
-When Money Is Coming, This Lakshmi Hymn Finds You | Sri Mahalakshmi Stotram Indra Sang
+When Money Is Coming, This Mantra Finds You | Sri Mahalakshmi Stotram Indra Sang
 ```
+(Matches the chosen thumbnail word for word.)
 ```
 The Hymn That Makes You Equal to Kubera | Mahalakshmi Stotram by Indra | With Meaning
 ```
