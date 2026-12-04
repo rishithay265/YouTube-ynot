@@ -33,3 +33,6 @@ public/kubera/mix*.wav
 
 # Lalita: the creator's paintings and the mix (rebuilt by research/lalita/build.py)
 public/lalita/
+
+# Mahalakshmi: image copy + mix (rebuilt)
+public/mahalakshmi/
