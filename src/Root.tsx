@@ -19,6 +19,7 @@ import { KuberaThumbAI } from './episodes/kubera/thumbAI';
 import { LalitaFilm, LALITA_LEN } from './episodes/lalita/film';
 import { MahalakshmiFilm, MahalakshmiThumb, MAHALAKSHMI_LEN } from './episodes/mahalakshmi/film';
 import { Kubera108Film, KUBERA108_LEN } from './episodes/kubera108/film';
+import { FlightFilm, FLIGHT_LEN } from './episodes/flight/film';
 
 // Every episode gets two compositions: <Id> (the film) and <Id>Board (one frame per shot, at its key frame, for the
 // storyboard). Cast renders the cast sheet.
@@ -48,6 +49,7 @@ export const Root: React.FC = () => {
       <Composition id="KuberaThumbAI" component={KuberaThumbAI} durationInFrames={1} width={1920} height={1080} {...common} />
       <Composition id="KuberaThumb" component={KuberaThumb} durationInFrames={1} width={1920} height={1080} {...common} />
       <Composition id="KuberaFilm" component={KuberaFilm} durationInFrames={KUBERA_LEN} width={1920} height={1080} {...common} />
+      <Composition id="FlightFilm" component={FlightFilm} durationInFrames={FLIGHT_LEN} width={1920} height={1080} {...common} />
       <Composition id="Kubera108Film" component={Kubera108Film} durationInFrames={KUBERA108_LEN} width={1920} height={1080} {...common} />
       <Composition id="MahalakshmiFilm" component={MahalakshmiFilm} durationInFrames={MAHALAKSHMI_LEN} width={1920} height={1080} {...common} />
       <Composition id="MahalakshmiThumb" component={MahalakshmiThumb} durationInFrames={1} width={1920} height={1080} {...common} />
