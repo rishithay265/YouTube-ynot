@@ -1,11 +1,11 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, getStaticFiles } from 'remotion';
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame, getStaticFiles } from 'remotion';
 import { A350, PlaneDefs, PlaneState } from './plane';
 
 // Taxi · Takeoff · Landing: an Airbus A350-900 in Air India-style livery, at golden hour. 1920×1080, 30 fps.
 // Motion is physics-led: constant-acceleration takeoff roll, rotation about the main gear, liftoff at ~8° pitch,
 // gear retraction, a 3° approach, flare, main-gear touchdown with tyre smoke, de-rotation, spoilers, reverse thrust.
-// Sound: real recordings from Freesound (public/flight/*.wav, credited), cued per scene when present.
+// Sound: real recordings from Freesound, mixed and cued by research/flight/build_audio.py → public/flight/mix.wav.
 
 const FPS = 30, W = 1920, H = 1080, G = 790;
 export const FLIGHT_LEN = Math.round(38.5 * FPS);
@@ -239,9 +239,7 @@ export const FlightFilm: React.FC = () => {
       {body}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0 }}><Label text={label} o={lo} /></svg>
       <AbsoluteFill style={{ background: '#000', opacity: Math.max(1 - fadeIn * fadeOut, dip * 0.9) }} />
-      {sfx('taxi') && <Sequence from={0} durationInFrames={Math.round(T_TAXI * FPS) + 8}><Audio src={staticFile('flight/taxi.wav')} /></Sequence>}
-      {sfx('takeoff') && <Sequence from={Math.round(S2 * FPS)} durationInFrames={Math.round((T_TO + T_CR) * FPS)}><Audio src={staticFile('flight/takeoff.wav')} /></Sequence>}
-      {sfx('landing') && <Sequence from={Math.round(S4 * FPS)} durationInFrames={Math.round(T_LD * FPS)}><Audio src={staticFile('flight/landing.wav')} /></Sequence>}
+      {sfx('mix') && <Audio src={staticFile('flight/mix.wav')} />}
     </AbsoluteFill>
   );
 };
