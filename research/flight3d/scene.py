@@ -209,16 +209,47 @@ def render_settings(w, h, samples, path, threads=4):
     s.cycles.max_bounces = 6; s.cycles.use_adaptive_sampling = True
 
 
+MODEL = os.path.join(A, 'models', 'a350', 'scene.gltf')
+LIVERY = os.path.join(A, 'models', 'a350', 'textures', 'airindia_baseColor.png')
+GEAR_CONTACT = (0.75, 0.0, -9.23)      # model coords of the main-gear ground contact (measured)
+
+
+def load_plane():
+    """The Sketchfab A350 (CC-BY, Newbie99999993) in the Air India repaint, parented to an Empty whose origin is the
+    main-gear contact point (so pitching the Empty rotates the aircraft about its main wheels, as in a real rotation)."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=MODEL)
+    new = [o for o in bpy.data.objects if o not in before]
+    livery = bpy.data.images.load(LIVERY, check_existing=True)
+    for m in {s.material for o in new if o.type == 'MESH' for s in o.material_slots if s.material}:
+        for n in m.node_tree.nodes:
+            if n.type == 'TEX_IMAGE' and n.image and 'baseColor' in n.image.name: n.image = livery
+    for m in {s.material for o in new if o.type == 'MESH' for s in o.material_slots if s.material}:
+        b = m.node_tree.nodes.get('Principled BSDF')
+        if b:   # fresh airliner paint: glossy with a light clear coat
+            b.inputs['Roughness'].default_value = 0.28
+            if 'Coat Weight' in b.inputs: b.inputs['Coat Weight'].default_value = 0.35
+    root = bpy.data.objects.new('plane', None); bpy.context.scene.collection.objects.link(root)
+    for o in new:
+        if o.parent is None:
+            o.parent = root; o.location = tuple(o.location[i] - GEAR_CONTACT[i] for i in range(3))
+    return root
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--test'); ap.add_argument('--sky', default='day'); ap.add_argument('--shot', default='lineup')
     ap.add_argument('--rot', type=float, default=0.0); ap.add_argument('--w', type=int, default=960); ap.add_argument('--h', type=int, default=540)
     ap.add_argument('--samples', type=int, default=32)
     a = ap.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:])
     reset(); img = build_world(a.sky, a.rot); print('sun az/el', sun_direction(img, a.rot)); build_airport(a.sky)
-    p = stand_in_plane(); p.location = (THR + 40, 0, 0); p.rotation_euler = (0, 0, 0)
+    p = load_plane() if os.path.exists(LIVERY) else stand_in_plane(); p.location = (THR + 40, 0, 0)
     if a.shot == 'lineup':
         camera('cam', (THR - 140, -95, 48), (THR + 120, 0, 4), lens=28)
     elif a.shot == 'lowrunway':
         camera('cam', (THR + 260, 18, 1.2), (THR + 40, 0, 7), lens=24)
+    elif a.shot == 'side':        # 3/4 front from the right, eye level: titles, engine, nose
+        camera('cam', (THR + 40 + 62, -48, 4.0), (THR + 40 + 8, 0, 6.5), lens=40)
+    elif a.shot == 'tail':        # low from the left, looking up at the fin
+        camera('cam', (THR + 40 - 52, 30, 2.0), (THR + 40 - 30, 0, 11), lens=35)
     render_settings(a.w, a.h, a.samples, os.path.abspath(a.test))
     bpy.ops.render.render(write_still=True); print('wrote', a.test)
