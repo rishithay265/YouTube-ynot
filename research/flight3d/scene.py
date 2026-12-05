@@ -157,7 +157,7 @@ def build_airport(sky):
     light_row(txs, TWY_Y + TWY_W / 2 + 1.0, lb); light_row(txs, TWY_Y - TWY_W / 2 - 1.0, lb)
     # city skyline beyond the far side (deterministic), hazed with distance
     random.seed(7)
-    cmats = [tex_mat(f'bldg{i}', 'concrete_floor_02', 4.0, tint=c, haze=(500, 4500, 0.7, haze_col)) for i, c in
+    cmats = [tex_mat(f'bldg{i}', 'concrete_floor_02', 4.0, tint=c, haze=(150, 2600, 0.88, haze_col)) for i, c in
              enumerate([(0.62, 0.58, 0.52, 1), (0.48, 0.47, 0.45, 1), (0.7, 0.66, 0.58, 1), (0.4, 0.42, 0.45, 1), (0.6, 0.5, 0.42, 1)])]
     vs, fs, mi = [], [], []
     for _ in range(900):
