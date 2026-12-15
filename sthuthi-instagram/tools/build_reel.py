@@ -4,7 +4,6 @@ Each caption line is spoken separately (Kokoro), so caption timings are exact. W
 mix.wav (voice + original synth bed + whooshes, -14 LUFS) and timeline.json for the Remotion composition."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
-from kokoro_onnx import Kokoro
 M = '/tmp/claude-0/-home-user-youtube-ynot/2b52d133-6b6f-5eb9-9583-e79db7442b57/scratchpad/kokoro'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, '..', 'public', 'sthuthi')
@@ -12,25 +11,50 @@ SR = 24000
 
 spec = json.load(open(sys.argv[1])); rid = spec['id']
 out = os.path.join(PUB, rid); os.makedirs(out, exist_ok=True)
-k = Kokoro(f'{M}/kokoro-v1.0.onnx', f'{M}/voices-v1.0.bin')
-lang = 'en-gb' if spec['voice'].startswith('b') else 'en-us'
+def norm_chars(x): return re.sub(r'[^a-z0-9]', '', x.lower())
 
-def speak(text):
-    text = re.sub(r'\bSthuthi\b', 'Stoothee', text.replace('*', ''))
-    a, sr = k.create(text, voice=spec['voice'], speed=spec['speed'], lang=lang)
-    a = a.astype(np.float32)
-    nz = np.flatnonzero(np.abs(a) > 0.01)                      # trim Kokoro's own leading/trailing silence
-    return a[max(0, nz[0] - 240): nz[-1] + 480] if len(nz) else a
+if spec.get('vo_file'):
+    # a single recorded/generated voice-over (e.g. ElevenLabs); caption timings come from local word alignment
+    from faster_whisper import WhisperModel
+    src = os.path.join(ROOT, spec['vo_file'])
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    nz = np.flatnonzero(np.abs(a) > 0.01); a = a[max(0, nz[0] - 240): nz[-1] + 2400]
+    a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
+    segs, _ = WhisperModel('base.en', device='cpu', compute_type='int8').transcribe(a16, word_timestamps=True)
+    words = [(w.word, float(w.start), float(w.end)) for sg in segs for w in sg.words]
+    wcum = np.cumsum([max(1, len(norm_chars(w[0]))) for w in words])
+    bl = [len(norm_chars(b['cap'])) for b in spec['beats']]; bcum = np.cumsum(bl) * (wcum[-1] / sum(bl))
+    lead = spec['lead']; caps = []; i0 = 0
+    for bi, b in enumerate(spec['beats']):
+        i1 = len(words) - 1 if bi == len(spec['beats']) - 1 else max(i0, int(np.argmin(np.abs(wcum - bcum[bi]))))
+        caps.append({'text': b['cap'], 'start': round(lead + words[i0][1], 3), 'end': round(lead + words[i1][2], 3),
+                     'scene': b['scene'], 'fx': b.get('fx')})
+        print(f"  [{bi}] {b['cap'][:44]:46s} <- {' '.join(w[0].strip() for w in words[i0:i1 + 1])[:60]}")
+        i0 = min(i1 + 1, len(words) - 1)
+    total = lead + len(a) / SR + spec['tail']
+    vo = np.zeros(int(total * SR), np.float32); vo[int(lead * SR): int(lead * SR) + len(a)] = a
+else:
+    from kokoro_onnx import Kokoro
+    k = Kokoro(f'{M}/kokoro-v1.0.onnx', f'{M}/voices-v1.0.bin')
+    lang = 'en-gb' if spec['voice'].startswith('b') else 'en-us'
 
-t = spec['lead']; pieces = []; caps = []
-for b in spec['beats']:
-    a = speak(b.get('say', b['cap'])); d = len(a) / SR
-    caps.append({'text': b['cap'], 'start': round(t, 3), 'end': round(t + d, 3), 'scene': b['scene'], 'fx': b.get('fx')})
-    pieces.append((t, a)); t += d + b['gap']
-total = t + spec['tail']
-vo = np.zeros(int(total * SR) + SR, np.float32)
-for t0, a in pieces: i = int(t0 * SR); vo[i:i + len(a)] += a
-vo = vo[:int(total * SR)]
+    def speak(text):
+        text = re.sub(r'\bSthuthi\b', 'Stoothee', text.replace('*', ''))
+        a, sr = k.create(text, voice=spec['voice'], speed=spec['speed'], lang=lang)
+        a = a.astype(np.float32)
+        nz = np.flatnonzero(np.abs(a) > 0.01)                      # trim Kokoro's own leading/trailing silence
+        return a[max(0, nz[0] - 240): nz[-1] + 480] if len(nz) else a
+
+    t = spec['lead']; pieces = []; caps = []
+    for b in spec['beats']:
+        a = speak(b.get('say', b['cap'])); d = len(a) / SR
+        caps.append({'text': b['cap'], 'start': round(t, 3), 'end': round(t + d, 3), 'scene': b['scene'], 'fx': b.get('fx')})
+        pieces.append((t, a)); t += d + b['gap']
+    total = t + spec['tail']
+    vo = np.zeros(int(total * SR) + SR, np.float32)
+    for t0, a in pieces: i = int(t0 * SR); vo[i:i + len(a)] += a
+    vo = vo[:int(total * SR)]
 
 # scene boundaries: a scene starts a little before its first line (cuts land on the breath before the words)
 scenes = spec['scenes']; starts = []
@@ -89,4 +113,4 @@ os.remove(os.path.join(out, 'raw.wav'))
 tl = {'id': rid, 'title': spec['title'], 'duration': round(total, 3), 'captions': caps, 'scenes': scenes}
 json.dump(tl, open(os.path.join(out, 'timeline.json'), 'w'), indent=1)
 print(json.dumps({'duration': tl['duration'], 'captions': [(c['text'], c['start'], c['end']) for c in caps],
-                  'scenes': [(s.get('img', 'end'), s['start'], s['end']) for s in scenes]}, indent=0))
+                  'scenes': [(s.get('img') or s.get('video') or s.get('screen') or 'end', s['start'], s['end']) for s in scenes]}, indent=0))

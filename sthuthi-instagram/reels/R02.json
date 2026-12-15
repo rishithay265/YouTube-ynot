@@ -1,0 +1,141 @@
+{
+ "id": "R02",
+ "title": "Watch an AI pentest explain itself",
+ "vo_file": "gen/vo/R02.mp3",
+ "lead": 0.5,
+ "tail": 2.2,
+ "beats": [
+  {
+   "cap": "Most security tools give you a progress bar, *and a wait.*",
+   "scene": 0
+  },
+  {
+   "cap": "We wanted you to *see the work.*",
+   "scene": 0
+  },
+  {
+   "cap": "While a scan runs, a narrator explains every agent in *plain English.*",
+   "scene": 1
+  },
+  {
+   "cap": "What it *mapped.*",
+   "scene": 2
+  },
+  {
+   "cap": "What it *proved:* a SQL injection in product search.",
+   "scene": 3,
+   "fx": "lock"
+  },
+  {
+   "cap": "And another customer's order, *read by the wrong account.*",
+   "scene": 4
+  },
+  {
+   "cap": "No black box.",
+   "scene": 5
+  },
+  {
+   "cap": "If you can read it, *you can check it.*",
+   "scene": 5
+  }
+ ],
+ "scenes": [
+  {
+   "video": "clips/R02-intro.mp4",
+   "clipDur": 5.0,
+   "move": "push",
+   "fx": [
+    "particles"
+   ]
+  },
+  {
+   "screen": "product/03-narration-dark-1920x1080.png",
+   "from": [
+    0.5,
+    0.5,
+    1900
+   ],
+   "to": [
+    0.47,
+    0.42,
+    1250
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ]
+  },
+  {
+   "screen": "product/03-narration-dark-1920x1080.png",
+   "from": [
+    0.48,
+    0.6,
+    1100
+   ],
+   "to": [
+    0.48,
+    0.62,
+    640
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.479,
+    0.615,
+    0.235,
+    0.1
+   ]
+  },
+  {
+   "screen": "product/03-narration-dark-1920x1080.png",
+   "from": [
+    0.48,
+    0.66,
+    700
+   ],
+   "to": [
+    0.48,
+    0.74,
+    560
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.479,
+    0.742,
+    0.235,
+    0.12
+   ]
+  },
+  {
+   "screen": "product/03-narration-dark-1920x1080.png",
+   "from": [
+    0.48,
+    0.8,
+    620
+   ],
+   "to": [
+    0.48,
+    0.865,
+    560
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.484,
+    0.866,
+    0.235,
+    0.1
+   ]
+  },
+  {
+   "card": true
+  }
+ ]
+}

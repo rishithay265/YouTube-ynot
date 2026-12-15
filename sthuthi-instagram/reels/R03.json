@@ -1,0 +1,92 @@
+{
+ "id": "R03",
+ "title": "The scanner gave us 400 issues",
+ "vo_file": "gen/vo/R03.mp3",
+ "lead": 0.5,
+ "tail": 2.2,
+ "beats": [
+  {
+   "cap": "\"The scanner gave us *400 issues.*\"",
+   "scene": 0
+  },
+  {
+   "cap": "We hear this a lot.",
+   "scene": 0
+  },
+  {
+   "cap": "But 400 unverified alerts *isn't security.*",
+   "scene": 1
+  },
+  {
+   "cap": "It's a to-do list nobody can finish, so the *real issue hides in it.*",
+   "scene": 1
+  },
+  {
+   "cap": "Our rule: if we can't *prove it,* we don't file it.",
+   "scene": 2,
+   "fx": "lock"
+  },
+  {
+   "cap": "Fewer findings. *All of them real.*",
+   "scene": 3
+  },
+  {
+   "cap": "Sthuthi Securities.",
+   "scene": 4
+  },
+  {
+   "cap": "AI pentests, *with proof.*",
+   "scene": 4
+  }
+ ],
+ "scenes": [
+  {
+   "img": "R03-key-1.jpg",
+   "move": "push",
+   "fx": [
+    "particles"
+   ]
+  },
+  {
+   "video": "clips/R03-key-1.mp4",
+   "clipDur": 5.0,
+   "move": "still",
+   "fx": []
+  },
+  {
+   "video": "clips/R03-key-2.mp4",
+   "clipDur": 5.0,
+   "move": "push",
+   "fx": [
+    "particles",
+    "sweep"
+   ]
+  },
+  {
+   "screen": "product/03-narration-dark-1920x1080.png",
+   "from": [
+    0.71,
+    0.27,
+    900
+   ],
+   "to": [
+    0.71,
+    0.26,
+    640
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.711,
+    0.255,
+    0.18,
+    0.42
+   ]
+  },
+  {
+   "card": true
+  }
+ ]
+}

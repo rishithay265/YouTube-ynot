@@ -1,0 +1,174 @@
+{
+ "id": "R06",
+ "title": "From finding to fix to re-test",
+ "vo_file": "gen/vo/R06.mp3",
+ "lead": 0.5,
+ "tail": 2.2,
+ "beats": [
+  {
+   "cap": "Finding a bug is *half the job.*",
+   "scene": 0
+  },
+  {
+   "cap": "Closing it is *the other half.*",
+   "scene": 0
+  },
+  {
+   "cap": "Every finding comes with *fix guidance,* written for your stack.",
+   "scene": 1
+  },
+  {
+   "cap": "On Growth, a *GitHub issue* with the proof attached.",
+   "scene": 2
+  },
+  {
+   "cap": "On Scale, a *draft fix pull request.*",
+   "scene": 3
+  },
+  {
+   "cap": "Then a one-click *re-test,* so the report shows it closed.",
+   "scene": 4,
+   "fx": "lock"
+  },
+  {
+   "cap": "Proof in, *proof out.*",
+   "scene": 5
+  },
+  {
+   "cap": "Sthuthi Securities.",
+   "scene": 6
+  },
+  {
+   "cap": "AI pentests, *with proof.*",
+   "scene": 6
+  }
+ ],
+ "scenes": [
+  {
+   "screen": "product/05-finding-dark-1920x1080.png",
+   "from": [
+    0.5,
+    0.3,
+    1300
+   ],
+   "to": [
+    0.46,
+    0.2,
+    760
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.445,
+    0.09,
+    0.2,
+    0.07
+   ]
+  },
+  {
+   "screen": "product/06-fix-dark-1920x1080.png",
+   "from": [
+    0.5,
+    0.45,
+    1500
+   ],
+   "to": [
+    0.5,
+    0.58,
+    900
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.49,
+    0.585,
+    0.6,
+    0.07
+   ]
+  },
+  {
+   "screen": "product/06-fix-dark-1920x1080.png",
+   "from": [
+    0.4,
+    0.8,
+    900
+   ],
+   "to": [
+    0.33,
+    0.853,
+    620
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.29,
+    0.853,
+    0.17,
+    0.04
+   ]
+  },
+  {
+   "screen": "product/06-fix-dark-1920x1080.png",
+   "from": [
+    0.4,
+    0.72,
+    900
+   ],
+   "to": [
+    0.33,
+    0.78,
+    620
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.31,
+    0.786,
+    0.21,
+    0.06
+   ]
+  },
+  {
+   "screen": "product/06-fix-dark-1920x1080.png",
+   "from": [
+    0.35,
+    0.88,
+    800
+   ],
+   "to": [
+    0.32,
+    0.914,
+    600
+   ],
+   "label": "Demo workspace",
+   "fx": [
+    "circuit"
+   ],
+   "box": [
+    0.27,
+    0.914,
+    0.13,
+    0.04
+   ]
+  },
+  {
+   "move": "push",
+   "fx": [
+    "particles",
+    "sweep"
+   ],
+   "img": "R06-outro.jpg"
+  },
+  {
+   "card": true
+  }
+ ]
+}

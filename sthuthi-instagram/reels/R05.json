@@ -1,0 +1,64 @@
+{
+ "id": "R05",
+ "title": "A once-a-year pentest vs how you actually ship",
+ "vo_file": "gen/vo/R05.mp3",
+ "lead": 0.5,
+ "tail": 2.2,
+ "beats": [
+  {
+   "cap": "You ship *every week.*",
+   "scene": 0
+  },
+  {
+   "cap": "Your pentest happens *once a year.*",
+   "scene": 0
+  },
+  {
+   "cap": "So for 51 weeks, the report your customers read describes an app that *no longer exists.*",
+   "scene": 1
+  },
+  {
+   "cap": "For 2027: *re-test what you ship.*",
+   "scene": 2
+  },
+  {
+   "cap": "A quick scan after a release. A deep scan *before an audit.*",
+   "scene": 2
+  },
+  {
+   "cap": "Sthuthi Securities.",
+   "scene": 3
+  },
+  {
+   "cap": "Happy *new year.*",
+   "scene": 3
+  }
+ ],
+ "scenes": [
+  {
+   "img": "R05-key-a.jpg",
+   "move": "push",
+   "fx": [
+    "particles"
+   ]
+  },
+  {
+   "move": "pullback",
+   "fx": [
+    "circuit"
+   ],
+   "img": "R05-key-a.jpg"
+  },
+  {
+   "move": "push",
+   "fx": [
+    "particles",
+    "sweep"
+   ],
+   "img": "R05-key-b.jpg"
+  },
+  {
+   "card": true
+  }
+ ]
+}

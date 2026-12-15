@@ -1,0 +1,109 @@
+{
+ "id": "R04",
+ "title": "An AI pentest in 5 steps",
+ "vo_file": "gen/vo/R04.mp3",
+ "lead": 0.5,
+ "tail": 2.2,
+ "beats": [
+  {
+   "cap": "How does an AI pentest *actually work?*",
+   "scene": 0
+  },
+  {
+   "cap": "One: *verify.* You prove you own the domain.",
+   "scene": 0
+  },
+  {
+   "cap": "Two: *map.* A recon agent finds pages, APIs and flows.",
+   "scene": 1
+  },
+  {
+   "cap": "Three: *plan.* A lead agent decides what to test first.",
+   "scene": 2
+  },
+  {
+   "cap": "Four: *prove.* Specialist agents attack, and only reproduced bugs are filed.",
+   "scene": 3,
+   "fx": "lock"
+  },
+  {
+   "cap": "Five: *fix.* Fix guidance, GitHub issues and a one-click re-test.",
+   "scene": 4
+  },
+  {
+   "cap": "Sthuthi Securities.",
+   "scene": 5
+  },
+  {
+   "cap": "AI pentests, *with proof.*",
+   "scene": 5
+  }
+ ],
+ "scenes": [
+  {
+   "video": "clips/R04-key-1.mp4",
+   "clipDur": 5.0,
+   "move": "push",
+   "fx": [
+    "particles"
+   ],
+   "step": [
+    "01",
+    "Verify"
+   ]
+  },
+  {
+   "video": "clips/R04-key-2.mp4",
+   "clipDur": 5.0,
+   "move": "push",
+   "fx": [
+    "circuit"
+   ],
+   "step": [
+    "02",
+    "Map"
+   ]
+  },
+  {
+   "video": "clips/R04-key-3.mp4",
+   "clipDur": 5.0,
+   "move": "push",
+   "fx": [
+    "particles"
+   ],
+   "step": [
+    "03",
+    "Plan"
+   ]
+  },
+  {
+   "video": "clips/R04-key-4.mp4",
+   "clipDur": 5.0,
+   "move": "push",
+   "fx": [
+    "circuit"
+   ],
+   "step": [
+    "04",
+    "Prove"
+   ]
+  },
+  {
+   "video": "clips/R04-key-5.mp4",
+   "clipDur": 5.0,
+   "move": "push",
+   "fx": [
+    "particles",
+    "sweep"
+   ],
+   "step": [
+    "05",
+    "Fix"
+   ],
+   "note": "GitHub issues and re-tests: Growth plan and up"
+  },
+  {
+   "card": true
+  }
+ ]
+}

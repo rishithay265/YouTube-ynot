@@ -1,0 +1,65 @@
+{
+ "id": "R08",
+ "title": "The security questionnaire just arrived",
+ "vo_file": "gen/vo/R08.mp3",
+ "lead": 0.5,
+ "tail": 2.2,
+ "beats": [
+  {
+   "cap": "POV: the deal is almost done...",
+   "scene": 0
+  },
+  {
+   "cap": "and a *200-question* security questionnaire lands in your inbox.",
+   "scene": 0
+  },
+  {
+   "cap": "Don't start from a *blank sheet.*",
+   "scene": 1
+  },
+  {
+   "cap": "Our free *App Security Answers* pack gives you the answer pattern,",
+   "scene": 2
+  },
+  {
+   "cap": "five question groups, and the *evidence buyers expect.*",
+   "scene": 2
+  },
+  {
+   "cap": "Sthuthi Securities.",
+   "scene": 3
+  },
+  {
+   "cap": "Start with the free one. *Link in bio.*",
+   "scene": 3
+  }
+ ],
+ "scenes": [
+  {
+   "move": "push",
+   "fx": [
+    "particles"
+   ],
+   "img": "R08-key-1.jpg"
+  },
+  {
+   "move": "rise",
+   "fx": [
+    "particles",
+    "sweep"
+   ],
+   "img": "R08-key-2.jpg"
+  },
+  {
+   "page": "vault/app-security-answers/answer-pattern-page.webp",
+   "move": "push",
+   "fx": [
+    "circuit"
+   ],
+   "label": "Free guide"
+  },
+  {
+   "card": true
+  }
+ ]
+}

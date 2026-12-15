@@ -4,7 +4,7 @@
 import React from 'react';
 import {
   AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing, CalculateMetadataFunction,
-  OffthreadVideo,
+  OffthreadVideo, Sequence, Freeze,
 } from 'remotion';
 import { loadFont as loadSchibsted } from '@remotion/google-fonts/SchibstedGrotesk';
 import { loadFont as loadJB } from '@remotion/google-fonts/JetBrainsMono';
@@ -21,6 +21,8 @@ type Caption = { text: string; start: number; end: number; scene: number; fx?: s
 type Scene = {
   img?: string; video?: string; videoStart?: number; card?: boolean; move?: string; fx?: string[]; start: number; end: number;
   label?: string; focus?: [number, number]; target?: [number, number];
+  clipDur?: number; screen?: string; page?: string; from?: [number, number, number]; to?: [number, number, number];
+  box?: [number, number, number, number]; step?: [string, string]; note?: string;
 };
 export type Timeline = { id: string; title: string; duration: number; captions: Caption[]; scenes: Scene[] };
 export type ReelProps = { id: string; timeline?: Timeline };
@@ -198,6 +200,99 @@ const EndCard: React.FC<{ t: number; t0: number; tagline?: Caption }> = ({ t, t0
 };
 
 // ---------- the Reel ----------
+// ---------- AI video clip, slowed to fit its scene, then held on its last frame ----------
+const SceneVideo: React.FC<{ s: Scene }> = ({ s }) => {
+  const dur = s.end - s.start; const clip = s.clipDur ?? 5;
+  const rate = Math.max(0.45, Math.min(1, (clip - 0.1) / dur));
+  const holdAt = Math.floor(((clip - 0.2) / rate) * FPS);
+  return (
+    <Sequence from={Math.round(s.start * FPS)} layout="none">
+      <Freeze frame={holdAt} active={(f) => f >= holdAt}>
+        <OffthreadVideo src={staticFile(`sthuthi/${s.video}`)} playbackRate={rate} muted
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Freeze>
+    </Sequence>
+  );
+};
+
+// ---------- real product screen in a glowing panel: eased zoom from -> to, highlight box, PROVEN stamp ----------
+const PW = 1000, PH = 850, PX = 40, PY = 650;
+const ScreenPanel: React.FC<{ s: Scene; lt: number; p: number; lockAt: number | null }> = ({ s, lt, p, lockAt }) => {
+  const e = Easing.inOut(Easing.cubic)(p);
+  const a = s.from!, b = s.to!;
+  const x = a[0] + (b[0] - a[0]) * e, y = a[1] + (b[1] - a[1]) * e, vw = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * e);
+  const sc = PW / vw, iw = 1920 * sc, ih = 1080 * sc;
+  const left = PW / 2 - x * iw, top = PH / 2 - y * ih;
+  const inn = interpolate(lt, [0, 0.45], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  const bx = s.box; const bIn = interpolate(lt, [0.6, 1.0], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.6)) });
+  const pulse = 0.65 + 0.35 * Math.sin(lt * 5);
+  const lk = lockAt != null ? interpolate(lt, [lockAt, lockAt + 0.3], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(2)) }) : 0;
+  let boxEl = null, stamp = null;
+  if (bx) {
+    const w = bx[2] * iw, h = bx[3] * ih, cx = left + bx[0] * iw, cy = top + bx[1] * ih;
+    boxEl = <div style={{ position: 'absolute', left: cx - w / 2 - 10, top: cy - h / 2 - 8, width: w + 20, height: h + 16, borderRadius: 14,
+      border: `4px solid ${C.glow}`, boxShadow: `0 0 ${24 * pulse}px ${C.glow}, inset 0 0 18px rgba(34,197,94,0.25)`,
+      opacity: bIn, transform: `scale(${0.85 + 0.15 * bIn})` }} />;
+    if (lk > 0) stamp = <div style={{ position: 'absolute', left: Math.min(PW - 300, cx + w / 2 - 250), top: Math.max(20, cy - h / 2 - 78),
+      padding: '10px 22px', borderRadius: 12, background: C.base, border: `3px solid ${C.glow}`, fontFamily: MONO, fontWeight: 700, fontSize: 36,
+      color: C.glow, letterSpacing: 3, transform: `scale(${lk}) rotate(-3deg)`, boxShadow: `0 0 30px ${C.glow}` }}>PROVEN ✓</div>;
+  }
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 55%, rgba(1,63,29,0.9) 0%, ${C.base} 62%)` }} />
+      <Circuit t={lt} seed={3} />
+      <div style={{ position: 'absolute', left: PX, top: PY, width: PW, height: PH, borderRadius: 30, overflow: 'hidden',
+        border: '2px solid rgba(34,197,94,0.55)', boxShadow: '0 30px 90px rgba(0,0,0,0.6), 0 0 60px rgba(34,197,94,0.18)', background: C.base,
+        opacity: inn, transform: `translateY(${(1 - inn) * 40}px) scale(${0.96 + 0.04 * inn})` }}>
+        <Img src={staticFile(`sthuthi/${s.screen}`)} style={{ position: 'absolute', left, top, width: iw, height: ih }} />
+        {boxEl}{stamp}
+        <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 80px rgba(11,15,20,0.75)', borderRadius: 30, pointerEvents: 'none' }} />
+      </div>
+      {s.label && <div style={{ position: 'absolute', left: PX + 26, top: PY + PH - 70, padding: '8px 18px', borderRadius: 10, background: 'rgba(11,15,20,0.88)',
+        border: `2px solid ${C.glow}`, fontFamily: MONO, fontSize: 28, fontWeight: 500, color: C.fur, letterSpacing: 1, opacity: inn,
+        display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span style={{ width: 12, height: 12, borderRadius: 6, background: C.glow, boxShadow: `0 0 10px ${C.glow}` }} />{s.label}</div>}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- a guide page shown as a floating card ----------
+const PageCard: React.FC<{ s: Scene; lt: number; p: number }> = ({ s, lt, p }) => {
+  const inn = interpolate(lt, [0, 0.5], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 55%, rgba(1,63,29,0.95) 0%, ${C.base} 65%)` }} />
+      <Circuit t={lt} seed={5} /><Particles t={lt} n={30} />
+      <div style={{ position: 'absolute', left: 140, top: 690, width: 800, height: 810, display: 'flex', justifyContent: 'center', alignItems: 'flex-start',
+        opacity: inn, transform: `translateY(${(1 - inn) * 60}px) scale(${1 + 0.05 * p}) rotate(${-2 + 2 * p}deg)` }}>
+        <Img src={staticFile(`sthuthi/${s.page}`)} style={{ maxWidth: 800, maxHeight: 810, borderRadius: 18,
+          boxShadow: '0 40px 100px rgba(0,0,0,0.65), 0 0 70px rgba(34,197,94,0.25)', border: '2px solid rgba(34,197,94,0.5)' }} />
+      </div>
+      {s.label && <div style={{ position: 'absolute', left: 110, top: 660, padding: '8px 18px', borderRadius: 10, background: C.base,
+        border: `2px solid ${C.glow}`, fontFamily: MONO, fontSize: 28, fontWeight: 700, color: C.glow, letterSpacing: 2, opacity: inn }}>{s.label}</div>}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- step badge (bottom-left) and small footnote ----------
+const StepBadge: React.FC<{ n: string; name: string; lt: number }> = ({ n, name, lt }) => {
+  const { fps } = useVideoConfig();
+  const k = spring({ frame: Math.round(lt * fps) - 6, fps, config: { damping: 14, mass: 0.7 } });
+  return (
+    <div style={{ position: 'absolute', left: 60, top: 1250, display: 'flex', alignItems: 'center', gap: 26, padding: '18px 34px 18px 26px',
+      borderRadius: 26, background: 'rgba(11,15,20,0.78)', border: '2px solid rgba(34,197,94,0.45)', backdropFilter: 'blur(10px)',
+      transform: `translateX(${(1 - k) * -80}px)`, opacity: k }}>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 104, color: C.glow, lineHeight: 1, textShadow: `0 0 30px rgba(34,197,94,0.6)` }}>{n}</div>
+      <div style={{ fontFamily: HEAD, fontWeight: 800, fontSize: 84, color: C.hi, letterSpacing: -2 }}>{name}</div>
+    </div>
+  );
+};
+const Note: React.FC<{ text: string; lt: number }> = ({ text, lt }) => (
+  <div style={{ position: 'absolute', left: 60, right: 60, top: 1440, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.fur,
+    opacity: interpolate(lt, [0.6, 1.1], [0, 0.9], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
+    <span style={{ background: 'rgba(11,15,20,0.75)', padding: '8px 16px', borderRadius: 10 }}>{text}</span></div>
+);
+
 export const SthuthiReel: React.FC<ReelProps> = ({ timeline }) => {
   const frame = useCurrentFrame();
   if (!timeline) return null;
@@ -215,18 +310,21 @@ export const SthuthiReel: React.FC<ReelProps> = ({ timeline }) => {
     const lt = t - s.start;
     const lockCap = captions.find((c) => c.scene === i && c.fx === 'lock');
     const tgt = s.target ? project(cam, s.target[0], s.target[1]) : null;
+    if (s.screen) return <AbsoluteFill key={i}><ScreenPanel s={s} lt={lt} p={p} lockAt={lockCap ? lockCap.start - s.start + 0.3 : null} /></AbsoluteFill>;
+    if (s.page) return <AbsoluteFill key={i}><PageCard s={s} lt={lt} p={p} /></AbsoluteFill>;
     return (
       <AbsoluteFill key={i}>
         <AbsoluteFill style={{ transform: `translateY(${cam.ty}px) scale(${cam.s})`, transformOrigin: `${cam.ox * 100}% ${cam.oy * 100}%` }}>
           {s.img && <Img src={staticFile(`sthuthi/${s.img}`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
-          {s.video && <OffthreadVideo src={staticFile(`sthuthi/${s.video}`)} startFrom={Math.round((s.videoStart ?? 0) * FPS)} muted
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+          {s.video && <SceneVideo s={s} />}
         </AbsoluteFill>
         {s.fx?.includes('circuit') && <Circuit t={lt} />}
         {s.fx?.includes('scan') && <Scan t={lt} />}
         {s.fx?.includes('particles') && <Particles t={lt} />}
         {s.fx?.includes('sweep') && <Sweep p={interpolate(lt, [0.3, 1.6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} />}
         {s.fx?.includes('hud') && tgt && <Hud x={tgt.x} y={tgt.y} t={lt} lockAt={lockCap ? lockCap.start - s.start + 0.25 : null} />}
+        {s.step && <StepBadge n={s.step[0]} name={s.step[1]} lt={lt} />}
+        {s.note && <Note text={s.note} lt={lt} />}
         {s.label && <div style={{ position: 'absolute', left: 60, top: 1430, padding: '10px 22px', borderRadius: 12, background: 'rgba(11,15,20,0.82)',
           border: `2px solid ${C.glow}`, fontFamily: MONO, fontSize: 30, color: C.fur, letterSpacing: 1 }}>{s.label}</div>}
       </AbsoluteFill>
