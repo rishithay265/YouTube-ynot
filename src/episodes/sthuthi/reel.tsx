@@ -207,10 +207,12 @@ const SceneVideo: React.FC<{ s: Scene }> = ({ s }) => {
   const holdAt = Math.floor(((clip - 0.2) / rate) * FPS);
   return (
     <Sequence from={Math.round(s.start * FPS)} layout="none">
-      <Freeze frame={holdAt} active={(f) => f >= holdAt}>
-        <OffthreadVideo src={staticFile(`sthuthi/${s.video}`)} playbackRate={rate} muted
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      </Freeze>
+      <AbsoluteFill style={{ transform: 'translateY(230px)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0px, black 260px)', maskImage: 'linear-gradient(to bottom, transparent 0px, black 260px)' }}>
+        <Freeze frame={holdAt} active={(f) => f >= holdAt}>
+          <OffthreadVideo src={staticFile(`sthuthi/${s.video}`)} playbackRate={rate} muted
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        </Freeze>
+      </AbsoluteFill>
     </Sequence>
   );
 };
@@ -288,7 +290,7 @@ const StepBadge: React.FC<{ n: string; name: string; lt: number }> = ({ n, name,
   );
 };
 const Note: React.FC<{ text: string; lt: number }> = ({ text, lt }) => (
-  <div style={{ position: 'absolute', left: 60, right: 60, top: 1440, textAlign: 'center', fontFamily: MONO, fontSize: 28, color: C.fur,
+  <div style={{ position: 'absolute', left: 60, right: 60, top: 1430, textAlign: 'center', fontFamily: MONO, fontSize: 34, color: C.fur,
     opacity: interpolate(lt, [0.6, 1.1], [0, 0.9], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
     <span style={{ background: 'rgba(11,15,20,0.75)', padding: '8px 16px', borderRadius: 10 }}>{text}</span></div>
 );
