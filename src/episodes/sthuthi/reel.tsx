@@ -193,7 +193,7 @@ const EndCard: React.FC<{ t: number; t0: number; tagline?: Caption }> = ({ t, t0
           boxShadow: `0 0 30px ${C.glow}`, opacity: wipe > 0 && wipe < 1 ? 1 : 0 }} />
       </div>
       {tagline && <CaptionLine c={tagline} next={999} t={t} y={1000} size={74} plate={false} />}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 1170, textAlign: 'center', fontFamily: MONO, fontWeight: 500, fontSize: 38,
+      <div style={{ position: 'absolute', left: 0, right: 0, top: tagline && tagline.text.replace(/\*/g, '').length > 30 ? 1260 : 1170, textAlign: 'center', fontFamily: MONO, fontWeight: 500, fontSize: 38,
         color: C.fur, opacity: url, letterSpacing: 1 }}>securities.sthuthi-tech.com</div>
     </AbsoluteFill>
   );
