@@ -21,6 +21,7 @@ import { MahalakshmiFilm, MahalakshmiThumb, MAHALAKSHMI_LEN } from './episodes/m
 import { Kubera108Film, KUBERA108_LEN } from './episodes/kubera108/film';
 import { FlightFilm, FLIGHT_LEN } from './episodes/flight/film';
 import { SthuthiReel, SthuthiCover, reelMetadata } from './episodes/sthuthi/reel';
+import { CloneRunEpisode, episodeMetadata as cloneRunMetadata } from './episodes/clonerun/episode';
 
 // Every episode gets two compositions: <Id> (the film) and <Id>Board (one frame per shot, at its key frame, for the
 // storyboard). Cast renders the cast sheet.
@@ -62,6 +63,8 @@ export const Root: React.FC = () => {
         <Composition key={id} id={`Sthuthi${id}`} component={SthuthiReel} durationInFrames={300} width={1080} height={1920} fps={30}
           defaultProps={{ id }} calculateMetadata={reelMetadata} />
       ))}
+      <Composition id="CloneRunE01" component={CloneRunEpisode} durationInFrames={300} width={1920} height={1080} fps={30}
+        defaultProps={{ id: 'E01' }} calculateMetadata={cloneRunMetadata} />
       <Composition id="SthuthiCover" component={SthuthiCover as React.FC<any>} durationInFrames={1} width={1080} height={1920} fps={30}
         defaultProps={{ img: 'R01-key-1.jpg', kicker: 'FIELD NOTES · 01', title: 'Meet the guardian' }} />
     </>

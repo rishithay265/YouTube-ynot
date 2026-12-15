@@ -30,9 +30,9 @@ for raw in open(steps_file):
         continue
     st = {"cmd": cmd, "cwd": cwd, "start": round(time.time() - t0, 2), "lines": []}
     log.write(f"\n$ {cmd}\n"); log.flush()
-    p = subprocess.Popen(["bash", "-lc", cmd], cwd=cwd, stdout=subprocess.PIPE,
+    p = subprocess.Popen(["bash", "-lc", cmd], cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, text=True, errors="replace",
-                         env={**os.environ, "TERM": "xterm-256color", "COLUMNS": "100"})
+                         env={**os.environ, "TERM": "xterm-256color", "COLUMNS": "100", "CI": "1"})
     n = 0
     for line in p.stdout:
         n += 1
