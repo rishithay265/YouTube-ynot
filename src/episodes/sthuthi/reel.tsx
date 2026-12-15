@@ -22,7 +22,7 @@ type Scene = {
   img?: string; video?: string; videoStart?: number; card?: boolean; move?: string; fx?: string[]; start: number; end: number;
   label?: string; focus?: [number, number]; target?: [number, number];
   clipDur?: number; screen?: string; page?: string; from?: [number, number, number]; to?: [number, number, number];
-  box?: [number, number, number, number]; step?: [string, string]; note?: string;
+  box?: [number, number, number, number]; step?: [string, string]; note?: string; drop?: number;
 };
 export type Timeline = { id: string; title: string; duration: number; captions: Caption[]; scenes: Scene[] };
 export type ReelProps = { id: string; timeline?: Timeline };
@@ -207,12 +207,10 @@ const SceneVideo: React.FC<{ s: Scene }> = ({ s }) => {
   const holdAt = Math.floor(((clip - 0.2) / rate) * FPS);
   return (
     <Sequence from={Math.round(s.start * FPS)} layout="none">
-      <AbsoluteFill style={{ transform: 'translateY(230px)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0px, black 260px)', maskImage: 'linear-gradient(to bottom, transparent 0px, black 260px)' }}>
-        <Freeze frame={holdAt} active={(f) => f >= holdAt}>
-          <OffthreadVideo src={staticFile(`sthuthi/${s.video}`)} playbackRate={rate} muted
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        </Freeze>
-      </AbsoluteFill>
+      <Freeze frame={holdAt} active={(f) => f >= holdAt}>
+        <OffthreadVideo src={staticFile(`sthuthi/${s.video}`)} playbackRate={rate} muted
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+      </Freeze>
     </Sequence>
   );
 };
@@ -311,14 +309,18 @@ export const SthuthiReel: React.FC<ReelProps> = ({ timeline }) => {
     const cam0 = camera(s.move, p); const cam = s.focus ? { ...cam0, ox: s.focus[0], oy: s.focus[1] } : cam0;
     const lt = t - s.start;
     const lockCap = captions.find((c) => c.scene === i && c.fx === 'lock');
-    const tgt = s.target ? project(cam, s.target[0], s.target[1]) : null;
+    const drop = s.drop ?? 0;
+    const tgt0 = s.target ? project(cam, s.target[0], s.target[1]) : null;
+    const tgt = tgt0 ? { ...tgt0, y: tgt0.y + drop } : null;
     if (s.screen) return <AbsoluteFill key={i}><ScreenPanel s={s} lt={lt} p={p} lockAt={lockCap ? lockCap.start - s.start + 0.3 : null} /></AbsoluteFill>;
     if (s.page) return <AbsoluteFill key={i}><PageCard s={s} lt={lt} p={p} /></AbsoluteFill>;
     return (
       <AbsoluteFill key={i}>
-        <AbsoluteFill style={{ transform: `translateY(${cam.ty}px) scale(${cam.s})`, transformOrigin: `${cam.ox * 100}% ${cam.oy * 100}%` }}>
-          {s.img && <Img src={staticFile(`sthuthi/${s.img}`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
-          {s.video && <SceneVideo s={s} />}
+        <AbsoluteFill style={drop ? { transform: `translateY(${drop}px)`, WebkitMaskImage: 'linear-gradient(to bottom, transparent 0px, black 260px)', maskImage: 'linear-gradient(to bottom, transparent 0px, black 260px)' } : {}}>
+          <AbsoluteFill style={{ transform: `translateY(${cam.ty}px) scale(${cam.s})`, transformOrigin: `${cam.ox * 100}% ${cam.oy * 100}%` }}>
+            {s.img && <Img src={staticFile(`sthuthi/${s.img}`)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+            {s.video && <SceneVideo s={s} />}
+          </AbsoluteFill>
         </AbsoluteFill>
         {s.fx?.includes('circuit') && <Circuit t={lt} />}
         {s.fx?.includes('scan') && <Scan t={lt} />}

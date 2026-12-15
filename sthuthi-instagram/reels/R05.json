@@ -40,14 +40,16 @@
    "move": "push",
    "fx": [
     "particles"
-   ]
+   ],
+   "drop": 230
   },
   {
    "move": "pullback",
    "fx": [
     "circuit"
    ],
-   "img": "R05-key-a.jpg"
+   "img": "R05-key-a.jpg",
+   "drop": 230
   },
   {
    "move": "push",
@@ -55,7 +57,8 @@
     "particles",
     "sweep"
    ],
-   "img": "R05-key-b.jpg"
+   "img": "R05-key-b.jpg",
+   "drop": 230
   },
   {
    "card": true

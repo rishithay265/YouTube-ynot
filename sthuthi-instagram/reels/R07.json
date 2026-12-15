@@ -45,7 +45,8 @@
    "fx": [
     "circuit"
    ],
-   "img": "R07-key.jpg"
+   "img": "R07-key.jpg",
+   "drop": 0
   },
   {
    "screen": "product/03-narration-dark-1920x1080.png",

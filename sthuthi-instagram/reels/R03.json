@@ -45,13 +45,15 @@
    "move": "push",
    "fx": [
     "particles"
-   ]
+   ],
+   "drop": 230
   },
   {
    "video": "clips/R03-key-1.mp4",
    "clipDur": 5.0,
    "move": "still",
-   "fx": []
+   "fx": [],
+   "drop": 230
   },
   {
    "video": "clips/R03-key-2.mp4",
@@ -60,7 +62,8 @@
    "fx": [
     "particles",
     "sweep"
-   ]
+   ],
+   "drop": 230
   },
   {
    "screen": "product/03-narration-dark-1920x1080.png",

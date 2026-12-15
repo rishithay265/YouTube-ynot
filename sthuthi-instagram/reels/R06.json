@@ -165,7 +165,8 @@
     "particles",
     "sweep"
    ],
-   "img": "R06-outro.jpg"
+   "img": "R06-outro.jpg",
+   "drop": 230
   },
   {
    "card": true

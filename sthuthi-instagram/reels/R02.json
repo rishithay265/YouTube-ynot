@@ -46,7 +46,8 @@
    "move": "push",
    "fx": [
     "particles"
-   ]
+   ],
+   "drop": 230
   },
   {
    "screen": "product/03-narration-dark-1920x1080.png",

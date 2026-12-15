@@ -40,7 +40,8 @@
    "fx": [
     "particles"
    ],
-   "img": "R08-key-1.jpg"
+   "img": "R08-key-1.jpg",
+   "drop": 230
   },
   {
    "move": "rise",
@@ -48,7 +49,8 @@
     "particles",
     "sweep"
    ],
-   "img": "R08-key-2.jpg"
+   "img": "R08-key-2.jpg",
+   "drop": 230
   },
   {
    "page": "vault/app-security-answers/answer-pattern-page.webp",

@@ -49,7 +49,8 @@
    "step": [
     "✕",
     "Myth"
-   ]
+   ],
+   "drop": 230
   },
   {
    "move": "pushGoggles",
@@ -60,7 +61,8 @@
     "✓",
     "Fact"
    ],
-   "img": "R09-key.jpg"
+   "img": "R09-key.jpg",
+   "drop": 230
   },
   {
    "screen": "product/05-finding-dark-1920x1080.png",

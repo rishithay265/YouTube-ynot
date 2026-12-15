@@ -50,7 +50,8 @@
    "step": [
     "01",
     "Verify"
-   ]
+   ],
+   "drop": 230
   },
   {
    "video": "clips/R04-key-2.mp4",
@@ -62,7 +63,8 @@
    "step": [
     "02",
     "Map"
-   ]
+   ],
+   "drop": 230
   },
   {
    "video": "clips/R04-key-3.mp4",
@@ -74,7 +76,8 @@
    "step": [
     "03",
     "Plan"
-   ]
+   ],
+   "drop": 230
   },
   {
    "video": "clips/R04-key-4.mp4",
@@ -86,7 +89,8 @@
    "step": [
     "04",
     "Prove"
-   ]
+   ],
+   "drop": 230
   },
   {
    "video": "clips/R04-key-5.mp4",
@@ -100,7 +104,8 @@
     "05",
     "Fix"
    ],
-   "note": "GitHub issues and re-tests: Growth plan and up"
+   "note": "GitHub issues and re-tests: Growth plan and up",
+   "drop": 230
   },
   {
    "card": true
