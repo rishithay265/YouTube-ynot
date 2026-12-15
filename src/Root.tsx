@@ -20,6 +20,7 @@ import { LalitaFilm, LALITA_LEN } from './episodes/lalita/film';
 import { MahalakshmiFilm, MahalakshmiThumb, MAHALAKSHMI_LEN } from './episodes/mahalakshmi/film';
 import { Kubera108Film, KUBERA108_LEN } from './episodes/kubera108/film';
 import { FlightFilm, FLIGHT_LEN } from './episodes/flight/film';
+import { SthuthiReel, SthuthiCover, reelMetadata } from './episodes/sthuthi/reel';
 
 // Every episode gets two compositions: <Id> (the film) and <Id>Board (one frame per shot, at its key frame, for the
 // storyboard). Cast renders the cast sheet.
@@ -57,6 +58,12 @@ export const Root: React.FC = () => {
       <Composition id="TripuraThumb" component={TripuraThumb} durationInFrames={1} width={1920} height={1080} {...common} />
       <Composition id="TripuraCast" component={TripuraCast} durationInFrames={4} width={1920} height={1080} {...common} />
       <Composition id="Cast" component={CastSheet} durationInFrames={1} width={STUDIO.width} height={STUDIO.height} {...common} />
+      {['R01', 'R02', 'R03', 'R04', 'R05', 'R06', 'R07', 'R08', 'R09'].map((id) => (
+        <Composition key={id} id={`Sthuthi${id}`} component={SthuthiReel} durationInFrames={300} width={1080} height={1920} fps={30}
+          defaultProps={{ id }} calculateMetadata={reelMetadata} />
+      ))}
+      <Composition id="SthuthiCover" component={SthuthiCover as React.FC<any>} durationInFrames={1} width={1080} height={1920} fps={30}
+        defaultProps={{ img: 'R01-key-1.jpg', kicker: 'FIELD NOTES · 01', title: 'Meet the guardian' }} />
     </>
   );
 };

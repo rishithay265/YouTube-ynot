@@ -1,0 +1,79 @@
+{
+ "id": "R01",
+ "title": "Meet the guardian",
+ "voice": "af_heart",
+ "speed": 0.95,
+ "lead": 0.6,
+ "tail": 2.0,
+ "beats": [
+  {
+   "cap": "A mongoose hunts *snakes.*",
+   "scene": 0,
+   "gap": 0.45
+  },
+  {
+   "cap": "It finds what's *hiding* in the grass,",
+   "scene": 1,
+   "gap": 0.2
+  },
+  {
+   "cap": "and *proves* the catch.",
+   "scene": 1,
+   "gap": 0.55,
+   "fx": "lock"
+  },
+  {
+   "cap": "That's what we do for *your web app.*",
+   "scene": 2,
+   "gap": 0.6
+  },
+  {
+   "cap": "Sthuthi Securities.",
+   "scene": 3,
+   "gap": 0.3,
+   "say": "Sthuthi Securities."
+  },
+  {
+   "cap": "AI pentests, *with proof.*",
+   "scene": 3,
+   "gap": 0.0
+  }
+ ],
+ "scenes": [
+  {
+   "img": "R01-key-1.jpg",
+   "move": "push",
+   "fx": [
+    "circuit",
+    "particles"
+   ]
+  },
+  {
+   "img": "R01-key-2.jpg",
+   "move": "push",
+   "focus": [
+    0.62,
+    0.62
+   ],
+   "target": [
+    0.76,
+    0.84
+   ],
+   "fx": [
+    "scan",
+    "hud"
+   ]
+  },
+  {
+   "img": "R01-key-3.jpg",
+   "move": "rise",
+   "fx": [
+    "particles",
+    "sweep"
+   ]
+  },
+  {
+   "card": true
+  }
+ ]
+}
