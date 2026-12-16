@@ -15,6 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 SR = 24000
 LEAD, GAP = 0.25, 0.32
+# minimum on-screen time per segment type, so animations and terminal output can land
+MIN = {'verdict': 7.5, 'claim': 9.0, 'term': 8.0, 'media': 5.5, 'repo': 9.0, 'board': 12.0}
 
 # words the TTS mispronounces -> phonetic respelling (only affects audio, never on-screen text)
 SAY = {r'\bREADME\b': 'read me', r'\bnpx\b': 'N P X', r'\bnpm\b': 'N P M', r'\bCLI\b': 'C L I', r'\bMCP\b': 'M C P',
@@ -22,7 +24,10 @@ SAY = {r'\bREADME\b': 'read me', r'\bnpx\b': 'N P X', r'\bnpm\b': 'N P M', r'\bC
        r'\bms\b': 'milliseconds', r'\bgcc\b': 'G C C', r'\bapt\b': 'apt', r'\bSculta\b': 'Skull-ta', r'\bsculta\b': 'Skull-ta',
        r'\bHyperFrames\b': 'Hyper Frames', r'\bhyperframes\b': 'Hyper Frames', r'\bMP4\b': 'M P 4', r'\bHTML\b': 'H T M L',
        r'\bVM\b': 'V M', r'\bSVG\b': 'S V G', r'\bAPI\b': 'A P I', r'\bUI\b': 'U I', r'\bx86\b': 'x 86',
-       r'\bvs\.?\b': 'versus', r'\bLFS\b': 'L F S', r'\b(\d+)×': r'\1 times', r'\bOS\b': 'O S', r'\bSHA\b': 'shah'}
+       r'\bvs\.?\b': 'versus', r'\bLFS\b': 'L F S', r'\b(\d+)×': r'\1 times', r'\bOS\b': 'O S', r'\bSHA\b': 'shah',
+       r'\bGTFA\b': 'G T F A', r'±': 'plus or minus ', r'(\d)%': r'\1 percent', r'\blibasound2\b': 'lib A sound 2',
+       r'\bHeyGen\b': 'Hey Gen', r'\b1080p\b': 'ten eighty P', r'\bcc\b': 'C C', r'\bBig-O\b': 'Big Oh',
+       r'\bQ-learning\b': 'Q learning', r'\bpytrends\b': 'pie trends'}
 
 
 def tts_text(t):
@@ -58,7 +63,7 @@ def main():
                 a = speak(line); d = len(a) / SR
                 pieces.append((tt, a)); subs.append((tt, tt + d, line.replace('*', '').replace('_', '')))
                 tt += d + GAP
-            dur = max(s.get('dur', 0), tt - t - GAP + s.get('hold', 0.55))
+            dur = max(s.get('dur', MIN.get(s['type'], 0)), tt - t - GAP + s.get('hold', 0.55))
         else:
             dur = s.get('dur', 3.0)
         seg['dur'] = round(dur, 3); segs.append(seg); t += dur

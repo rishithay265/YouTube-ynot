@@ -3,7 +3,7 @@
 // or from the repo's live metadata. Nothing here invents results.
 import React from 'react';
 import {
-  AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Img, OffthreadVideo, Sequence, interpolate,
+  AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Img, Loop, OffthreadVideo, Sequence, interpolate,
   spring, staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { loadFont as loadSpace } from '@remotion/google-fonts/SpaceGrotesk';
@@ -31,7 +31,7 @@ type Seg = {
   start: number; dur: number;
   rank?: number; total?: number; repo?: Repo;
   cast?: string; steps?: number[]; label?: string; maxLines?: number;
-  src?: string; kind?: 'img' | 'video'; bg?: string; caption?: string; fit?: 'contain' | 'cover'; zoom?: [number, number];
+  src?: string; kind?: 'img' | 'video'; bg?: string; caption?: string; fit?: 'contain' | 'cover'; zoom?: [number, number]; loopDur?: number;
   claim?: string; measured?: string; ok?: boolean | 'partial'; source?: string;
   verdict?: 'WORKS' | 'MEH' | 'BROKEN'; scores?: Record<string, number>; line?: string;
   rows?: { name: string; verdict: 'WORKS' | 'MEH' | 'BROKEN'; note: string }[];
@@ -219,11 +219,11 @@ const Terminal: React.FC<{ s: Seg; cast: Cast }> = ({ s, cast }) => {
     const lf = f - acc;
     if (lf >= 0) {
       if (st.comment) {
-        const n = Math.floor(interpolate(lf, [0, a * 0.6], [0, st.comment.length], clamp));
+        const n = Math.floor(interpolate(lf, [0, Math.min(a * 0.5, st.comment.length / 3 + 4)], [0, st.comment.length], clamp));
         rows.push({ text: `# ${st.comment.slice(0, n)}`, kind: 'comment' });
       } else {
         const cmd = st.cmd ?? '';
-        const typeF = Math.min(a * 0.4, cmd.length / 1.6 + 4);
+        const typeF = Math.min(a * 0.3, cmd.length / 3.5 + 4);
         const n = Math.floor(interpolate(lf, [0, typeF], [0, cmd.length], clamp));
         rows.push({ text: cmd.slice(0, n), kind: 'cmd' });
         const lines = st.lines ?? [];
@@ -277,7 +277,9 @@ const Media: React.FC<{ s: Seg }> = ({ s }) => {
     <>
       <Window title={s.label ?? ''} style={{ opacity: p, transform: `translateY(${(1 - p) * 40}px)`, background: '#0A0D12' }}>
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', background: s.bg ?? (s.fit === 'cover' ? '#000' : '#0A0D12') }}>
-          {s.kind === 'video' ? <OffthreadVideo src={staticFile(s.src as string)} muted style={style} />
+          {s.kind === 'video' ? (s.loopDur
+            ? <Loop durationInFrames={Math.floor(s.loopDur * FPS)}><OffthreadVideo src={staticFile(s.src as string)} muted style={style} /></Loop>
+            : <OffthreadVideo src={staticFile(s.src as string)} muted style={style} />)
             : <Img src={staticFile(s.src as string)} style={style} />}
         </div>
       </Window>
