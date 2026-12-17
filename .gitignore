@@ -49,3 +49,13 @@ sthuthi-instagram/out/
 clone-and-run/brand/
 clone-and-run/work/
 public/clonerun/
+
+# Maha Mrityunjaya 108: painting + mix (rebuilt by research/mrityunjaya108/build.py)
+public/mrityunjaya108/
+research/mrityunjaya108/art/*.png
+research/mrityunjaya108/art/*.jpg
+research/mrityunjaya108/chant/
+# Aviation: Miracle on the Hudson film media (generated clips, renders, voice, sfx stay local)
+public/hudson/
+research/hudson/media/
+research/hudson/vo/
