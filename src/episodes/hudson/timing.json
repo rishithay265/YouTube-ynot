@@ -1,0 +1,1447 @@
+{
+ "scratch": true,
+ "voice": "kokoro:am_michael",
+ "duration": 691.703,
+ "chapters": [
+  {
+   "id": "0",
+   "title": "Cold open",
+   "start": 0.0,
+   "end": 27.626,
+   "items": [
+    {
+     "kind": "vo",
+     "text": "Just under three thousand feet above the Bronx.",
+     "para_end": false,
+     "start": 1.2,
+     "end": 3.935
+    },
+    {
+     "kind": "vo",
+     "text": "A cold Thursday afternoon.",
+     "para_end": true,
+     "start": 4.235,
+     "end": 5.838
+    },
+    {
+     "kind": "vo",
+     "text": "Then, in about one second, both engines lose almost all their thrust.",
+     "para_end": true,
+     "start": 6.388,
+     "end": 11.026
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:10.4",
+     "who": "CAPTAIN",
+     "text": "birds.",
+     "start": 11.576,
+     "end": 13.446
+    },
+    {
+     "kind": "vo",
+     "text": "There's no runway close enough.",
+     "para_end": false,
+     "start": 13.696,
+     "end": 15.471
+    },
+    {
+     "kind": "vo",
+     "text": "There's no time to think it over.",
+     "para_end": false,
+     "start": 15.771,
+     "end": 17.607
+    },
+    {
+     "kind": "vo",
+     "text": "And there are a hundred and fifty-five people on board.",
+     "para_end": true,
+     "start": 17.907,
+     "end": 20.948
+    },
+    {
+     "kind": "vo",
+     "text": "The crew has roughly three and a half minutes.",
+     "para_end": false,
+     "start": 21.498,
+     "end": 23.84
+    },
+    {
+     "kind": "vo",
+     "text": "Here's what they did with them.",
+     "para_end": true,
+     "start": 24.14,
+     "end": 25.676
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "title": "An ordinary Thursday",
+   "start": 27.626,
+   "end": 119.102,
+   "items": [
+    {
+     "kind": "vo",
+     "text": "It's January the fifteenth, two thousand and nine.",
+     "para_end": false,
+     "start": 28.826,
+     "end": 31.842
+    },
+    {
+     "kind": "vo",
+     "text": "LaGuardia Airport, New York.",
+     "para_end": true,
+     "start": 32.142,
+     "end": 33.922
+    },
+    {
+     "kind": "vo",
+     "text": "US Airways Flight 1549 is an Airbus A320, heading south to Charlotte, North Carolina.",
+     "para_end": false,
+     "start": 34.472,
+     "end": 43.389
+    },
+    {
+     "kind": "vo",
+     "text": "It's a short, routine hop.",
+     "para_end": false,
+     "start": 43.689,
+     "end": 45.274
+    },
+    {
+     "kind": "vo",
+     "text": "The kind of flight this airline runs every single day.",
+     "para_end": true,
+     "start": 45.574,
+     "end": 48.566
+    },
+    {
+     "kind": "vo",
+     "text": "On board there are a hundred and fifty passengers, one of them a baby on a parent's lap.",
+     "para_end": false,
+     "start": 49.116,
+     "end": 54.73
+    },
+    {
+     "kind": "vo",
+     "text": "Up front, two pilots.",
+     "para_end": false,
+     "start": 55.03,
+     "end": 56.427
+    },
+    {
+     "kind": "vo",
+     "text": "In the cabin, three flight attendants.",
+     "para_end": true,
+     "start": 56.727,
+     "end": 58.836
+    },
+    {
+     "kind": "vo",
+     "text": "For the crew, this is the last leg of a four-day trip.",
+     "para_end": false,
+     "start": 59.386,
+     "end": 62.45
+    },
+    {
+     "kind": "vo",
+     "text": "And here's a small detail that matters later.",
+     "para_end": false,
+     "start": 62.75,
+     "end": 65.151
+    },
+    {
+     "kind": "vo",
+     "text": "It's the first trip the captain and the first officer have ever flown together.",
+     "para_end": true,
+     "start": 65.451,
+     "end": 70.0
+    },
+    {
+     "kind": "vo",
+     "text": "At 3:24 and 54 seconds, the tower clears them for takeoff on runway four.",
+     "para_end": false,
+     "start": 70.55,
+     "end": 76.33
+    },
+    {
+     "kind": "vo",
+     "text": "The first officer is flying.",
+     "para_end": false,
+     "start": 76.63,
+     "end": 78.296
+    },
+    {
+     "kind": "vo",
+     "text": "The captain is watching the instruments and working the radio.",
+     "para_end": true,
+     "start": 78.596,
+     "end": 82.064
+    },
+    {
+     "kind": "vo",
+     "text": "The engines come up to takeoff power.",
+     "para_end": false,
+     "start": 82.614,
+     "end": 84.757
+    },
+    {
+     "kind": "vo",
+     "text": "Both of them matched, both of them healthy.",
+     "para_end": false,
+     "start": 85.057,
+     "end": 87.491
+    },
+    {
+     "kind": "vo",
+     "text": "The jet lifts off over the water, then swings left, climbing north toward the Bronx.",
+     "para_end": true,
+     "start": 87.791,
+     "end": 93.084
+    },
+    {
+     "kind": "vo",
+     "text": "A couple of minutes in, departure control clears them up to fifteen thousand feet.",
+     "para_end": false,
+     "start": 93.634,
+     "end": 98.281
+    },
+    {
+     "kind": "vo",
+     "text": "The after-takeoff checklist gets done.",
+     "para_end": false,
+     "start": 98.581,
+     "end": 100.741
+    },
+    {
+     "kind": "vo",
+     "text": "Everything is exactly as it should be.",
+     "para_end": true,
+     "start": 101.041,
+     "end": 103.409
+    },
+    {
+     "kind": "vo",
+     "text": "What nobody in that cockpit can see is a string of dots on the radar.",
+     "para_end": false,
+     "start": 103.959,
+     "end": 108.379
+    },
+    {
+     "kind": "vo",
+     "text": "They're not airplanes.",
+     "para_end": false,
+     "start": 108.679,
+     "end": 109.944
+    },
+    {
+     "kind": "vo",
+     "text": "They aren't even shown on the controller's screen.",
+     "para_end": false,
+     "start": 110.244,
+     "end": 112.616
+    },
+    {
+     "kind": "vo",
+     "text": "They're birds.",
+     "para_end": false,
+     "start": 112.916,
+     "end": 113.801
+    },
+    {
+     "kind": "vo",
+     "text": "Big ones.",
+     "para_end": false,
+     "start": 114.101,
+     "end": 114.893
+    },
+    {
+     "kind": "vo",
+     "text": "And the jet is flying straight into them.",
+     "para_end": true,
+     "start": 115.193,
+     "end": 117.152
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Birds",
+   "start": 119.102,
+   "end": 234.464,
+   "items": [
+    {
+     "kind": "vo",
+     "text": "At 3:27 and 10 seconds, the captain sees them.",
+     "para_end": false,
+     "start": 120.302,
+     "end": 123.869
+    },
+    {
+     "kind": "vo",
+     "text": "One word.",
+     "para_end": true,
+     "start": 124.169,
+     "end": 124.909
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:10.4",
+     "who": "CAPTAIN",
+     "text": "birds.",
+     "start": 125.459,
+     "end": 127.329
+    },
+    {
+     "kind": "vo",
+     "text": "A second later, the cockpit voice recorder picks up thumps, then a shudder through the airframe.",
+     "para_end": true,
+     "start": 127.579,
+     "end": 132.846
+    },
+    {
+     "kind": "vo",
+     "text": "They're Canada geese.",
+     "para_end": false,
+     "start": 133.396,
+     "end": 134.614
+    },
+    {
+     "kind": "vo",
+     "text": "Each one weighs around eight pounds.",
+     "para_end": false,
+     "start": 134.914,
+     "end": 136.931
+    },
+    {
+     "kind": "vo",
+     "text": "Each engine swallows at least two of them, and at least one bird in each engine goes right into the core.",
+     "para_end": false,
+     "start": 137.231,
+     "end": 143.428
+    },
+    {
+     "kind": "vo",
+     "text": "That's the hot, spinning heart of the engine.",
+     "para_end": false,
+     "start": 143.728,
+     "end": 146.155
+    },
+    {
+     "kind": "vo",
+     "text": "It's not built to survive that.",
+     "para_end": true,
+     "start": 146.455,
+     "end": 148.105
+    },
+    {
+     "kind": "vo",
+     "text": "The numbers tell the story.",
+     "para_end": false,
+     "start": 148.655,
+     "end": 150.044
+    },
+    {
+     "kind": "vo",
+     "text": "The left engine drops from eighty-two percent to thirty-five.",
+     "para_end": false,
+     "start": 150.344,
+     "end": 153.882
+    },
+    {
+     "kind": "vo",
+     "text": "The right engine falls to fifteen.",
+     "para_end": false,
+     "start": 154.182,
+     "end": 156.089
+    },
+    {
+     "kind": "vo",
+     "text": "That isn't a partial failure.",
+     "para_end": false,
+     "start": 156.389,
+     "end": 157.985
+    },
+    {
+     "kind": "vo",
+     "text": "For flying purposes, that's both engines, gone.",
+     "para_end": true,
+     "start": 158.285,
+     "end": 161.379
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:14",
+     "who": "FIRST OFFICER",
+     "text": "uh oh.",
+     "start": 161.929,
+     "end": 163.799
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:15",
+     "who": "CAPTAIN",
+     "text": "we got one rol- both of 'em rolling back.",
+     "start": 164.049,
+     "end": 167.494
+    },
+    {
+     "kind": "vo",
+     "text": "And by the way, could the airport have stopped this?",
+     "para_end": false,
+     "start": 167.744,
+     "end": 170.264
+    },
+    {
+     "kind": "vo",
+     "text": "Not really.",
+     "para_end": false,
+     "start": 170.564,
+     "end": 171.398
+    },
+    {
+     "kind": "vo",
+     "text": "Airports chase birds off the field, but this flock was almost three thousand feet up and miles away.",
+     "para_end": false,
+     "start": 171.698,
+     "end": 178.122
+    },
+    {
+     "kind": "vo",
+     "text": "Investigators said it was well outside anything the airport's wildlife team could have done.",
+     "para_end": true,
+     "start": 178.422,
+     "end": 184.078
+    },
+    {
+     "kind": "vo",
+     "text": "So what do you do first, with no engines, at three thousand feet?",
+     "para_end": true,
+     "start": 184.628,
+     "end": 188.368
+    },
+    {
+     "kind": "vo",
+     "text": "The captain reaches up and starts the A.P.U.",
+     "para_end": false,
+     "start": 188.918,
+     "end": 191.53
+    },
+    {
+     "kind": "vo",
+     "text": "That's a little auxiliary power unit in the tail.",
+     "para_end": false,
+     "start": 191.83,
+     "end": 194.41
+    },
+    {
+     "kind": "vo",
+     "text": "It won't push the plane forward, but it keeps the electrics and the hydraulics alive.",
+     "para_end": false,
+     "start": 194.71,
+     "end": 199.504
+    },
+    {
+     "kind": "vo",
+     "text": "And that means the flight computers stay in their normal mode, with all their protections, including the one that stops the wing from stalling.",
+     "para_end": false,
+     "start": 199.804,
+     "end": 208.243
+    },
+    {
+     "kind": "vo",
+     "text": "Investigators later said that one quick move improved the outcome.",
+     "para_end": true,
+     "start": 208.543,
+     "end": 212.641
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:21.3",
+     "who": "CAPTAIN",
+     "text": "I'm starting the APU.",
+     "start": 213.191,
+     "end": 215.736
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:23.2",
+     "who": "CAPTAIN",
+     "text": "my aircraft.",
+     "start": 215.986,
+     "end": 218.126
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:24",
+     "who": "FIRST OFFICER",
+     "text": "your aircraft.",
+     "start": 218.376,
+     "end": 220.606
+    },
+    {
+     "kind": "vo",
+     "text": "Twelve seconds after the strike, he takes the controls.",
+     "para_end": false,
+     "start": 220.856,
+     "end": 224.093
+    },
+    {
+     "kind": "vo",
+     "text": "The first officer reaches for the quick reference handbook.",
+     "para_end": false,
+     "start": 224.393,
+     "end": 227.47
+    },
+    {
+     "kind": "vo",
+     "text": "Engine dual failure.",
+     "para_end": false,
+     "start": 227.77,
+     "end": 229.038
+    },
+    {
+     "kind": "vo",
+     "text": "And they split the work, cleanly, without a wasted word.",
+     "para_end": true,
+     "start": 229.338,
+     "end": 232.514
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Three runways, no engines",
+   "start": 234.464,
+   "end": 354.956,
+   "items": [
+    {
+     "kind": "vo",
+     "text": "Now the clock is running.",
+     "para_end": true,
+     "start": 235.664,
+     "end": 236.997
+    },
+    {
+     "kind": "vo",
+     "text": "The jet coasts up to about three thousand and sixty feet, trading speed for height, and then it starts coming down.",
+     "para_end": false,
+     "start": 237.547,
+     "end": 244.538
+    },
+    {
+     "kind": "vo",
+     "text": "No thrust means one thing.",
+     "para_end": false,
+     "start": 244.838,
+     "end": 246.46
+    },
+    {
+     "kind": "vo",
+     "text": "Every second, you've got a little less altitude, and a little less choice.",
+     "para_end": true,
+     "start": 246.76,
+     "end": 250.99
+    },
+    {
+     "kind": "cvr",
+     "t": "15:27:32.9",
+     "who": "CAPTAIN (radio)",
+     "text": "mayday mayday mayday. uh this is uh Cactus fifteen thirty nine hit birds, we've lost thrust (in/on) both engines we're turning back towards LaGuardia.",
+     "start": 251.54,
+     "end": 259.89
+    },
+    {
+     "kind": "vo",
+     "text": "\"Cactus\" was US Airways' radio call sign.",
+     "para_end": false,
+     "start": 260.14,
+     "end": 263.125
+    },
+    {
+     "kind": "vo",
+     "text": "And yes, in the stress of the moment he says fifteen thirty-nine, not forty-nine.",
+     "para_end": false,
+     "start": 263.425,
+     "end": 268.436
+    },
+    {
+     "kind": "vo",
+     "text": "The \"mayday\" part didn't even get through, because another pilot was talking on the same frequency.",
+     "para_end": true,
+     "start": 268.736,
+     "end": 274.363
+    },
+    {
+     "kind": "vo",
+     "text": "Meanwhile the first officer is working the checklist.",
+     "para_end": false,
+     "start": 274.913,
+     "end": 277.847
+    },
+    {
+     "kind": "vo",
+     "text": "But that checklist was written for an engine failure way up at cruise altitude, where you've got time.",
+     "para_end": false,
+     "start": 278.147,
+     "end": 284.097
+    },
+    {
+     "kind": "vo",
+     "text": "Step three wants three hundred knots to try a restart.",
+     "para_end": false,
+     "start": 284.397,
+     "end": 287.571
+    },
+    {
+     "kind": "vo",
+     "text": "They've got just over two hundred.",
+     "para_end": true,
+     "start": 287.871,
+     "end": 289.655
+    },
+    {
+     "kind": "cvr",
+     "t": "15:28:02",
+     "who": "FIRST OFFICER",
+     "text": "airspeed optimum relight. three hundred knots. we don't have that.",
+     "start": 290.205,
+     "end": 294.775
+    },
+    {
+     "kind": "cvr",
+     "t": "15:28:05",
+     "who": "CAPTAIN",
+     "text": "we don't.",
+     "start": 295.025,
+     "end": 297.03
+    },
+    {
+     "kind": "vo",
+     "text": "The controller offers LaGuardia, runway thirteen.",
+     "para_end": true,
+     "start": 297.28,
+     "end": 300.382
+    },
+    {
+     "kind": "cvr",
+     "t": "15:28:10.6",
+     "who": "CAPTAIN (radio)",
+     "text": "we're unable. we may end up in the Hudson.",
+     "start": 300.932,
+     "end": 304.422
+    },
+    {
+     "kind": "vo",
+     "text": "He offers runway four.",
+     "para_end": false,
+     "start": 304.672,
+     "end": 306.113
+    },
+    {
+     "kind": "vo",
+     "text": "The captain asks what's off to his right.",
+     "para_end": false,
+     "start": 306.413,
+     "end": 308.39
+    },
+    {
+     "kind": "vo",
+     "text": "Anything in New Jersey?",
+     "para_end": false,
+     "start": 308.69,
+     "end": 310.08
+    },
+    {
+     "kind": "vo",
+     "text": "Maybe Teterboro?",
+     "para_end": true,
+     "start": 310.38,
+     "end": 311.514
+    },
+    {
+     "kind": "cvr",
+     "t": "15:28:49.9",
+     "who": "CAPTAIN (radio)",
+     "text": "I'm not sure we can make any runway. uh what's over to our right anything in New Jersey maybe Teterboro?",
+     "start": 312.064,
+     "end": 318.344
+    },
+    {
+     "kind": "vo",
+     "text": "The controller sets it up.",
+     "para_end": false,
+     "start": 318.594,
+     "end": 320.039
+    },
+    {
+     "kind": "vo",
+     "text": "Runway one at Teterboro.",
+     "para_end": true,
+     "start": 320.339,
+     "end": 321.893
+    },
+    {
+     "kind": "vo",
+     "text": "Here's the thing.",
+     "para_end": false,
+     "start": 322.443,
+     "end": 323.341
+    },
+    {
+     "kind": "vo",
+     "text": "Could they have made a runway?",
+     "para_end": false,
+     "start": 323.641,
+     "end": 325.064
+    },
+    {
+     "kind": "vo",
+     "text": "Investigators tested it in a simulator later.",
+     "para_end": false,
+     "start": 325.364,
+     "end": 328.38
+    },
+    {
+     "kind": "vo",
+     "text": "When pilots turned back the instant the engines failed, about half of them made it.",
+     "para_end": false,
+     "start": 328.68,
+     "end": 333.507
+    },
+    {
+     "kind": "vo",
+     "text": "But when they added a realistic thirty-five seconds, the time a real crew needs to understand what just happened, the attempt failed.",
+     "para_end": true,
+     "start": 333.807,
+     "end": 342.344
+    },
+    {
+     "kind": "vo",
+     "text": "Now picture an airliner coming up short of a runway in the middle of New York City.",
+     "para_end": true,
+     "start": 342.894,
+     "end": 347.98
+    },
+    {
+     "kind": "vo",
+     "text": "That's what the captain was weighing.",
+     "para_end": false,
+     "start": 348.53,
+     "end": 350.191
+    },
+    {
+     "kind": "vo",
+     "text": "In real time.",
+     "para_end": false,
+     "start": 350.491,
+     "end": 351.463
+    },
+    {
+     "kind": "vo",
+     "text": "With no do-overs.",
+     "para_end": true,
+     "start": 351.763,
+     "end": 353.006
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "\"We're gonna be in the Hudson\"",
+   "start": 354.956,
+   "end": 438.47,
+   "items": [
+    {
+     "kind": "cvr",
+     "t": "15:29:11",
+     "who": "CAPTAIN (PA)",
+     "text": "this is the Captain brace for impact.",
+     "start": 356.156,
+     "end": 359.421
+    },
+    {
+     "kind": "vo",
+     "text": "At 3:29 and 11 seconds, he tells the passengers to brace.",
+     "para_end": false,
+     "start": 359.671,
+     "end": 364.259
+    },
+    {
+     "kind": "vo",
+     "text": "That's the only warning they get.",
+     "para_end": true,
+     "start": 364.559,
+     "end": 366.255
+    },
+    {
+     "kind": "cvr",
+     "t": "15:29:27",
+     "who": "CONTROLLER",
+     "text": "kay which runway would you like at Teterboro?",
+     "start": 366.805,
+     "end": 370.43
+    },
+    {
+     "kind": "cvr",
+     "t": "15:29:28",
+     "who": "CAPTAIN (radio)",
+     "text": "we're gonna be in the Hudson.",
+     "start": 370.68,
+     "end": 373.585
+    },
+    {
+     "kind": "vo",
+     "text": "Seven words, and the decision's made.",
+     "para_end": true,
+     "start": 373.835,
+     "end": 376.014
+    },
+    {
+     "kind": "vo",
+     "text": "The river is long and straight, and right now, it's the only clear runway in New York.",
+     "para_end": false,
+     "start": 376.564,
+     "end": 381.906
+    },
+    {
+     "kind": "vo",
+     "text": "No bridges in the way south of here, no buildings, no traffic.",
+     "para_end": false,
+     "start": 382.206,
+     "end": 386.217
+    },
+    {
+     "kind": "vo",
+     "text": "Just water.",
+     "para_end": false,
+     "start": 386.517,
+     "end": 387.392
+    },
+    {
+     "kind": "vo",
+     "text": "The jet clears the George Washington Bridge and swings south, following the water past Manhattan.",
+     "para_end": true,
+     "start": 387.692,
+     "end": 393.771
+    },
+    {
+     "kind": "vo",
+     "text": "The warnings are going off non-stop.",
+     "para_end": false,
+     "start": 394.321,
+     "end": 396.384
+    },
+    {
+     "kind": "vo",
+     "text": "Too low.",
+     "para_end": false,
+     "start": 396.684,
+     "end": 397.355
+    },
+    {
+     "kind": "vo",
+     "text": "Terrain.",
+     "para_end": false,
+     "start": 397.655,
+     "end": 398.308
+    },
+    {
+     "kind": "vo",
+     "text": "Pull up.",
+     "para_end": false,
+     "start": 398.608,
+     "end": 399.198
+    },
+    {
+     "kind": "vo",
+     "text": "The crew can't do anything about them, so they tune them out and keep going.",
+     "para_end": true,
+     "start": 399.498,
+     "end": 403.599
+    },
+    {
+     "kind": "vo",
+     "text": "The first officer tries the engines one more time.",
+     "para_end": false,
+     "start": 404.149,
+     "end": 407.074
+    },
+    {
+     "kind": "vo",
+     "text": "No relight.",
+     "para_end": false,
+     "start": 407.374,
+     "end": 408.229
+    },
+    {
+     "kind": "vo",
+     "text": "So he calls out what matters: altitude, and airspeed.",
+     "para_end": false,
+     "start": 408.529,
+     "end": 411.871
+    },
+    {
+     "kind": "vo",
+     "text": "Two hundred and fifty feet.",
+     "para_end": false,
+     "start": 412.171,
+     "end": 413.794
+    },
+    {
+     "kind": "vo",
+     "text": "A hundred and seventy knots.",
+     "para_end": false,
+     "start": 414.094,
+     "end": 415.794
+    },
+    {
+     "kind": "vo",
+     "text": "A hundred and fifty.",
+     "para_end": false,
+     "start": 416.094,
+     "end": 417.317
+    },
+    {
+     "kind": "vo",
+     "text": "And the captain asks for flaps, to fly slower and touch down softer.",
+     "para_end": true,
+     "start": 417.617,
+     "end": 421.91
+    },
+    {
+     "kind": "cvr",
+     "t": "15:30:21",
+     "who": "CAPTAIN",
+     "text": "got any ideas?",
+     "start": 422.46,
+     "end": 424.69
+    },
+    {
+     "kind": "cvr",
+     "t": "15:30:23",
+     "who": "FIRST OFFICER",
+     "text": "actually not.",
+     "start": 424.94,
+     "end": 427.125
+    },
+    {
+     "kind": "vo",
+     "text": "It's almost a joke.",
+     "para_end": false,
+     "start": 427.375,
+     "end": 428.685
+    },
+    {
+     "kind": "vo",
+     "text": "It's also two professionals agreeing they've already found the only option left.",
+     "para_end": true,
+     "start": 428.985,
+     "end": 433.86
+    },
+    {
+     "kind": "cvr",
+     "t": "15:30:38",
+     "who": "CAPTAIN",
+     "text": "we're gonna brace.",
+     "start": 434.41,
+     "end": 436.82
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "The water",
+   "start": 438.47,
+   "end": 520.528,
+   "items": [
+    {
+     "kind": "vo",
+     "text": "At 3:30 and 43 seconds, the A320 touches down on the Hudson River.",
+     "para_end": false,
+     "start": 439.67,
+     "end": 445.035
+    },
+    {
+     "kind": "vo",
+     "text": "About a hundred and twenty-five knots, nose up nine and a half degrees, wings level.",
+     "para_end": true,
+     "start": 445.335,
+     "end": 450.516
+    },
+    {
+     "kind": "vo",
+     "text": "From the bird strike to the water: roughly three and a half minutes.",
+     "para_end": true,
+     "start": 451.066,
+     "end": 454.749
+    },
+    {
+     "kind": "vo",
+     "text": "It's not a gentle landing.",
+     "para_end": false,
+     "start": 455.299,
+     "end": 456.957
+    },
+    {
+     "kind": "vo",
+     "text": "It's hitting the water tail first, and fast.",
+     "para_end": false,
+     "start": 457.257,
+     "end": 459.64
+    },
+    {
+     "kind": "vo",
+     "text": "The rear of the fuselage tears open, and water starts coming in at the back.",
+     "para_end": true,
+     "start": 459.94,
+     "end": 464.348
+    },
+    {
+     "kind": "vo",
+     "text": "But the airplane's in one piece.",
+     "para_end": false,
+     "start": 464.898,
+     "end": 466.673
+    },
+    {
+     "kind": "vo",
+     "text": "And it floats.",
+     "para_end": true,
+     "start": 466.973,
+     "end": 467.897
+    },
+    {
+     "kind": "vo",
+     "text": "It's minus six outside.",
+     "para_end": false,
+     "start": 468.447,
+     "end": 470.04
+    },
+    {
+     "kind": "vo",
+     "text": "The water's about forty-one degrees Fahrenheit.",
+     "para_end": false,
+     "start": 470.34,
+     "end": 473.174
+    },
+    {
+     "kind": "vo",
+     "text": "That's five degrees Celsius.",
+     "para_end": false,
+     "start": 473.474,
+     "end": 475.046
+    },
+    {
+     "kind": "vo",
+     "text": "In water like that, people don't have long.",
+     "para_end": true,
+     "start": 475.346,
+     "end": 477.72
+    },
+    {
+     "kind": "vo",
+     "text": "The flight attendants have the doors open within seconds.",
+     "para_end": false,
+     "start": 478.27,
+     "end": 481.71
+    },
+    {
+     "kind": "vo",
+     "text": "At the back, a flight attendant sees water rising and sends people forward, telling them to climb over the seats.",
+     "para_end": false,
+     "start": 482.01,
+     "end": 488.933
+    },
+    {
+     "kind": "vo",
+     "text": "At the front, one slide raft won't inflate on its own, so a flight attendant pulls the manual handle and it pops open.",
+     "para_end": true,
+     "start": 489.233,
+     "end": 496.961
+    },
+    {
+     "kind": "vo",
+     "text": "People pour out onto the wings and into the front rafts.",
+     "para_end": false,
+     "start": 497.511,
+     "end": 500.677
+    },
+    {
+     "kind": "vo",
+     "text": "Standing on the wings, in the river, in January.",
+     "para_end": true,
+     "start": 500.977,
+     "end": 503.789
+    },
+    {
+     "kind": "vo",
+     "text": "Think about that for a second.",
+     "para_end": false,
+     "start": 504.339,
+     "end": 505.84
+    },
+    {
+     "kind": "vo",
+     "text": "Ten minutes earlier, these people were reading magazines and putting their phones away.",
+     "para_end": false,
+     "start": 506.14,
+     "end": 511.007
+    },
+    {
+     "kind": "vo",
+     "text": "Now they're standing on a wing in the middle of the Hudson, soaked to the knees, with the skyline right there across the water.",
+     "para_end": true,
+     "start": 511.307,
+     "end": 518.578
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "The boats",
+   "start": 520.528,
+   "end": 580.676,
+   "items": [
+    {
+     "kind": "vo",
+     "text": "And then, something remarkable.",
+     "para_end": false,
+     "start": 521.728,
+     "end": 523.435
+    },
+    {
+     "kind": "vo",
+     "text": "The boats come.",
+     "para_end": true,
+     "start": 523.735,
+     "end": 524.644
+    },
+    {
+     "kind": "vo",
+     "text": "The jet's come down right by the ferry routes between New Jersey and Manhattan.",
+     "para_end": false,
+     "start": 525.194,
+     "end": 529.675
+    },
+    {
+     "kind": "vo",
+     "text": "The ferry captains either saw it happen or heard about it over the radio.",
+     "para_end": false,
+     "start": 529.975,
+     "end": 534.264
+    },
+    {
+     "kind": "vo",
+     "text": "And they just went.",
+     "para_end": true,
+     "start": 534.564,
+     "end": 535.585
+    },
+    {
+     "kind": "vo",
+     "text": "The first New York Waterway ferry arrives around 3:34.",
+     "para_end": false,
+     "start": 536.135,
+     "end": 540.209
+    },
+    {
+     "kind": "vo",
+     "text": "That's barely three minutes after touchdown.",
+     "para_end": false,
+     "start": 540.509,
+     "end": 542.711
+    },
+    {
+     "kind": "vo",
+     "text": "Six more ferries are there by 3:40.",
+     "para_end": false,
+     "start": 543.011,
+     "end": 545.412
+    },
+    {
+     "kind": "vo",
+     "text": "A fire department rescue boat, then Coast Guard boats.",
+     "para_end": true,
+     "start": 545.712,
+     "end": 549.225
+    },
+    {
+     "kind": "vo",
+     "text": "Remember, these were ferry crews.",
+     "para_end": false,
+     "start": 549.775,
+     "end": 551.608
+    },
+    {
+     "kind": "vo",
+     "text": "They hadn't been trained to rescue people from an airliner.",
+     "para_end": false,
+     "start": 551.908,
+     "end": 554.878
+    },
+    {
+     "kind": "vo",
+     "text": "They pulled passengers off the wings, out of the rafts, and out of that freezing water anyway.",
+     "para_end": true,
+     "start": 555.178,
+     "end": 560.782
+    },
+    {
+     "kind": "vo",
+     "text": "The current keeps pushing the jet south.",
+     "para_end": false,
+     "start": 561.332,
+     "end": 563.277
+    },
+    {
+     "kind": "vo",
+     "text": "The boats just move with it.",
+     "para_end": true,
+     "start": 563.577,
+     "end": 564.956
+    },
+    {
+     "kind": "vo",
+     "text": "Within about twenty minutes, every single person is off that airplane.",
+     "para_end": true,
+     "start": 565.506,
+     "end": 569.636
+    },
+    {
+     "kind": "vo",
+     "text": "All one hundred and fifty-five.",
+     "para_end": true,
+     "start": 570.186,
+     "end": 572.097
+    },
+    {
+     "kind": "vo",
+     "text": "Five people were seriously hurt, a flight attendant and four passengers.",
+     "para_end": false,
+     "start": 572.647,
+     "end": 577.21
+    },
+    {
+     "kind": "vo",
+     "text": "But nobody died.",
+     "para_end": true,
+     "start": 577.51,
+     "end": 578.726
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "title": "Why everyone lived",
+   "start": 580.676,
+   "end": 691.703,
+   "items": [
+    {
+     "kind": "vo",
+     "text": "Everyone survived.",
+     "para_end": false,
+     "start": 581.876,
+     "end": 583.119
+    },
+    {
+     "kind": "vo",
+     "text": "That still sounds impossible, doesn't it?",
+     "para_end": true,
+     "start": 583.419,
+     "end": 585.451
+    },
+    {
+     "kind": "vo",
+     "text": "So was it a miracle?",
+     "para_end": false,
+     "start": 586.001,
+     "end": 587.304
+    },
+    {
+     "kind": "vo",
+     "text": "The investigators didn't think so.",
+     "para_end": false,
+     "start": 587.604,
+     "end": 589.515
+    },
+    {
+     "kind": "vo",
+     "text": "They found reasons, and those reasons are the real story here.",
+     "para_end": true,
+     "start": 589.815,
+     "end": 593.758
+    },
+    {
+     "kind": "vo",
+     "text": "First, the crew.",
+     "para_end": false,
+     "start": 594.308,
+     "end": 595.283
+    },
+    {
+     "kind": "vo",
+     "text": "The report credits their professionalism and their teamwork.",
+     "para_end": false,
+     "start": 595.583,
+     "end": 599.02
+    },
+    {
+     "kind": "vo",
+     "text": "Two pilots who'd never flown together before, splitting the work in seconds, without stepping on each other.",
+     "para_end": true,
+     "start": 599.32,
+     "end": 605.558
+    },
+    {
+     "kind": "vo",
+     "text": "Second, that A.P.U.",
+     "para_end": false,
+     "start": 606.108,
+     "end": 607.373
+    },
+    {
+     "kind": "vo",
+     "text": "Starting it early kept the flight computers fully working, all the way down.",
+     "para_end": true,
+     "start": 607.673,
+     "end": 612.182
+    },
+    {
+     "kind": "vo",
+     "text": "Third, the decision itself.",
+     "para_end": false,
+     "start": 612.732,
+     "end": 614.289
+    },
+    {
+     "kind": "vo",
+     "text": "The board concluded that ditching in the Hudson, instead of trying for an airport, gave everyone the best chance of surviving.",
+     "para_end": true,
+     "start": 614.589,
+     "end": 622.231
+    },
+    {
+     "kind": "vo",
+     "text": "Fourth, the airplane.",
+     "para_end": false,
+     "start": 622.781,
+     "end": 623.971
+    },
+    {
+     "kind": "vo",
+     "text": "This jet happened to carry gear for long flights over water, including rafts at the front doors.",
+     "para_end": false,
+     "start": 624.271,
+     "end": 629.987
+    },
+    {
+     "kind": "vo",
+     "text": "It didn't need to.",
+     "para_end": false,
+     "start": 630.287,
+     "end": 631.336
+    },
+    {
+     "kind": "vo",
+     "text": "On this route, it wasn't required.",
+     "para_end": false,
+     "start": 631.636,
+     "end": 633.537
+    },
+    {
+     "kind": "vo",
+     "text": "About sixty-four people ended up in those front rafts.",
+     "para_end": true,
+     "start": 633.837,
+     "end": 637.054
+    },
+    {
+     "kind": "vo",
+     "text": "Fifth, the cabin crew.",
+     "para_end": false,
+     "start": 637.604,
+     "end": 638.929
+    },
+    {
+     "kind": "vo",
+     "text": "Every one of them had trouble at their exit, and they still got everyone out, fast.",
+     "para_end": true,
+     "start": 639.229,
+     "end": 643.937
+    },
+    {
+     "kind": "vo",
+     "text": "And sixth, the people on the river.",
+     "para_end": false,
+     "start": 644.487,
+     "end": 646.364
+    },
+    {
+     "kind": "vo",
+     "text": "The board called the response timely and efficient, because the boats were close and moved immediately.",
+     "para_end": true,
+     "start": 646.664,
+     "end": 652.781
+    },
+    {
+     "kind": "vo",
+     "text": "And afterwards, the investigators pushed for changes.",
+     "para_end": false,
+     "start": 653.331,
+     "end": 656.566
+    },
+    {
+     "kind": "vo",
+     "text": "Tougher bird tests for engines.",
+     "para_end": false,
+     "start": 656.866,
+     "end": 658.587
+    },
+    {
+     "kind": "vo",
+     "text": "Checklists for losing both engines at low altitude, not just at cruise.",
+     "para_end": false,
+     "start": 658.887,
+     "end": 663.866
+    },
+    {
+     "kind": "vo",
+     "text": "Better training for landing on water.",
+     "para_end": false,
+     "start": 664.166,
+     "end": 666.118
+    },
+    {
+     "kind": "vo",
+     "text": "Better life vests, and better safety briefings, because most passengers on this flight hadn't paid attention to theirs.",
+     "para_end": true,
+     "start": 666.418,
+     "end": 673.834
+    },
+    {
+     "kind": "vo",
+     "text": "So next time the safety video's playing, maybe watch it.",
+     "para_end": true,
+     "start": 674.384,
+     "end": 677.609
+    },
+    {
+     "kind": "vo",
+     "text": "Because on that Thursday afternoon, three and a half minutes was all it took to test everything: the training, the teamwork, the airplane, the people on the water.",
+     "para_end": false,
+     "start": 678.159,
+     "end": 688.071
+    },
+    {
+     "kind": "vo",
+     "text": "And every bit of it held.",
+     "para_end": true,
+     "start": 688.371,
+     "end": 689.753
+    }
+   ]
+  }
+ ]
+}
