@@ -4,7 +4,7 @@ import { loadFont as loadPlayfair } from '@remotion/google-fonts/PlayfairDisplay
 import { F } from '../raktabija/world';
 import TL from './timeline.json';
 
-// Maha Mrityunjaya Mantra 108 times (Ṛgveda 7.59.12). 1920×1080. One painting made for this channel: Shiva in meditation
+// Maha Mrityunjaya Mantra 108 times (Ṛgveda 7.59.12). 1920×1080. One painting (the creator's, trident mark already in it): Shiva in meditation
 // at Kailash on the left, a bordered blank scroll on the right. On the scroll: heading, japa counter (1 → 108), the mantra
 // in four lines of Devanāgarī with easy English letters (filling with red as it is chanted) and its meaning.
 // Mix and timeline: research/mrityunjaya108/build.py.
@@ -19,7 +19,7 @@ const FPS = 30;
 const EN = "'Cormorant Garamond', serif";
 const HEAD = "'Playfair Display', serif";
 const INK = '#3B2210', RED = '#9E1A10', GOLD = '#B8860B', SOFT = 'rgba(59,34,16,0.34)';
-const SX = 1222, SW = 474; // writing area inside the scroll's painted border (1920×1080 frame)
+const SX = 1075, SW = 600; // writing area inside the scroll's painted border (1920×1080 frame)
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
 // Four pādas. Syllable weights (Om counted with the first): 8 · 8 | 9 · 8. The chant pauses between the halves (vm).
@@ -66,39 +66,39 @@ export const Mrityunjaya108Film: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: '30% 50%' }}>
         <Img src={staticFile('mrityunjaya108/shiva.jpg')} style={{ position: 'absolute', inset: 0, width: 1920, height: 1080 }} />
         {/* soft breathing light behind Shiva's head */}
-        <div style={{ position: 'absolute', left: 300, top: 70, width: 420, height: 420, borderRadius: '50%', opacity: glow,
+        <div style={{ position: 'absolute', left: 245, top: 45, width: 420, height: 420, borderRadius: '50%', opacity: glow,
           background: 'radial-gradient(circle, rgba(255,214,140,0.55) 0%, rgba(255,190,110,0.18) 45%, rgba(255,190,110,0) 70%)', mixBlendMode: 'screen' }} />
-        <div style={{ position: 'absolute', left: SX, width: SW, top: 214, textAlign: 'center' }}>
-          <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 34, lineHeight: 1.1, color: RED, whiteSpace: 'nowrap' }}>Maha Mrityunjaya Mantra</div>
-          <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 700, fontSize: 21, color: INK, marginTop: 4 }}>The great death-conquering mantra · Ṛgveda 7.59.12</div>
+        <div style={{ position: 'absolute', left: SX, width: SW, top: 176, textAlign: 'center' }}>
+          <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 42, lineHeight: 1.1, color: RED, whiteSpace: 'nowrap' }}>Maha Mrityunjaya Mantra</div>
+          <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 700, fontSize: 24, color: INK, marginTop: 4 }}>The great death-conquering mantra · Ṛgveda 7.59.12</div>
         </div>
         {/* japa counter */}
-        <div style={{ position: 'absolute', left: SX, width: SW, top: 300, textAlign: 'center', opacity: mainO }}>
-          <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 18, letterSpacing: 5, color: INK, opacity: 0.8 }}>JAPA COUNT</div>
+        <div style={{ position: 'absolute', left: SX, width: SW, top: 268, textAlign: 'center', opacity: mainO }}>
+          <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 19, letterSpacing: 5, color: INK, opacity: 0.8 }}>JAPA COUNT</div>
           <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: 10, transform: `scale(${pop})` }}>
-            <span style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 104, lineHeight: 1, color: GOLD, textShadow: '0 2px 0 #5A3A00, 0 0 24px rgba(255,200,80,0.45)' }}>{cur.n}</span>
+            <span style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 112, lineHeight: 1, color: GOLD, textShadow: '0 2px 0 #5A3A00, 0 0 24px rgba(255,200,80,0.45)' }}>{cur.n}</span>
             <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 36, color: INK }}>/ 108</span>
           </div>
         </div>
         {/* the mantra, four pādas */}
-        <div style={{ position: 'absolute', left: SX - 6, width: SW + 12, top: 450, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: mainO }}>
+        <div style={{ position: 'absolute', left: SX - 6, width: SW + 12, top: 418, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: mainO }}>
           {LINES.map((l, i) => (
             <React.Fragment key={i}>
-              <Fill text={l.d} p={ps[i]} fs={32} font={F.sanskrit} />
-              <Fill text={l.t} p={ps[i]} fs={20} font={EN} weight={700} />
+              <Fill text={l.d} p={ps[i]} fs={37} font={F.sanskrit} />
+              <Fill text={l.t} p={ps[i]} fs={23} font={EN} weight={700} />
               {i === 1 && <div style={{ height: 10 }} />}
             </React.Fragment>
           ))}
         </div>
         {/* meaning */}
-        <div style={{ position: 'absolute', left: SX + 8, width: SW - 16, top: 742, textAlign: 'center', opacity: mainO }}>
+        <div style={{ position: 'absolute', left: SX + 8, width: SW - 16, top: 748, textAlign: 'center', opacity: mainO }}>
           <div style={{ width: 110, height: 2, margin: '0 auto 9px', background: 'rgba(158,26,16,0.5)' }} />
-          <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 700, fontSize: 22, lineHeight: 1.18, color: INK }}>
+          <div style={{ fontFamily: EN, fontStyle: 'italic', fontWeight: 700, fontSize: 25, lineHeight: 1.18, color: INK }}>
             We worship the three-eyed One, fragrant, who nourishes all. As the ripe cucumber is freed from its vine, may he free us from death, and not from immortality.
           </div>
         </div>
         {done && (
-          <div style={{ position: 'absolute', left: SX, width: SW, top: 350, opacity: endO, textAlign: 'center' }}>
+          <div style={{ position: 'absolute', left: SX, width: SW, top: 370, opacity: endO, textAlign: 'center' }}>
             <div style={{ fontFamily: F.sanskrit, fontSize: 42, color: RED }}>॥ ॐ नमः शिवाय ॥</div>
             <div style={{ fontFamily: HEAD, fontWeight: 900, fontSize: 56, color: GOLD, marginTop: 14, textShadow: '0 2px 0 #5A3A00' }}>108 complete</div>
             <div style={{ fontFamily: HEAD, fontWeight: 700, fontSize: 32, lineHeight: 1.25, color: INK, marginTop: 24 }}>Share this mantra<br />with someone you pray for</div>
