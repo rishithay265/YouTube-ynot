@@ -23,9 +23,10 @@ if (cmd === 'bundle') {
   const t0 = Date.now();
   const tmp = out + '.part.mp4';
   await renderMedia({
-    composition: comp, serveUrl, codec: 'h264', crf: 18, jpegQuality: 92, muted: true, outputLocation: tmp,
+    composition: comp, serveUrl, codec: 'h264', crf: Number(process.env.CRF || 18), jpegQuality: 95, muted: true, outputLocation: tmp,
     frameRange: [Number(a), Number(b)], scale: Number(process.env.SCALE || 1), concurrency: Number(process.env.CONC || 3),
     browserExecutable, chromiumOptions,
+    onProgress: ({ renderedFrames }) => { if (renderedFrames % 100 === 0 && renderedFrames) console.log('frames', renderedFrames, ((Date.now() - t0) / 1000).toFixed(0) + 's'); },
   });
   fs.renameSync(tmp, out);
   console.log('chunk', a, b, ((Date.now() - t0) / 1000).toFixed(0) + 's');

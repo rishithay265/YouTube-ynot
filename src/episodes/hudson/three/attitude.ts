@@ -18,3 +18,19 @@ export function attitudeAt(t: number) {
   return { f, pitch, bank: clamp(bank, -30, 30) };
 }
 
+
+// Full pose of the airplane in world metres at clock t: airborne from the track, then on the water (settles to about
+// the wing line, tail down as the rear fuselage floods, gentle bob) and drifting south with the ebb current
+// (~1.4 kt per NTSB §1.7).
+export function poseAt(t: number) {
+  const { f, pitch, bank } = attitudeAt(t);
+  const sinceTD = t - T.touchdown;
+  let x = f.x, z = f.z, y = f.y + 2.25, p = pitch, r = -bank;
+  if (sinceTD > 0) {
+    y = 2.25 - 1.9 * smooth(sinceTD / 6) + 0.12 * Math.sin(sinceTD * 1.3);
+    p = 9.5 * Math.exp(-sinceTD * 1.4) * Math.cos(sinceTD * 2.2) + 0.6 * Math.sin(sinceTD * 0.9) + 2.5 * smooth(sinceTD / 10);
+    r = 0.5 * Math.sin(sinceTD * 0.7);
+    if (sinceTD > 30) z += 0.72 * (sinceTD - 30); // drift south with the current
+  }
+  return { f, x, y, z, pitch: p, roll: r, yaw: -f.heading * D };
+}

@@ -1,0 +1,16 @@
+{
+  "_doc": "Sound and picture cue times in film seconds, shared by film.tsx and research/hudson/build_mix.py.",
+  "climb": [0.0, 18.45],
+  "strike_open": 18.45,
+  "climb2": [69.6, 112.0],
+  "strike": 112.0,
+  "strike_replay": 123.2,
+  "glide": [112.0, 388.3],
+  "gpws": [336.5, 347.8],
+  "touchdown": 388.3,
+  "touchdown_replay": 407.2,
+  "river": [388.3, 506.2],
+  "boats": [456.2, 506.2],
+  "dusk": [500.7, 520.7],
+  "endcard": 607.0
+}

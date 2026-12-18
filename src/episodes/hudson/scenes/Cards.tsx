@@ -62,14 +62,17 @@ export const ChapterCard: React.FC<{ num: string; title: string; dur: number }> 
 // Black card with one verbatim CVR line, typed in.
 export const CvrCard: React.FC<{ time: string; who: string; text: string; dur: number; note?: string }> = ({ time, who, text, dur, note }) => {
   const frame = useCurrentFrame(), { fps } = useVideoConfig();
-  const n = Math.floor(interpolate(frame, [10, 10 + text.length * 2.2], [0, text.length], clampI));
+  // long radio calls type faster and set smaller, so the whole line is up with time to read it
+  const typeEnd = Math.min(10 + text.length * 2.2, dur * fps * 0.55);
+  const n = Math.floor(interpolate(frame, [10, typeEnd], [0, text.length], clampI));
+  const size = text.length > 90 ? 58 : text.length > 40 ? 74 : 104;
   const out = interpolate(frame, [dur * fps - 8, dur * fps], [1, 0], clampI);
   const caret = Math.floor(frame / 15) % 2 === 0 && n < text.length + 1;
   return (
     <AbsoluteFill style={{ background: '#000', alignItems: 'center', justifyContent: 'center', opacity: out }}>
-      <div style={{ textAlign: 'left', minWidth: 760 }}>
+      <div style={{ textAlign: 'left', minWidth: 760, maxWidth: 1560 }}>
         <div style={{ fontFamily: F.ui, fontSize: 26, letterSpacing: 6, color: C.amber }}>{time} · {who}</div>
-        <div style={{ fontFamily: F.body, fontWeight: 600, fontSize: 104, color: C.ink, marginTop: 18 }}>
+        <div style={{ fontFamily: F.body, fontWeight: 600, fontSize: size, lineHeight: 1.18, color: C.ink, marginTop: 18 }}>
           “{text.slice(0, n)}{n >= text.length ? '”' : ''}<span style={{ opacity: caret ? 1 : 0, color: C.amber }}>▍</span>
         </div>
         <div style={{ fontFamily: F.ui, fontSize: 18, letterSpacing: 3, color: C.dim, marginTop: 26 }}>{note ?? 'COCKPIT VOICE RECORDER · NTSB TRANSCRIPT, VERBATIM'}</div>

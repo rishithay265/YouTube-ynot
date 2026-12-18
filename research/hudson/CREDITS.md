@@ -10,8 +10,10 @@
 Description credit line:
 "Takeoff sound: The_Sound_Side via Freesound (CC BY 4.0). Other sounds: bigpickle51, clif_creates via Freesound (CC0)."
 
-Everything else in the soundtrack is generated in `research/hudson/build_mix.py`: the music bed (original drone/pad, no
-samples), the bird-strike thumps and shudder, the engine spool-down, wind, the touchdown impact and the river ambience.
+Everything else in the soundtrack is generated in `research/hudson/build_mix.py`: the music bed (original drone/pad and a
+low pulse, no samples), the bird-strike thumps and shudder, the engine spool-down, wind, a voiceless two-tone warning
+under the "too low, terrain, pull up" passage (no recorded or imitated voice), the touchdown impact, the river and the
+boat engines.
 
 ## Map and 3D geography
 - Shorelines: US Census Bureau, 2023 cartographic boundary file `cb_2023_us_county_500k` and TIGER/Line 2023
@@ -24,9 +26,12 @@ samples), the bird-strike thumps and shudder, the engine spool-down, wind, the t
 
 ## AI-generated material (reconstructions, labelled on screen)
 - Stills: `research/hudson/media/stills/cockpit.jpg`, `ferry.jpg` (Gemini image model via the user's gateway).
-- Clips: `public/hudson/clips/cockpit.mp4`, `ferry.mp4` (Google Veo 3.1 Fast via OpenRouter). Prompts in
-  `research/hudson/media/clips.md`. Generic aircraft without livery; people only from behind or far away; no likenesses.
+- Clips used: `public/hudson/clips/cockpit.mp4`, `ferry.mp4`, `cockpit2.mp4`, `ferrybow.mp4` (Google Veo 3.1 Fast via
+  OpenRouter). Prompts, costs and the three rejected clips are in `research/hudson/media/clips.md`. Generic aircraft
+  without livery; people only from behind or far away; no likenesses.
 
 ## Narration
-- Scratch track: Kokoro TTS (voice am_michael, Apache-2.0 model) for timing only. Final narration: ElevenLabs (voice
-  to be chosen from the three auditions).
+- Final narration: ElevenLabs, voice "Christian - Warm Documentary Narrator" (KMLpM4tgKxYUlv81Ue0p), recorded by the
+  user: `research/hudson/vo/final/narration.wav` (582.3 s), placed unedited on the film clock by `build_timing.py`
+  (pauses only added between sentences, 20.7 s in all). Synthetic voice: disclosed as altered/synthetic content.
+- The Kokoro scratch track used during the rough cut is not in the final film.

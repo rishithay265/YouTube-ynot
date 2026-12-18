@@ -2,6 +2,8 @@ import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { LAND, WATER, WATER_ISLES, PLACES, KEYS, T, flight, clockLabel, toXZ } from '../data';
 import { C, F } from '../ui';
+import { BOATS, boatWorld } from '../three/Effects';
+import { poseAt } from '../three/attitude';
 
 // Top-down map of New York drawn from the hand-simplified shorelines in data.ts. Camera = centre (lat, lon) + zoom
 // (pixels per km), animated between two states. The track draws itself up to the current incident clock.
@@ -10,9 +12,10 @@ export type MapCam = { lat: number; lon: number; z: number }; // z = px per km
 export type MapProps = {
   from: MapCam; to: MapCam; clock0: number; clock1: number; // clock advances linearly over the shot
   showTrack?: boolean; showPlane?: boolean; labels?: string[]; radarDots?: boolean; rings?: boolean; ferries?: boolean;
-  runway4?: boolean; title?: string;
+  runway4?: boolean; title?: string; arcs?: boolean; note?: string;
 };
 
+const clkS = (m: number, s: number) => (m - 24) * 60 + s;
 const ease = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 
 export const MapScene: React.FC<MapProps & { dur: number }> = (p) => {
@@ -31,7 +34,9 @@ export const MapScene: React.FC<MapProps & { dur: number }> = (p) => {
     for (let tt = T.thrust; tt <= Math.min(t, T.touchdown); tt += 1) { const f = flight(tt); const [x, y] = P(f.lat, f.lon); pts.push(`${x.toFixed(1)},${y.toFixed(1)}`); }
   }
   const f = flight(Math.min(t, T.touchdown + 20));
-  const [px, py] = P(f.lat, f.lon);
+  const W2P = (x: number, z: number) => [W / 2 + ((x - cx) / 1000) * cam.z, H / 2 + ((z - cz) / 1000) * cam.z] as const;
+  const pz = poseAt(t);
+  const [px, py] = t > T.touchdown ? W2P(pz.x, pz.z) : P(f.lat, f.lon);
   const lab = (k: keyof typeof PLACES, text: string, dx = 14, dy = -14, anchor: 'start' | 'end' = 'start') => {
     const pl = PLACES[k]; const [x, y] = P(pl.lat, pl.lon);
     return (
@@ -83,6 +88,32 @@ export const MapScene: React.FC<MapProps & { dur: number }> = (p) => {
         })()}
         {pts.length > 1 && <polyline points={pts.join(' ')} fill="none" stroke={C.track} strokeWidth={4} filter="url(#glow)" strokeLinejoin="round" />}
         {dots}
+        {p.arcs && (() => {
+          // Illustration of the NTSB simulator finding (§1.16.3): turning back after a realistic ~35 s delay, the
+          // glide falls short. Arcs start where the jet was ~35 s after the strike and stop short of each runway.
+          const s0 = flight(T.strike + 35); const [ax, ay] = P(s0.lat, s0.lon);
+          const tgt = [{ k: 'LGA', lat: 40.7822, lon: -73.8805, label: 'LGA RWY 13' }, { k: 'TEB', lat: 40.8435, lon: -74.0626, label: 'TEB RWY 1' }];
+          return tgt.map((g, i) => {
+            const [bx, by] = P(g.lat, g.lon), mx = (ax + bx) / 2 + (i ? -60 : 40), my = (ay + by) / 2 - 120;
+            const grow = Math.min(1, Math.max(0, (u - 0.08 - i * 0.18) / 0.45)) * 0.74; // stops at 74 % of the way
+            const pt = (v: number) => [(1 - v) * (1 - v) * ax + 2 * (1 - v) * v * mx + v * v * bx, (1 - v) * (1 - v) * ay + 2 * (1 - v) * v * my + v * v * by];
+            const d = Array.from({ length: 41 }, (_, j) => pt((j / 40) * grow)).map(([x, y], j) => `${j ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+            const [ex, ey] = pt(grow), done = grow >= 0.73;
+            return (
+              <g key={g.k}>
+                <path d={d} fill="none" stroke={C.amber} strokeWidth={3} strokeDasharray="12 10" opacity={0.9} />
+                {done && <g transform={`translate(${ex} ${ey})`}><path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke={C.red} strokeWidth={5} /><text x={18} y={-14} fill={C.red} fontFamily={F.ui} fontSize={22} letterSpacing={3}>SHORT</text></g>}
+                <circle cx={bx} cy={by} r={6} fill="none" stroke={C.ink} strokeWidth={2} />
+                <text x={bx + (i ? -14 : 14)} y={by + 30} textAnchor={i ? 'end' : 'start'} fill={C.ink} fontFamily={F.ui} fontSize={20} letterSpacing={2}>{g.label}</text>
+              </g>
+            );
+          });
+        })()}
+        {p.ferries && BOATS.map((b, i) => {
+          const w = boatWorld(b, i, t); if (!w) return null;
+          const [x, y] = W2P(w.x, w.z), col = b.kind === 'fire' ? C.red : b.kind === 'cg' ? C.cyan : '#e8edf2';
+          return <g key={i} transform={`translate(${x} ${y}) rotate(${(-w.head * 180) / Math.PI})`}><path d="M0,-9 L5,-3 L5,8 L-5,8 L-5,-3 Z" fill={col} /></g>;
+        })}
         {(p.labels || []).map((k) => lab(k as keyof typeof PLACES, PLACES[k as keyof typeof PLACES] && 'name' in PLACES[k as keyof typeof PLACES] ? (PLACES[k as keyof typeof PLACES] as any).name.toUpperCase() : k))}
         {p.showPlane && (
           <g transform={`translate(${px} ${py}) rotate(${f.heading})`}>
@@ -98,6 +129,14 @@ export const MapScene: React.FC<MapProps & { dur: number }> = (p) => {
         <div style={{ fontSize: 64, letterSpacing: 2 }}>{clockLabel(t)}</div>
         {p.showPlane && t > T.thrust && <div style={{ fontSize: 26, letterSpacing: 3, opacity: 0.85, marginTop: 6 }}>≈ {Math.round(f.alt / 10) * 10} FT</div>}
       </div>
+      {p.ferries && (
+        <div style={{ position: 'absolute', left: 70, top: 130, fontFamily: F.ui, color: C.ink, fontSize: 24, letterSpacing: 2, lineHeight: 1.8 }}>
+          {[[T.touchdown, '15:30:43', 'touchdown'], [clkS(34, 0), '≈15:34', 'first ferry alongside'], [clkS(39, 0), '≈15:39', 'FDNY rescue boat'], [clkS(40, 0), '≈15:40', 'six more ferries'], [clkS(48, 0), '≈15:48', 'US Coast Guard']].map(([tt, a, b]) => (
+            <div key={a as string} style={{ opacity: t >= (tt as number) ? 1 : 0.18 }}><span style={{ color: C.amber }}>{a}</span> · {b}</div>
+          ))}
+        </div>
+      )}
+      {p.note && <div style={{ position: 'absolute', left: 70, bottom: 90, fontFamily: F.ui, color: C.ink, fontSize: 18, letterSpacing: 2, opacity: 0.7 }}>{p.note}</div>}
       {p.title && <div style={{ position: 'absolute', left: 70, top: 64, fontFamily: F.ui, color: C.ink, fontSize: 24, letterSpacing: 5, opacity: 0.75 }}>{p.title}</div>}
       <div style={{ position: 'absolute', left: 70, bottom: 54, fontFamily: F.ui, color: C.ink, fontSize: 16, letterSpacing: 2, opacity: 0.45 }}>
         Simplified map · approximate track after NTSB/AAR-10/03 Fig. 1

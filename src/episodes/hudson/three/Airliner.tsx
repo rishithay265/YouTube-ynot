@@ -6,26 +6,38 @@ import * as THREE from 'three';
 // Proportions: length 37.6 m, span 34.1 m, fuselage Ø ~3.95 m, CFM56-class nacelles. Neutral livery, no logos.
 
 const L = 37.6;
-// fuselage radius and centre-height along s (0 = nose, 1 = tail)
-function fus(s: number): { r: number; h: number } {
-  if (s < 0.115) { // nose: blunt ogive, slightly drooped
-    const u = s / 0.115, r = 1.98 * Math.pow(Math.sin((u * Math.PI) / 2), 0.62);
-    return { r: Math.max(0.03, r), h: -0.28 * (1 - u) * (1 - u) };
+const R = 1.98, NOSE = 0.165; // fuselage radius; nose section = first 16.5 % of the length (~6.2 m)
+// Cross-section along s (0 = nose tip, 1 = tail): an ellipse between `bot` and `top` with half-width `w`.
+// The nose follows the A320 side profile: a pointed radome whose tip sits low, a short steep windscreen that breaks
+// sharply into the crown, and a rounded chin. The tail cone sweeps the belly up while the top stays nearly level.
+function fus(s: number): { top: number; bot: number; w: number } {
+  if (s < NOSE) {
+    const u = s / NOSE, tip = -0.62;
+    const bot = tip - (R * 1.03 + tip) * Math.pow(Math.sin((Math.min(1, u / 0.82) * Math.PI) / 2), 0.62);
+    let top: number;
+    if (u < 0.4) top = tip + (0.82 - tip) * Math.pow(Math.sin(((u / 0.4) * Math.PI) / 2), 0.62); // radome
+    else if (u < 0.6) top = 0.82 + (1.74 - 0.82) * ((u - 0.4) / 0.2); // windscreen: straight, steep
+    else top = 1.74 + (R * 1.03 - 1.74) * Math.sin((((u - 0.6) / 0.4) * Math.PI) / 2); // crown
+    const w = R * Math.pow(Math.sin((Math.min(1, u / 0.92) * Math.PI) / 2), 0.56);
+    return { top, bot: Math.min(bot, top - 0.04), w: Math.max(0.03, w) };
   }
-  if (s < 0.73) return { r: 1.98, h: 0 };
-  const u = (s - 0.73) / 0.27; // tail cone: belly sweeps up, top stays nearly level
-  const r = 1.98 * (1 - 0.86 * Math.pow(u, 1.25));
-  return { r: Math.max(0.12, r), h: 1.98 - r - 0.05 * u };
+  if (s < 0.73) return { top: R * 1.03, bot: -R * 1.03, w: R };
+  const u = (s - 0.73) / 0.27;
+  const r = R * (1 - 0.86 * Math.pow(u, 1.25)), h = R - r - 0.05 * u;
+  return { top: h + r * 1.03, bot: h - r * 1.03, w: Math.max(0.12, r) };
 }
 
 function fuselageGeometry() {
-  const NS = 120, NA = 48, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const NS = 160, NA = 56, pos: number[] = [], uv: number[] = [], idx: number[] = [];
   for (let i = 0; i <= NS; i++) {
-    const s = i / NS, { r, h } = fus(s), z = -L * 0.42 + s * L; // nose at z ≈ −15.8
+    // half of the rings go to the first 30 % (the nose and windscreen need the detail)
+    const sv = i / NS <= 0.5 ? (Math.pow((i / NS) / 0.5, 1.6)) * 0.3 : 0.3 + ((i / NS - 0.5) / 0.5) * 0.7;
+    const { top, bot, w } = fus(sv), z = -L * 0.42 + sv * L; // nose at z ≈ −15.8
+    const h = (top + bot) / 2, ry = (top - bot) / 2;
     for (let j = 0; j <= NA; j++) {
       const a = (j / NA) * Math.PI * 2; // 0 = top, increasing toward the right side
-      const x = Math.sin(a) * r, y = Math.cos(a) * r * 1.03 + h;
-      pos.push(x, y, z); uv.push(s, 1 - j / NA); // canvas x = nose→tail, canvas y = around (flipY)
+      const x = Math.sin(a) * w, y = Math.cos(a) * ry + h;
+      pos.push(x, y, z); uv.push(sv, 1 - j / NA); // canvas x = nose→tail, canvas y = around (flipY)
     }
   }
   for (let i = 0; i < NS; i++) for (let j = 0; j < NA; j++) {
@@ -66,14 +78,26 @@ function liveryTexture() {
     g.strokeStyle = '#9aa2ac'; g.lineWidth = 3;
     for (const s of [0.155, 0.36, 0.375, 0.86]) g.strokeRect(X(s) - 12, Y(u) - 26, s > 0.35 && s < 0.38 ? 14 : 24, s > 0.35 && s < 0.38 ? 34 : 56);
   }
-  // cockpit windows (front, u 0.12..0.26 and 0.74..0.88 at the nose)
-  g.fillStyle = '#111820';
-  for (const [u0, u1] of [[0.035, 0.125], [0.13, 0.215], [0.785, 0.87], [0.875, 0.965]]) {
-    g.beginPath(); g.moveTo(X(0.088), Y(u0)); g.lineTo(X(0.108), Y(u0)); g.lineTo(X(0.106), Y(u1)); g.lineTo(X(0.09), Y(u1)); g.closePath(); g.fill();
+  // flight-deck windows: two windscreens on the sloping face, two side windows behind them (each side).
+  // [s, u] corners; the left side mirrors u → 1 − u.
+  const panes: [number, number][][] = [
+    [[0.0675, 0.012], [0.0985, 0.012], [0.0985, 0.098], [0.0715, 0.084]],
+    [[0.1005, 0.106], [0.1135, 0.106], [0.1125, 0.168], [0.1015, 0.172]],
+    [[0.1155, 0.108], [0.1265, 0.111], [0.1245, 0.162], [0.1145, 0.166]],
+  ];
+  for (const mir of [false, true]) for (const pn of panes) {
+    g.beginPath(); pn.forEach(([sv, u], i) => { const uu = mir ? 1 - u : u; i ? g.lineTo(X(sv), Y(uu)) : g.moveTo(X(sv), Y(uu)); }); g.closePath();
+    const gr = g.createLinearGradient(X(pn[0][0]), 0, X(pn[1][0]), 0); gr.addColorStop(0, '#202a35'); gr.addColorStop(1, '#0b1016');
+    g.fillStyle = gr; g.fill(); g.strokeStyle = '#59616b'; g.lineWidth = 3; g.stroke();
   }
-  // subtle panel lines
-  g.strokeStyle = 'rgba(120,128,138,0.35)'; g.lineWidth = 1;
-  for (let k = 0; k < 40; k++) { const x = X(0.12 + k * 0.02); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  // radome seam and the nose-gear doors' outline
+  g.strokeStyle = 'rgba(120,126,134,0.7)'; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(X(0.052), 0); g.lineTo(X(0.052), H); g.stroke();
+  g.strokeRect(X(0.07), Y(0.47), X(0.06), Y(0.06));
+  // subtle panel lines (frames and stringer seams)
+  g.strokeStyle = 'rgba(120,128,138,0.22)'; g.lineWidth = 1;
+  for (let k = 0; k < 42; k++) { const x = X(0.13 + k * 0.019); g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (const u of [0.13, 0.4, 0.6, 0.87]) { g.beginPath(); g.moveTo(X(0.13), Y(u)); g.lineTo(X(0.9), Y(u)); g.stroke(); }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
@@ -81,13 +105,13 @@ function liveryTexture() {
 
 // A tapered, swept lifting surface with a lens-shaped section. Built in its own frame: span along +x (or +y when
 // `vertical`), chord along +z (LE at z = 0), thickness along y.
-function surface(o: { span: number; root: number; tip: number; sweep: number; dihedral: number; t: number; vertical?: boolean; mirror?: boolean }) {
+function surface(o: { span: number; root: number; tip: number; sweep: number; dihedral: number; t: number; vertical?: boolean; mirror?: boolean; flex?: number }) {
   const N = 10, pos: number[] = [], idx: number[] = [];
   const sec = [[0, 0], [0.12, 0.75], [0.35, 1], [0.7, 0.55], [1, 0], [0.7, -0.35], [0.35, -0.5], [0.12, -0.4]];
   const P = sec.length;
   for (let i = 0; i <= N; i++) {
     const f = i / N, c = o.root + (o.tip - o.root) * f, b = f * o.span;
-    const zLE = Math.tan((o.sweep * Math.PI) / 180) * b, yb = Math.tan((o.dihedral * Math.PI) / 180) * b;
+    const zLE = Math.tan((o.sweep * Math.PI) / 180) * b, yb = Math.tan((o.dihedral * Math.PI) / 180) * b + (o.flex ?? 0) * b * b; // flex: the wing bends up under load
     const th = o.t * c;
     for (const [cx, cy] of sec) {
       const z = zLE + cx * c, y = yb + cy * th;
@@ -124,20 +148,23 @@ export type AirlinerState = {
 export const Airliner: React.FC<{ s: AirlinerState; envMap?: THREE.Texture | null }> = ({ s, envMap }) => {
   const geo = useMemo(() => {
     const fuselage = fuselageGeometry();
-    const wingR = surface({ span: 16.2, root: 6.2, tip: 1.6, sweep: 27, dihedral: 5.5, t: 0.11 });
-    const wingL = surface({ span: 16.2, root: 6.2, tip: 1.6, sweep: 27, dihedral: 5.5, t: 0.11, mirror: true });
+    const wingR = surface({ span: 16.2, root: 6.2, tip: 1.6, sweep: 27, dihedral: 5.0, t: 0.11, flex: 0.0022 });
+    const wingL = surface({ span: 16.2, root: 6.2, tip: 1.6, sweep: 27, dihedral: 5.0, t: 0.11, mirror: true, flex: 0.0022 });
+    // trailing-edge flaps: hinge just inside the wing's trailing edge (TE sweep ≈ 12.7°), same dihedral and flex
+    const flapR = surface({ span: 9.5, root: 1.5, tip: 1.45, sweep: 12.7, dihedral: 5.0, t: 0.07, flex: 0.0022 });
+    const flapL = surface({ span: 9.5, root: 1.5, tip: 1.45, sweep: 12.7, dihedral: 5.0, t: 0.07, mirror: true, flex: 0.0022 });
     const hR = surface({ span: 6.1, root: 3.6, tip: 1.4, sweep: 31, dihedral: 4, t: 0.09 });
     const hL = surface({ span: 6.1, root: 3.6, tip: 1.4, sweep: 31, dihedral: 4, t: 0.09, mirror: true });
     const fin = surface({ span: 6.4, root: 5.6, tip: 2.0, sweep: 36, dihedral: 0, t: 0.1, vertical: true });
     const nac = nacelleGeometry();
     const fence = surface({ span: 1.3, root: 1.2, tip: 0.5, sweep: 30, dihedral: 0, t: 0.06, vertical: true });
-    return { fuselage, wingR, wingL, hR, hL, fin, nac, fence };
+    return { fuselage, wingR, wingL, flapR, flapL, hR, hL, fin, nac, fence };
   }, []);
   const mats = useMemo(() => {
     const livery = liveryTexture();
     const paint = (c: string, rough = 0.38) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0.15, envMapIntensity: 0.9 });
     return {
-      body: new THREE.MeshStandardMaterial({ map: livery, roughness: 0.32, metalness: 0.12, envMapIntensity: 1.0 }),
+      body: new THREE.MeshPhysicalMaterial({ map: livery, roughness: 0.34, metalness: 0.08, envMapIntensity: 1.0, clearcoat: 0.55, clearcoatRoughness: 0.18 }),
       wing: new THREE.MeshStandardMaterial({ color: '#c3c8ce', roughness: 0.42, metalness: 0.35, envMapIntensity: 0.9 }),
       tail: paint('#2f3b4c', 0.35), white: paint('#eef0f2', 0.33), nacelle: paint('#e9ebee', 0.3),
       dark: new THREE.MeshStandardMaterial({ color: '#15181c', roughness: 0.6, metalness: 0.4 }),
@@ -171,7 +198,7 @@ export const Airliner: React.FC<{ s: AirlinerState; envMap?: THREE.Texture | nul
       <mesh position={[0, 1.35, 3.0]} material={mats.white}><boxGeometry args={[0.34, 1.2, 4.0]} /></mesh>
     </group>
   );
-  const flapA = s.flaps * 0.35;
+  const flapA = s.flaps * 0.55;
   return (
     <group>
       <mesh geometry={geo.fuselage} material={mats.body} castShadow />
@@ -180,15 +207,12 @@ export const Airliner: React.FC<{ s: AirlinerState; envMap?: THREE.Texture | nul
       <group position={[-1.4, -1.25, -5.6]}><mesh geometry={geo.wingL} material={mats.wing} castShadow /></group>
       {/* wing-to-body fairing */}
       <mesh position={[0, -1.55, -2.6]} scale={[1.7, 0.55, 5.0]} material={mats.white}><sphereGeometry args={[1, 24, 12]} /></mesh>
-      {/* trailing-edge flaps (simple slabs that droop) */}
-      {[1, -1].map((sd) => (
-        <group key={sd} position={[sd * 3.3, -1.1, 0.25]} rotation={[flapA, 0, 0]}>
-          <mesh position={[sd * 3.3, -0.05 + 0.33 * 0, 0.6]} rotation={[0, sd * -0.25, 0]} material={mats.wing}><boxGeometry args={[6.4, 0.12, 1.4]} /></mesh>
-        </group>
-      ))}
+      {/* trailing-edge flaps: hidden inside the wing when retracted, droop about the hinge when extended */}
+      <group position={[1.4, -1.27, -0.88]} rotation={[flapA, 0, 0]}><mesh geometry={geo.flapR} material={mats.wing} /></group>
+      <group position={[-1.4, -1.27, -0.88]} rotation={[flapA, 0, 0]}><mesh geometry={geo.flapL} material={mats.wing} /></group>
       {/* wingtip fences */}
       {[1, -1].map((sd) => (
-        <group key={sd} position={[sd * (1.4 + 16.2), -1.25 + Math.tan(0.096) * 16.2 - 0.6, -5.6 + Math.tan(0.471) * 16.2 + 0.2]}>
+        <group key={sd} position={[sd * (1.4 + 16.2), -1.25 + Math.tan(0.0873) * 16.2 + 0.0022 * 16.2 * 16.2 - 0.6, -5.6 + Math.tan(0.471) * 16.2 + 0.2]}>
           <mesh geometry={geo.fence} material={mats.tail} />
           <mesh position={[0, 0.0, 0.3]} material={mats.red}><sphereGeometry args={[0.08, 8, 8]} /></mesh>
         </group>

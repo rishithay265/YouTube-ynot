@@ -1,43 +1,33 @@
-# Miracle on the Hudson — script (v1)
+# Miracle on the Hudson — script (v2, final narration)
 
-Long-form documentary, 1920×1080, 30 fps. Target 11–13 min.
-Format rules for `research/hudson/build_vo.py`:
-- `## <id> | <title>` starts a chapter. Plain paragraphs are narration (one sentence per TTS call).
-- Lines starting with `[` are picture/sound notes. Lines starting with `>` are on-screen CVR/ATC text (never spoken
-  by the narrator; quoted exactly from NTSB/AAR-10/03 Appendix B). Neither is voiced.
+Long-form documentary, 1920×1080, 30 fps. Narration: ElevenLabs "Christian", recorded from `NARRATION.txt`
+(`research/hudson/vo/final/narration.wav`, 9:42). The narration paragraphs below are copied word for word from
+NARRATION.txt; only the paragraph breaks inside the cold open differ (same words, split so a card can sit between them).
+
+Format rules for `research/hudson/build_timing.py`:
+- `## <id> | <title>` starts a chapter. Plain paragraphs are narration (matched to the recorded voice, never re-voiced).
+- Lines starting with `[` are picture/sound notes. Lines starting with `>` are on-screen CVR/ATC text, quoted exactly
+  from NTSB/AAR-10/03 Appendix B. They are never spoken by the narrator.
+  - `> HH:MM:SS  WHO  "text"` shows over the narration of the paragraph just above it.
+  - `>+N HH:MM:SS  WHO  "text"` also opens N seconds of silence in the voice track after that paragraph, and the card
+    holds the screen there.
 - Every number is sourced in `SOURCES.md`. Times are EST from the NTSB transcript.
 
-Chapter timings below are measured from the SCRATCH Kokoro read (`research/hudson/vo/scratch/timing.json`);
-the final ElevenLabs read will shift them by a few seconds.
-
-| # | Chapter | Starts | Length |
-|---|---|---|---|
-| 0 | Cold open | 0:00 | 0:28 |
-| 1 | An ordinary Thursday | 0:28 | 1:31 |
-| 2 | Birds | 1:59 | 1:55 |
-| 3 | Three runways, no engines | 3:54 | 2:00 |
-| 4 | "We're gonna be in the Hudson" | 5:55 | 1:24 |
-| 5 | The water | 7:18 | 1:22 |
-| 6 | The boats | 8:41 | 1:00 |
-| 7 | Why everyone lived | 9:41 | 1:51 |
-| | **Total (scratch narration)** | | **11:32** |
+Chapter timings (measured on the final voice, holds included) are in `src/episodes/hudson/timing.json` and in
+`research/hudson/YOUTUBE.md`.
 
 ---
 
 ## 0 | Cold open
 
-[3D: low winter sun, an airliner climbing over a grey city. Hard cut to black on the thump.]
+[3D: low winter sun, an airliner climbing over a grey city. Geese. Hard cut on the thump.]
 [On-screen, small, bottom-left throughout reconstructions: "Reconstruction · based on NTSB/AAR-10/03"]
 
-Just under three thousand feet above the Bronx. A cold Thursday afternoon.
+At three twenty-seven on a cold January afternoon, an airliner full of people is climbing out over the Bronx, just under three thousand feet up, when it flies into a flock of geese. In about a second, both engines lose nearly all their thrust.
 
-Then, in about one second, both engines lose almost all their thrust.
+>+2.2 15:27:10.4  CAPTAIN  "birds."
 
-> 15:27:10.4  CAPTAIN  "birds."
-
-There's no runway close enough. There's no time to think it over. And there are a hundred and fifty-five people on board.
-
-The crew has roughly three and a half minutes. Here's what they did with them.
+There's no runway close enough to glide to, and there are a hundred and fifty-five people on board. From that moment the crew has about three and a half minutes, and this is what they did with them.
 
 [Title: MIRACLE ON THE HUDSON · US Airways Flight 1549 · 15 January 2009]
 
@@ -45,204 +35,178 @@ The crew has roughly three and a half minutes. Here's what they did with them.
 
 [Map: New York from above, LaGuardia highlighted, runway 4 drawn. Clock 15:24.]
 
-It's January the fifteenth, two thousand and nine. LaGuardia Airport, New York.
+It's the fifteenth of January, two thousand and nine, at LaGuardia Airport in New York. US Airways Flight 1549 is an Airbus A320 going to Charlotte, North Carolina, a short trip the airline flies every day of the week.
 
-US Airways Flight 1549 is an Airbus A320, heading south to Charlotte, North Carolina. It's a short, routine hop. The kind of flight this airline runs every single day.
+[3D: the A320 near the runway, engines spooling.]
 
-[3D: the A320 at the runway threshold, engines spooling, heat shimmer.]
+There are a hundred and fifty passengers on board, and one of them is a baby on a parent's lap. There are two pilots up front and three flight attendants in the cabin.
 
-On board there are a hundred and fifty passengers, one of them a baby on a parent's lap. Up front, two pilots. In the cabin, three flight attendants.
+[Cockpit from behind: two generic figures, hands, the glare shield. No faces.]
 
-For the crew, this is the last leg of a four-day trip. And here's a small detail that matters later. It's the first trip the captain and the first officer have ever flown together.
+The crew are on the last leg of a four-day trip, and there's one detail worth keeping in mind for later: the captain and the first officer had never flown together before this trip.
 
-[Cockpit from behind: two generic silhouettes, hands, the glare shield. No faces.]
-
-At 3:24 and 54 seconds, the tower clears them for takeoff on runway four. The first officer is flying. The captain is watching the instruments and working the radio.
+At three twenty-four and fifty-four seconds, the tower clears them to take off from runway four. The first officer is flying, and the captain is watching the instruments and handling the radio.
 
 [3D chase cam: rotation, lift-off, gear up. PFD overlay: speed and altitude climbing.]
 
-The engines come up to takeoff power. Both of them matched, both of them healthy. The jet lifts off over the water, then swings left, climbing north toward the Bronx.
+Both engines come up to takeoff power and read exactly the same, which is what you want to see. The jet lifts off over the water, turns left, and climbs north toward the Bronx.
 
-A couple of minutes in, departure control clears them up to fifteen thousand feet. The after-takeoff checklist gets done. Everything is exactly as it should be.
+A couple of minutes later, departure control clears them up to fifteen thousand feet, and they run the after-takeoff checklist. So far it's a completely normal flight.
 
 [Map: the track grows north. A faint string of dots appears ahead of the aircraft icon.]
 
-What nobody in that cockpit can see is a string of dots on the radar. They're not airplanes. They aren't even shown on the controller's screen. They're birds. Big ones. And the jet is flying straight into them.
+What the crew can't see is a line of faint returns on the radar. They aren't airplanes, and they don't even show up on the controller's display. It's a flock of Canada geese, and the jet is climbing straight toward it.
 
 ## 2 | Birds
 
 [3D: the flock of Canada geese in a loose V, crossing the nose. Slow motion.]
 
-At 3:27 and 10 seconds, the captain sees them. One word.
+At three twenty-seven and ten seconds, the captain sees them and says one word: birds.
 
-> 15:27:10.4  CAPTAIN  "birds."
+>+1.2 15:27:10.4  CAPTAIN  "birds."
 
-A second later, the cockpit voice recorder picks up thumps, then a shudder through the airframe.
+A second later, the cockpit voice recorder picks up a series of thumps and a shudder that runs through the whole airframe.
 
-[Hard cut: engine N1 gauges, both needles falling.]
+[Hard cut: engine, debris, smoke. N1 gauges, both needles falling.]
 
-They're Canada geese. Each one weighs around eight pounds. Each engine swallows at least two of them, and at least one bird in each engine goes right into the core. That's the hot, spinning heart of the engine. It's not built to survive that.
+A Canada goose weighs around eight pounds. Each engine takes in at least two of them, and in both engines at least one goes into the core, the hot section in the middle that does the real work. That part of an engine has no way of coping with a bird that size.
 
-The numbers tell the story. The left engine drops from eighty-two percent to thirty-five. The right engine falls to fifteen. That isn't a partial failure. For flying purposes, that's both engines, gone.
+You can see it in the numbers. The left engine drops from eighty-two percent to thirty-five, and the right one falls to fifteen. As far as flying the airplane goes, they've lost both engines.
 
-> 15:27:14  FIRST OFFICER  "uh oh."
+>+3.0 15:27:14  FIRST OFFICER  "uh oh."
 > 15:27:15  CAPTAIN  "we got one rol- both of 'em rolling back."
 
-And by the way, could the airport have stopped this? Not really. Airports chase birds off the field, but this flock was almost three thousand feet up and miles away. Investigators said it was well outside anything the airport's wildlife team could have done.
+Could the airport have done anything about it? Probably not. Airports scare birds away from the runways, but this flock was nearly three thousand feet up and miles from the field, and the investigators said that was well beyond anything the airport's wildlife team could reach.
 
-So what do you do first, with no engines, at three thousand feet?
+So you're at three thousand feet with no engines. What do you do first?
 
-The captain reaches up and starts the A.P.U. That's a little auxiliary power unit in the tail. It won't push the plane forward, but it keeps the electrics and the hydraulics alive. And that means the flight computers stay in their normal mode, with all their protections, including the one that stops the wing from stalling. Investigators later said that one quick move improved the outcome.
+The captain reaches up and starts the A.P.U., a small auxiliary power unit in the tail. It doesn't give you any thrust, but it keeps the electrics and the hydraulics running, so the flight computers stay in their normal mode with all their protections switched on, including the one that stops the wing from stalling. The investigators later said this one quick decision made the outcome better.
 
 > 15:27:21.3  CAPTAIN  "I'm starting the APU."
+
+Twelve seconds after the strike, the captain says "my aircraft" and takes over the flying. The first officer pulls out the quick reference handbook and finds the checklist for losing both engines. From then on, one of them flies and the other works the problem, and neither one gets in the other's way.
+
 > 15:27:23.2  CAPTAIN  "my aircraft."
 > 15:27:24  FIRST OFFICER  "your aircraft."
-
-Twelve seconds after the strike, he takes the controls. The first officer reaches for the quick reference handbook. Engine dual failure. And they split the work, cleanly, without a wasted word.
 
 ## 3 | Three runways, no engines
 
 [Map: range ring shrinking around the aircraft as altitude bleeds away. LGA, TEB, EWR labelled.]
 
-Now the clock is running.
+From this point the airplane is a glider. It coasts up to about three thousand and sixty feet, using up its speed to gain a little height, and then it starts to come down. Every second it's lower, and every second there are fewer places it can reach.
 
-The jet coasts up to about three thousand and sixty feet, trading speed for height, and then it starts coming down. No thrust means one thing. Every second, you've got a little less altitude, and a little less choice.
+The captain calls departure control. US Airways used the radio call sign Cactus, and under that kind of pressure he says Cactus fifteen thirty-nine instead of fifteen forty-nine. He tells them they've hit birds, lost thrust in both engines, and are turning back to LaGuardia. He'd started with mayday, but another pilot was talking on the frequency at the same moment, so that part never got through.
 
-> 15:27:32.9  CAPTAIN (radio)  "mayday mayday mayday. uh this is uh Cactus fifteen thirty nine hit birds, we've lost thrust (in/on) both engines we're turning back towards LaGuardia."
-
-"Cactus" was US Airways' radio call sign. And yes, in the stress of the moment he says fifteen thirty-nine, not forty-nine. The "mayday" part didn't even get through, because another pilot was talking on the same frequency.
+> 15:27:32.9  CAPTAIN (RADIO)  "mayday mayday mayday. uh this is uh Cactus fifteen thirty nine hit birds, we've lost thrust (in/on) both engines we're turning back towards LaGuardia."
 
 [Cockpit panel: transcript typing; the checklist on screen.]
 
-Meanwhile the first officer is working the checklist. But that checklist was written for an engine failure way up at cruise altitude, where you've got time. Step three wants three hundred knots to try a restart. They've got just over two hundred.
+Meanwhile, the first officer is working through the checklist, and the checklist is a problem. It was written for an engine failure at cruising height, where a crew might have several minutes. Step three asks for three hundred knots to try a restart, and they're doing just over two hundred. He says so out loud, and the captain agrees.
 
 > 15:28:02  FIRST OFFICER  "airspeed optimum relight. three hundred knots. we don't have that."
 > 15:28:05  CAPTAIN  "we don't."
 
-The controller offers LaGuardia, runway thirteen.
+The controller offers runway thirteen at LaGuardia. The captain says they're unable, and that they may end up in the Hudson. The controller offers runway four instead. The captain asks what's over to his right, anything in New Jersey, maybe Teterboro, and the controller starts setting up runway one at Teterboro.
 
-> 15:28:10.6  CAPTAIN (radio)  "we're unable. we may end up in the Hudson."
-
-He offers runway four. The captain asks what's off to his right. Anything in New Jersey? Maybe Teterboro?
-
-> 15:28:49.9  CAPTAIN (radio)  "I'm not sure we can make any runway. uh what's over to our right anything in New Jersey maybe Teterboro?"
-
-The controller sets it up. Runway one at Teterboro.
+> 15:28:10.6  CAPTAIN (RADIO)  "we're unable. we may end up in the Hudson."
+> 15:28:49.9  CAPTAIN (RADIO)  "I'm not sure we can make any runway. uh what's over to our right anything in New Jersey maybe Teterboro?"
 
 [Map: two dashed arcs, to LGA and to TEB, both falling short of the airport as the glide ring shrinks.]
 
-Here's the thing. Could they have made a runway? Investigators tested it in a simulator later. When pilots turned back the instant the engines failed, about half of them made it. But when they added a realistic thirty-five seconds, the time a real crew needs to understand what just happened, the attempt failed.
+Could they have made it to a runway? Investigators tried it in a simulator afterwards. When pilots turned back the instant the engines failed, about half of them made it. When they waited thirty-five seconds first, which is about how long a real crew needs to understand what has just happened, the attempt failed.
 
-Now picture an airliner coming up short of a runway in the middle of New York City.
-
-That's what the captain was weighing. In real time. With no do-overs.
+So the captain is weighing a runway he probably can't reach against the risk of coming down short of it, in the middle of New York City, and he has a few seconds to choose.
 
 ## 4 | "We're gonna be in the Hudson"
 
 [3D: the A320 low over the river from behind, the George Washington Bridge ahead.]
 
+At three twenty-nine and eleven seconds, he speaks to the cabin: this is the captain, brace for impact. That's the only warning the passengers get.
+
 > 15:29:11  CAPTAIN (PA)  "this is the Captain brace for impact."
 
-At 3:29 and 11 seconds, he tells the passengers to brace. That's the only warning they get.
+Sixteen seconds later, the controller asks which runway he'd like at Teterboro, and the captain answers: we're gonna be in the Hudson.
 
 > 15:29:27  CONTROLLER  "kay which runway would you like at Teterboro?"
-> 15:29:28  CAPTAIN (radio)  "we're gonna be in the Hudson."
-
-Seven words, and the decision's made.
+>+1.5 15:29:28  CAPTAIN (RADIO)  "we're gonna be in the Hudson."
 
 [3D: the jet passes over the bridge with room to spare, banking gently to line up with the river.]
 
-The river is long and straight, and right now, it's the only clear runway in New York. No bridges in the way south of here, no buildings, no traffic. Just water. The jet clears the George Washington Bridge and swings south, following the water past Manhattan.
+The river is long and straight, and south of the George Washington Bridge there's nothing standing in it, no bridges and no buildings. The jet passes over the bridge with room to spare and turns south, down the river, along the west side of Manhattan.
 
-The warnings are going off non-stop. Too low. Terrain. Pull up. The crew can't do anything about them, so they tune them out and keep going.
+The cockpit warnings are going off the whole way down. Too low, terrain, pull up. There's nothing the crew can do about any of them, so they leave them going and keep flying.
 
 [PFD close-up: speed tape, radio altimeter counting down.]
 
-The first officer tries the engines one more time. No relight. So he calls out what matters: altitude, and airspeed. Two hundred and fifty feet. A hundred and seventy knots. A hundred and fifty. And the captain asks for flaps, to fly slower and touch down softer.
+The first officer tries one more restart, and it doesn't take. After that he calls out the two numbers that matter now, height and speed. Two hundred and fifty feet. A hundred and seventy knots. A hundred and fifty. The captain asks for flaps, so they can touch down slower.
+
+About twenty seconds before they reach the water, the captain asks, "Got any ideas?" and the first officer says, "Actually, not." I've always liked that exchange, because there's no panic in it. They've both already accepted that the river is the plan.
 
 > 15:30:21  CAPTAIN  "got any ideas?"
 > 15:30:23  FIRST OFFICER  "actually not."
 
-It's almost a joke. It's also two professionals agreeing they've already found the only option left.
+Then the captain says, we're gonna brace.
 
-> 15:30:38  CAPTAIN  "we're gonna brace."
+>+4.0 15:30:38  CAPTAIN  "we're gonna brace."
 
 ## 5 | The water
 
-[3D: wide, low over the river. The jet flares, tail first, into the water. Spray. Hard cut to silence, then the river sound.]
+[3D: wide, low over the river. The jet flares, tail first, into the water. Spray. Then the river sound.]
 
-At 3:30 and 43 seconds, the A320 touches down on the Hudson River. About a hundred and twenty-five knots, nose up nine and a half degrees, wings level.
-
-From the bird strike to the water: roughly three and a half minutes.
+At three thirty and forty-three seconds, the A320 hits the Hudson at about a hundred and twenty-five knots, nose up nine and a half degrees, wings level. It's been roughly three and a half minutes since the birds.
 
 [Slow push-in: the aircraft floating, drifting with the current.]
 
-It's not a gentle landing. It's hitting the water tail first, and fast. The rear of the fuselage tears open, and water starts coming in at the back.
+It's a hard landing. The tail hits first, the back of the fuselage tears open, and water starts coming in at the rear of the cabin. But the airplane stays in one piece, and it floats.
 
-But the airplane's in one piece. And it floats.
+The air is six below zero Celsius, and the water is about five degrees, forty-one Fahrenheit. Nobody lasts long in water that cold.
 
-It's minus six outside. The water's about forty-one degrees Fahrenheit. That's five degrees Celsius. In water like that, people don't have long.
+[Reconstruction: doors opening, slide raft at the front. Generic figures only, no faces.]
 
-[Cabin, reconstruction, from behind: generic figures moving forward between the seats. No faces.]
+Within seconds, the flight attendants have the doors open. At the back, one of them sees the water rising and sends people forward, telling them to climb over the seats. At the front, one of the slides doesn't inflate on its own, so a flight attendant pulls the manual handle and it opens.
 
-The flight attendants have the doors open within seconds. At the back, a flight attendant sees water rising and sends people forward, telling them to climb over the seats. At the front, one slide raft won't inflate on its own, so a flight attendant pulls the manual handle and it pops open.
-
-People pour out onto the wings and into the front rafts. Standing on the wings, in the river, in January.
-
-Think about that for a second. Ten minutes earlier, these people were reading magazines and putting their phones away. Now they're standing on a wing in the middle of the Hudson, soaked to the knees, with the skyline right there across the water.
+People climb out onto the wings and into the rafts at the front doors. Ten minutes earlier they were putting their phones away for takeoff. Now they're standing on the wing of an airliner in the middle of the Hudson in January, wet up to the knees, looking across the water at Manhattan.
 
 ## 6 | The boats
 
-[AI clip: wide shot, generic ferry approaching a floating airliner with small, distant figures on the wings.]
+[AI clip: a ferry pushing across the river. Map: ferry icons converging on the aircraft, times stamped.]
 
-And then, something remarkable. The boats come.
+Then the boats start to arrive.
 
-The jet's come down right by the ferry routes between New Jersey and Manhattan. The ferry captains either saw it happen or heard about it over the radio. And they just went.
+The jet has come down right next to the ferry routes between New Jersey and Manhattan. Some of the ferry captains saw it land, others heard about it on the radio, and they turned toward it straight away.
 
-[Map: ferry icons converging on the aircraft, times stamped.]
+The first New York Waterway ferry gets there at about three thirty-four, roughly three minutes after the landing. By three forty, six more ferries have arrived, followed by a fire department rescue boat and then the Coast Guard.
 
-The first New York Waterway ferry arrives around 3:34. That's barely three minutes after touchdown. Six more ferries are there by 3:40. A fire department rescue boat, then Coast Guard boats.
-
-Remember, these were ferry crews. They hadn't been trained to rescue people from an airliner. They pulled passengers off the wings, out of the rafts, and out of that freezing water anyway.
+These were ferry crews, and nobody had ever trained them to take people off a floating airliner. They pulled passengers off the wings, out of the rafts, and out of the river anyway.
 
 [3D: the aircraft drifting downstream, boats alongside, low sun.]
 
-The current keeps pushing the jet south. The boats just move with it.
-
-Within about twenty minutes, every single person is off that airplane.
-
-All one hundred and fifty-five.
-
-Five people were seriously hurt, a flight attendant and four passengers. But nobody died.
+The current keeps carrying the plane south, and the boats go with it. Within about twenty minutes, all one hundred and fifty-five people are off the airplane. Five were seriously injured, one flight attendant and four passengers, and nobody died.
 
 ## 7 | Why everyone lived
 
-[Title card: "Why did everyone survive?"]
+[Title over the river: "Why did everyone survive?"]
 
-Everyone survived. That still sounds impossible, doesn't it?
+Even now, it sounds unlikely that everyone survived. The newspapers called it a miracle. The investigators didn't use that word. They listed reasons instead, and honestly, I find the reasons more impressive than any miracle.
 
-So was it a miracle? The investigators didn't think so. They found reasons, and those reasons are the real story here.
+[Each reason ticks on screen as a short line, with its NTSB finding.]
 
-[Cockpit panel: each reason ticks on screen as a short line.]
+The first is the crew. The report credits their professionalism and the way they worked together, two pilots who had never flown together before, dividing up the work within seconds.
 
-First, the crew. The report credits their professionalism and their teamwork. Two pilots who'd never flown together before, splitting the work in seconds, without stepping on each other.
+The second is that A.P.U. Because the captain started it early, the flight computers kept working normally all the way to the water.
 
-Second, that A.P.U. Starting it early kept the flight computers fully working, all the way down.
+The third is the decision itself. The board concluded that putting the airplane in the Hudson, rather than trying for an airport, gave the people on board the best chance of surviving.
 
-Third, the decision itself. The board concluded that ditching in the Hudson, instead of trying for an airport, gave everyone the best chance of surviving.
+The fourth is the airplane. This A320 happened to be fitted out for long flights over water, with rafts at the front doors, even though that route didn't require them. About sixty-four people ended up in those front rafts.
 
-Fourth, the airplane. This jet happened to carry gear for long flights over water, including rafts at the front doors. It didn't need to. On this route, it wasn't required. About sixty-four people ended up in those front rafts.
+The fifth is the cabin crew. Every one of them had a problem at their exit, and they still got everyone out quickly.
 
-Fifth, the cabin crew. Every one of them had trouble at their exit, and they still got everyone out, fast.
-
-And sixth, the people on the river. The board called the response timely and efficient, because the boats were close and moved immediately.
+The sixth is everyone on the river. The board called the response timely and efficient, because the boats were close by and set off immediately.
 
 [3D: the river at dusk, empty water.]
 
-And afterwards, the investigators pushed for changes. Tougher bird tests for engines. Checklists for losing both engines at low altitude, not just at cruise. Better training for landing on water. Better life vests, and better safety briefings, because most passengers on this flight hadn't paid attention to theirs.
+The investigation also led to changes: tougher bird-strike tests for engines, checklists for losing both engines at low altitude, better training for landing on water, better life vests, and better safety briefings, because most of the passengers on this flight hadn't paid attention to theirs.
 
-So next time the safety video's playing, maybe watch it.
-
-Because on that Thursday afternoon, three and a half minutes was all it took to test everything: the training, the teamwork, the airplane, the people on the water. And every bit of it held.
+So the next time a safety video is playing, I'd watch it. On that Thursday afternoon, three and a half minutes tested the training, the teamwork, the airplane and the people on the water, and none of it let them down.
 
 [End card: sources — NTSB Aircraft Accident Report NTSB/AAR-10/03 (2010). Reconstructions; not actual footage.]
