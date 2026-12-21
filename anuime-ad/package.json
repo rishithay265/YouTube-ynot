@@ -1,0 +1,31 @@
+{
+  "name": "anuime-ad",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@react-three/fiber": "9.1.2",
+    "@remotion/bundler": "4.0.530",
+    "@remotion/cli": "4.0.530",
+    "@remotion/fonts": "4.0.530",
+    "@remotion/google-fonts": "4.0.530",
+    "@remotion/renderer": "4.0.530",
+    "@remotion/three": "4.0.530",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.530",
+    "three": "0.171.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/three": "0.171.0",
+    "typescript": "5.9.3"
+  }
+}

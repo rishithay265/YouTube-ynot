@@ -1,0 +1,23 @@
+{
+  "voices": {
+    "narrator": {"voice_id": "nPczCjzI2devNBz1zQrb", "name": "Brian"},
+    "kira": {"voice_id": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah"},
+    "mochi": {"voice_id": "cgSgspJ2msm6clMCkdW9", "name": "Jessica"},
+    "atlas": {"voice_id": "CwhRBWXzGAHq8TQ4Fs17", "name": "Roger"}
+  },
+  "model_id": "eleven_v4",
+  "lines": [
+    {"id": "narr_hook", "who": "narrator", "at": 0.35, "text": "Your UI deserves a story.",
+     "words": [["Your",0,0.24],["UI",0.4,0.96],["deserves",1.04,1.52],["a",1.6,1.68],["story.",1.76,2.48]]},
+    {"id": "kira", "who": "kira", "at": 3.7, "text": "Static again? One clean cut.",
+     "words": [["Static",0,0.48],["again?",0.72,1.04],["One",1.6,1.76],["clean",1.92,2.24],["cut.",2.32,2.96]]},
+    {"id": "mochi", "who": "mochi", "at": 10.0, "text": "Hold still, little buttons. I'll remember for you.",
+     "words": [["Hold",0,0.32],["still,",0.4,0.8],["little",0.88,0.96],["buttons.",1.12,1.92],["I'll",1.96,2.08],["remember",2.16,2.48],["for",2.56,2.72],["you.",2.8,3.28]]},
+    {"id": "atlas", "who": "atlas", "at": 16.2, "text": "Give me the impossible. I'll build it.",
+     "words": [["Give",0,0.24],["me",0.32,0.4],["the",0.48,0.56],["impossible.",0.64,1.68],["I'll",1.76,2.0],["build",2.12,2.24],["it.",2.32,2.72]]},
+    {"id": "narr_agent", "who": "narrator", "at": 23.3, "text": "Your AI agent can build with it too.",
+     "words": [["Your",0,0.24],["AI",0.32,0.64],["agent",0.8,1.12],["can",1.2,1.36],["build",1.48,1.6],["with",1.68,1.76],["it",1.84,1.92],["too.",2.08,2.48]]},
+    {"id": "narr_cta", "who": "narrator", "at": 27.0, "text": "Build UI with characters.",
+     "words": [["Build",0,0.32],["UI",0.4,0.96],["with",1.04,1.2],["characters.",1.28,2.24]]}
+  ]
+}
