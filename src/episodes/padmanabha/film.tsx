@@ -86,7 +86,7 @@ const SRC: Record<string, string> = {
   katu: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020 జూలై 13), పేరా 29',
   dedication: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020 జూలై 13), పేరా 5',
   chest: 'ఆధారం: ఎమిలీ హ్యాచ్, Travancore: A Guide Book for the Visitor (1933)',
-  plan: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020 జూలై 13), పేరా 29',
+  plan: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020 జూలై 13), పేరాలు 26, 29',
   hatch: 'ఆధారం: Emily Hatch, Travancore: A Guide Book for the Visitor, Oxford University Press, 1933',
   torches: 'ఆధారం: హ్యాచ్ (1933), పేజీలు 173–174',
   reopened: 'ఆధారం: హ్యాచ్ (1933), పేజీలు 173–174',
@@ -96,13 +96,14 @@ const SRC: Record<string, string> = {
   names: 'ఆధారం: ది హిందూ, 2011 జూలై · DNA, 2015 మార్చి 11',
   petition: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020 జూలై 13)',
   order2011: 'ఆధారం: సుప్రీంకోర్టు ఆదేశం · 2011 మే 2',
+  lakh: 'ఆధారం: The Week, 2020 జూలై 13 (కాలక్రమం)',
   noValue: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020), ఆలయం తరఫు ప్రమాణ పత్రం',
   inventory: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020), పేరా 28',
   attempt: 'ఆధారం: Outlook, 2019 జూన్ 26 · Onmanorama, 2017 జూలై 6',
   locks: 'ఆధారం: Outlook, 2019 జూన్ 26 · Onmanorama, 2017 జూలై 6',
   july: 'ఆధారం: DNA · 2011 జూలై 9',
-  sundar: 'ఆధారం: Oneindia, 2011 జూలై 17 · The Week',
-  amicus: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020) · అమికస్ నివేదికపై పత్రికా కథనాలు',
+  sundar: 'ఆధారం: Oneindia, 2011 జూలై 17 · The Week, 2020 జూలై 13',
+  amicus: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020) · Deccan Chronicle, 2014 ఏప్రిల్ 20',
   rai: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020), పేరా 36',
   dna: 'ఆధారం: DNA · 2015 మార్చి 11',
   dates: 'ఆధారం: ఆడిట్ నివేదికను ఉటంకించిన DNA కథనం · 2015 మార్చి 11',
@@ -111,7 +112,7 @@ const SRC: Record<string, string> = {
   family: 'ఆధారం: The Week · 2017 ఆగస్టు 13',
   verdict: 'ఆధారం: DNA, 2015 మార్చి 11 · The Week, 2017 ఆగస్టు 13',
   audit2: 'ఆధారం: DNA, 2015 మార్చి 11 · సుప్రీంకోర్టు తీర్పు (2020)',
-  reason: 'ఆధారం: The Week · 2017 ఆగస్టు 13',
+  reason: 'ఆధారం: The Week, 2017 ఆగస్టు 13 · 2025 పత్రికా కథనాలు',
   legends: 'సముద్రం కథ: DNA, 2011 జూలై 9',
   judgment: 'ఆధారం: సుప్రీంకోర్టు తీర్పు · 2020 జూలై 13',
   shebait: 'ఆధారం: సుప్రీంకోర్టు తీర్పు · 2020 జూలై 13',
@@ -132,8 +133,8 @@ const Box: React.FC<{ x?: number; y?: number; r?: number; b?: number; w?: number
   <div style={{ position: 'absolute', left: x, top: y, right: r, bottom: b, width: w, height: h, ...style }}>{children}</div>
 );
 const DARK = 'rgba(24,14,8,0.88)';
-const Chip: React.FC<{ p?: number; s?: number; bg?: string; c?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ p = 1, s = 36, bg = DARK, c = C.cream, style, children }) => p <= 0 ? null : (
-  <div style={{ display: 'inline-block', fontFamily: FONT.ui, fontWeight: 700, fontSize: s, lineHeight: 1.35, color: c, background: bg, border: '1.5px solid rgba(231,178,74,0.7)', borderRadius: 12,
+const Chip: React.FC<{ p?: number; s?: number; bg?: string; c?: string; hold?: boolean; style?: React.CSSProperties; children: React.ReactNode }> = ({ p = 1, s = 36, bg = DARK, c = C.cream, hold, style, children }) => p <= 0 && !hold ? null : (
+  <div style={{ visibility: p <= 0 ? 'hidden' : undefined, display: 'inline-block', fontFamily: FONT.ui, fontWeight: 700, fontSize: s, lineHeight: 1.35, color: c, background: bg, border: '1.5px solid rgba(231,178,74,0.7)', borderRadius: 12,
     padding: `${s * 0.3}px ${s * 0.6}px ${s * 0.18}px`, boxShadow: '0 10px 28px rgba(0,0,0,0.5)', opacity: clamp(p * 1.6), transform: `translateY(${(1 - easeOut(p)) * 22}px)`, ...style }}>{children}</div>
 );
 const Panel: React.FC<{ p: number; side?: 'L' | 'R' | 'C'; y?: number; w?: number; h?: number; pad?: number | string; children: React.ReactNode }> = ({ p, side = 'R', y = 130, w = 840, h, pad = 46, children }) => (
@@ -306,13 +307,13 @@ const S: Record<string, React.FC<SP>> = {
 
   method: ({ on, t }) => (
     <Panel p={clamp(t / 0.5)} w={860} y={112}>
-      <Kicker>ఈ వీడియోలో ఊహలు లేవు</Kicker>
+      <Kicker>ఈ వీడియోలో మేము ఊహలు చెప్పడం లేదు</Kicker>
       <Hd s={64} c={C.ink} style={{ marginBottom: 14 }}><Mark p={on('these', 0.7)}>మా ఆధారాలు</Mark></Hd>
       {([['sc', 'doc', 'సుప్రీంకోర్టు తీర్పు'], ['book', 'book', '1933లో అచ్చయిన ఒక పుస్తకం'], ['audit', 'news', 'ఆడిట్ మీద వచ్చిన పత్రికా వార్తలు']] as const).map(([k, ic, s]) => (
         <Rv key={k} p={on(k)} dy={16} style={{ display: 'flex', alignItems: 'center', gap: 22, marginBottom: 12 }}><Icon k={ic} s={58} c={C.red} /><Bd s={42}>{s}</Bd></Rv>
       ))}
       <Rule p={on('rec', 0.5)} />
-      <Rv p={on('rec', 0.4)}><Sub style={{ marginBottom: 14 }}>ప్రతి మాటకూ మూడింట్లో ఒక గుర్తు</Sub></Rv>
+      <Rv p={on('rec', 0.4)}><Sub style={{ marginBottom: 14 }}>ఈ మూడింటినీ విడివిడిగా చెబుతాం</Sub></Rv>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start' }}>
         <Tag k="rec" s={38} p={on('rec')} /><Tag k="bel" s={38} p={on('bel')} /><Tag k="unk" s={38} p={on('unk')} />
       </div>
@@ -363,11 +364,11 @@ const S: Record<string, React.FC<SP>> = {
             </React.Fragment>
           );
         })}
-        <Box x={0} y={26} w={W} style={{ textAlign: 'center' }}>
-          <Chip p={clamp((t - 0.4) / 0.5) * (1 - on('len', 0.3))} s={38}>గర్భగుడిలో: అనంతుడి మీద శయనించిన స్వామి</Chip>
+        <Box x={402} y={30} w={1198} style={{ textAlign: 'center' }}>
+          <Chip p={clamp((t - 0.4) / 0.5) * (1 - on('len', 0.3))} s={32}>గర్భగుడిలో: అనంతుడి మీద శయనించిన స్వామి</Chip>
         </Box>
-        <Box x={0} y={26} w={W} style={{ textAlign: 'center' }}>
-          <Chip p={on('len')} s={38}>విగ్రహం పొడవు: సుమారు <b style={{ color: C.goldHi }}>18 అడుగులు</b> · దర్శనం మూడు ద్వారాల గుండా</Chip>
+        <Box x={402} y={30} w={1198} style={{ textAlign: 'center' }}>
+          <Chip p={on('len')} s={32}>విగ్రహం పొడవు: సుమారు <b style={{ color: C.goldHi }}>18 అడుగులు</b> · దర్శనం మూడు ద్వారాల గుండా</Chip>
         </Box>
       </>
     );
@@ -455,7 +456,7 @@ const S: Record<string, React.FC<SP>> = {
     <>
       <Box x={70} y={130}><Tag k="bel" s={36} p={clamp(sp.t / 0.5)} label="1933 పుస్తకం చెప్పిన కథ" /></Box>
       <Box x={90} b={120} w={1740}>
-        <Seq sp={sp} items={[['ago', 'సుమారు 25 ఏళ్ల క్రితం… రాజ్యానికి డబ్బు అవసరం పడింది.'], ['torch', 'కొందరు కాగడాలు పట్టుకుని లోపలికి వెళ్లారు.'], ['cobra', 'అక్కడ నాగుపాములు కనిపించాయి.'], ['ran', 'ప్రాణభయంతో బయటికి పరుగెత్తారు.'], ['gods', '“సంపదకు కాపలాగా దేవతలే ఆ పాములను పెట్టారు.”']]}
+        <Seq sp={sp} items={[['ago', 'సుమారు 25 ఏళ్ల క్రితం రాజ్యానికి డబ్బు అవసరం పడింది.'], ['torch', 'కొందరు కాగడాలు పట్టుకుని లోపలికి వెళ్లారు.'], ['cobra', 'అక్కడ నాగుపాములు కనిపించాయి.'], ['ran', 'ప్రాణభయంతో బయటికి పరుగెత్తారు.'], ['gods', '“సంపదకు కాపలాగా దేవతలే ఆ పాములను పెట్టారు.”']]}
           render={(n, p) => <Rv p={p}><Hd s={72} style={light}>{n}</Hd></Rv>} />
       </Box>
     </>
@@ -464,7 +465,7 @@ const S: Record<string, React.FC<SP>> = {
   nextLine: ({ on, t }) => (
     <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
       <Rv p={clamp(t / 0.5)}><Bd s={56} c={C.cream} style={light}>ఇక్కడి వరకు చాలాసార్లు విన్నాం.</Bd></Rv>
-      <Rv p={on('next')}><Hd s={128} c={C.goldHi} style={light}>ఆ తర్వాతి వాక్యం…</Hd></Rv>
+      <Rv p={on('next')}><Hd s={128} c={C.goldHi} style={light}>ఆ తర్వాతి వాక్యం...</Hd></Rv>
     </AbsoluteFill>
   ),
 
@@ -477,7 +478,7 @@ const S: Record<string, React.FC<SP>> = {
       </Paper>
       <Box r={70} y={150} style={{ textAlign: 'right' }}>
         {([['again', 'ఒకటి రెండేళ్ల క్రితం మళ్లీ తెరిచారు'], ['light', 'కరెంటు దీపాలు పెట్టారు'], ['fan', 'గాలి కోసం ఫ్యాన్లు పెట్టారు'], ['out', 'కొంత సంపదను క్షేమంగా బయటికి తీశారు']] as const).map(([k, s]) => (
-          <div key={k} style={{ marginBottom: 16 }}><Chip p={on(k)} s={40}>{s}</Chip></div>
+          <div key={k} style={{ marginBottom: 16 }}><Chip p={on(k, 0.45, k === 'out' ? -0.75 : 0)} s={40}>{s}</Chip></div>
         ))}
       </Box>
     </>
@@ -511,7 +512,7 @@ const S: Record<string, React.FC<SP>> = {
 
   y1931: ({ on }) => {
     const ph = on('chests', 0.5);
-    const A: [string, React.ReactNode][] = [['ten', <><b>ఉదయం 10 ప్రాంతం:</b> మహారాజా చిత్తిర తిరునాళ్ సమక్షంలో పని మొదలు</>], ['amb', <>బయట ఒక అంబులెన్స్ సిద్ధం</>], ['rust', <>తుప్పు పట్టిన తాళాలు ఎంతకీ తెరుచుకోలేదు</>], ['broke', <>సుమారు <b>2½ గంటల</b> తర్వాత తలుపులు పగలగొట్టారు</>], ['flood', <>లోపల ఫ్లడ్ లైట్లు, ఫ్యాన్లు</>]];
+    const A: [string, React.ReactNode][] = [['ten', <><b>ఉదయం 10 గంటల ప్రాంతంలో:</b> మహారాజా చిత్తిర తిరునాళ్ సమక్షంలో పని మొదలు</>], ['amb', <>బయట ఒక అంబులెన్స్ సిద్ధం</>], ['rust', <>తుప్పు పట్టిన తాళాలు ఎంతకీ తెరుచుకోలేదు</>], ['broke', <>సుమారు <b>2½ గంటల</b> తర్వాత తలుపులు పగలగొట్టారు</>], ['flood', <>లోపల ఫ్లడ్ లైట్లు, ఫ్యాన్లు</>]];
     const Bv: [string, React.ReactNode][] = [['chests', <><b>4</b> ఇత్తడి పెట్టెలు · పాత నాణేలు</>], ['bin', <>గాదె లాంటి పాత్ర · బంగారు, వెండి నాణేలు</>], ['pots', <><b>300కు పైగా</b> బంగారు కుండలు</>], ['box', <><b>6</b> అరల చెక్క పెట్టె · నగలు</>], ['shut', <><b>మధ్యాహ్నం 3:30:</b> మళ్లీ మూసేశారు</>]];
     return (
       <Panel p={on('date', 0.5)} w={820} y={104} h={770}>
@@ -630,7 +631,7 @@ const S: Record<string, React.FC<SP>> = {
         <Box x={990} y={112}><Chip p={clamp(t / 0.5)} s={40}>బి గది: తెరవడానికి <b style={{ color: C.goldHi }}>ప్రయత్నం జరిగింది</b></Chip></Box>
         <Paper x={990} y={206} w={870} p={on('one', 0.5)} pad="28px 36px" from="R">
           <Kicker s={28}>ఒక కథనం ప్రకారం</Kicker>
-          <Rv p={on('three')}><Bd s={38}>ముందుగది దాటాక <b>మూడు తాళాలున్న</b> ద్వారం</Bd></Rv>
+          <Rv p={on('three')}><Bd s={38}>ముందుగది దాటాక <b>మూడు తాళాలున్న</b> కిటికీ</Bd><En s={27} style={{ marginTop: -4, marginBottom: 6 }}>“…a window secured by three locks”</En></Rv>
           <div style={{ display: 'flex', gap: 26, margin: '10px 0 8px', alignItems: 'center' }}>
             {[0, 1, 2].map((i) => {
               const open = i < 2 ? clamp(two * 2 - i * 0.8) : 0;
@@ -657,7 +658,7 @@ const S: Record<string, React.FC<SP>> = {
   locks: ({ on, t }) => (
     <Panel p={clamp(t / 0.5)} w={860} y={170}>
       <Kicker>అయితే ఒక్కటి గమనించండి</Kicker>
-      <Rv p={on('every')}><Bd s={46}>ప్రతి కథనంలోనూ…</Bd></Rv>
+      <Rv p={on('every')}><Bd s={46}>ఈ కథనాల్లో…</Bd></Rv>
       <div style={{ display: 'flex', gap: 40, margin: '8px 0 10px' }}>
         <Chk p={on('every', 0.4, 0.9)} ok s={46}>తాళాలున్నాయి</Chk>
         <Chk p={on('every', 0.4, 1.7)} ok s={46}>తలుపులున్నాయి</Chk>
@@ -671,7 +672,7 @@ const S: Record<string, React.FC<SP>> = {
   july: ({ on, t }) => (
     <Panel p={clamp(t / 0.5)} side="C" w={1380} y={270} pad={56}>
       <Kicker s={34}>సుప్రీంకోర్టు · 2011 జూలై రెండో వారం</Kicker>
-      <Rv p={on('said')}><Bd s={60}>“భద్రతా ఏర్పాట్లు పూర్తయ్యే వరకు బి గది తెరవాల్సిన అవసరం లేదు.”</Bd></Rv>
+      <Rv p={on('said')}><Bd s={60}>భద్రతా ఏర్పాట్లు పూర్తయ్యే వరకు బి గది “తెరవాల్సిన అవసరం లేదు.”</Bd></Rv>
     </Panel>
   ),
 
@@ -680,8 +681,8 @@ const S: Record<string, React.FC<SP>> = {
       <Kicker s={34}>2011 జూలై 17</Kicker>
       <Bd s={48}>పిటిషనర్ టీపీ సుందరరాజన్ కన్నుమూశారు</Bd>
       <Rv p={on('curse')} style={{ margin: '16px 0', display: 'flex', alignItems: 'center', gap: 24 }}>
-        <div style={{ background: '#F4F1E8', border: `1px solid ${C.line}`, padding: '10px 24px 2px', transform: 'rotate(-1.5deg)' }}><Hd s={54} c={C.ink}>“ఇది శాపమేనా?”</Hd></div>
-        <Sub s={30}>అన్న శీర్షికలు వచ్చాయి</Sub>
+        <div style={{ background: '#F4F1E8', border: `1px solid ${C.line}`, padding: '10px 24px 2px', transform: 'rotate(-1.5deg)' }}><Hd s={54} c={C.ink}>“దైవాగ్రహమేనా?”</Hd></div>
+        <div><Sub s={30}>అన్న శీర్షిక వచ్చింది</Sub><En s={28}>“divine wrath at play?”</En></div>
       </Rv>
       <Row p={on('age')}>ఆయన వయసు: <b>70 ఏళ్లు</b></Row>
       <Row p={on('natural')}>“మరణం సహజమైనదే” <span style={{ fontSize: 34, color: C.inkSoft }}>· ఆయన బంధువు ఒకరు</span></Row>
@@ -842,7 +843,7 @@ const S: Record<string, React.FC<SP>> = {
         <Paper x={0} y={330} w={870} p={on('none', 0.5, -1.2)} pad="26px 36px" from="R">
           <Kicker s={28}>వీటికి మాకు కనిపించిన ఆధారం</Kicker>
           <div style={{ display: 'flex', gap: 30 }}>
-            <Chk p={on('none')} s={36}>శాసనం</Chk><Chk p={on('grantha')} s={36}>గ్రంథం</Chk><Chk p={on('witness')} s={36}>పేరున్న సాక్షి</Chk>
+            <Chk p={on('none')} s={36}>శాసనం</Chk><Chk p={on('grantha')} s={36}>గ్రంథం</Chk><Chk p={on('witness')} s={36}>పేరు చెప్పగలిగే సాక్షి</Chk>
           </div>
           <Rv p={on('seastory')}><Bd s={34}>సముద్రం కథ: <b>2011 జూలైలో</b> ఒక పత్రికలో,</Bd></Rv>
           <Rv p={on('unnamed')}><Bd s={34}>పేరు చెప్పని కొందరి మాటగా వచ్చింది.</Bd></Rv>
@@ -862,10 +863,10 @@ const S: Record<string, React.FC<SP>> = {
 
   judgment: ({ on, t }) => (
     <Box x={80} b={120} w={1500}>
-      <Rv p={clamp(t / 0.5)}><Ui s={40} c={C.goldHi} style={light}>సుప్రీంకోర్టు తుది తీర్పు</Ui></Rv>
-      <Rv p={on('date', 0.5, -0.9)}><Hd s={140} style={{ ...light, lineHeight: 1.2 }}>2020 జూలై 13</Hd></Rv>
-      <div style={{ marginTop: 8 }}><Chip p={on('nine')} s={40}>మొదటి ఆదేశం వచ్చిన <b style={{ color: C.goldHi }}>9 ఏళ్ల</b> తర్వాత</Chip></div>
-      <div style={{ marginTop: 14 }}><Chip p={on('judges', 0.5, -1.2)} s={36}>న్యాయమూర్తులు యూయూ లలిత్, ఇందూ మల్హోత్రా</Chip></div>
+      <Rv hold p={clamp(t / 0.5)}><Ui s={40} c={C.goldHi} style={light}>సుప్రీంకోర్టు తుది తీర్పు</Ui></Rv>
+      <Rv hold p={on('date', 0.5, -0.9)}><Hd s={140} style={{ ...light, lineHeight: 1.2 }}>2020 జూలై 13</Hd></Rv>
+      <div style={{ marginTop: 8 }}><Chip hold p={on('nine')} s={40}>మొదటి ఆదేశం వచ్చిన <b style={{ color: C.goldHi }}>9 ఏళ్ల</b> తర్వాత</Chip></div>
+      <div style={{ marginTop: 14 }}><Chip hold p={on('judges', 0.5, -1.2)} s={36}>న్యాయమూర్తులు యూయూ లలిత్, ఇందూ మల్హోత్రా</Chip></div>
     </Box>
   ),
 
@@ -917,7 +918,7 @@ const S: Record<string, React.FC<SP>> = {
     const bx = (k: string, s: string) => (
       <div style={{ position: 'relative', width: 420, height: 190, border: `5px solid ${C.ink}`, borderRadius: 16, textAlign: 'center' }}>
         <Hd s={96} c={C.ink} style={{ lineHeight: '196px' }}>{s}</Hd>
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: on(k, 0.3), transform: `scale(${2 - backOut(on(k, 0.3))})` }}><Icon k="x" s={190} c={C.red} /></div>
+        <div style={{ position: 'absolute', top: -46, right: -46, width: 104, height: 104, borderRadius: '50%', background: C.paper, border: `5px solid ${C.red}`, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: on(k, 0.3), transform: `scale(${2 - backOut(on(k, 0.3))})` }}><Icon k="x" s={84} c={C.red} /></div>
       </div>
     );
     return (
@@ -957,7 +958,7 @@ const S: Record<string, React.FC<SP>> = {
     <Box x={80} y={220} w={900}>
       <Rv p={clamp(t / 0.5)}><Hd s={124} style={{ ...light, lineHeight: 1.2 }}>ఈ సంపద ఎవరిది?</Hd></Rv>
       <div style={{ marginTop: 26 }}><Chip p={on('fam')} s={56}>రాజ కుటుంబానిదా?</Chip></div>
-      <div style={{ marginTop: 20 }}><Chip p={on('gov')} s={56}>ప్రభుత్వానిదా?</Chip></div>
+      <div style={{ marginTop: 20 }}><Chip p={on('gov', 0.3, -0.8)} s={56}>ప్రభుత్వానిదా?</Chip></div>
     </Box>
   ),
 
@@ -991,11 +992,11 @@ const S: Record<string, React.FC<SP>> = {
 
   callback: ({ on, t }) => (
     <Box x={80} b={116} w={1760}>
-      <div><Chip p={clamp(t / 0.5)} s={40}>1750 · మార్తాండ వర్మ చేసిన దానం</Chip></div>
-      <Rv p={on('owner')}><Hd s={104} style={{ ...light, marginTop: 10 }}>రాజ్యం స్వామిది, రాజు సేవకుడు</Hd></Rv>
+      <div><Chip hold p={clamp(t / 0.5)} s={40}>1750 · మార్తాండ వర్మ చేసిన దానం</Chip></div>
+      <Rv hold p={on('owner')}><Hd s={104} style={{ ...light, marginTop: 10 }}>రాజ్యం స్వామిది, రాజు సేవకుడు</Hd></Rv>
       <div style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 6 }}>
-        <Chip p={on('later')} s={40}><b style={{ color: C.goldHi }}>270 ఏళ్ల</b> తర్వాత · సుప్రీంకోర్టు ముందు</Chip>
-        <Rv p={on('same')}><Hd s={84} c={C.goldHi} style={light}>నిలబడింది అదే మాట</Hd></Rv>
+        <Chip hold p={on('later')} s={40}><b style={{ color: C.goldHi }}>270 ఏళ్ల</b> తర్వాత · సుప్రీంకోర్టు ముందు</Chip>
+        <Rv hold p={on('same')}><Hd s={84} c={C.goldHi} style={light}>నిలబడింది అదే మాట</Hd></Rv>
       </div>
     </Box>
   ),
@@ -1040,9 +1041,9 @@ const S: Record<string, React.FC<SP>> = {
           <Rv p={on('lakh', 0.5, -0.3)}><Ui s={36} c={C.goldHi} style={light}>లోకం చెప్పుకునేది</Ui><Hd s={112} style={{ ...light, lineHeight: 1.2 }}>లక్ష కోట్ల నిధి</Hd></Rv>
         </Box>
         <Box x={W / 2 + 60} b={150} w={840}>
-          <Rv p={on('ghee', 0.5, -1.2)}><Ui s={36} c={C.goldHi} style={light}>ఆలయానికి ఇప్పుడు కావలసింది</Ui></Rv>
-          <Rv p={on('ghee')}><Hd s={96} style={{ ...light, lineHeight: 1.2 }}>20 కిలోల నెయ్యి</Hd></Rv>
-          <Rv p={on('hands')}><Hd s={96} style={{ ...light, lineHeight: 1.2 }}>ఐదుగురు శిల్పుల చేతులు</Hd></Rv>
+          <Rv hold p={on('ghee', 0.5, -1.2)}><Ui s={36} c={C.goldHi} style={light}>ఆలయానికి ఇప్పుడు కావలసింది</Ui></Rv>
+          <Rv hold p={on('ghee')}><Hd s={96} style={{ ...light, lineHeight: 1.2 }}>20 కిలోల నెయ్యి</Hd></Rv>
+          <Rv hold p={on('hands')}><Hd s={96} style={{ ...light, lineHeight: 1.2 }}>ఐదుగురు శిల్పుల చేతులు</Hd></Rv>
         </Box>
       </>
     );
@@ -1064,8 +1065,8 @@ const S: Record<string, React.FC<SP>> = {
 
   seva: ({ on, t }) => (
     <Box x={90} b={120} w={1700}>
-      <Rv p={clamp(t / 0.5)}><Ui s={46} c={C.goldHi} style={light}>ఆళ్వార్ గొప్పగా చెప్పిన సేవ</Ui></Rv>
-      <Rv p={on('seva')}><Hd s={176} style={{ ...light, lineHeight: 1.2 }}>వాకిలి ఊడ్చడం</Hd></Rv>
+      <Rv hold p={clamp(t / 0.5)}><Ui s={46} c={C.goldHi} style={light}>ఆళ్వార్ గొప్పగా చెప్పిన సేవ</Ui></Rv>
+      <Rv hold p={on('seva')}><Hd s={176} style={{ ...light, lineHeight: 1.2 }}>వాకిలి ఊడ్చడం</Hd></Rv>
     </Box>
   ),
 

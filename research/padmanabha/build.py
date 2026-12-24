@@ -154,20 +154,30 @@ def timeline(al):
     return dict(total=total, len=int(round(total * FPS)), audio='padmanabha/mix.wav', lead=LEAD, voiceEnd=round(LEAD + dur, 3), cuts=cuts, beats=beats, chapters=chs), words
 
 
+NUMW = re.compile('^(ఒక|రెండు|మూడు|నాలుగు|ఐదు|ఆరు|ఏడు|ఎనిమిది|తొమ్మిది|పది|పద|పన్నె|పదకొ|పంతొ|ఇరవై|ముప్పై|నలభై|యాభై|అరవై|డెబ్బై|ఎనభై|తొంభై|వంద|వేల|వేయి|లక్ష|కోట్ల)')
 def srt(al, words, path):
-    """One caption per sentence (split at , when long), timed from the aligned words."""
+    """One caption per sentence, timed from the aligned words. A long sentence is split at the comma nearest
+    its middle (or at the middle word), never leaving a piece under three words and never inside a number."""
     def ts(t):
         t = max(0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
         return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s % 1) * 1000)) % 1000:03d}'
-    caps = []; cur = []
-    def flush():
-        if cur: caps.append((LEAD + cur[0]['s'], LEAD + cur[-1]['e'], ' '.join(w['w'] for w in cur))); cur.clear()
-    for i, w in enumerate(words):
-        if cur and w['p'] != cur[-1]['p']: flush()
+    def split(ws):
+        if len(ws) <= 9 and sum(len(w['w']) + 1 for w in ws) <= 78 or len(ws) < 6: return [ws]
+        mid = len(ws) / 2
+        cand = [i for i in range(3, len(ws) - 2)]
+        ok = [i for i in cand if not (NUMW.match(ws[i - 1]['w']) and NUMW.match(ws[i]['w']))] or cand
+        commas = [i for i in ok if ws[i - 1]['w'][-1] in ',;:' and abs(i - mid) <= len(ws) * 0.3]
+        # "… అని <name> అన్నారు": keep the attribution together by breaking before అని when it is near the end
+        ani = [i for i in ok if ws[i]['w'] == 'అని' and len(ws) - i <= 6]
+        i = min(commas or ani or ok, key=lambda i: abs(i - mid))
+        return split(ws[:i]) + split(ws[i:])
+    sents = []; cur = []
+    for w in words:
+        if cur and w['p'] != cur[-1]['p']: sents.append(cur); cur = []
         cur.append(w)
-        end = w['w'][-1] in '.?!'
-        if end or (len(cur) >= 7 and w['w'][-1] == ',') or len(cur) >= 12: flush()
-    flush()
+        if w['w'][-1] in '.?!': sents.append(cur); cur = []
+    if cur: sents.append(cur)
+    caps = [(LEAD + c[0]['s'], LEAD + c[-1]['e'], ' '.join(w['w'] for w in c)) for s in sents for c in split(s)]
     with open(path, 'w', encoding='utf8') as f:
         for n, (a, b, text) in enumerate(caps):
             nxt = caps[n + 1][0] if n + 1 < len(caps) else b + 1

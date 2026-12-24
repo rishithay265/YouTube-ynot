@@ -37,11 +37,11 @@ export const Painting: React.FC<{ id: string; fx: number; fy: number; z: number;
   return <Img src={staticFile(`padmanabha/${id}.jpg`)} style={{ position: 'absolute', left: x, top: y, width: w, height: h, opacity: o }} />;
 };
 
-type RevealProps = { p: number; dy?: number; dx?: number; style?: React.CSSProperties; children: React.ReactNode };
-/** Fade and slide in as p goes 0 → 1. */
-export const Rv: React.FC<RevealProps> = ({ p, dy = 26, dx = 0, style, children }) => {
+type RevealProps = { p: number; dy?: number; dx?: number; hold?: boolean; style?: React.CSSProperties; children: React.ReactNode };
+/** Fade and slide in as p goes 0 → 1. With `hold`, the space is kept before it appears, so lines stacked above it do not jump. */
+export const Rv: React.FC<RevealProps> = ({ p, dy = 26, dx = 0, hold, style, children }) => {
   const e = easeOut(p);
-  if (p <= 0) return null;
+  if (p <= 0) return hold ? <div style={{ ...style, visibility: 'hidden' }}>{children}</div> : null;
   return <div style={{ opacity: clamp(p * 1.6), transform: `translate(${(1 - e) * dx}px, ${(1 - e) * dy}px)`, ...style }}>{children}</div>;
 };
 
