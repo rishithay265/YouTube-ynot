@@ -21,16 +21,16 @@ export const PadmanabhaThumb: React.FC = () => (
       రహస్యం కాదు · రికార్డు
     </div>
 
-    <Hd s={206} c={C.goldHi} style={{ position: 'absolute', left: 56, top: 760, whiteSpace: 'nowrap', textShadow: '0 6px 0 rgba(0,0,0,0.75), 0 10px 40px rgba(0,0,0,0.95)', WebkitTextStroke: '3px rgba(40,20,6,0.9)', paintOrder: 'stroke fill' }}>
+    <Hd s={178} c={C.goldHi} style={{ position: 'absolute', left: 52, top: 790, whiteSpace: 'nowrap', textShadow: '0 6px 0 rgba(0,0,0,0.75), 0 10px 40px rgba(0,0,0,0.95)', WebkitTextStroke: '3px rgba(40,20,6,0.9)', paintOrder: 'stroke fill' }}>
       ఆరో తలుపు?
     </Hd>
 
     <Paper x={930} y={44} w={940} h={880} rot={2.2} pad="26px 54px">
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 30, whiteSpace: 'nowrap', marginTop: -22 }}>
-        <span style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 400, lineHeight: 1.02, color: C.red }}>7</span>
-        <span style={{ fontFamily: FONT.head, fontSize: 196, lineHeight: 1.2, color: C.ink }}>తేదీలు</span>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 30, whiteSpace: 'nowrap', marginTop: 18 }}>
+        <span style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 330, lineHeight: 0.95, color: C.red }}>7</span>
+        <span style={{ fontFamily: FONT.head, fontSize: 190, lineHeight: 1.2, color: C.ink }}>తేదీలు</span>
       </div>
-      <div style={{ display: 'flex', gap: 56, marginTop: -8 }}>
+      <div style={{ display: 'flex', gap: 56, marginTop: 14 }}>
         {DATES.map(([y, ds]) => (
           <div key={y} style={{ flex: 1 }}>
             <div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 84, lineHeight: 1.15, color: C.red, borderBottom: `5px solid ${C.red}`, marginBottom: 10 }}>{y}</div>
