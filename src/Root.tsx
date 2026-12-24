@@ -17,6 +17,8 @@ import { KuberaFilm, KUBERA_LEN } from './episodes/kubera/film';
 import { KuberaThumb } from './episodes/kubera/thumb';
 import { KuberaThumbAI } from './episodes/kubera/thumbAI';
 import { LalitaFilm, LALITA_LEN } from './episodes/lalita/film';
+import { PadmanabhaFilm, PADMA_LEN } from './episodes/padmanabha/film';
+import { PadmanabhaThumb } from './episodes/padmanabha/thumb';
 import { MahalakshmiFilm, MahalakshmiThumb, MAHALAKSHMI_LEN } from './episodes/mahalakshmi/film';
 import { Kubera108Film, KUBERA108_LEN } from './episodes/kubera108/film';
 
@@ -52,6 +54,8 @@ export const Root: React.FC = () => {
       <Composition id="MahalakshmiFilm" component={MahalakshmiFilm} durationInFrames={MAHALAKSHMI_LEN} width={1920} height={1080} {...common} />
       <Composition id="MahalakshmiThumb" component={MahalakshmiThumb} durationInFrames={1} width={1920} height={1080} {...common} />
       <Composition id="LalitaFilm" component={LalitaFilm} durationInFrames={LALITA_LEN} width={1920} height={1080} {...common} />
+      <Composition id="PadmanabhaFilm" component={PadmanabhaFilm} durationInFrames={PADMA_LEN} width={1920} height={1080} {...common} />
+      <Composition id="PadmanabhaThumb" component={PadmanabhaThumb} durationInFrames={1} width={1920} height={1080} {...common} />
       <Composition id="TripuraThumb" component={TripuraThumb} durationInFrames={1} width={1920} height={1080} {...common} />
       <Composition id="TripuraCast" component={TripuraCast} durationInFrames={4} width={1920} height={1080} {...common} />
       <Composition id="Cast" component={CastSheet} durationInFrames={1} width={STUDIO.width} height={STUDIO.height} {...common} />
