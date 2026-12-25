@@ -10,7 +10,7 @@
 
 ```
 ఆరో తలుపు (6th door, Vault B) ఎప్పుడైనా తెరిచారా?
-ఒక ఆడిట్ నివేదిక ప్రకారం ఆలయం సొంత రిజిస్టర్లలో బి గది పేరు పక్కన ఏడు తేదీలు ఉన్నాయి: 1990లో రెండు, 2002లో ఐదు. రాజ కుటుంబం ఆ తేదీలను కాదనలేదు; ఆ రోజుల్లో తెరిచింది ముందుగది మాత్రమే అని చెప్పింది. లోపలి గదిలోకి మన కాలంలో ఎవరైనా వెళ్లారా అన్నదానికి మాకు ఏ పత్రమూ దొరకలేదు.
+ఒక ఆడిట్ నివేదిక ప్రకారం ఆలయం సొంత రిజిస్టర్లలో బి గది పేరు పక్కన ఏడు తేదీలు ఉన్నాయి: 1990లో రెండు, 2002లో ఐదు. రాజ కుటుంబం 1990, 2002లో తెరిచిన సందర్భాలను కాదనలేదు; ఆ సందర్భాల్లో తెరిచింది ముందుగది మాత్రమే అని చెప్పింది. లోపలి గదిలోకి మన కాలంలో ఎవరైనా వెళ్లారా అన్నదానికి మాకు ఏ పత్రమూ దొరకలేదు.
 
 బి గది లోపలి దృశ్యాలంటూ చూపించే "real video"లకు మాకు ఏ ఆధారమూ దొరకలేదు. ఆలయంలో కెమెరాలకు అనుమతి లేదు. ఈ వీడియోలో కనిపించేవన్నీ ఊహాచిత్రాలే.
 
@@ -35,10 +35,10 @@
 15:03 వాకిలి ఊడ్చే సేవ
 
 In English
-Was the "sixth door" (Vault B) of the Sree Padmanabhaswamy Temple in Thiruvananthapuram really never opened? A special audit, as quoted by DNA in March 2015, lists seven dates against Vault B in the temple's own registers: two in 1990 and five in 2002. The former royal family did not dispute the dates; it said only the ante-room was opened. We found no document showing that anyone entered the inner chamber in modern times, and none showing that nobody did. The film goes through the Supreme Court judgment of 13 July 2020, the 1933 guidebook that carries the cobra story, the 1931 opening and the 2025 committee meeting. It covers the history of the Anantha Padmanabha Swamy temple in Telugu and treats the nagabandham story as a belief, not as history.
+Was the "sixth door" (Vault B) of the Sree Padmanabhaswamy Temple in Thiruvananthapuram really never opened? A special audit, as quoted by DNA in March 2015, lists seven dates against Vault B in the temple's own registers: two in 1990 and five in 2002. Asked in 2017 about openings in 1990 and 2002, the former royal family did not deny them; it said only the ante-room was opened. We found no document showing that anyone entered the inner chamber in modern times, and none showing that nobody did.
 
 ఆధారాలు (Sources)
-1. Supreme Court judgment, 13 July 2020. Paras 5, 26–29, 36, 107, 114–116:
+1. Supreme Court judgment, 13 July 2020. Paras 2, 5, 24, 26–29, 31, 36, 107, 114–117:
 https://api.sci.gov.in/supremecourt/2011/10179/10179_2011_32_1501_22898_Judgement_13-Jul-2020.pdf
 2. DNA, 11 March 2015 (the audit's seven dates):
 https://www.dnaindia.com/india/report-gold-vessels-were-taken-out-of-padmanabhaswamy-auditor-2010331
@@ -71,6 +71,12 @@ https://www.keralatourism.org/destination/padmanabha-swamy-temple-thiruvananthap
 https://www.deccanchronicle.com/140420/nation-crime/article/padmanabhaswamy-temple-kallara-b-opened-more-once
 16. The Week, 13 July 2020 (timeline):
 https://www.theweek.in/news/india/2020/07/13/the-saga-of-sri-padmanabhaswamy-temple-a-timeline.html
+17. Outlook, 22 July 2011 (the nephew on the death):
+https://www.outlookindia.com/society/to-court-the-consecrated-news-277763
+18. The News Minute, 10 July 2017 ("a sacred and a secret place"):
+https://www.thenewsminute.com/kerala/vault-b-should-not-be-opened-it-has-secret-passage-travancore-royal-family-tnm-64963
+19. The News Minute, 16 August 2016 (the family on the gold pots):
+https://www.thenewsminute.com/kerala/mystery-over-missing-gold-sree-padmanabha-swamy-temple-and-royal-familys-reply-48304
 
 మేము ఆడిట్ నివేదిక అసలు ప్రతిని చూడలేదు; దాన్ని ఉటంకించిన పత్రికా కథనాన్ని చదివాం. ఎక్కడైనా తప్పు కనిపిస్తే కామెంట్‌లో చెప్పండి, సరిచేస్తాం.
 

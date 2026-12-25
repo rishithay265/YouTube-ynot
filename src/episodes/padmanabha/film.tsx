@@ -102,7 +102,7 @@ const SRC: Record<string, string> = {
   attempt: 'ఆధారం: Outlook, 2019 జూన్ 26 · Onmanorama, 2017 జూలై 6',
   locks: 'ఆధారం: Outlook, 2019 జూన్ 26 · Onmanorama, 2017 జూలై 6',
   july: 'ఆధారం: DNA · 2011 జూలై 9',
-  sundar: 'ఆధారం: Oneindia, 2011 జూలై 17 · The Week, 2020 జూలై 13',
+  sundar: 'ఆధారం: Oneindia, 2011 జూలై 17 · Outlook, 2011 జూలై 22',
   amicus: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020) · Deccan Chronicle, 2014 ఏప్రిల్ 20',
   rai: 'ఆధారం: సుప్రీంకోర్టు తీర్పు (2020), పేరా 36',
   dna: 'ఆధారం: DNA · 2015 మార్చి 11',
@@ -111,8 +111,8 @@ const SRC: Record<string, string> = {
   admit: 'లెక్కలు: The Week, 2017 (3) · The News Minute, 2014 (6) · DNA, 2015 (7)',
   family: 'ఆధారం: The Week · 2017 ఆగస్టు 13',
   verdict: 'ఆధారం: DNA, 2015 మార్చి 11 · The Week, 2017 ఆగస్టు 13',
-  audit2: 'ఆధారం: DNA, 2015 మార్చి 11 · సుప్రీంకోర్టు తీర్పు (2020)',
-  reason: 'ఆధారం: The Week, 2017 ఆగస్టు 13 · 2025 పత్రికా కథనాలు',
+  audit2: 'ఆధారం: DNA, 2015 మార్చి 11 · The News Minute, 2016 ఆగస్టు 16 · సుప్రీంకోర్టు తీర్పు (2020)',
+  reason: 'ఆధారం: The Week, 2017 ఆగస్టు 13 · The News Minute, 2017 జూలై 10',
   legends: 'సముద్రం కథ: DNA, 2011 జూలై 9',
   judgment: 'ఆధారం: సుప్రీంకోర్టు తీర్పు · 2020 జూలై 13',
   shebait: 'ఆధారం: సుప్రీంకోర్టు తీర్పు · 2020 జూలై 13',
@@ -338,7 +338,7 @@ const S: Record<string, React.FC<SP>> = {
     <>
       <Box x={80} b={130} w={1300}>
         <Rv p={clamp(t / 0.6)}><Ui s={34} c={C.goldHi} style={light}>తిరువనంతపురం · కేరళ రాజధాని</Ui></Rv>
-        <Rv p={clamp((t - 0.2) / 0.6)}><Hd s={96} style={light}>శ్రీ పద్మనాభస్వామి ఆలయం</Hd></Rv>
+        <Rv hold p={clamp((t - 0.2) / 0.6)}><Hd s={96} style={light}>శ్రీ పద్మనాభస్వామి ఆలయం</Hd></Rv>
       </Box>
       <Box r={70} y={150} style={{ textAlign: 'right' }}>
         <div><Chip p={on('desam')} s={44}>108 దివ్యదేశాల్లో ఒకటి</Chip></div>
