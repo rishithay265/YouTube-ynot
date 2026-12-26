@@ -43,3 +43,7 @@ public/kubera108/
 # Padmanabha (Vault B): image copies, fonts and mix (rebuilt by research/padmanabha/build.py and fonts.mjs)
 public/padmanabha/
 research/padmanabha/art/*.png
+
+# Puri Ratna Bhandar: image copies, fonts and mix (rebuilt by research/puri/build.py, fonts.mjs and the art prompts)
+public/puri/
+research/puri/art/*.png
