@@ -1,9 +1,9 @@
 # ఆరో తలుపు — YouTube upload text
 
-## Title (89 characters)
+## Title (99 characters)
 
 ```
-ఆరో తలుపు: ఎప్పుడూ తెరవని తలుపు ఏది? | Anantha Padmanabha Swamy 6th Door | Vault B Telugu
+Padmanabhaswamy Vault B: 7 Sarlu Terichara? Nagabandham Nijama? | Anantha Padmanabha Swamy 6th Door
 ```
 
 ## Description
@@ -28,6 +28,7 @@
 7:54 ఆ ఏడు తేదీలు
 9:55 మరి ఏ తలుపు?
 10:50 ఎందుకు తెరవరు?
+11:15 నాగబంధం, గరుడ మంత్రం: నిజమా?
 11:45 సుప్రీంకోర్టు తుది తీర్పు
 12:46 2025: మళ్లీ వార్తల్లోకి
 13:25 ఈ సంపద ఎవరిది?
@@ -102,4 +103,4 @@ anantha padmanabha swamy 6th door, padmanabhaswamy temple vault b, vault b telug
 - Altered or synthetic content: **Yes** (AI voice and AI paintings).
 - Captions: upload `captions_te.srt` as Telugu.
 - Video language: Telugu. Category: Education.
-- Thumbnail: `thumbnail.png` (1280×720).
+- Thumbnail: test `thumbnail-test-A-logo.jpg` and `thumbnail-test-B-logo.jpg` against `thumbnail-neon.jpg` in Test & compare (all 1280×720).
