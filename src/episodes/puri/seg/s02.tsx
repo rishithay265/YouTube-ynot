@@ -97,11 +97,17 @@ const templeCam = (t: number, d: number): Cam3 => camPath([
   { t: 8.4, pos: [-2.4, 4.3, 10.8], look: [2.35, 1.6, 2.6], fov: 35 },
   { t: d + 0.6, pos: CLOSE.pos, look: CLOSE.look, fov: CLOSE.fov },
 ], t);
+/** The highlight dims the sky dome; dim the far ground by the same factor, or the horizon shows as a bright band. */
+const haze = (hi: number): { bg: string; fog: [string, number, number] } => {
+  const ch = [[0xf3, 0.45], [0xe6, 0.46], [0xd0, 0.44]].map(([v, k]) => Math.round(255 * Math.pow(Math.pow(v / 255, 2.2) * (1 - k * hi), 1 / 2.2)));
+  const c = `rgb(${ch.join(',')})`;
+  return { bg: c, fog: [c, 24, 85] };
+};
 const temple: Scene = ({ t, d, on }) => {
-  const cam = templeCam(t, d), leave = out(on('north', 0.5));
+  const cam = templeCam(t, d), hi = ss(5.6, 7.6, t), leave = out(on('north', 0.5));
   return (
     <AbsoluteFill>
-      <Stage3D shadows {...TEMPLE_STAGE} q={0.6} cam={cam}><TempleComplex t={t + 3} highlight="ratna" highlightAmt={ss(5.6, 7.6, t)} /></Stage3D>
+      <Stage3D shadows {...TEMPLE_STAGE} {...haze(hi)} q={0.6} cam={cam}><TempleComplex t={t + 3} highlight="ratna" highlightAmt={hi} /></Stage3D>
       {leave > 0 && <AbsoluteFill style={{ opacity: leave }}>
         <Pin p={on('garbha', 0.6)} at={proj(cam, [7, 6.4, 1])} dx={270} dy={-40} s={50}>గర్భగుడి</Pin>
         <Pin p={on('jaga', 0.6)} at={proj(cam, [2.32, 4.4, 0.8])} dx={-250} dy={-170} s={50}>జగమోహనం</Pin>
@@ -118,7 +124,7 @@ const cut: Scene = ({ t, on }) => {
   const cam = camPath([{ t: -0.4, ...CLOSE }, { t: 2.6, pos: [1.4, 6.6, 8.4], look: [2.32, 0.8, 3.4], fov: 32 }], t);
   return (
     <AbsoluteFill>
-      <Stage3D shadows {...TEMPLE_STAGE} q={0.6} cam={cam}><TempleComplex t={t + 14.2} highlight="ratna" highlightAmt={1 - 0.3 * ss(0, 1.5, t)} cut={ss(-0.1, 1.9, t)} /></Stage3D>
+      <Stage3D shadows {...TEMPLE_STAGE} {...haze(1 - 0.3 * ss(0, 1.5, t))} q={0.6} cam={cam}><TempleComplex t={t + 14.2} highlight="ratna" highlightAmt={1 - 0.3 * ss(0, 1.5, t)} cut={ss(-0.1, 1.9, t)} /></Stage3D>
       <Box x={90} b={150}><Rv p={on('two', 0.35)} dy={30}><Hd s={150} c={C.goldHi} style={{ textShadow: '0 5px 26px rgba(0,0,0,0.95), 0 2px 3px #000', lineHeight: 1.2 }}>2 గదులు</Hd></Rv></Box>
     </AbsoluteFill>
   );
@@ -227,10 +233,10 @@ const doors: Scene = ({ t, d, T, on }) => {
         {out(on('asi', 0.35)) > 0 && <Box x={0} y={118} w={W} style={{ textAlign: 'center', opacity: out(on('asi', 0.35)) }}>
           <Rv p={on('seven', 0.4)}><Hd s={100} style={light}>7 గదులా?</Hd></Rv></Box>}
         {[1, 2, 3, 4, 5, 6, 7].map((n) => {
-          const p = on('seven', 0.45, 0.09 * n), keep = n <= 2, x0 = 105 + (n - 1) * 250, x = keep ? lerp(x0, n === 1 ? 620 : 1090, e) : x0;
+          const p = on('seven', 0.45, 0.09 * n), keep = n <= 2, x0 = 105 + (n - 1) * 250, x = keep ? lerp(x0, n === 1 ? 560 : 1150, e) : x0;
           const wob = 4 * Math.sin(T * 0.8 + n);
           return p > 0 && (
-            <div key={n} style={{ position: 'absolute', left: x, top: lerp(268, keep ? 300 : 268, e) + wob * (1 - e), transform: `scale(${backOut(p) * (keep ? 1 + 0.08 * e : 1) * (n === 3 ? 1 + 0.07 * third : 1)})`, transformOrigin: '50% 100%', opacity: keep ? 1 : clamp(1 - 1.25 * on('asi', 1.4, 0.05 * (7 - n))) }}>
+            <div key={n} style={{ position: 'absolute', left: x, top: lerp(268, keep ? 340 : 268, e) + wob * (1 - e), transform: `scale(${backOut(p) * (keep ? 1 + 0.22 * e : 1) * (n === 3 ? 1 + 0.07 * third : 1)})`, transformOrigin: '50% 100%', opacity: keep ? 1 : clamp(1 - 1.25 * on('asi', 1.4, 0.05 * (7 - n))) }}>
               <DoorArt n={n} lit={n === 3 ? third : 0} ghost={keep ? 0 : e} ok={keep ? on('two', 0.5) : 0} />
             </div>
           );
@@ -252,7 +258,7 @@ const doors: Scene = ({ t, d, T, on }) => {
         <Box x={0} y={128} w={W} style={{ textAlign: 'center' }}>
           <Rv p={on('asi', 0.5, 0.3)}><div style={{ display: 'inline-flex', gap: 30 }}><Chip s={48}>పురావస్తు శాఖ</Chip><Chip s={48} p={on('mag', 0.5)} hold>ఒడిశా ప్రభుత్వ పత్రిక</Chip></div></Rv>
         </Box>
-        <Box x={0} y={722} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 50 }}>
+        <Box x={0} y={738} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 50 }}>
           <Rv p={on('two', 0.45)} dy={30}><Hd s={170} c={C.goldHi} style={{ ...light, lineHeight: 1.2 }}>2 గదులే</Hd></Rv>
           <Tag k="rec" s={48} p={on('two', 0.4, 0.25)} />
         </Box>
@@ -338,7 +344,7 @@ const holders: Scene = ({ t, d, T, on }) => {
         {card(150, on('daily', 0.45), 'రోజూ వాడే నగలు', 1, C.gold)}
         {card(560, on('fest', 0.45), 'పండుగ నగలు', 2, C.red)}
         {[[295, 'sevak'], [700, 'admin']].map(([y, k], i) => <div key={k} style={{ position: 'absolute', left: 1415, top: (y as number) - 125, width: 250, height: 250, borderRadius: '50%', boxSizing: 'border-box', border: '6px dashed rgba(231,178,74,0.6)', textAlign: 'center', fontFamily: FONT.head, fontSize: 130, lineHeight: '258px', color: C.goldHi, opacity: clamp((t - 0.3 - i * 0.25) / 0.4) * (1 - on(k as string, 0.2, -0.15)), transform: `scale(${1 + 0.04 * Math.sin(T * 4 + i)})` }}>?</div>)}
-        <Box x={1060} y={455}><Tag k="rec" s={40} p={on('admin', 0.4, 0.5)} /></Box>
+        <Box x={1050} y={846}><Tag k="rec" s={38} p={on('admin', 0.4, 0.5)} /></Box>
         <Holder x={1540} y={295} p={on('sevak', 0.45, -0.15)} k="sevak" glow={clamp(s * 3 - 2)} name="ఆలయ సేవకులు" />
         <Holder x={1540} y={700} p={on('admin', 0.45, -0.15)} k="admin" glow={clamp(a * 3 - 2)} name="పాలనాధికారి" />
         <Fly p={s} a={[930, 330]} b={[1345, 255]} id="k1" lift={60} />
@@ -368,11 +374,12 @@ const strict: Scene = ({ t, d, T, on }) => {
             <svg width={720} height={640} viewBox="0 0 720 640" style={{ overflow: 'visible', filter: 'drop-shadow(0 34px 40px rgba(0,0,0,0.65))' }}>
               <defs>
                 <linearGradient id="bxw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8a4f28" /><stop offset="0.6" stopColor="#5a2f15" /><stop offset="1" stopColor="#371b0b" /></linearGradient>
+                <radialGradient id="bxg" cx="0.5" cy="0.5" r="0.62"><stop offset="0" stopColor="#c98a35" stopOpacity="0.75" /><stop offset="0.6" stopColor="#8a5520" stopOpacity="0.4" /><stop offset="1" stopColor="#3a1d0b" stopOpacity="0" /></radialGradient>
                 <linearGradient id="bxi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7a7068" /><stop offset="0.4" stopColor="#3a332e" /><stop offset="1" stopColor="#1e1916" /></linearGradient>
               </defs>
               <rect x={0} y={0} width={720} height={640} rx={16} fill="#1a0d06" stroke="#1d0f07" strokeWidth={8} />
-              <ellipse cx={360} cy={330} rx={330} ry={280} fill="rgba(255,205,110,0.28)" />
-              {[[190, 190, '#c4261b'], [360, 170, '#E0A632'], [530, 195, '#c4261b'], [215, 425, '#E0A632'], [385, 440, '#efe6d2'], [545, 430, '#E0A632']].map(([x, y, c], i) => (
+              <rect x={4} y={4} width={712} height={632} rx={14} fill="url(#bxg)" />
+              {[[190, 202, '#c4261b'], [360, 196, '#E0A632'], [530, 205, '#c4261b'], [215, 425, '#E0A632'], [385, 440, '#efe6d2'], [545, 430, '#E0A632']].map(([x, y, c], i) => (
                 <g key={i} transform={`translate(${x} ${y}) scale(${1 + 0.03 * Math.sin(T * 1.7 + i)})`}><path d="M-22 -34 C-78 -6 -84 72 -38 84 H38 C84 72 78 -6 22 -34 Z" fill={c as string} stroke="rgba(30,10,0,0.6)" strokeWidth={4} /><path d="M-22 -34 L-34 -66 L-10 -56 L0 -74 L12 -56 L34 -66 L22 -34 Z" fill={c as string} stroke="rgba(30,10,0,0.6)" strokeWidth={4} /><rect x={-26} y={-40} width={52} height={12} rx={6} fill={C.redDeep} /><path d="M-30 0 C-46 28 -42 58 -26 72 M0 -8 V74 M30 0 C46 28 42 58 26 72" stroke="rgba(30,10,0,0.28)" strokeWidth={5} fill="none" /></g>))}
               <g opacity={1 - 0.86 * smooth(on('inner', 0.6, 0.2)) * out(on('two', 0.4, -0.4))}>
               <rect x={0} y={0} width={720} height={640} rx={16} fill="url(#bxw)" stroke="#1d0f07" strokeWidth={8} />
@@ -441,7 +448,7 @@ const locks: Scene = ({ t, on }) => {
     <AbsoluteFill>
       <Stage3D cam={cam} shadows {...TREASURY_STAGE} q={0.7}>
         <Treasury t={t} corridor={false} lamp={0.25} outerLamp={0.75} shadowFrom="none" dust={0.6} />
-        <LampLight pos={[0.0, 1.62, 1.55]} t={t} castShadow intensity={0.72} flame={false} />
+        <LampLight pos={[-0.12, 1.22, 1.6]} t={t} castShadow intensity={0.85} flame={false} />
         {L.map((p, i) => <Padlock key={i} position={p} metal={i === 1 ? 'brass' : 'iron'} seed={i + 2} sway={(i === 2 ? 5 * Math.exp(-Math.max(0, t - 4) * 1.4) * Math.sin(Math.max(0, t - 4) * 9) : 0) + 0.5 * Math.sin(t * 1.3 + i)} />)}
       </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(10,5,2,0.78) 0%, rgba(10,5,2,0.45) 34%, rgba(10,5,2,0) 52%)' }} />
@@ -460,10 +467,12 @@ const locks: Scene = ({ t, on }) => {
 const check: Scene = ({ t, d, on }) => {
   const a = smooth(on('six', 1.6, 0.2)) * 180 + smooth(on('fest', 1.6, -0.6)) * 180, R = 235, cx = 1400, cy = 520;
   const arc = (deg: number) => { const q = ((deg - 90) * Math.PI) / 180; return `${cx + R * Math.cos(q)} ${cy + R * Math.sin(q)}`; };
-  const row = (p: number, name: string, ok: boolean, sweep: number) => (
-    <Rv p={p} dx={-40} dy={0} hold style={{ display: 'flex', alignItems: 'center', gap: 28, marginTop: 24 }}>
-      <div style={{ transform: `scale(${backOut(sweep)})` }}><Icon k={ok ? 'ok' : 'q'} s={84} c={ok ? C.rec : C.red} /></div>
-      <Hd s={76} c={C.ink} style={{ whiteSpace: 'nowrap' }}>{name}</Hd>
+  const row = (i: number, name: string, ok: boolean, sweep: number) => (
+    <Rv p={on('six', 0.4, 0.7 + i * 0.22)} dx={-40} dy={0} hold style={{ display: 'flex', alignItems: 'center', gap: 28, marginTop: 24 }}>
+      <div style={{ position: 'relative', width: 88, height: 88, flex: 'none', borderRadius: 16, border: `5px solid ${sweep > 0 ? (ok ? C.rec : C.red) : C.line}`, boxSizing: 'border-box' }}>
+        {sweep > 0 && <div style={{ position: 'absolute', left: -1, top: -1, transform: `scale(${backOut(sweep)})` }}><Icon k={ok ? 'ok' : 'x'} s={80} c={ok ? C.rec : C.red} /></div>}
+      </div>
+      <Hd s={76} c={!ok && sweep > 0 ? C.red : C.ink} style={{ whiteSpace: 'nowrap' }}>{name}</Hd>
     </Rv>
   );
   return (
@@ -474,9 +483,9 @@ const check: Scene = ({ t, d, on }) => {
           <Kicker s={42}>నిబంధన: నగలు సరిచూడాలి</Kicker>
           <Hd s={104} c={C.red} style={{ lineHeight: 1.3 }}><Mark p={on('verify', 0.7)}>6 నెలలకోసారి</Mark></Hd>
           <div style={{ height: 3, background: C.line, margin: '14px 0 8px' }} />
-          {row(on('fest', 0.4), 'పండుగ నగలు', true, on('fest', 0.35, 0.3))}
-          {row(on('daily', 0.4), 'రోజువారీ నగలు', true, on('daily', 0.35, 0.3))}
-          {row(on('only', 0.35), 'ఎప్పుడూ వాడనివి', false, on('only', 0.35, 0.1))}
+          {row(0, 'పండుగ నగలు', true, on('fest', 0.35))}
+          {row(1, 'రోజువారీ నగలు', true, on('daily', 0.35))}
+          {row(2, 'ఎప్పుడూ వాడనివి', false, on('only', 0.35))}
         </Paper>
         <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0, opacity: clamp(t / 0.5), filter: 'drop-shadow(0 20px 30px rgba(0,0,0,0.6))' }}>
           <circle cx={cx} cy={cy} r={R + 75} fill="#F7ECD4" stroke="#6b4a22" strokeWidth={14} />
@@ -485,7 +494,7 @@ const check: Scene = ({ t, d, on }) => {
           <line x1={cx} y1={cy} x2={cx + (R - 12) * Math.cos(((a - 90) * Math.PI) / 180)} y2={cy + (R - 12) * Math.sin(((a - 90) * Math.PI) / 180)} stroke={C.redDeep} strokeWidth={13} strokeLinecap="round" />
           <circle cx={cx} cy={cy} r={22} fill={C.redDeep} />
         </svg>
-        <Box x={cx - 226} y={cy - 52} w={206} style={{ textAlign: 'center', opacity: a > 184 && a < 356 ? 0 : 1 }}><Hd s={58} c={C.ink} style={{ whiteSpace: 'nowrap' }}>{a < 200 ? '6 నెలలు' : '12 నెలలు'}</Hd></Box>
+        <Box x={cx - 232} y={cy - 48} w={200} style={{ textAlign: 'center', opacity: a > 184 && a < 356 ? 0 : 1 }}><Hd s={52} c={C.ink} style={{ whiteSpace: 'nowrap' }}>{a < 200 ? '6 నెలలు' : '12 నెలలు'}</Hd></Box>
         <Box x={1290} y={862}><Tag k="rec" s={40} p={on('verify', 0.4, 0.3)} /></Box>
       </Drift>
     </>
@@ -500,7 +509,8 @@ const FlapYear: React.FC<{ v: number; s?: number }> = ({ v, s = 220 }) => {
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 52, background: C.red, borderRadius: '14px 14px 0 0' }}>{[0.2, 0.8].map((x) => <div key={x} style={{ position: 'absolute', left: `${x * 100}%`, top: -22, width: 16, height: 52, borderRadius: 8, background: '#cfc3b2', border: '2px solid #4a3f36' }} />)}</div>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 46, height: h, perspective: 1200 }}>
         {face(a + 1, {})}
-        {face(a, { transformOrigin: '50% 0', transform: `rotateX(${-105 * smooth(f)}deg)`, opacity: f > 0.86 ? (1 - f) / 0.14 : 1 })}
+        <div style={{ position: 'absolute', inset: 0, borderRadius: 14, background: `rgba(40,20,5,${0.35 * (1 - smooth(f)) * (f > 0 ? 1 : 0)})` }} />
+        {face(a, { transformOrigin: '50% 0', transform: `rotateX(${-105 * smooth(f)}deg)`, opacity: f > 0.86 ? (1 - f) / 0.14 : 1, borderBottom: '4px solid #b99a63', boxSizing: 'border-box', boxShadow: f > 0 ? '0 14px 18px rgba(30,12,0,0.45)' : undefined })}
       </div>
     </div>
   );
@@ -519,10 +529,10 @@ const shut: Scene = ({ t, d, on }) => {
         <Rv p={on('often', 0.5, -0.8)} dx={40} dy={0}><Hd s={96} style={light}>లోపలి గదిని</Hd></Rv>
         <Rv p={on('often', 0.5)} dx={40} dy={0}><Hd s={96} c={C.goldHi} style={light}>ఎన్నేళ్లకోసారి చూడాలి?</Hd></Rv>
         <div style={{ marginTop: 34 }}><Stamp p={on('nowhere', 0.3)} s={88} rot={-4}>నిబంధనల్లో లేదు</Stamp></div>
-        <div style={{ marginTop: 40 }}><Tag k="rec" s={42} p={no} /></div>
+        <div style={{ marginTop: 40 }}><Tag k="rec" s={42} p={no} label="నిబంధనలు: పత్రాల్లో ఉన్నాయి" /></div>
       </Box>
       <Box x={1130} y={230} style={{ opacity: clamp(on('decades', 0.4)) , transform: `scale(${0.85 + 0.15 * easeOut(on('decades', 0.5))})` }}>
-        <FlapYear v={1986 + 34 * smooth(dec)} />
+        <FlapYear v={1985 + 39 * smooth(dec)} />
         <Hd s={96} style={{ ...light, marginTop: 34, whiteSpace: 'nowrap' }}>దశాబ్దాల పాటు <span style={{ color: '#ff8b78' }}>మూసే</span></Hd>
       </Box>
     </AbsoluteFill>
@@ -581,7 +591,7 @@ const reasons: Scene = ({ t, d, T, on }) => {
     const p = on('papers', 0.45, i * 0.32 - 0.35);
     return p > 0 && (
       <div style={{ position: 'absolute', left: x, top: y + (1 - easeOut(p)) * -260, opacity: clamp(p * 2), transform: `rotate(${r + (1 - easeOut(p)) * 14}deg)` }}>
-        <Paper x={0} y={0} w={560} h={420} pad="34px 40px" style={{ borderRadius: 2 }}>
+        <Paper x={0} y={0} w={560} h={350} pad="34px 40px" style={{ borderRadius: 2 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 18, borderBottom: `4px solid ${C.ink}`, paddingBottom: 12 }}><Icon k="news" s={62} /><Ui s={42} w={800} c={C.ink}>{small}</Ui></div>
           <Hd s={82} c={C.red} style={{ marginTop: 18, lineHeight: 1.3 }}>{big}</Hd>
           <Ui s={42} c={C.inkSoft} style={{ marginTop: 10 }}>{note}</Ui>
@@ -594,10 +604,10 @@ const reasons: Scene = ({ t, d, T, on }) => {
       <Ground t={T} tone="teak" lx={0.5} />
       <Drift u={t / d} k={0.05}>
         <Box x={0} y={130} w={W} style={{ textAlign: 'center' }}><Rv p={t / 0.4}><Hd s={120} style={light}>ఎందుకు తెరిచారు?</Hd></Rv></Box>
-        {clipG(90, 370, -3, 0, 'నగల మరమ్మతు', 'ప్రభుత్వ పత్రిక', '1984 అని రాసింది')}
-        {clipG(680, 390, 1.5, 1, 'నగల లెక్క', 'వార్తా సైట్ · 2018', 'జాబితా కనిపించలేదు')}
-        {clipG(1270, 366, 3.5, 2, 'కొత్త నగలు', 'ఒక వ్యాసం', 'తయారీకి బంగారం, వెండి')}
-        <Box x={0} y={846} w={W} style={{ textAlign: 'center' }}><Tag k="unk" s={48} p={on('diff', 0.4, 0.3)} style={{ transformOrigin: '50% 50%' }} /></Box>
+        {clipG(74, 400, -3, 0, 'నగల మరమ్మతు', 'ప్రభుత్వ పత్రిక', '1984 అని రాసింది')}
+        {clipG(680, 416, 1.5, 1, 'నగల లెక్క', 'వార్తా సైట్ · 2018', 'జాబితా కనిపించలేదు')}
+        {clipG(1286, 396, 3.5, 2, 'కొత్త నగలు', 'ఒక వ్యాసం', 'తయారీకి బంగారం, వెండి')}
+        <Box x={0} y={836} w={W} style={{ textAlign: 'center' }}><Tag k="unk" s={48} p={on('diff', 0.4, 0.3)} style={{ transformOrigin: '50% 50%' }} /></Box>
       </Drift>
     </>
   );

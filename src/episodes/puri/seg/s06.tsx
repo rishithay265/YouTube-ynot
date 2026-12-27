@@ -31,7 +31,7 @@ const NagaKnot: React.FC<{ p: number; h?: number; c?: string; bg?: string }> = (
         <path d={d} pathLength={1} stroke={bg} strokeWidth={5} strokeDasharray={`${clamp(p)} 2`} opacity={0.75} />
       </g>
     ))}
-    {[1, -1].map((s) => <g key={s} opacity={clamp((p - 0.86) / 0.14)}><ellipse cx={130 + s * 60} cy={36} rx={20} ry={29} fill={c} stroke={bg} strokeWidth={4} transform={`rotate(${s * -14} ${130 + s * 60} 36)`} /><circle cx={130 + s * 54} cy={30} r={4} fill={bg} /></g>)}
+    {[1, -1].map((s) => <g key={s} opacity={clamp((p - 0.96) / 0.04)}><ellipse cx={130 + s * 60} cy={36} rx={27} ry={35} fill={c} stroke={bg} strokeWidth={4} transform={`rotate(${s * -14} ${130 + s * 60} 36)`} /><circle cx={130 + s * 54} cy={30} r={4} fill={bg} /></g>)}
     <path d="M52 640 H208" stroke={c} strokeWidth={8} strokeLinecap="round" opacity={clamp(p * 3)} />
   </svg>
 );
@@ -180,7 +180,7 @@ const shut: Scene = ({ t, on }) => {
   const away = 1 - on('once', 0.35);
   return (
     <>
-      <Stage3D q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}><Treasury t={t} outerLamp={0.4} corridor={false} /><Seven /></Stage3D>
+      <Stage3D q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}><Treasury t={t} outerLamp={0.4} corridor={false} /><Seven /><LampLight pos={[-0.7, 1.35, -1.5]} t={t} intensity={0.35} flame={false} halo={0} /></Stage3D>
       <Box x={100} y={690}>
         <div style={{ opacity: away }}>
           <div style={{ display: 'flex', gap: 24 }}><Chip p={on('cup')} s={54}>బీరువాలు</Chip><Chip p={on('chest')} s={54}>పెట్టెలు</Chip></div>
@@ -232,14 +232,18 @@ const reopen: Scene = (sp) => {
     { t: at - 0.2, pos: [-0.45, 1.55, 3.0], look: [-0.5, 1.1, 0] },
     { t: at + 1.4, pos: [0.0, 1.5, 1.5], look: [0.0, 1.05, -2], fov: 50 },
     { t: at + 3.2, pos: [0.25, 1.5, -0.35], look: [-0.5, 0.95, -4], fov: 60 },
-    { t: at + 6.5, pos: [0.95, 1.55, -0.75], look: [-0.45, 0.95, -4], fov: 64 }], t), t, 0.6);
-  const dOut = 1 - ss(0.6, 1.3, o);
+    { t: at + 6.5, pos: [0.2, 2.35, -0.55], look: [-0.05, 0.25, -3.3], fov: 68 }], t), t, 0.6);
+  const dOut = 1 - ss(0, 0.6, o);
   const list: [string, string, number][] = [['3', 'చెక్క బీరువాలు', 0], ['1', 'స్టీల్ బీరువా', 0.35], ['2', 'చెక్క పెట్టెలు', 1.0], ['1', 'ఇనుప పెట్టె', 1.35]];
   return (
     <>
-      <Stage3D q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}><Treasury t={t} gate={ss(0, 1.9, o)} outerLamp={0.6} corridor={false} /><Seven /></Stage3D>
+      <Stage3D q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}><Treasury t={t} gate={ss(0, 1.9, o)} outerLamp={0.6} corridor={false} /><Seven />
+        <LampLight pos={[0.6, 1.5, -1.6]} t={t} intensity={0.5} flame={false} halo={0} />
+        {/* the locks of 14 July: opened, then taken away past the camera before the gate moves */}
+        {TREASURY.gateLocks.slice(0, 2).map((p, i) => { const g = ss(-1.15 + i * 0.3, -0.35 + i * 0.3, o), h = g * g; return g < 1 && <Padlock key={i} position={[p[0] + 1.3 * h, p[1] - 0.5 * h, p[2] + 0.12 * Math.min(1, g * 4) + 2.2 * h]} rotation={[0, 0.5 * h, 0]} metal="brass" seed={i + 2} open={ss(-2.1 + i * 0.3, -1.2 + i * 0.3, o)} />; })}
+      </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(20deg, rgba(8,5,3,0.85) 8%, rgba(8,5,3,0) 55%)', opacity: dOut }} />
-      <DateStamp p={on('date', 0.9)} date="2024 జూలై 18" day="గురువారం" time="ఉదయం 9:51" pt={on('time', 0.5)} y={590} s={114} o={dOut} />
+      <DateStamp p={on('date', 0.9)} date="2024 జూలై 18" day="గురువారం" time="ఉదయం 9:51" pt={on('time', 0.5)} y={590} s={98} o={dOut} />
       {on('seven') > 0 && (
         <Box x={0} y={650} w={1920} h={430} style={{ background: 'linear-gradient(0deg, rgba(8,5,3,0.9) 20%, rgba(8,5,3,0) 100%)', opacity: on('seven', 0.5) }} />
       )}
@@ -292,7 +296,7 @@ const order: Scene = (sp) => {
         <Box x={96} y={640}><Rv p={on('same', 0.4)}><Hd s={104} style={{ ...light, whiteSpace: 'nowrap' }}>ఉన్న క్రమంలోనే</Hd></Rv></Box>
         <Box x={96} y={810}><Tag k="rec" s={44} p={on('temp', 0.4)} /></Box>
         {hrs > 0 && <Box x={990} y={640} style={{ display: 'flex', alignItems: 'center', gap: 44, opacity: clamp(hrs * 2), transform: `translateY(${(1 - easeOut(hrs)) * 40}px)` }}>
-          <Clock h={10 + 7 * easeOut(on('hours', 1.3))} m={(420 * easeOut(on('hours', 1.3))) % 60} s={250} />
+          <Clock h={Math.floor((591 + 420 * easeOut(on('hours', 1.3))) / 60)} m={(591 + 420 * easeOut(on('hours', 1.3))) % 60} s={250} />
           <Hd s={150} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap' }}>7 గంటలు</Hd>
         </Box>}
       </AbsoluteFill>
@@ -313,7 +317,7 @@ const ask: Scene = ({ t, d, T, on }) => {
   return (
     <>
       <Ground t={T} tone="teak" lx={0.5} ly={0.35} />
-      {mics.map(([x, r, c, dl], i) => { const p = easeOut(clamp((t - dl) / 0.8)); return <Box key={i} x={x} y={620 + (1 - p) * 420 - 14 * Math.sin(T * 0.9 + i * 2) + 60 * smooth(a)} style={{ transform: `rotate(${-r + 1.5 * Math.sin(T * 0.7 + i)}deg)`, transformOrigin: '50% 100%' }}><Mic c={c} h={560} /></Box>; })}
+      {mics.map(([x, r, c, dl], i) => { const p = easeOut(clamp((t - dl) / 0.8)); return <Box key={i} x={x} y={620 + (1 - p) * 420 - 14 * Math.sin(T * 0.9 + i * 2) + 150 * smooth(a)} style={{ transform: `rotate(${-r + 1.5 * Math.sin(T * 0.7 + i)}deg)`, transformOrigin: '50% 100%' }}><Mic c={c} h={560} /></Box>; })}
       <AbsoluteFill style={{ transform: `scale(${1 + 0.04 * (t / d)})` }}>
         <Paper x={260} y={190} w={1400} h={310} p={clamp(t / 0.45)} rot={-0.6} pad="40px 60px">
           <Ui s={46} c={C.red} w={800}>అడిగిన ప్రశ్న</Ui>
@@ -355,7 +359,7 @@ const home: Scene = ({ t, d, T, on }) => {
     <>
       <Ground t={T} tone="teak" lx={0.5} ly={0.2} />
       <Box x={0} y={0} w={1920} h={1080} style={{ transform: `translateY(${lerp(8, -8, t / d)}px) scale(${lerp(1, 1.015, t / d)})` }}>
-        <Paper x={70} y={140} w={870} h={655} p={a} from="L" rot={-0.7} pad="26px 40px">
+        <Paper x={lerp(525, 70, smooth(on('nobody', 0.6, 0.75)))} y={140} w={870} h={655} p={a} from="L" rot={-0.7} pad="26px 40px">
           <div style={{ display: 'flex', justifyContent: 'center' }}><HomePic g={on('nobody', 0.6)} /></div>
           <Bd s={56} style={{ marginTop: 14, lineHeight: 1.55 }}>మన ఇంట్లోని విలువైన వస్తువుల వివరాలు <Mark2 p={on('nobody', 0.8)}>ఎవరూ బయటికి చెప్పరు.</Mark2></Bd>
         </Paper>
@@ -421,9 +425,9 @@ const Thumb: React.FC<{ i: number; grey: number }> = ({ i, grey }) => {
   return (
     <div style={{ width: 440, height: 248, borderRadius: 16, overflow: 'hidden', position: 'relative', background: `linear-gradient(${120 + r() * 80}deg, ${c}, #120a06)`, border: '3px solid rgba(255,246,226,0.35)', boxSizing: 'border-box', filter: ours ? undefined : `grayscale(${grey}) brightness(${1 - 0.12 * grey})` }}>
       {ours ? <>
-        <Img src={staticFile('puri/art/01_temple_dawn.jpg')} style={{ position: 'absolute', width: '118%', left: '-14%', top: '-6%' }} />
+        <Img src={staticFile('puri/art/01_temple_dawn.jpg')} style={{ position: 'absolute', width: '118%', left: '-1%', top: '-6%' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(20,10,4,0.86), rgba(20,10,4,0) 78%)' }} />
-        <Hd s={50} c={C.goldHi} style={{ position: 'absolute', left: 22, top: 44, lineHeight: 1.35 }}>పూరీ<br />రత్న భాండాగారం</Hd>
+        <Hd s={43} c={C.goldHi} style={{ position: 'absolute', left: 22, top: 44, lineHeight: 1.35 }}>పూరీ<br />రత్న భాండాగారం</Hd>
       </> : <>
         <div style={{ position: 'absolute', left: 26, top: 30, opacity: 0.85 }}><QIcon k={k} s={130} c={C.goldHi} w={4} /></div>
         {[0, 1].map((j) => <div key={j} style={{ position: 'absolute', left: 196, top: 60 + j * 46, width: 200 - j * 60 - r() * 30, height: 26, borderRadius: 6, background: 'rgba(255,246,226,0.6)' }} />)}
@@ -458,7 +462,7 @@ const ours: Scene = (sp) => {
   const tt = t + REQ_LEN; const [x0, y0] = wallAt(OURS, tt);
   const z = smooth(clamp(t / 0.95)), open = on('therefore', 0.7), k = lerp(1, 1.9, z), k2 = lerp(k, 1.62, smooth(open));
   const x = lerp(lerp(x0, 542, z), 90, smooth(open)), y = lerp(lerp(y0, 190, z), 215, smooth(open));
-  const src: [string, 'doc' | 'book' | 'news', number][] = [['ఆలయ నిబంధనలు, 1960', 'book', on('main', 0.35)], ['కోర్టు ఆదేశాలు', 'doc', on('main', 0.35, 0.35)], ['శాసనసభ సమాధానాలు', 'doc', on('src', 0.35)], ['పురావస్తు శాఖ ప్రకటనలు', 'doc', on('src', 0.35, 0.3)], ['ఆనాటి వార్తలు', 'news', on('desc', 0.35)]];
+  const src: [string, 'doc' | 'book' | 'news', number][] = [['ఆలయ నిబంధనలు, 1960', 'book', on('therefore', 0.35, 0.65)], ['కోర్టు ఆదేశాలు', 'doc', on('main', 0.35)], ['శాసనసభ సమాధానాలు', 'doc', on('main', 0.35, 0.5)], ['పురావస్తు శాఖ ప్రకటనలు', 'doc', on('src', 0.35)], ['ఆనాటి వార్తలు', 'news', on('desc', 0.35)]];
   return (
     <>
       <AbsoluteFill style={{ background: '#0d0805' }} />

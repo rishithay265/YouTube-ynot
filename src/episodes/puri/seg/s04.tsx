@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
+import * as THREE from 'three';
 import type { Scene, SceneMeta } from '../shell';
 import {
   Art, Bd, Box, C, Chip, Compare, Counter, DocCard, FONT, Ground, H, Hd, Icon, Kicker, Lower, Mark, Paper, QIcon, Quote, Rv, Stamp, Tag, Ui, W, YearRibbon,
@@ -47,12 +48,17 @@ const Carved: React.FC<{ w: number; h: number; rows: number; seed?: number; c?: 
     for (let j = 0; j < rows; j++) { let x = 2 + r() * 5; let q = ''; const y = rh * (j + 0.55), f = (v: number) => v.toFixed(1);
       while (x < w - rh * 0.8) {
         const a = rh * (0.3 + r() * 0.26), u = rh * 0.27, m = Math.floor(r() * 6);
-        if (m === 0) q += `M${f(x)} ${f(y + u)} C${f(x)} ${f(y - u * 1.3)} ${f(x + a)} ${f(y - u * 1.3)} ${f(x + a)} ${f(y + u)} `;
-        else if (m === 1) q += `M${f(x + a)} ${f(y - u)} C${f(x - a * 0.2)} ${f(y - u)} ${f(x - a * 0.1)} ${f(y + u)} ${f(x + a * 0.55)} ${f(y + u)} T${f(x + a)} ${f(y)} `;
-        else if (m === 2) q += `M${f(x)} ${f(y - u)} H${f(x + a)} M${f(x + a * 0.5)} ${f(y - u)} Q${f(x)} ${f(y)} ${f(x + a * 0.8)} ${f(y + u)} `;
-        else if (m === 3) q += `M${f(x)} ${f(y)} a${f(a * 0.4)} ${f(u * 0.8)} 0 1 1 ${f(a * 0.8)} 0 q0 ${f(u)} ${f(-a * 0.5)} ${f(u * 0.9)} `;
-        else if (m === 4) q += `M${f(x)} ${f(y - u)} V${f(y + u)} M${f(x + a * 0.35)} ${f(y - u * 0.6)} q${f(a * 0.7)} ${f(u * 0.5)} 0 ${f(u * 1.4)} `;
-        else q += `M${f(x)} ${f(y + u * 0.8)} L${f(x + a * 0.5)} ${f(y - u)} L${f(x + a)} ${f(y + u * 0.8)} M${f(x + a * 0.25)} ${f(y + u * 0.2)} H${f(x + a * 0.8)} `;
+        // every mark is an open hood over a different curl, so that none of them can be taken for a letter
+        const hood = `M${f(x)} ${f(y + u * 0.5)} C${f(x - a * 0.12)} ${f(y - u * 1.35)} ${f(x + a * 1.12)} ${f(y - u * 1.35)} ${f(x + a)} ${f(y + u * 0.35)} `;
+        const curl = [
+          `q${f(-a * 0.08)} ${f(u * 0.8)} ${f(-a * 0.42)} ${f(u * 0.55)} q${f(-a * 0.24)} ${f(-u * 0.35)} 0 ${f(-u * 0.6)} `,
+          `M${f(x + a * 0.5)} ${f(y - u * 0.25)} q${f(a * 0.34)} ${f(u * 0.5)} 0 ${f(u * 0.85)} q${f(-a * 0.3)} ${f(u * 0.1)} ${f(-a * 0.2)} ${f(-u * 0.4)} `,
+          `q${f(a * 0.05)} ${f(u * 1.0)} ${f(-a * 0.5)} ${f(u * 0.75)} M${f(x + a * 0.3)} ${f(y + u * 0.1)} q${f(a * 0.2)} ${f(-u * 0.45)} ${f(a * 0.36)} 0 `,
+          `M${f(x)} ${f(y + u * 0.5)} q${f(a * 0.12)} ${f(u * 0.8)} ${f(a * 0.4)} ${f(u * 0.35)} q${f(a * 0.12)} ${f(-u * 0.6)} ${f(-a * 0.1)} ${f(-u * 0.55)} `,
+          `M${f(x + a * 0.34)} ${f(y + u * 0.2)} a${f(u * 0.24)} ${f(u * 0.24)} 0 1 1 ${f(u * 0.3)} ${f(u * 0.24)} q${f(a * 0.1)} ${f(u * 0.6)} ${f(a * 0.45)} ${f(u * 0.5)} `,
+          `q${f(-a * 0.3)} ${f(u * 0.3)} ${f(-a * 0.5)} ${f(-u * 0.1)} M${f(x + a * 0.2)} ${f(y + u * 1.05)} q${f(a * 0.3)} ${f(-u * 0.35)} ${f(a * 0.65)} ${f(-u * 0.05)} `,
+        ];
+        q += hood + curl[m];
         x += a + rh * (r() < 0.12 ? 0.4 : 0.17);
       }
       out.push(q); }
@@ -252,15 +258,24 @@ const dark: Scene = ({ t, T, on }) => {
     </>
   );
 };
-/** A walker who is never drawn: only the shadow of head, body and the hand on the wall crosses the stone. */
-const Walker: React.FC<{ x: number; h?: number }> = ({ x, h = 1 }) => {
+/** A limb between two points (metres). */
+const Limb: React.FC<{ a: [number, number, number]; b: [number, number, number]; r: number; children: React.ReactNode }> = ({ a, b, r, children }) => {
+  const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = d.length();
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return <mesh position={[(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]} quaternion={q} castShadow><capsuleGeometry args={[r, n, 5, 10]} />{children}</mesh>;
+};
+/** A walker who is never drawn: only the shadow of head, body and the open hand on the wall crosses the stone. */
+const Walker: React.FC<{ x: number; h?: number; step?: number }> = ({ x, h = 1, step = 0 }) => {
   const m = <meshBasicMaterial colorWrite={false} depthWrite={false} />;
   return (
-    <group position={[x, 0, 0.62]} scale={h}>
-      <mesh position={[0, 1.5, 0]} castShadow><sphereGeometry args={[0.095, 14, 12]} />{m}</mesh>
-      <mesh position={[0, 1.36, 0]} castShadow><cylinderGeometry args={[0.045, 0.055, 0.14, 10]} />{m}</mesh>
-      <mesh position={[0, 0.96, 0]} castShadow><capsuleGeometry args={[0.13, 0.5, 6, 14]} />{m}</mesh>
-      <mesh position={[0.2, 1.2, -0.2]} rotation={[-1.15, 0, -0.85]} castShadow><capsuleGeometry args={[0.032, 0.5, 5, 10]} />{m}</mesh>
+    <group position={[x, 0.015 * Math.abs(Math.sin(step * 4)), 0.62]} scale={[h, h, 1]}>
+      <mesh position={[0, 1.52, 0]} scale={[0.92, 1.18, 1]} castShadow><sphereGeometry args={[0.095, 16, 14]} />{m}</mesh>
+      <Limb a={[0, 1.3, 0]} b={[0, 1.42, 0]} r={0.045}>{m}</Limb>
+      <Limb a={[-0.02, 0.8, 0]} b={[0, 1.22, 0]} r={0.12}>{m}</Limb>
+      <Limb a={[0.06, 1.27, -0.04]} b={[0.24, 1.06, -0.24]} r={0.036}>{m}</Limb>
+      <Limb a={[0.24, 1.06, -0.24]} b={[0.45, 1.16, -0.47]} r={0.03}>{m}</Limb>
+      <Limb a={[0.45, 1.16, -0.47]} b={[0.485, 1.172, -0.475]} r={0.037}>{m}</Limb>
+      {[-0.06, 0.12, 0.3, 0.48, 1.1].map((q, i) => <Limb key={q} a={[0.48, 1.17, -0.485]} b={[0.48 + (i === 4 ? 0.07 : 0.11) * Math.cos(q), 1.17 + (i === 4 ? 0.07 : 0.11) * Math.sin(q), -0.49]} r={0.0115}>{m}</Limb>)}
     </group>
   );
 };
@@ -273,14 +288,14 @@ const worn: Scene = (sp) => {
     { t: d + 1.2, pos: [-0.95, 0.86, 1.22], look: [-1.17, 0.74, 0.1], fov: 38 }], t), t, 0.5);
   // walkers: slow at first, then the centuries hurry past
   const run = (q: number) => q * 0.6 + 0.4 * Math.pow(Math.max(0, q - c0), 1.6);
-  const r0 = sp.bt.cues.rows - sp.bt.s + 0.2, LOOP = 1.9;   // nobody new sets out once the rubbed rows are named
+  const r0 = sp.bt.cues.rows - sp.bt.s + 0.2, LOOP = 3.4, GAP = 1.13;   // nobody new sets out once the rubbed rows are named
   return (
     <>
       <Stage3D shadows {...JV_DOOR_STAGE} exposure={1.6} envIntensity={0.9} q={0.6} cam={cam}>
         <JayaVijayaDoor t={t} light={0} worn={ss(c0 + 0.3, g0 + 0.5, t)} />
-        <LampLight pos={[-3.4, 1.65, mix(1.25, 1.9, ss(r0, g0 + 0.6, t))]} t={t} intensity={mix(3.4, 4.6, ss(r0, g0, t))} castShadow flame={false} />
+        <LampLight pos={[mix(-2.1, -3.4, ss(r0 - 0.4, g0 + 0.4, t)), 1.6, mix(2.5, 1.9, ss(r0 - 0.4, g0 + 0.4, t))]} t={t} intensity={mix(2.6, 4.6, ss(r0 - 0.4, g0 + 0.4, t))} castShadow flame={false} />
         <pointLight position={[0.6, 1.8, 2.4]} color="#9fb4d8" intensity={2.4} distance={8} decay={2} />
-        {[0, 1].map((i) => { const ph = run(t) + 0.75 + i * 0.95, last = Math.floor((run(r0) + 0.75 + i * 0.95) / LOOP), c = Math.floor(ph / LOOP); return <Walker key={i} x={c > last ? 3 : -3.15 + (ph - c * LOOP)} h={0.95 + 0.07 * i} />; })}
+        {[0, 1, 2].map((i) => { const ph = run(t) + 0.9 + i * GAP, last = Math.floor((run(r0 - 1.7) + 0.9 + i * GAP) / LOOP), c = Math.floor(ph / LOOP); return <Walker key={i} x={c > last ? 9 : -3.2 + (ph - c * LOOP)} h={0.95 + 0.05 * i} step={ph} />; })}
         <Dust t={t} centre={[-1.4, 1.0, 0.7]} size={[1.6, 1.4, 0.8]} light={[-2.0, 1.3, 0.7]} count={140} mote={0.008} />
       </Stage3D>
       <Box x={1010} y={300} w={840}>
@@ -359,7 +374,7 @@ const map: Scene = ({ t, T, on }) => {
             <Pin x={x} y={y} p={p} c={off < 0.5 ? C.red : '#7c4a1e'} ring={(T * 0.8) % 1} on={off < 0.5} />
             <div style={{ position: 'absolute', left: pl.side === 'R' ? x + 34 : x, top: pl.side === 'R' ? y - 52 : y + 26, transform: `${pl.side === 'B' ? 'translateX(-50%) ' : ''}scale(${lerp(1, 0.78, off)})`, transformOrigin: pl.side === 'R' ? '0 50px' : '50% 0' }}>
               <Chip p={p} s={56} bg={off < 0.5 ? 'rgba(126,23,16,0.94)' : undefined} style={{ textAlign: pl.side === 'B' ? 'center' : 'left', whiteSpace: 'nowrap' }}>
-                {pl.n}{seen > 0.02 && <div style={{ fontSize: 42, fontWeight: 600, color: C.goldHi, lineHeight: 1.5, overflow: 'hidden', paddingTop: 8 * seen, maxHeight: 78 * seen, opacity: seen * clamp(on(pl.k, 0.4, i === 2 ? 0.9 : 0.5)) }}>{pl.sub}</div>}
+                {pl.n}{seen > 0.02 && <div style={{ fontSize: 42, fontWeight: 600, color: C.goldHi, lineHeight: 1.5, overflow: 'hidden', paddingTop: 8 * seen, maxHeight: 78 * seen, opacity: seen * clamp(on(pl.k, 0.3, i === 2 ? 0.4 : 0.15)) }}>{pl.sub}</div>}
               </Chip>
             </div>
           </React.Fragment>
@@ -464,7 +479,7 @@ const eighteen: Scene = ({ t, d, on }) => {
   return (
     <>
       <Art id="01_temple_dawn" from={[0.66, 0.42, 1.3]} to={[0.6, 0.46, 1.12]} u={t / d} dim={0.62} />
-      <Box x={110} y={190}><Rv p={on('n', 0.4)}><div style={{ display: 'flex', alignItems: 'baseline', gap: 34, ...light }}><Counter to={18} p={on('n', 1.1)} s={330} /><Hd s={130}>సార్లు దాడులు</Hd></div></Rv></Box>
+      <Box x={110} y={190}><Rv p={on('n', 0.4)}><div style={{ display: 'flex', alignItems: 'baseline', gap: 34, ...light }}><Hd s={330} c={C.goldHi} style={{ lineHeight: 1.05, minWidth: 370 }}>{Math.max(1, Math.min(18, Math.ceil(k)))}</Hd><Hd s={130}>సార్లు దాడులు</Hd></div></Rv></Box>
       <svg width={1700} height={230} style={{ position: 'absolute', left: 120, top: 600 }}>
         {Array.from({ length: 18 }, (_, i) => { const g = Math.floor(i / 5), n = i % 5, q = clamp(k - i), x = 20 + g * 370; if (q <= 0) return null; const [x1, y1, x2, y2] = n === 4 ? [x - 14, 150, x + 226, 50] : [x + 20 + n * 56, 20, x + 12 + n * 56, 190]; return <path key={i} d={`M${x1} ${y1} L${lerp(x1, x2, q)} ${lerp(y1, y2, q)}`} {...stroke(n === 4 ? '#E8543F' : C.cream, 15)} opacity={0.92} />; })}
       </svg>
@@ -488,7 +503,7 @@ const magazine: Scene = ({ t, d, T, on }) => {
           <Hd s={74} c={C.ink} style={{ lineHeight: 1.25 }}>ఆలయం మీద దాడులు</Hd>
           <Rv p={on('base', 0.5)} hold><div style={{ display: 'flex', alignItems: 'center', gap: 20, marginTop: 6 }}><Icon k="book" s={62} c={C.bel} /><Bd s={46}><Mark p={on('base', 0.7)}>మాదలా పాంజి ఆధారంగా</Mark></Bd></div></Rv>
           <div style={{ position: 'relative', height: 500, marginTop: 16, overflow: 'hidden', borderTop: `3px solid ${C.line}`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%)' }}>
-            {Array.from({ length: 6 }, (_, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 16 + i * 84, height: 84, opacity: clamp(on('base', 0.4, -0.6 + i * 0.09)) * (1 - on('names', 0.3, -0.5)), borderBottom: `2px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: 60, boxSizing: 'border-box' }}><div style={{ width: 130, height: 30, borderRadius: 6, background: 'rgba(179,38,30,0.4)' }} /><div style={{ width: 300 + ((i * 137) % 260), height: 26, borderRadius: 6, background: 'rgba(42,26,14,0.28)' }} /></div>)}
+            {Array.from({ length: 6 }, (_, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 16 + i * 84, height: 84, opacity: clamp(on('art', 0.4, 0.25 + i * 0.09)) * (1 - on('names', 0.3, -0.5)), borderBottom: `2px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: 60, boxSizing: 'border-box' }}><div style={{ width: 130, height: 30, borderRadius: 6, background: 'rgba(179,38,30,0.4)' }} /><div style={{ width: 300 + ((i * 137) % 260), height: 26, borderRadius: 6, background: 'rgba(42,26,14,0.28)' }} /></div>)}
             <div style={{ transform: `translateY(${16 - sc}px)` }}>
               {RAIDS.map(([y, n], i) => <Rv key={n} p={on('names', 0.4, -0.5 + i * 0.12)} dx={-24} dy={0} hold><div style={{ display: 'flex', alignItems: 'center', height: 84, borderBottom: `2px solid ${C.line}` }}><Hd s={56} c={C.red} style={{ width: 200 }}>{y || '—'}</Hd><Bd s={50}>{n}</Bd></div></Rv>)}
             </div>
@@ -507,7 +522,7 @@ const loot: Scene = ({ t, T, on }) => {
     <>
       <Ground t={T} tone="teak" lx={0.5} />
       <Box x={110} y={134} w={1700}><Rv p={on('ten', 0.5, -0.5)}><div style={{ display: 'flex', alignItems: 'baseline', gap: 26, ...light, whiteSpace: 'nowrap' }}><Ui s={62} c={C.cream}>సుమారు</Ui><Hd s={170} c={C.goldHi} style={{ lineHeight: 1.1 }}>10</Hd><Hd s={74}>దాడుల్లో ఖజానా దోపిడీ ప్రస్తావన</Hd></div></Rv></Box>
-      <Box x={1560} y={206}><Tag k="rec" p={on('ten', 0.4, 0.4)} s={40} /></Box>
+      <Box x={1520} y={206}><Tag k="rec" p={on('ten', 0.4, 0.4)} s={40} /></Box>
       <Paper x={150} y={390} w={1620} h={540} p={clamp((t - 0.3) / 0.6)} pad={0} rot={-0.5 + 0.25 * Math.sin(T * 0.4)}>
         <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 560, background: `rgba(179,38,30,${0.12 * m})`, borderLeft: `3px solid ${C.line}` }} />
         {['సంవత్సరం', 'పత్రిక చెప్పింది', 'ఎంత పోయింది?'].map((h, i) => <Box key={h} x={[50, 350, 1110][i]} y={24}><Ui s={42} c={i === 2 && m > 0 ? C.red : C.inkSoft} w={800}>{h}</Ui></Box>)}
@@ -557,7 +572,7 @@ const coins: Scene = (sp) => {
         <div style={light}>
           <Rv p={t / 0.4} dx={50} dy={0}><Counter to={1} from={1000} p={fall > 0 ? 1 - Math.pow(1 - fall, 0.55) : 0} s={270} /></Rv>
           <div style={{ position: 'relative', height: 130 }}><Box x={0} y={0}><Rv p={Math.min(clamp((t - 0.3) / 0.4), 1 - on('one', 0.25, -0.2))}><Hd s={88}>బంగారు నాణేలు</Hd></Rv></Box><Box x={0} y={0}><Rv p={on('one', 0.35)}><Hd s={88}>మిగిలింది ఒక్కటే</Hd></Rv></Box></div>
-          <Tag k="rec" p={on('one', 0.4, 0.4)} s={42} />
+          <Tag k="rec" p={on('gave', 0.4, 0.3)} s={42} />
         </div>
       </Box>
     </>

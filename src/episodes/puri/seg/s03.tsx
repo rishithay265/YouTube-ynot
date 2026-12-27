@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Img } from 'remotion';
 import type { Scene, SceneMeta, SP } from '../shell';
 import { since } from '../shell';
 import {
@@ -22,6 +22,38 @@ const Drift: React.FC<{ u: number; k?: number; children: React.ReactNode }> = ({
 const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => (
   <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{ position: 'absolute', left: 0, top: 0, ...style }}>{children}</svg>
 );
+/** A lamp-coloured wall of dressed stone, painted once in code (courses, chipped joints, stains, grain) and kept as a picture. */
+const stoneCache: Record<string, string> = {};
+const stoneURL = (key: string, rowH: number, blockW: number, seed: number): string => {
+  if (stoneCache[key]) return stoneCache[key];
+  const w = 1920, h = 1080, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d')!, rnd = seeded(seed);
+  g.fillStyle = '#2a190d'; g.fillRect(0, 0, w, h);
+  for (let y = -rowH * 0.3, row = 0; y < h; y += rowH, row++) {
+    for (let x = -blockW * (0.2 + 0.6 * rnd()); x < w;) {
+      const bw = blockW * (0.65 + 0.75 * rnd()), l = 0.72 + 0.42 * rnd(), warm = rnd() * 14, j = 3;
+      const col = (k: number) => `rgb(${Math.round((146 + warm) * l * k)},${Math.round(101 * l * k)},${Math.round((60 - warm * 0.5) * l * k)})`;
+      const gr = g.createLinearGradient(0, y, 0, y + rowH); gr.addColorStop(0, col(1.16)); gr.addColorStop(0.12, col(1)); gr.addColorStop(0.86, col(0.92)); gr.addColorStop(1, col(0.6));
+      g.fillStyle = gr; g.beginPath(); g.moveTo(x + j + rnd() * 3, y + j);
+      for (let q = 1; q <= 6; q++) g.lineTo(x + j + ((bw - 2 * j) * q) / 6 - (q === 6 ? rnd() * 5 : 0), y + j + rnd() * 2.6);
+      g.lineTo(x + bw - j, y + rowH - j - rnd() * 3);
+      for (let q = 5; q >= 0; q--) g.lineTo(x + j + ((bw - 2 * j) * q) / 6, y + rowH - j - rnd() * 2.6);
+      g.closePath(); g.fill();
+      g.save(); g.clip();
+      for (let q = 0; q < 4; q++) { const cx = x + rnd() * bw, cy = y + rnd() * rowH, rr = 30 + rnd() * 90, b = g.createRadialGradient(cx, cy, 0, cx, cy, rr), d = rnd() < 0.6; b.addColorStop(0, d ? 'rgba(30,14,4,0.26)' : 'rgba(255,214,150,0.13)'); b.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = b; g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
+      for (let q = 0; q < 9; q++) { const cx = x + rnd() * bw, cy = y + rnd() * rowH, s = 1 + rnd() * 4.5; g.fillStyle = 'rgba(24,11,3,0.55)'; g.beginPath(); g.ellipse(cx, cy, s * (1 + rnd()), s, rnd() * 3, 0, 7); g.fill(); g.fillStyle = 'rgba(255,222,170,0.16)'; g.fillRect(cx - s, cy + s, s * 2, 1.4); }
+      g.restore(); x += bw;
+    }
+  }
+  const im = g.getImageData(0, 0, w, h), a = im.data;
+  for (let i = 0; i < a.length; i += 4) { const n = (rnd() - 0.5) * 24; a[i] += n; a[i + 1] += n * 0.9; a[i + 2] += n * 0.75; }
+  g.putImageData(im, 0, 0);
+  return (stoneCache[key] = cv.toDataURL('image/jpeg', 0.9));
+};
+const StoneWall: React.FC<{ k: string; row: number; block: number; seed: number; style?: React.CSSProperties }> = ({ k, row, block, seed, style }) => {
+  const src = React.useMemo(() => stoneURL(k, row, block, seed), [k, row, block, seed]);
+  return <Img src={src} style={{ position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, ...style }} />;
+};
 const big = (s: number, c: string = C.cream): React.CSSProperties => ({ fontFamily: FONT.head, fontSize: s, lineHeight: 1.25, color: c, textShadow: shadow, whiteSpace: 'nowrap' });
 /** A calendar leaf: month on a red band, big day, small note. */
 const Leaf: React.FC<{ p: number; x: number; y: number; m: string; d: string; note?: string; w?: number; rot?: number; hot?: number }> = ({ p, x, y, m, d, note, w = 330, rot = 0, hot = 0 }) => p <= 0 ? null : (
@@ -72,7 +104,7 @@ const grille: Scene = (sp) => {
     { t: tm + 1.2, pos: [-0.08, 1.42, 1.75], look: [-0.05, 1.05, -1.6], fov: 46 },
   ], t), t, 0.6);
   const a = Math.max(0, t - tl);
-  const target: [number, number, number] = [lerp(-1.7, 1.5, 0.5 - 0.5 * Math.cos(a * 0.62)), 1.05 + 0.32 * Math.sin(a * 0.9), -4.0];
+  const target: [number, number, number] = [lerp(-0.85, 0.75, 0.5 - 0.5 * Math.cos(a * 0.75)), 1.1 + 0.25 * Math.sin(a * 0.9), -4.0];
   const push = ss(tp - 0.2, tp + 3.2, t) * 0.92 + 0.08 * ss(tp + 4.4, tp + 6, t);
   return (
     <>
@@ -80,7 +112,7 @@ const grille: Scene = (sp) => {
         <Treasury t={t} lamp={0} outerLamp={0.42} shadowFrom="none" corridor={false} />
         <Containers />
         <GateLocks t={t} />
-        <SearchLamp pos={cut ? [0.85, 1.62, 1.75] : [0.62, 1.45, 1.7]} target={target} on={ss(tl - 0.1, tl + 0.25, t)} angle={13} intensity={1.2} cone={0.3} castShadow />
+        <SearchLamp pos={[0.35, 2.12, 3.1]} target={target} on={ss(tl - 0.1, tl + 0.25, t)} angle={10} intensity={1.15} cone={0.26} castShadow />
         <Dust t={t} centre={[0, 1.3, -1.8]} size={[3, 1.8, 2.8]} count={260} light={[target[0] * 0.4, 1.3, -1.6]} reach={1.7} mote={0.01} color="#dfe8ff" />
         {cut && <IronPipe position={[0.005, 1.22, 0.5]} length={3} travel={2.35} push={push} />}
       </Stage3D>
@@ -97,8 +129,8 @@ const seal: Scene = (sp) => {
   const { t, on } = sp;
   const L = TREASURY.gateLocks, m = L[1]; const t3 = at(sp, 'three'), tk = at(sp, 'lac'), tpf = at(sp, 'proof');
   const cam = handheld(camPath([
-    { t: -1.5, pos: [-0.55, 1.42, 2.0], look: [0.12, 1.1, 0.35], fov: 38 },
-    { t: t3 + 0.3, pos: [0.02, 1.22, 1.55], look: [0.24, 1.05, 0.35], fov: 38 },
+    { t: -1.5, pos: [-0.75, 1.45, 2.45], look: [0.0, 1.08, 0.35], fov: 42 },
+    { t: t3 + 0.45, pos: [-0.1, 1.2, 1.95], look: [0.12, 1.06, 0.35], fov: 42 },
     { t: tk + 1.0, pos: [m[0] - 0.16, m[1] - 0.02, 0.95], look: [m[0] - 0.07, m[1] - 0.09, m[2]], fov: 32 },
     { t: tpf + 0.4, pos: [m[0] - 0.1, m[1] + 0.0, 0.9], look: [m[0] - 0.09, m[1] - 0.09, m[2]], fov: 32 },
     { t: 15.5, pos: [m[0] + 0.12, m[1] + 0.06, 0.98], look: [m[0] - 0.13, m[1] - 0.09, m[2]], fov: 32 },
@@ -156,8 +188,9 @@ const order: Scene = ({ t, d, on }) => (
   <>
     <Art id="10_court" from={[0.44, 0.45, 1.04]} to={[0.52, 0.4, 1.2]} u={t / d} scrim="L" scrimK={0.72} />
     <YearRibbon at={2018} from={1985} appear={t / 0.5} p={on('year', 1.4)} y={128} />
-    <DateStamp p={Math.min(on('date', 0.9), 1)} o={1 - on('case', 0.35)} date="2018 మార్చి 22" x={110} y={440} s={140} />
-    <DocCard p={on('case', 0.6, 0.2)} x={80} y={300} w={1010} s={46} rot={-0.7} from="L" kicker="ఆలయ మరమ్మతుల కేసు · 2018 మార్చి 22" title="ఒడిశా హైకోర్టు ఆదేశం"
+    <DateStamp p={Math.min(on('date', 0.9), 1)} o={1 - on('court', 0.35, -0.3)} date="2018 మార్చి 22" x={110} y={440} s={140} />
+    <Box x={114} y={690} style={{ opacity: 1 - on('court', 0.35, -0.3) }}><Rv p={on('case', 0.45)}><Chip s={52}>ఆలయ మరమ్మతుల కేసు విచారణలో</Chip></Rv></Box>
+    <DocCard p={on('court', 0.6, -0.1)} x={80} y={300} w={1010} s={46} rot={-0.7} from="L" kicker="ఆలయ మరమ్మతుల కేసు · 2018 మార్చి 22" title="ఒడిశా హైకోర్టు ఆదేశం"
       lines={['రత్న భాండాగారం కట్టడం ఎలా ఉందో', 'చూసి చెప్పాలి', <span key="a">ఎవరికి: <b style={{ color: C.red }}>పురావస్తు శాఖ</b></span>]}
       lp={[on('look', 0.5), on('look', 0.5, 0.9), on('asi', 0.4)]} hl={0} hlP={on('look', 0.9, 0.5)}>
       <div style={{ position: 'absolute', right: 56, bottom: 36 }}><Stamp p={on('sfx_stamp', 0.3)} s={64}>ఆదేశం</Stamp></div>
@@ -249,7 +282,9 @@ const Man: React.FC<{ x: number; y: number; s?: number; kind?: 'towel' | 'shirt'
       <path d="M-28 -150 Q 0 -166 28 -150 L22 -88 H-22 Z" fill={kind === 'towel' ? skin : shirt[0]} />
       {kind === 'towel' ? <><path d="M0 -150 V-96" stroke="rgba(50,20,5,0.35)" strokeWidth={3} /><path d={`M-24 -98 H24 L${28 + a * 4} -36 Q 0 -28 ${-28 + a * 4} -36 Z`} fill={cloth} /><path d={`M${-27 + a * 4} -46 Q 0 -38 ${27 + a * 4} -46`} stroke="#b3261e" strokeWidth={4} fill="none" /><path d="M-24 -96 H24" stroke="#d6c39a" strokeWidth={5} /></>
         : <><path d="M-22 -92 H22 L20 -56 H-20 Z" fill="#4b4030" /><path d="M-22 -91 H22" stroke="#2c2417" strokeWidth={6} /></>}
-      <rect x={-7} y={-172} width={14} height={18} fill={skin} />
+      {kind === 'towel' && <path d={`M-14 -92 L${-17 + a * 3} -40 M2 -94 L${1 + a * 4} -36 M15 -92 L${19 + a * 4} -40`} stroke="rgba(120,84,44,0.45)" strokeWidth={3} fill="none" />}
+      <path d="M-28 -150 Q 0 -166 28 -150 L22 -88 H-22 Z" fill="url(#mshade)" />{kind === 'towel' && <path d={`M-24 -98 H24 L${28 + a * 4} -36 Q 0 -28 ${-28 + a * 4} -36 Z`} fill="url(#mshade)" />}
+      <rect x={-7} y={-172} width={14} height={18} fill={skin} /><ellipse cx={-17.5} cy={-181} rx={3.4} ry={5.5} fill={skin} /><ellipse cx={17.5} cy={-181} rx={3.4} ry={5.5} fill={skin} />
       <ellipse cx={0} cy={-186} rx={18} ry={21} fill="#1c130d" /><path d="M-12 -170 Q 0 -160 12 -170 L10 -166 Q 0 -158 -10 -166 Z" fill={skin} />
     </g>
   );
@@ -258,7 +293,7 @@ const Man: React.FC<{ x: number; y: number; s?: number; kind?: 'towel' | 'shirt'
 const seventeen: Scene = (sp) => {
   const { t, d, on } = sp;
   const ts = since(sp, 'sixteen'), floor = 850, doorX = 1650, spK = on('sp', 0.6);
-  const lines = [0, 1, 2, 3, 4, 5].map((i) => 640 - i * 74);
+  const tall = Array.from({ length: 16 }, (_, i) => 0.92 + 0.13 * seeded(i * 7 + 3)());
   const men = Array.from({ length: 16 }, (_, i) => {
     const x0 = 380 + i * 70, delay = 0.2 + (15 - i) * 0.17, k = clamp((ts - delay) / 1), dist = Math.max(0, ts - delay) * 330 * smooth(k), x = Math.min(x0 + dist, doorX + 10);
     const inn = clamp((x - (doorX - 70)) / 80);
@@ -266,26 +301,27 @@ const seventeen: Scene = (sp) => {
   });
   return (
     <>
-      <AbsoluteFill style={{ background: 'linear-gradient(180deg, #2a1a0f 0%, #6e4826 60%, #8a5d33 78.7%, #3d2714 78.8%, #1d1209 100%)' }} />
+      <StoneWall k="hall" row={104} block={250} seed={11} />
+      <div style={{ position: 'absolute', left: -300, top: 850, width: 2520, height: 230, overflow: 'hidden', perspective: 420, perspectiveOrigin: '50% 0%' }}><StoneWall k="hall" row={104} block={250} seed={11} style={{ width: 2520, height: 900, transformOrigin: '50% 0%', transform: 'rotateX(62deg)', filter: 'brightness(0.8)' }} /></div>
+      <AbsoluteFill style={{ background: `radial-gradient(620px 520px at ${doorX}px 640px, rgba(255,176,84,0.34), rgba(255,150,60,0) 100%), linear-gradient(180deg, rgba(14,7,3,0.86) 0%, rgba(14,7,3,0.5) 45%, rgba(14,7,3,0.18) 70%, rgba(14,7,3,0.3) 78.6%, rgba(10,5,2,0.5) 79%, rgba(10,5,2,0.86) 100%)` }} />
       <Svg>
         <defs>
+          <linearGradient id="mshade" x1="0" x2="1"><stop offset="0" stopColor="rgba(20,8,2,0.55)" /><stop offset="0.5" stopColor="rgba(20,8,2,0.12)" /><stop offset="0.85" stopColor="rgba(255,196,120,0.16)" /><stop offset="1" stopColor="rgba(255,196,120,0.3)" /></linearGradient>
           <linearGradient id="pil" x1="0" x2="1"><stop offset="0" stopColor="#4e3119" /><stop offset="0.35" stopColor="#b88650" /><stop offset="1" stopColor="#553519" /></linearGradient>
           <radialGradient id="drk" cx="0.5" cy="0.4"><stop offset="0" stopColor="#3b2210" /><stop offset="1" stopColor="#070403" /></radialGradient>
           <radialGradient id="lp" cx="0.5" cy="0.5"><stop offset="0" stopColor="rgba(255,190,90,0.6)" /><stop offset="1" stopColor="rgba(255,160,60,0)" /></radialGradient>
         </defs>
-        {lines.map((y, i) => <g key={y} stroke="rgba(30,15,5,0.35)" strokeWidth={3}><path d={`M0 ${y} H1920`} />{Array.from({ length: 9 }, (_, j) => <path key={j} d={`M${j * 230 + (i % 2) * 115} ${y} v-74`} />)}</g>)}
-        <path d="M0 714 H1920" stroke="rgba(30,15,5,0.35)" strokeWidth={3} />
         {/* the dance hall: two pillars and a beam */}
         <rect x={0} y={414} width={420} height={36} fill="#a87a48" /><rect x={0} y={414} width={420} height={8} fill="#c08d55" />
         {[40, 330].map((x) => <g key={x}><rect x={x} y={450} width={54} height={400} fill="url(#pil)" /><rect x={x - 14} y={450} width={82} height={26} fill="#a87a48" /><rect x={x - 14} y={822} width={82} height={28} fill="#a87a48" />{[540, 640, 740].map((y) => <rect key={y} x={x - 5} y={y} width={64} height={11} fill="rgba(50,26,10,0.5)" />)}</g>)}
         {/* the way into the treasury */}
         <rect x={doorX - 130} y={470} width={260} height={380} fill="#8a6038" /><rect x={doorX - 150} y={446} width={300} height={34} fill="#a87a48" /><rect x={doorX - 94} y={510} width={188} height={340} fill="url(#drk)" />
         {[doorX - 172, doorX + 172].map((x, i) => <g key={x}><circle cx={x} cy={590} r={130 + 7 * Math.sin(t * 7 + i)} fill="url(#lp)" /><path d={`M${x} ${598} q -11 -14 0 ${-34 - 3 * Math.sin(t * 9 + i * 2)} q 11 20 0 34`} fill="#ffd98a" /><path d={`M${x - 24} 600 q 24 22 48 0 z`} fill="#4b2c14" /></g>)}
-        <path d="M0 850 H1920" stroke="#e0ad6c" strokeWidth={3} opacity={0.5} />
+        <path d="M0 850 H1920" stroke="#1a0d05" strokeWidth={7} opacity={0.6} />
         <g style={{ filter: `brightness(${1 - 0.45 * spK * (1 - on('sixteen', 0.4))})` }}>
         {men.map((m) => {
           const arr = clamp((t - 0.1 - m.i * 0.045) / 0.3);
-          return arr > 0 && m.inn < 1 && <Man key={m.i} x={m.x} y={floor + 34 - 20 * m.inn} s={(0.98 - 0.16 * m.inn) * (0.8 + 0.2 * backOut(arr))} step={m.step} walk={m.moving} seed={m.i} o={(1 - m.inn) * clamp(arr * 2)} />;
+          return arr > 0 && m.inn < 1 && <Man key={m.i} x={m.x} y={floor + 34 - 20 * m.inn} s={(tall[m.i] - 0.16 * m.inn) * (0.8 + 0.2 * backOut(arr))} step={m.step} walk={m.moving} seed={m.i} o={(1 - m.inn) * clamp(arr * 2)} />;
         })}
         </g>
         {/* the one who stays */}
@@ -298,7 +334,7 @@ const seventeen: Scene = (sp) => {
         <Rv p={on('nowear', 0.4)} style={{ marginTop: 34 }}><Chip s={50}>తువ్వాలు కట్టుకోలేదు</Chip></Rv>
       </Box>
       <Box r={70} y={320} style={{ opacity: 1 - on('sixteen', 0.3) }}><Rv p={on('notsent', 0.4)}><Chip s={50} bg="rgba(150,28,20,0.94)">లోపలికి పంపలేదు</Chip></Rv></Box>
-      <Box x={60} y={900}><Rv p={on('stay', 0.45)}><Chip s={42}>1 · నాట్య మండపంలోనే</Chip></Rv></Box>
+      <Box x={60} y={540}><Rv p={on('stay', 0.45)}><Chip s={42}>1 · నాట్య మండపంలోనే</Chip></Rv></Box>
       <Box x={90} y={150} style={{ display: 'flex', alignItems: 'baseline', gap: 26 }}><Rv p={on('sixteen', 0.45, 0.2)}><span style={{ ...big(210, C.goldHi), lineHeight: 1.1 }}>16</span><span style={{ ...big(90), marginLeft: 26 }}>మంది లోపలికి</span></Rv></Box>
       <Box r={90} y={170} style={{ textAlign: 'right' }}><Rv p={on('time', 0.5)}><Kicker c={C.goldHi} s={46} style={light}>మధ్యాహ్నం</Kicker><div style={{ ...big(170), lineHeight: 1.1 }}>2:25</div></Rv></Box>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at ${lerp(30, 62, t / d)}% 55%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 100%)` }} />
@@ -353,15 +389,12 @@ const story84: Scene = (sp) => {
     <>
       <AbsoluteFill style={{ background: '#120b07' }} />
       <AbsoluteFill style={{ transform: `scale(${1.03 + 0.05 * (t / d)})`, transformOrigin: '72% 55%' }}>
+        <StoneWall k="old" row={118} block={300} seed={29} style={{ opacity: 0.3 + 0.7 * L * dim }} />
+        <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(10,5,2,0.82) 0%, rgba(10,5,2,0.42) 60%, rgba(10,5,2,0.2) 83.3%, rgba(12,6,2,0.88) 83.4%, rgba(8,4,1,0.96) 100%)' }} />
         <Svg>
-          <defs><radialGradient id="dg"><stop offset="0" stopColor="rgba(255,180,80,0.75)" /><stop offset="0.4" stopColor="rgba(255,150,50,0.25)" /><stop offset="1" stopColor="rgba(255,140,40,0)" /></radialGradient>
-            <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2b1b10" /><stop offset="1" stopColor="#6b4526" /></linearGradient></defs>
-          <g opacity={0.35 + 0.65 * L * dim}>
-            <rect x={0} y={0} width={1920} height={1080} fill="url(#wl)" />
-            {Array.from({ length: 11 }, (_, i) => <g key={i} stroke="rgba(15,7,2,0.55)" strokeWidth={4}><path d={`M0 ${i * 92} H1920`} />{Array.from({ length: 8 }, (_, j) => <path key={j} d={`M${j * 280 + (i % 2) * 140} ${i * 92} v92`} />)}</g>)}
-            <rect x={0} y={900} width={1920} height={180} fill="#22140a" />
-          </g>
-          <rect x={1130} y={196} width={540} height={704} fill="#8a6038" opacity={0.4 + 0.6 * L * dim} /><rect x={1100} y={166} width={600} height={48} fill="#a87a48" opacity={0.4 + 0.6 * L * dim} />
+          <defs><linearGradient id="jm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a2f18" /><stop offset="1" stopColor="#a3713f" /></linearGradient><linearGradient id="ln2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a6036" /><stop offset="1" stopColor="#4c3018" /></linearGradient><radialGradient id="dg"><stop offset="0" stopColor="rgba(255,180,80,0.75)" /><stop offset="0.4" stopColor="rgba(255,150,50,0.25)" /><stop offset="1" stopColor="rgba(255,140,40,0)" /></radialGradient></defs>
+          <rect x={1130} y={196} width={540} height={704} fill="url(#jm)" opacity={0.4 + 0.6 * L * dim} /><rect x={1100} y={166} width={600} height={48} fill="url(#ln2)" opacity={0.4 + 0.6 * L * dim} />
+          {[0, 1, 2].map((q) => <rect key={q} x={1146 + q * 14} y={212 + q * 13} width={508 - q * 28} height={688 - q * 13} fill="none" stroke={q % 2 ? 'rgba(255,214,150,0.22)' : 'rgba(20,8,2,0.5)'} strokeWidth={4} opacity={0.4 + 0.6 * L * dim} />)}
           <rect x={1194} y={256} width={412} height={644} fill="#050302" />
           {/* sound: calm rings coming out of the dark */}
           {th > 0 && [0, 1, 2, 3].map((i) => { const k = ((th * 0.5 + i / 4) % 1), a = Math.sin(k * Math.PI) * clamp(th * 2) * (1 - stop * 0.8); return <path key={i} d={`M${1400 - 330 * k - 20} ${560 - 210 * k} Q ${1400 - 470 * k - 40} 560 ${1400 - 330 * k - 20} ${560 + 210 * k} M${1400 + 330 * k + 20} ${560 - 210 * k} Q ${1400 + 470 * k + 40} 560 ${1400 + 330 * k + 20} ${560 + 210 * k}`} stroke={C.goldHi} strokeWidth={9} strokeLinecap="round" fill="none" opacity={a * 0.85} />; })}
@@ -392,7 +425,7 @@ const tendays: Scene = ({ t, d, T, on }) => {
         <Svg><path d="M1290 420 C 1140 270, 780 270, 640 400" fill="none" stroke={C.goldHi} strokeWidth={9} strokeLinecap="round" strokeDasharray={760} strokeDashoffset={760 * (1 - a)} />{p > 0.9 && <path d="M650 356 L632 408 L688 404" fill="none" stroke={C.goldHi} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />}</Svg>
         <Box x={760} y={400} w={400} style={{ textAlign: 'center' }}><Rv p={on('ten', 0.5, 0.2)}><div style={{ ...big(200, C.goldHi), lineHeight: 1.05 }}>10</div><div style={big(60)}>రోజుల ముందు</div></Rv></Box>
         <Leaf p={on('ten', 0.5, 0.7)} x={220} y={390} m="2018 మార్చి" d="24" note="ఒడిశా వార్తా సైట్" w={370} rot={-1.5} hot={on('site', 0.6)} />
-        <Box x={0} y={868} w={1920} style={{ textAlign: 'center' }}><Chip s={42} p={on('first', 0.45)}>మాకు కనిపించిన మొదటి అచ్చు ఇదే</Chip></Box>
+        <Box x={0} y={868} w={1920} style={{ textAlign: 'center' }}><Chip s={42} p={on('ten', 0.45, 1.3)}>మాకు కనిపించిన మొదటి అచ్చు ఇదే</Chip></Box>
       </Drift>
     </>
   );
@@ -417,11 +450,13 @@ const doors: Scene = (sp) => {
           </div>
         </Paper>
         <Svg style={{ opacity: clamp((t - 0.2) / 0.4) }}>
+          <defs><linearGradient id="mshade" x1="0" x2="1"><stop offset="0" stopColor="rgba(20,8,2,0.35)" /><stop offset="0.6" stopColor="rgba(20,8,2,0)" /><stop offset="1" stopColor="rgba(255,230,190,0.2)" /></linearGradient></defs>
           <ellipse cx={600} cy={786} rx={440} ry={20} fill="rgba(42,26,14,0.16)" />
           {door(400, op[0], '#2a170b')}{door(740, op[1], '#080403')}
           {snd > 0 && [0, 1, 2].map((i) => { const k = (snd * 0.7 + i / 3) % 1; return <path key={i} d={`M${1010 + k * 70} ${520 - 60 - 40 * k} q ${36 + 20 * k} ${60 + 40 * k} 0 ${120 + 80 * k}`} fill="none" stroke={C.bel} strokeWidth={9} strokeLinecap="round" opacity={Math.sin(k * Math.PI)} />; })}
           {[0, 1, 2].map((i) => { const x = 180 + i * 62 + 90 * smooth((t - 0.6) / 1.4) - 90 * smooth(back); return <Man key={i} x={x} y={780} s={1.05} kind="shirt" shirt={[['#5f7f95', '#526f83'], ['#b9ad97', '#a59980'], ['#a0633f', '#8b5434']][i] as [string, string]} seed={i} step={t * 8} walk={(t > 0.6 && t < 2) || (back > 0 && back < 1) ? 1 : 0} />; })}
         </Svg>
+        <Box x={400} y={838}><Tag k="bel" s={42} p={on('sound', 0.4, 0.5)} /></Box>
         <Box x={1180} y={270} w={610}>
           <Rv p={on('two', 0.4)}><Bd s={50} w={700}>2 తలుపులు తెరిచారట</Bd></Rv>
           <Rv p={on('sound', 0.4)} style={{ marginTop: 12 }}><Bd s={50} w={700}>పాముల శబ్దం విన్నారట</Bd></Rv>
@@ -438,7 +473,7 @@ const doors: Scene = (sp) => {
 const search: Scene = (sp) => {
   const { t, d, T, on } = sp;
   const X0 = 170, X1 = 1500, y = 560, yr = (v: number) => lerp(X0, X1, (v - 1984) / (2018 - 1984));
-  const k = smooth((t - at(sp, 'sfx_draw')) / 3.4), lx = lerp(X1 + 60, X0 + 40, k), found = clamp((t - at(sp, 'sfx_draw')) / 0.5);
+  const k = smooth((t - at(sp, 'lens')) / 3.4), lx = lerp(X1 + 60, X0 + 40, k), found = clamp((t - at(sp, 'lens')) / 0.5);
   const hz = on('odia', 0.6);
   return (
     <>
@@ -606,11 +641,12 @@ const noneed: Scene = ({ t, d, on }) => (
 const KeyDraw: React.FC<{ x: number; y: number; r: number; c?: string; s?: number; o?: number; ghost?: boolean }> = ({ x, y, r, c = '#c9a04a', s = 1, o = 1, ghost }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} opacity={o} fill="none" strokeLinecap="round" strokeLinejoin="round">
     <g transform="translate(5 7)" stroke="rgba(0,0,0,0.4)" strokeWidth={15}><circle cy={42} r={32} /><path d="M0 74 V212 M0 176 h32 M0 206 h25" /></g>
-    <g stroke={c} strokeWidth={15}><circle cy={42} r={32} /><path d="M0 74 V212 M0 176 h32 M0 206 h25" /></g>{!ghost && <path d="M-4 80 V206" stroke="rgba(255,245,215,0.6)" strokeWidth={3} />}
+    {!ghost && <g stroke="#2a1c0c" strokeWidth={20}><circle cy={42} r={32} /><path d="M0 74 V212 M0 176 h32 M0 206 h25" /></g>}
+    <g stroke={c} strokeWidth={15}><circle cy={42} r={32} /><path d="M0 74 V212 M0 176 h32 M0 206 h25" /></g>{!ghost && <><path d="M4 82 V210 M4 181 h28 M4 211 h21 M24 64 A 32 32 0 0 1 -20 67" stroke="rgba(30,16,4,0.42)" strokeWidth={5} /><path d="M-4 80 V204 M-31 34 A 32 32 0 0 1 10 12" stroke="rgba(255,250,228,0.8)" strokeWidth={3.5} /><circle cy={84} r={10} fill={c} stroke="#2a1c0c" strokeWidth={3} /></>}
   </g>
 );
 const hooks: Scene = ({ t, d, on }) => {
-  const u = t / d, k = on('key', 0.6), no = on('sfx_tick', 0.4, -0.4);
+  const u = t / d, k = on('key', 0.6), no = on('gone', 0.4, -0.4);
   const z = 0.94 + 0.04 * u + 0.05 * smooth(k);
   return (
     <>
@@ -653,7 +689,7 @@ const reasons: Scene = ({ t, d, T, on }) => {
       <Drift u={t / d}>
         <Box x={0} y={140} w={1920} style={{ textAlign: 'center' }}><Rv p={t / 0.4}><div style={big(72, C.goldHi)}>బయటి నుంచే ఎందుకు చూశారు?</div></Rv></Box>
         {card(clamp((t - 0.05) / 0.5), 100, '2018 ఏప్రిల్ 4', 'అధికారులు', 'లోపలికి వెళ్లాల్సిన అవసరం రాలేదు', C.unk, 'L', 'lock')}
-        {card(on('nokey', 0.5, 0.7), 990, '2018 జూన్ 4', on('sfx_paper') > 0 ? 'ఒక వార్తా సంస్థ' : '', <><Mark p={on('nokey', 0.8, 1.2)}>చెవులు అందుబాటులో లేకపోవడం వల్లే</Mark> బయటి నుంచి చూసినట్టు కనిపిస్తోంది</>, C.redDeep, 'R', 'key')}
+        {card(on('nokey', 0.5, 0.7), 990, '2018 జూన్ 4', on('agency') > 0 ? 'ఒక వార్తా సంస్థ' : '', <><Mark p={on('nokey', 0.8, 1.2)}>చెవులు అందుబాటులో లేకపోవడం వల్లే</Mark> బయటి నుంచి చూసినట్టు కనిపిస్తోంది</>, C.redDeep, 'R', 'key')}
       </Drift>
     </>
   );
@@ -680,7 +716,7 @@ const evening: Scene = (sp) => {
       <Box x={100} y={150}><Rv p={on('eve', 0.45)}><div style={big(80, C.goldHi)}>ఏప్రిల్ 4, అదే సాయంత్రం</div></Rv><Rv p={on('meet', 0.45)}><div style={big(62)}>ఆలయ కమిటీ సమావేశం</div></Rv></Box>
       <Paper x={100} y={430} w={900} p={on('notfound', 0.5)} from="L" rot={-0.6} pad="36px 48px 26px">
         <Hd s={66} c={C.ink} style={{ lineHeight: 1.45 }}><Mark p={on('notfound', 0.8, 0.4)}>వెతికినా చెవులు దొరకలేదు</Mark></Hd>
-        <Rv p={on('coll', 0.4)}><Ui s={46} w={800} c={C.red}>కలెక్టర్ చెప్పినట్టు</Ui></Rv>
+        <Rv p={on('coll', 0.4)} style={{ marginTop: 14 }}><Ui s={46} w={800} c={C.red}>కలెక్టర్ చెప్పినట్టు</Ui></Rv>
       </Paper>
       <Box x={100} y={760}><Rv p={on('later', 0.4)}><Chip s={44}>తర్వాత వచ్చిన వార్తల్లో · 2018 నవంబరు</Chip></Rv></Box>
     </>
@@ -736,7 +772,7 @@ const label: Scene = ({ t, d, T, on }) => {
           <path d="M310 256 L960 560 L1610 256" fill="rgba(255,235,195,0.16)" stroke="rgba(70,38,12,0.45)" strokeWidth={5} /><path d="M310 868 L800 486 M1610 868 L1120 486" stroke="rgba(70,38,12,0.28)" strokeWidth={4} fill="none" />
           {Array.from({ length: 26 }, (_, i) => <path key={i} d={`M${330 + (i * 197) % 1240} ${280 + (i * 83) % 570} l${20 + (i * 13) % 40} ${(i % 5) - 2}`} stroke="rgba(80,45,15,0.18)" strokeWidth={3} />)}
           <path d="M960 262 V400" stroke="#efe3c4" strokeWidth={6} />
-          <path d="M898 356 q 8 -44 58 -46 q 60 -6 68 44 q 14 54 -40 70 q -66 14 -86 -68" fill="url(#lac)" /><circle cx={962} cy={364} r={34} fill="none" stroke="rgba(60,8,4,0.55)" strokeWidth={6} /><path d="M944 364 h36 M962 346 v36" stroke="rgba(60,8,4,0.45)" strokeWidth={5} />
+          <path d="M898 356 q 8 -44 58 -46 q 60 -6 68 44 q 14 54 -40 70 q -66 14 -86 -68" fill="url(#lac)" /><circle cx={962} cy={364} r={34} fill="none" stroke="rgba(60,8,4,0.55)" strokeWidth={6} /><circle cx={962} cy={364} r={19} fill="none" stroke="rgba(60,8,4,0.4)" strokeWidth={5} /><circle cx={962} cy={364} r={6} fill="rgba(60,8,4,0.4)" />
         </Svg>
         <div style={{ position: 'absolute', left: 500, top: 486, width: 920, height: 310, background: C.paper, boxShadow: '0 8px 20px rgba(60,30,8,0.4)', transform: 'rotate(0.8deg)', textAlign: 'center', paddingTop: 34, boxSizing: 'border-box' }}>
           <div style={{ position: 'absolute', inset: 14, border: `4px solid ${C.red}` }} />

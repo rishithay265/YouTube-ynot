@@ -6,7 +6,7 @@ import { since } from '../shell';
 import { Art, Bd, Box, C, Chip, Compare, DateStamp, DocCard, FONT, Ground, H, Hd, Lower, Mark, Paper, Quote, Rv, Stamp, Tag, Ui, W, YearRibbon, backOut, clamp, easeOut, lerp, shadow, smooth } from '../kit';
 import { Block, ContactShadow, Copies, Cyl, Dust, Floor, LampLight, Panel as Panel3, Stage3D, camPath, handheld, mat, mix, rng, ss, type Cam as Cam3 } from '../three/base';
 import { TREASURY, TREASURY_STAGE, Treasury } from '../three/sets';
-import { DIYA_FLAME, Diya, IronChest, Key, KeyPair, NewTeakChest, Padlock, SteelCupboard, WoodChest, WoodCupboard, keyholeAt, lockLength } from '../three/props';
+import { ClothBundle, Diya, IronChest, Key, KeyPair, NewTeakChest, Padlock, SteelCupboard, WoodChest, WoodCupboard, keyholeAt, lockLength } from '../three/props';
 
 // Segment 05, paragraphs 41..48: 2024, the day the inner room was opened, and the keys that did not fit.
 type V3 = [number, number, number];
@@ -148,7 +148,7 @@ const calendar: Scene = ({ t, d, on }) => {
       <div style={{ position: 'relative', height: 48, marginTop: 14 }}>{WD.map((x, i) => <div key={x} style={{ position: 'absolute', left: i * cw, width: cw, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 700, fontSize: 36, lineHeight: '48px', color: i === 6 ? C.red : C.inkSoft }}>{x}</div>)}</div>
       <div style={{ position: 'relative', height: ch * 5, marginTop: 6 }}>
         {Array.from({ length: 31 }, (_, i) => cell(i + 1))}
-        {ring > 0 && <svg width={260} height={200} viewBox="0 0 260 200" style={{ position: 'absolute', left: pos(14)[0] + cw / 2 - 130, top: pos(14)[1] + ch / 2 - 88, overflow: 'visible' }}><path transform="translate(26 17) scale(0.8)" d="M190 48 C 130 22, 58 46, 56 100 C 54 156, 126 172, 176 150 C 222 128, 218 66, 160 42" fill="none" stroke={C.red} strokeWidth={9} strokeLinecap="round" strokeDasharray={470} strokeDashoffset={470 * (1 - smooth(ring))} /></svg>}
+        {ring > 0 && <svg width={260} height={200} viewBox="0 0 260 200" style={{ position: 'absolute', left: pos(14)[0] + cw / 2 - 130, top: pos(14)[1] + ch / 2 - 101, overflow: 'visible' }}><path transform="translate(26 17) scale(0.8)" d="M190 48 C 130 22, 58 46, 56 100 C 54 156, 126 172, 176 150 C 222 128, 218 66, 160 42" fill="none" stroke={C.red} strokeWidth={9} strokeLinecap="round" strokeDasharray={470} strokeDashoffset={470 * (1 - smooth(ring))} /></svg>}
       </div>
     </Paper>
     <Lower p={Math.min(on('seven', 0.6), 1 - on('away', 0.3))} title="జూలై 7 · రథయాత్ర" y={930} />
@@ -175,7 +175,7 @@ const sameDate: Scene = ({ t, T, on }) => {
     <Ground t={T} tone="night" lx={0.5} ly={0.35} />
     {b > 0 && <div style={{ position: 'absolute', left: lx, top: ty - bob, transform: `rotate(${-1.6 * b}deg) scale(${sc})`, transformOrigin: '50% 0' }}><DatePad year={lerp(2024, 1985, b)} glow={g} tone="#6b4526" /></div>}
     <div style={{ position: 'absolute', left: cx, top: ty + bob, transform: `rotate(${1.2 * b}deg) scale(${(0.94 + 0.06 * easeOut(t / 0.6)) * sc})`, transformOrigin: '50% 0', opacity: clamp(t / 0.3) }}><DatePad year={2024} glow={g} /></div>
-    {b > 0.6 && <Box x={760} y={lerp(700, 566, up)} w={400} style={{ textAlign: 'center', opacity: clamp((b - 0.6) * 4), zIndex: 2 }}><Chip s={66} c={C.goldHi} style={{ fontFamily: FONT.head, padding: '10px 34px 4px' }}>39 ఏళ్ల క్రితం</Chip></Box>}
+    {b > 0.6 && <Box x={760} y={lerp(700, 584, up)} w={400} style={{ textAlign: 'center', opacity: clamp((b - 0.6) * 4), zIndex: 2 }}><Chip s={66} c={C.goldHi} style={{ fontFamily: FONT.head, padding: '10px 34px 4px' }}>39 ఏళ్ల క్రితం</Chip></Box>}
     {up <= 0 && <Box x={0} y={830} w={W} style={{ textAlign: 'center' }}><Chip p={on('last')} s={48}>లోపలి గది చివరిసారి తెరిచిన రోజు</Chip></Box>}
     {up > 0 && <Box x={0} y={710} w={W} style={{ display: 'flex', justifyContent: 'center', gap: 50 }}>
       <Chip p={on('q1', 0.5, 0.2)} s={52} hold>కావాలని ఎంచుకున్నదా?</Chip><Chip p={on('q2', 0.5)} s={52} hold>అనుకోకుండా కలిసి వచ్చిందా?</Chip></Box>}
@@ -285,10 +285,10 @@ const garland: Scene = ({ t, d, on }) => {
       </group>
       <Copies geometry={flowerGeo()} material={petalMat('#e2540a')} items={Array.from({ length: 14 }, () => { const a = r() * 6.28, q = 0.24 + r() * 0.16; return { p: [Math.cos(a) * q, 0.004, 0.03 + Math.sin(a) * q * 0.7] as V3, r: [r() * 6, r() * 6, 0] as V3, s: 0.28 + r() * 0.14 }; })} castShadow receiveShadow />
       <Diya t={t} lit={1} light={0.03} position={[0.27, 0, -0.1]} rotation={[0, -0.4, 0]} />
-      <Diya t={t + 3} lit={1} light={0.02} seed={3} position={[-0.27, 0, -0.14]} rotation={[0, 0.4, 0]} />
+      <Diya t={t + 3} lit={1} light={0.02} seed={3} position={[-0.29, 0, 0.14]} rotation={[0, 0.7, 0]} />
       <Dust t={t} light={[0.27, 0.06, -0.1]} centre={[0, 0.2, -0.1]} size={[1.2, 0.5, 0.5]} count={60} mote={0.003} reach={0.4} />
     </Stage3D>
-    <Lower p={clamp((t - 0.3) / 0.6)} title="ఆజ్ఞా మాల" sub="లోకనాథ ఆలయం నుంచి తెచ్చిన పూలమాల" y={330} s={70} />
+    <Lower p={clamp((t - 0.3) / 0.6)} title="ఆజ్ఞా మాల" sub="లోకనాథ ఆలయం నుంచి" y={330} s={62} />
     <Box x={90} y={800} style={{ display: 'flex', gap: 26, alignItems: 'center' }}><Chip p={on('means')} s={50}>స్వామి అనుమతిగా భావిస్తారు</Chip><Tag k="bel" p={on('means', 0.45, 0.4)} s={42} /></Box>
   </>;
 };
@@ -319,7 +319,7 @@ const outerOpen: Scene = (sp) => {
 };
 const HOLD = ['గజపతి మహారాజు', 'ఆలయ పాలనా యంత్రాంగం', 'భండార్ మేకాప్ సేవకుడు'];
 const holders: Scene = (sp) => {
-  const { t, d, on } = sp, cam = camPath([{ t: -1, pos: [0.9, 1.3, 6.5], look: [0.1, 1.07, 5.34], fov: 48 }, { t: d + 1, pos: [0.62, 1.2, 6.42], look: [0.13, 1.07, 5.34], fov: 47 }], t);
+  const { t, d, on } = sp, cam = camPath([{ t: -1, pos: [0.9, 1.3, 6.55], look: [0.1, 1.05, 5.34], fov: 50 }, { t: d + 1, pos: [0.62, 1.2, 6.5], look: [0.13, 1.045, 5.34], fov: 50 }], t);
   const w = since(sp, 'sfx_tick');
   return <>
     <Stage3D {...TREASURY_STAGE} exposure={1.25} shadows q={0.68} cam={cam}>
@@ -331,7 +331,7 @@ const holders: Scene = (sp) => {
           {k > 0 && a > 0 && <Key size="large" metal={i === 1 ? 'iron' : 'brass'} position={add(p, kh)} insert={smooth(clamp(k * 1.05))} turn={tr} gap={0.3} />}
         </React.Fragment>; })}
     </Stage3D>
-    {DL.map((p, i) => { const at = project(cam, add(p, [0.06, -0.1, 0.02])); return <Pin key={i} p={on(`k${i + 1}`, 0.7)} at={at} to={[Math.max(at[0] + 170, 1010), at[1]]} s={48}>{HOLD[i]}</Pin>; })}
+    {DL.map((p, i) => { const at = project(cam, add(p, [0.06, -0.1, 0.02])); return <Pin key={i} p={on(`k${i + 1}`, 0.7)} at={at} to={[Math.max(at[0] + 170, 1010), Math.min(at[1], 905)]} s={48}>{HOLD[i]}</Pin>; })}
     <Box x={110} y={160}><Chip p={clamp((t - 0.2) / 0.4)} s={56} c={C.goldHi}>3 తాళాలు · 3 చెవులు</Chip></Box>
     <Box x={110} y={820} style={{ display: 'flex', alignItems: 'center', gap: 24 }}><Chip p={on('sfx_tick', 0.4, 0.4)} s={46} bg="rgba(22,84,56,0.95)">మూడూ సరిగ్గా పని చేశాయి</Chip></Box>
   </>;
@@ -339,12 +339,16 @@ const holders: Scene = (sp) => {
 const strongRoom: Scene = (sp) => {
   const { t, d, on } = sp, m = since(sp, 'inside'), r = smooth(on('strong', 1.3)), shut = (i: number) => 1 - ss(0.1 + i * 0.55, 1.9 + i * 0.55, m);
   return <>
-    <Stage3D shadows exposure={1.25} q={0.6} fog={['#050302', 4, 11]} cam={handheld(camPath([{ t: -1, pos: [-1.9, 1.75, 2.9], look: [-0.2, 0.5, -0.4], fov: 42 }, { t: d + 1, pos: [1.1, 1.3, 2.7], look: [0.15, 0.5, -0.4], fov: 40 }], t), t, 0.6)}>
+    <Stage3D shadows exposure={1.25} q={0.6} fog={['#050302', 4, 11]} cam={handheld(camPath([{ t: -1, pos: [-1.7, 2.05, 2.75], look: [-0.15, 0.42, -0.5], fov: 43 }, { t: d + 1, pos: [1.1, 1.3, 2.7], look: [0.15, 0.5, -0.4], fov: 40 }], t), t, 0.6)}>
       <LampLight pos={[1.5, 2.0, 1.2]} t={t} castShadow intensity={1.35} flame={false} />
       <LampLight pos={[-2.1, 1.7, -0.5]} t={t} seed={3} intensity={0.5} flame={1.3} />
-      <Panel3 size={[8, 4]} mat="stone" seed={3} position={[0, 2, -1.35]} receiveShadow />
-      <Floor size={[8, 7]} mat="stoneFloor" seed={2} position={[0, 0, 1.6]} receiveShadow />
+      <Panel3 size={[16, 4]} mat="stone" seed={3} position={[0, 2, -1.35]} receiveShadow />
+      <Floor size={[16, 7]} mat="stoneFloor" seed={2} position={[0, 0, 1.6]} receiveShadow />
       {[[-1.55, -0.62, 0.12], [0, -0.7, -0.04], [1.55, -0.6, -0.14]].map(([x, z, a], i) => <NewTeakChest key={i} seed={i + 1} full open={shut(i)} locked={shut(i) <= 0.001} position={[x, 0, z]} rotation={[0, a, 0]} />)}
+      {/* tied bundles filling each chest up to near its rim: the ornaments are only ever shown wrapped */}
+      {[[-1.55, -0.62, 0.12], [0, -0.7, -0.04], [1.55, -0.6, -0.14]].map(([x, z, a], i) => shut(i) > 0.01 && <group key={i} position={[x, 0, z]} rotation={[0, a, 0]}>
+        {Array.from({ length: 10 }, (_, k) => <ClothBundle key={k} seed={1 + ((k + i) % 4)} size={1.1} tint={['#c9a24a', '#b8a284', '#a8493a', '#d8cbb0'][(k * 3 + i) % 4]} position={[-0.5 + (k % 5) * 0.25, 0.35 + 0.012 * ((k * 7) % 3), k < 5 ? -0.14 : 0.13]} rotation={[0, k * 1.3 + i, 0]} />)}
+      </group>)}
       <Dust t={t} light={[1.3, 1.5, 0.8]} centre={[0, 1.2, 0]} size={[4.5, 2, 2]} count={200} />
     </Stage3D>
     <Box x={110} y={150} style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
@@ -365,7 +369,7 @@ const tryKeys: Scene = (sp) => {
   const cam = camPath([
     { t: -1, pos: [0.15, 1.45, 3.4], look: [0.1, 1.14, 0.33], fov: 42 }, { t: c('keys') + 0.5, pos: [0.62, 1.52, 1.72], look: [0.3, 1.42, 0.95], fov: 36 }, { t: c('six') + 0.1, pos: [0.66, 1.5, 1.62], look: [0.32, 1.42, 0.95], fov: 34 },
     { t: tr - 0.2, pos: [0.92, 1.48, 0.95], look: [0.4, 1.4, 0.45], fov: 34 }, { t: T2 - 0.3, pos: [0.88, 1.46, 0.9], look: [0.4, 1.39, 0.45], fov: 33 }, { t: T2 + 0.5, pos: [0.9, 1.08, 0.92], look: [0.36, 0.99, 0.45], fov: 34 },
-    { t: T3 - 0.1, pos: [0.88, 1.06, 0.9], look: [0.36, 0.98, 0.45], fov: 34 }, { t: no + 0.2, pos: [1.12, 1.14, 1.62], look: [0.17, 1.03, 0.38], fov: 41 }, { t: d + 1, pos: [1.16, 1.15, 1.72], look: [0.15, 1.03, 0.38], fov: 41 },
+    { t: T3 - 0.1, pos: [0.88, 1.06, 0.9], look: [0.36, 0.98, 0.45], fov: 34 }, { t: no + 0.2, pos: [1.14, 1.14, 1.78], look: [0.14, 1.0, 0.38], fov: 43 }, { t: d + 1, pos: [1.18, 1.14, 1.9], look: [0.12, 1.0, 0.38], fov: 43 },
   ], t);
   // key A: lock 1, then lock 2 and 3 · key B: lock 2, then 3 and 1. Each is pushed in, wriggled, drawn out.
   const seq: { l: number; a: number; b: number }[][] = [[{ l: 0, a: T1, b: T2 - 0.1 }, { l: 2, a: T3, b: d + 9 }], [{ l: 1, a: T2 - 0.4, b: T3 - 0.1 }, { l: 0, a: T3 + 0.2, b: d + 9 }]];
@@ -436,7 +440,7 @@ const sizes: Scene = ({ t, d, on }) => {
 };
 const MON = ['జనవరి', 'ఫిబ్రవరి', 'మార్చి', 'ఏప్రిల్', 'మే', 'జూన్', 'జూలై', 'ఆగస్టు', 'సెప్టెంబరు', 'అక్టోబరు', 'నవంబరు', 'డిసెంబరు'];
 const inquiry: Scene = ({ t, T, on }) => {
-  const o = smooth(on('result', 0.9)), k = 6 + 23 * smooth(on('result', 1.35)), m = Math.round(k);
+  const o = smooth(on('result', 0.9)), k = 6 + 29 * smooth(on('result', 1.35)), m = Math.round(k);
   return <>
     <Ground t={T} tone="desk" lx={0.35} ly={0.3} />
     <Box x={130} y={190} w={800} h={690} style={{ perspective: 2200, transform: `translateY(${(1 - easeOut(clamp(t / 0.5))) * 70}px) rotate(${-1.2 + 0.12 * t}deg)`, opacity: clamp(t / 0.35) }}>
@@ -456,7 +460,7 @@ const inquiry: Scene = ({ t, T, on }) => {
       {o > 0 && <div style={{ marginTop: 50, opacity: clamp(o * 2) }}>
         <Ui s={40} c="rgba(255,246,226,0.75)" w={600}>వార్తల్లో వెతికాం</Ui>
         <div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 84, lineHeight: 1.25, color: C.goldHi, whiteSpace: 'nowrap' }}>{2024 + Math.floor(m / 12)} {MON[m % 12]}</div>
-        <div style={{ height: 14, width: 740, borderRadius: 7, background: 'rgba(255,246,226,0.18)', marginTop: 10 }}><div style={{ height: 14, width: `${((k - 6) / 23) * 100}%`, borderRadius: 7, background: C.gold }} /></div>
+        <div style={{ height: 14, width: 740, borderRadius: 7, background: 'rgba(255,246,226,0.18)', marginTop: 10 }}><div style={{ height: 14, width: `${((k - 6) / 29) * 100}%`, borderRadius: 7, background: C.gold }} /></div>
       </div>}
       <Rv p={on('none', 0.4)} style={{ marginTop: 44 }}><Hd s={64}>ఫలితం కనిపించలేదు</Hd><div style={{ marginTop: 22 }}><Tag k="unk" s={46} p={on('none', 0.4, 0.3)} /></div></Rv>
     </Box>
@@ -470,7 +474,7 @@ const minister: Scene = ({ t, T, on }) => {
     <Ground t={T} tone="stone" lx={0.75} ly={0.5} />
     <YearRibbon at={2026} from={2024} appear={t / 0.5} p={on('year', 1.3)} y={136} />
     {q <= 0 && <DateStamp p={on('year', 1.0, 0.3)} date="2026 ఏప్రిల్ 23" time="న్యాయ శాఖ మంత్రి ఇంకో మాట" pt={on('said', 0.4)} x={150} y={430} s={170} />}
-    <Quote p={q} x={90} y={340} w={1060} s={56} text="డూప్లికేట్ అని చూపించిన ఆ చెవులు పూర్తిగా తప్పుడు చెవులు. వాటికి ఏ తాళంతోనూ సంబంధం లేదు." hl="పూర్తిగా తప్పుడు చెవులు" mark={on('sfx_stamp', 0.7)} who="న్యాయ శాఖ మంత్రి" date="2026 ఏప్రిల్ 23" tag="rec" rot={-0.5} from="L" />
+    <Quote p={q} x={90} y={340} w={1060} s={56} text="డూప్లికేట్ అని చూపించిన ఆ చెవులు పూర్తిగా తప్పుడు చెవులు. వాటికి ఏ తాళంతోనూ సంబంధం లేదు." hl="పూర్తిగా తప్పుడు చెవులు" mark={on('sfx_stamp', 0.7)} who="న్యాయ శాఖ మంత్రి" date="2026 ఏప్రిల్ 23" tag="rec" rot={-0.5} from="L" />
     {q > 0 && <Box x={1230} y={330} w={620} h={600} style={{ opacity: clamp(q * 1.6) }}>
       <svg width={620} height={600} viewBox="0 0 620 600" style={{ overflow: 'visible' }}>
         <defs><linearGradient id="s5lk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8c8378" /><stop offset="0.5" stopColor="#4e473f" /><stop offset="1" stopColor="#2a2521" /></linearGradient><linearGradient id="s5ky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffe6a3" /><stop offset="1" stopColor="#b57a24" /></linearGradient></defs>

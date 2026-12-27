@@ -4,12 +4,12 @@ import * as THREE from 'three';
 import type { Scene, SceneMeta, SP } from '../shell';
 import { since } from '../shell';
 import {
-  Art, Box, C, Chip, DARK, DateStamp, FONT, Ground, Hd, Bd, Ui, Icon, Lower, Paper, QBoard, QIcon, Rv, Stamp, Tag, RECON_LABEL,
+  Art, Box, C, Chip, DARK, DateStamp, FONT, Ground, Hd, Bd, Ui, Icon, Lower, Paper, QBoard, QIcon, Rv, Stamp, Tag,
   backOut, clamp, easeOut, lerp, light, shadow, smooth,
 } from '../kit';
-import { Stage3D, LampLight, SearchLight, Dust, Glow, Block, Panel as Panel3, ContactShadow, boxGeo, camPath, handheld, ss, mix, type Cam as Cam3, type V3 } from '../three/base';
+import { Stage3D, LampLight, SearchLight, Dust, Block, Panel as Panel3, boxGeo, camPath, handheld, ss, mix, type Cam as Cam3, type V3 } from '../three/base';
 import { Treasury, TREASURY, TREASURY_STAGE } from '../three/sets';
-import { Padlock, Key, KeyPair, keyholeAt, Diya, Register, WoodCupboard, SteelCupboard, WoodChest, IronChest, BOX } from '../three/props';
+import { Padlock, Key, KeyPair, keyholeAt, Register, WoodCupboard, SteelCupboard, WoodChest, IronChest, BOX } from '../three/props';
 
 // Segment 01: paragraphs 0..8, the hook. 14 July 2024, three locks and two keys, four questions, how we work.
 //   python3 research/puri/build.py --seg 01
@@ -178,7 +178,7 @@ const locks: Scene = (sp) => {
       <div style={{ height: 262, opacity: clamp(p * 1.8), transform: `translateX(${(1 - easeOut(p)) * -50}px)` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 34 }}>
           <div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 250, lineHeight: 1.02, height: 230, width: 165, color: c, textShadow: shadow, transform: `scale(${0.7 + 0.3 * backOut(p)})`, transformOrigin: '30% 60%' }}>{n}</div>
-          <Hd s={74} style={{ ...light, whiteSpace: 'nowrap', marginTop: 0 }}>{lab}</Hd>
+          <Hd s={74} style={{ ...light, whiteSpace: 'nowrap', marginTop: -34 }}>{lab}</Hd>
         </div>
       </div>
     );
@@ -414,7 +414,7 @@ const unseen: Scene = (sp) => {
 // ════════════════════════════════════════════════════════════════ p6  the room is our own model: built up from the reports' descriptions
 const EdgeBox: React.FC<{ size: V3; o: number }> = ({ size, o }) => {
   const g = React.useMemo(() => new THREE.EdgesGeometry(boxGeo(size[0], size[1], size[2])), [size]);
-  const m = React.useMemo(() => new THREE.LineBasicMaterial({ color: '#ffd98a', transparent: true }), []);
+  const m = React.useMemo(() => new THREE.LineBasicMaterial({ color: '#ffcf70', transparent: true, toneMapped: false }), []);
   m.opacity = o;
   return o <= 0 ? null : <lineSegments geometry={g} material={m} position={[0, size[1] / 2 + 0.01, 0]} />;
 };
@@ -429,7 +429,7 @@ const model: Scene = (sp) => {
   const order = [0, 1, 2, 3, 4, 5, 6];
   const big = Math.min(on('sample', 0.4), 1); const fly = smooth(on('real', 0.6, 0.75));
   const names: [string, string, number][] = [['3', 'చెక్క బీరువాలు', 0], ['1', 'ఉక్కు బీరువా', 3], ['2', 'చెక్క పెట్టెలు', 4], ['1', 'ఇనుప పెట్టె', 6]];
-  const drop = (i: number) => tn + 0.15 + i * ((tm + 0.9 - tn) / 7);
+  const drop = (i: number) => tn - 0.1 + i * ((tm - 0.1 - tn) / 7);
   return (
     <>
       <Stage3D cam={cam} q={0.6} shadows {...TREASURY_STAGE} exposure={1.4}>
@@ -469,14 +469,14 @@ const model: Scene = (sp) => {
 const PURI: [number, number] = [1335, 188];
 const PLACES: { k: string; n: string; sub: string; p: [number, number]; lx: number; ly: number; a: 'start' | 'end' }[] = [
   { k: 'raj', n: 'రాజమహేంద్రవరం', sub: '', p: [880, 519], lx: 30, ly: 12, a: 'start' },
-  { k: 'kon', n: 'కొండవీడు', sub: '', p: [706, 607], lx: 28, ly: 46, a: 'start' },
+  { k: 'kon', n: 'కొండవీడు', sub: 'రెండూ అప్పటి గజపతి పాలనలో', p: [706, 607], lx: 28, ly: 56, a: 'start' },
   { k: 'sri', n: 'శ్రీశైలం', sub: 'గజపతి కానుకలు', p: [550, 629], lx: -30, ly: 26, a: 'end' },
   { k: 'tir', n: 'తిరుపతి', sub: 'నగల నిపుణుడు', p: [612, 917], lx: -30, ly: 6, a: 'end' },
-  { k: 'hyd', n: 'హైదరాబాద్', sub: 'రాడార్ శాస్త్రవేత్తలు', p: [507, 473], lx: -30, ly: 0, a: 'end' },
+  { k: 'hyd', n: 'హైదరాబాద్', sub: 'రాడార్ పరీక్ష నిపుణులు', p: [507, 473], lx: -30, ly: 0, a: 'end' },
 ];
 const map: Scene = (sp) => {
   const { t, d, T, on } = sp; const u = smooth(t / d);
-  const s = lerp(1.0, 1.06, u); const ox = 60 - 40 * u, oy = 42 - 24 * u;
+  const s = lerp(0.92, 0.97, u); const ox = 110 - 40 * u, oy = 12 - 26 * u;
   const pin = (x: number, y: number, p: number, c: string, r = 11) => p <= 0 ? null : (
     <g transform={`translate(${x} ${y})`}>
       <circle r={r + 34 * ((T * 0.7 + x * 0.01) % 1)} fill="none" stroke={c} strokeWidth={3} opacity={(1 - ((T * 0.7 + x * 0.01) % 1)) * 0.7 * p} />
@@ -507,14 +507,15 @@ const map: Scene = (sp) => {
         <rect width={1920} height={1080} filter="url(#s01paper)" opacity={0.35} />
       </svg>
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 45% 50%, rgba(0,0,0,0) 55%, rgba(10,6,3,0.6) 100%)' }} />
-      <Box x={1420} y={760}><Ui s={48} c="rgba(214,240,244,0.6)" w={500} style={{ letterSpacing: 6 }}>బంగాళాఖాతం</Ui></Box>
-      <Box x={PURI[0] * s + ox + 40} y={PURI[1] * s + oy - 66}><Rv p={clamp((t - 0.5) / 0.5)} dx={-20} dy={0}><Hd s={86} c={C.goldHi} style={light}>పూరీ</Hd></Rv></Box>
+      <Box x={1420} y={760}><Ui s={48} c="rgba(214,240,244,0.6)" w={500}>బంగాళాఖాతం</Ui></Box>
+      <Box x={PURI[0] * s + ox + 40} y={PURI[1] * s + oy - 44}><Rv p={clamp((t - 0.5) / 0.5)} dx={-20} dy={0}><Hd s={86} c={C.goldHi} style={light}>పూరీ</Hd></Rv></Box>
       {PLACES.map((q) => {
         const p = on(q.k, 0.45); if (p <= 0) return null;
         const X = q.p[0] * s + ox + q.lx, Y = q.p[1] * s + oy + q.ly;
         return (
           <div key={q.k} style={{ position: 'absolute', top: Y - 62, ...(q.a === 'start' ? { left: X } : { right: 1920 - X }) }}>
-            <Rv p={p} dx={q.a === 'start' ? -24 : 24} dy={0}><Hd s={60} c="#fff" style={{ background: 'rgba(126,23,16,0.94)', borderRadius: 12, padding: '10px 24px 0', lineHeight: 1.3, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(0,0,0,0.45)' }}>{q.n}</Hd></Rv>
+            <Rv p={p} dx={q.a === 'start' ? -24 : 24} dy={0}><Hd s={60} c="#fff" style={{ background: 'rgba(126,23,16,0.94)', borderRadius: 12, padding: '10px 24px 0', lineHeight: 1.3, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(0,0,0,0.45)', width: 'fit-content', marginLeft: q.a === 'end' ? 'auto' : 0 }}>{q.n}</Hd></Rv>
+            {q.sub && <Rv p={on(q.k, 0.4, 0.3)} dy={-10}><Ui s={40} style={{ background: 'rgba(24,14,8,0.86)', color: C.goldHi, borderRadius: 10, padding: '6px 20px 0', whiteSpace: 'nowrap', width: 'fit-content', marginTop: 6, marginLeft: q.a === 'end' ? 'auto' : 0 }}>{q.sub}</Ui></Rv>}
           </div>
         );
       })}
@@ -528,14 +529,13 @@ const bridge: Scene = (sp) => {
   const { t, d, on } = sp; const tr = at(sp, 'rule', 4.8);
   const cam = handheld(camPath([
     { t: -1.2, pos: [0.34, 0.27, 0.5], look: [0.05, 0.03, 0.03], fov: 34 },
-    { t: tr - 0.6, pos: [0.12, 0.33, 0.6], look: [-0.06, 0.03, 0.02], fov: 38 },
-    { t: d + 1, pos: [-0.14, 0.44, 0.62], look: [-0.15, 0.02, 0.0], fov: 41 },
+    { t: tr - 0.6, pos: [0.12, 0.33, 0.6], look: [-0.05, 0.05, 0.02], fov: 38 },
+    { t: d + 1, pos: [-0.14, 0.44, 0.62], look: [-0.13, 0.055, 0.0], fov: 41 },
   ], t), t, 0.3);
   return (
     <>
       <Stage3D cam={cam} q={0.65} shadows exposure={1.15} envIntensity={0.75} envRot={t * 6}>
-        <LampLight pos={[0.36, 0.42, 0.02]} t={t} intensity={0.3} flame={false} halo={0} castShadow />
-        <Diya t={t} position={[0.36, 0, -0.2]} rotation={[0, 0.5, 0]} light={0.05} />
+        <LampLight pos={[0.34, 0.42, -0.02]} t={t} intensity={0.3} flame={false} halo={0} castShadow />
         <Panel3 size={[4, 2]} mat="plaster" position={[0, 0.8, -0.9]} receiveShadow />
         <Block size={[2.6, 0.05, 1.4]} mat="teak" r={0.006} position={[0, -0.0251, 0]} receiveShadow />
         <Register position={[-0.12, 0, -0.04]} rotation={[0, 0.12, 0]} open={ss(tr - 0.5, tr + 1.7, t)} />
@@ -564,7 +564,7 @@ export const META: Record<string, SceneMeta> = {
   tags: {},
   unseen: { label: 'ఊహాచిత్రం' },
   model: { recon: true, src: 'వర్ణనల ఆధారం: OdishaTV, 2024 జూలై 18 (కమిటీ అధ్యక్షుడి మాటలు)' },
-  map: {},
+  map: { src: 'ఆధారం: ఆర్. సుబ్రహ్మణ్యం (1957) · ఒడిశా రివ్యూ (2022) · The Hans India, 2024 సెప్టెంబరు 25' },
   bridge: { label: 'ఊహాచిత్రం' },
 };
 

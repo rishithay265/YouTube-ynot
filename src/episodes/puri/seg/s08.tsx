@@ -188,7 +188,7 @@ const sixties: Scene = ({ t, T, on }) => {
       {card(lerp(528, 60, slide), on('first', 0.5), s2 * 0.8, 'మొదటిసారి', '1962–1964', 602 * easeOut(a), 602, C.rec, (
         <Rv p={rep} dx={-60} dy={0} style={{ display: 'flex', alignItems: 'center', gap: 20 }}><Icon k="doc" s={70} c={C.rec} /><Icon k="ok" s={50} c={C.rec} /><Bd s={46}>నివేదిక కమిటీ ముందుకు వచ్చింది</Bd></Rv>
       ))}
-      {rep > 0 && s2 < 1 && <div style={{ opacity: 1 - s2 }}>
+      {rep > 0 && s2 < 1 && <div style={{ opacity: clamp(1 - on('second', 0.3, -0.25)) }}>
         <Box x={1330} y={400} w={400} h={400} style={{ borderRadius: '50%', border: `6px solid ${C.gold}`, background: 'rgba(24,14,8,0.75)', boxSizing: 'border-box', textAlign: 'center', paddingTop: 220, opacity: clamp(rep * 2), boxShadow: `0 0 ${70 * clamp(fly * 4 - 3)}px rgba(255,217,138,0.6)` }}><Hd s={92} style={light}>కమిటీ</Hd></Box>
         <Box x={lerp(800, 1452, fly)} y={lerp(780, 440, fly) - 110 * Math.sin(fly * Math.PI)} w={156} h={190} style={{ transform: `rotate(${lerp(-14, 3, fly)}deg)`, background: C.paper, borderRadius: 6, boxShadow: '0 20px 34px rgba(0,0,0,0.55)', textAlign: 'center' }}><Ui s={40} w={800} c={C.red} style={{ marginTop: 14 }}>నివేదిక</Ui><svg width={130} height={90}>{[0, 1, 2].map((i) => <path key={i} d={squig(6, 24 + i * 28, 100, 820 + i)} fill="none" stroke="#3a2414" strokeWidth={3} />)}</svg></Box>
       </div>}
@@ -327,7 +327,7 @@ const wrong128: Scene = ({ t, T, on }) => {
         <Box x={48} y={404} w={764} style={{ background: '#E4DFD2' }}><Rv p={on('ten', 0.45)}><Bd s={54} c={C.red} style={{ textAlign: 'center', paddingTop: 20, paddingBottom: 20, borderTop: `3px solid ${C.red}` }}>1 భరీ = <b>10 గ్రా</b> అని లెక్కేస్తే</Bd></Rv></Box>
       </Box>
       <Paper x={1030} y={190} w={790} h={530} p={on('strike', 0.6, 0.5)} rot={1.4} from="R" pad="36px 52px">
-        <Hd s={64} c={C.rec}>అసలు బరువుతో</Hd><Rule />
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Hd s={64} c={C.rec}>అసలు బరువుతో</Hd><Tag k="rec" p={on('strike', 0.4, 1.0)} s={34} /></div><Rule />
         <Hd s={132} c={C.rec} style={{ lineHeight: 1.6, whiteSpace: 'nowrap', textAlign: 'center' }}>≈ 150 కిలోలు</Hd>
         <Bd s={54} style={{ borderTop: `3px solid ${C.rec}`, paddingTop: 20, textAlign: 'center' }}>1 భరీ = <b>11.66 గ్రా</b></Bd>
       </Paper>

@@ -181,15 +181,15 @@ const ngri: Scene = ({ t, d, T, on }) => {
           <path d={`M${H0[0]} ${H0[1]} Q${cp[0]} ${cp[1]} ${P0[0]} ${P0[1]}`} fill="none" stroke={C.red} strokeWidth={9} strokeLinecap="round" {...useDraw(a)} />
           {[H0, P0].map((p, i) => <g key={i}><circle cx={p[0]} cy={p[1]} r={20 + 26 * ((T * 0.6 + i * 0.5) % 1)} fill="none" stroke={C.red} strokeWidth={4} opacity={1 - ((T * 0.6 + i * 0.5) % 1)} /><circle cx={p[0]} cy={p[1]} r={17} fill={C.red} stroke={C.paper} strokeWidth={5} /></g>)}
           {a > 0.02 && a < 1 && <circle cx={dot[0]} cy={dot[1]} r={13} fill={C.goldHi} stroke={C.redDeep} strokeWidth={4} />}
-          <text x={1180} y={470} fontFamily={FONT.ui} fontWeight={700} fontSize={48} fill="#d7ecee" opacity={0.7}>బంగాళాఖాతం</text>
+          <text x={1370} y={350} fontFamily={FONT.ui} fontWeight={700} fontSize={48} fill="#d7ecee" opacity={0.7}>బంగాళాఖాతం</text>
         </Svg>
         <Box x={P0[0] - 60} y={P0[1] - 100}><Hd s={62} c={C.ink} style={{ textShadow: '0 0 14px #f3dfb4, 0 0 14px #f3dfb4' }}>పూరీ</Hd></Box>
         <Box x={H0[0] - 170} y={H0[1] + 34}><Hd s={68} c={C.ink}>హైదరాబాద్</Hd></Box>
       </AbsoluteFill>
-      <Fl T={T}><Paper x={1050} y={560} w={790} p={on('name', 0.6)} from="R" pad="34px 48px 30px">
-        <Ui s={44} c={C.red} w={800}>పరీక్ష చేసిన శాస్త్రవేత్తలు</Ui>
-        <Hd s={62} c={C.ink} style={{ lineHeight: 1.35 }}>జాతీయ భూభౌతిక<br />పరిశోధన సంస్థ</Hd>
-        <div style={{ height: 106, marginTop: 14 }}><Rv p={on('abbr', 0.45)}><Hd s={82} c={C.red}>ఎన్ జీ ఆర్ ఐ</Hd></Rv></div>
+      <Fl T={T}><Paper x={1050} y={450} w={790} p={on('name', 0.6)} from="R" pad="34px 54px 30px">
+        <Ui s={50} c={C.red} w={800}>పరీక్ష చేసిన శాస్త్రవేత్తలు</Ui>
+        <Hd s={78} c={C.ink} style={{ lineHeight: 1.35 }}>జాతీయ భూభౌతిక<br />పరిశోధన సంస్థ</Hd>
+        <div style={{ height: 124, marginTop: 14 }}><Rv p={on('abbr', 0.45)}><Hd s={98} c={C.red}>ఎన్ జీ ఆర్ ఐ</Hd></Rv></div>
       </Paper></Fl>
     </>
   );
@@ -380,7 +380,7 @@ const received: Scene = ({ t, d, T, on }) => {
           {w > 0.4 && <circle cx={192} cy={215} r={150} fill="none" stroke={C.red} strokeWidth={9} {...(useDraw(w * 1.8 - 0.8) as React.SVGProps<SVGCircleElement>)} />}
           {f > 0.4 && <ellipse cx={470} cy={530} rx={215} ry={74} fill="none" stroke={C.red} strokeWidth={9} {...(useDraw(f * 1.8 - 0.8) as React.SVGProps<SVGEllipseElement>)} />}
         </SectionDrawing>
-        <Box x={1480} y={560}><Chip p={on('floor', 0.4, 0.3)} s={50}>నేలకు నష్టం</Chip></Box>
+        <Box x={1480} y={516}><Chip p={on('floor', 0.4, 0.3)} s={50}>నేలకు నష్టం</Chip></Box>
         <Box x={1420} y={270}><Chip p={on('wall', 0.4, 0.3)} s={50}>గోడకు నష్టం</Chip></Box>
       </AbsoluteFill>
       <Box x={90} y={180}><Rv p={on('date', 0.5)}><Ui s={48} c={C.goldHi} w={800} style={light}>2024 నవంబరు 23</Ui></Rv><Rv p={t / 0.5}><Hd s={86} style={light}>నివేదిక అందింది</Hd></Rv></Box>
@@ -401,6 +401,7 @@ const statement: Scene = ({ t, d, T, on }) => {
           {([[155, 250], [520, 620]] as const).map(([cx, cy], i) => <g key={i} transform={`translate(${cx} ${cy}) scale(${backOut(clamp(ok * 1.5 - i * 0.4))})`}><circle r={74} fill={C.rec} stroke={C.paper} strokeWidth={8} /><path d="M-34 4 L-10 30 L38 -26" fill="none" stroke={C.paper} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" /></g>)}
         </SectionDrawing>
       </AbsoluteFill>
+      <Box x={110} y={320}><Rv p={Math.min(t / 0.5, 1 - on('who', 0.3))}><Hd s={150} c={C.goldHi} style={light}>2025</Hd><Hd s={120} style={light}>జూలై 29</Hd></Rv></Box>
       <DocCard p={on('who', 0.7)} x={60} y={136} w={1180} s={50} kicker="2025 జూలై 29 · అధికారిక ప్రకటన" title="పురావస్తు శాఖ"
         lines={['గోడల లోపల గానీ, నేల కింద గానీ దాగిన గదులు, అరలు ఉన్నాయేమో తెలుసుకోవడానికి రాడార్ సర్వే చేశాం.', 'దాగిన ఖాళీలు ఏవీ లేవని ఆ నివేదిక నిర్ధారించింది.']} lp={[on('inwall', 0.5), on('none', 0.5)]} hl={1} hlP={on('none', 1.6, 0.4)} />
       <Box x={790} y={112}><Tag k="rec" s={40} p={on('who', 0.4, 0.7)} /></Box>
@@ -419,7 +420,7 @@ const words: Scene = ({ t, d, T, on }) => {
       <Ground t={T} tone="teak" lx={0.5} ly={0.2} />
       <Box x={110} y={124}><Rv p={t / 0.5}><Hd s={64} style={light}>పురావస్తు శాఖ వాక్యంలో ఏ పదాలు ఉన్నాయి?</Hd></Rv></Box>
       <AbsoluteFill style={{ transform: `scale(${1 + 0.035 * (t / d)})`, transformOrigin: '50% 45%' }}>
-        <Paper x={160} y={260} w={1600} h={176} p={on('look', 0.6)} pad="34px 50px">
+        <Paper x={160} y={260} w={1600} h={176} p={clamp((t - 0.45) / 0.6)} pad="34px 50px">
           <div style={{ display: 'flex', alignItems: 'center', gap: 34 }}>
             <svg width={100} height={100} viewBox="0 0 100 100" style={{ transform: `translate(${12 * Math.sin(T * 2.4)}px, ${7 * Math.cos(T * 2)}px)` }}><circle cx={42} cy={42} r={30} fill="rgba(231,178,74,0.25)" stroke={C.red} strokeWidth={9} /><line x1={64} y1={64} x2={92} y2={92} stroke={C.red} strokeWidth={13} strokeLinecap="round" /></svg>
             <Hd s={80} c={C.ink}>“సొరంగం”</Hd>
@@ -427,7 +428,7 @@ const words: Scene = ({ t, d, T, on }) => {
             <div style={{ width: 380, textAlign: 'center', transform: `scale(${backOut(clamp(nil))})` }}><Hd s={78} c={C.red}>ఈ పదం లేదు</Hd></div>
           </div>
         </Paper>
-        {W3.map((w, i) => <div key={`d${w}`} style={{ position: 'absolute', left: 160 + i * 546, top: 530, width: 508, height: 280, boxSizing: 'border-box', borderRadius: 14, border: `4px dashed rgba(231,178,74,${0.5 * on('look', 0.8, i * 0.15)})`, textAlign: 'center', fontFamily: FONT.head, fontSize: 130, lineHeight: '272px', color: `rgba(231,178,74,${0.35 * on('look', 0.8, i * 0.15)})` }}>?</div>)}
+        {W3.map((w, i) => <div key={`d${w}`} style={{ position: 'absolute', left: 160 + i * 546, top: 530, width: 508, height: 280, boxSizing: 'border-box', borderRadius: 14, border: `4px dashed rgba(231,178,74,${0.5 * clamp((t - 0.7 - i * 0.15) / 0.8)})`, textAlign: 'center', fontFamily: FONT.head, fontSize: 130, lineHeight: '272px', color: `rgba(231,178,74,${0.35 * clamp((t - 0.7 - i * 0.15) / 0.8)})` }}>?</div>)}
         {W3.map((w, i) => <Paper key={w} x={160 + i * 546} y={530} w={508} h={280} p={P3[i]} pad={0} rot={(i - 1) * 1.3} from="B">
           <div style={{ textAlign: 'center', paddingTop: 40 }}><svg width={76} height={76} viewBox="0 0 76 76"><circle cx={38} cy={38} r={36} fill={C.rec} /><path d="M20 40 L33 53 L57 25" fill="none" stroke={C.paper} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - clamp(P3[i] * 2 - 1)} /></svg><Hd s={70} c={C.ink} style={{ marginTop: 14 }}>{w}</Hd></div>
         </Paper>)}
@@ -441,6 +442,7 @@ const whose: Scene = ({ t, d, T, on }) => (
     <Ground t={T} tone="desk" lx={0.5} ly={0.15} />
     <Box x={0} y={140} w={1920} style={{ textAlign: 'center' }}><Rv p={t / 0.45}><Ui s={48} c={C.goldHi} w={800} style={light}>సర్వే తర్వాత వినిపించిన మాట</Ui><Hd s={120} style={{ ...light, transform: `scale(${1 + 0.03 * (t / d)})` }}>“సొరంగం లేదు”</Hd></Rv></Box>
     <Svg><g fill="none" stroke={C.goldHi} strokeWidth={7} strokeLinecap="round"><path d="M900 430 C 800 500, 640 470, 560 540" {...useDraw(on('m', 0.5))} /><path d="M1020 430 C 1120 500, 1280 470, 1360 540" {...useDraw(on('n', 0.5))} /></g></Svg>
+    {[210, 1010].map((x, i) => <div key={x} style={{ position: 'absolute', left: x, top: 550, width: 700, height: 330, boxSizing: 'border-box', borderRadius: 14, border: `4px dashed rgba(231,178,74,${0.55 * clamp((t - 0.7 - i * 0.2) / 0.6) * (1 - on(i ? 'n' : 'm', 0.3, 0.2))})`, textAlign: 'center', fontFamily: FONT.head, fontSize: 80, lineHeight: '315px', color: `rgba(245,205,120,${0.75 * clamp((t - 0.7 - i * 0.2) / 0.6) * (1 - on(i ? 'n' : 'm', 0.3, 0.2))})` }}>ఎవరి మాట?</div>)}
     <Fl T={T}><Paper x={210} y={550} w={700} h={330} p={on('m', 0.5, 0.15)} rot={-1.2} from="L" pad={0}><div style={{ textAlign: 'center', paddingTop: 34 }}>
       <svg width={120} height={130} viewBox="0 0 120 130"><g fill="none" stroke={C.red} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round"><path d="M22 62 H98 L88 124 H32 Z" fill="rgba(179,38,30,0.14)" /><path d="M60 62 V34" /><rect x={49} y={5} width={22} height={34} rx={11} fill={C.red} /></g></svg><Hd s={64} c={C.ink}>న్యాయ శాఖ మంత్రి</Hd></div></Paper></Fl>
     <Fl T={T} ph={2}><Paper x={1010} y={550} w={700} h={330} p={on('n', 0.5, 0.15)} rot={1.2} from="R" pad={0}><div style={{ textAlign: 'center', paddingTop: 34 }}>
@@ -487,10 +489,10 @@ const townNot: Scene = ({ t, d, T, on }) => {
 const estimate: Scene = ({ t, d, T, on }) => {
   const st = { fill: 'none', stroke: C.red, strokeWidth: 7, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   const e = on('e', 0.5), g = on('dig', 0.5), r = on('rep', 0.5);
-  const cards: { p: number; ic: React.ReactNode; a: string; b: string }[] = [
+  const cards: { p: number; ic: React.ReactNode; a: string; b: React.ReactNode }[] = [
     { p: e, a: 'అంచనా మాత్రమే', b: 'సొరంగం “కావచ్చు”', ic: <g {...st}><path d="M20 150 V90 a80 80 0 0 1 160 0 V150" strokeDasharray="16 14" strokeDashoffset={-T * 10} /><path d="M82 82 a19 19 0 1 1 28 18 c-8 5 -10 9 -10 18 M100 138 v2" /></g> },
     { p: g, a: 'తవ్వి చూడలేదు', b: 'ఎవరూ నిర్ధారించలేదు', ic: <g {...st}><path d="M10 150 H190" /><g transform={`rotate(${6 * Math.sin(T * 1.6)} 100 140)`}><path d="M100 20 V92 M78 20 H122" /><path d="M74 92 H126 V118 Q126 142 100 152 Q74 142 74 118 Z" fill="rgba(179,38,30,0.18)" /></g></g> },
-    { p: r, a: 'నివేదిక అందలేదు', b: 'ఆలయ యంత్రాంగం · వార్తల ప్రకారం', ic: <g {...st}><path d="M20 96 V150 H180 V96" /><path d="M20 96 H66 L78 118 H122 L134 96 H180" /><path d="M68 20 H132 V80 H68 Z" strokeDasharray="12 12" strokeDashoffset={-T * 8} /></g> },
+    { p: r, a: 'నివేదిక అందలేదు', b: <>ఆలయ యంత్రాంగం మాట<br />(వార్తల ప్రకారం)</>, ic: <g {...st}><path d="M20 96 V150 H180 V96" /><path d="M20 96 H66 L78 118 H122 L134 96 H180" /><path d="M68 20 H132 V80 H68 Z" strokeDasharray="12 12" strokeDashoffset={-T * 8} /></g> },
   ];
   return (
     <>
@@ -514,7 +516,7 @@ const twoTunnels: Scene = ({ t, d, T, on }) => {
         <path d={right ? 'M250 430 H540' : 'M60 420 C 240 440, 460 380, 700 350'} fill="none" stroke="#120a05" strokeWidth={70} strokeLinecap="round" opacity={0.75} /><path d={right ? 'M250 430 H540' : 'M60 420 C 240 440, 460 380, 700 350'} fill="none" stroke={C.goldHi} strokeWidth={70} strokeLinecap="round" opacity={0.13 + 0.05 * Math.sin(T * 2)} />
         <text x={392} y={right ? 456 : 428} textAnchor="middle" fontFamily={FONT.head} fontSize={78} fill={C.goldHi}>?</text>
       </svg>
-      <Hd s={64} c={right ? C.red : C.rec} style={{ textAlign: 'center', marginTop: 20 }}>{title}</Hd>
+      <Hd s={64} c={right ? C.red : C.ink} style={{ textAlign: 'center', marginTop: 20 }}>{title}</Hd>
     </Paper>
   );
   return (
@@ -535,7 +537,7 @@ const streakTex = (seed: number) => {
 };
 const dampTex = () => {
   const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d')!, r = seeded(12);
-  for (let i = 0; i < 70; i++) { const a = r() * 6.28, q = r() * 120, x = 256 + Math.cos(a) * q, y = 256 + Math.sin(a) * q, R = 40 + r() * 80, k = g.createRadialGradient(x, y, 0, x, y, R); k.addColorStop(0, 'rgba(10,12,12,0.22)'); k.addColorStop(1, 'rgba(10,12,12,0)'); g.fillStyle = k; g.fillRect(0, 0, 512, 512); }
+  for (let i = 0; i < 70; i++) { const a = r() * 6.28, q = r() * 120, x = 256 + Math.cos(a) * q, y = 256 + Math.sin(a) * q, R = 40 + r() * 80, k = g.createRadialGradient(x, y, 0, x, y, R); k.addColorStop(0, 'rgba(34,44,46,0.07)'); k.addColorStop(1, 'rgba(34,44,46,0)'); g.fillStyle = k; g.fillRect(0, 0, 512, 512); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 };
 /** water: dark streaks down the walls, drops that fall from the beams, small splash rings */
@@ -566,6 +568,7 @@ const leak: Scene = ({ t, on }) => {
   return (
     <>
       <Stage3D q={0.6} shadows {...TREASURY_STAGE} cam={cam} exposure={1.25}><Treasury t={t} lamp={1} stones={1} corridor={false} dust={0.5} /><Water t={t} /></Stage3D>
+      <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(12,7,4,0.6) 0%, rgba(12,7,4,0.35) 30%, rgba(12,7,4,0) 52%)' }} />
       <Box x={90} y={640}><Rv p={Math.min(on('real', 0.5), 1 - on('forty', 0.3))}><Hd s={86} style={light}>నిజమైన ప్రమాదం</Hd></Rv></Box>
       <Box x={90} y={500}><Rv p={on('forty', 0.5)}><Hd s={150} c={C.goldHi} style={light}>40 ఏళ్లకు పైగా</Hd></Rv><Rv p={on('forty', 0.5, 1.6)}><Hd s={78} style={light}>లోపలికి కారిన నీరు</Hd></Rv></Box>
       <Box x={90} y={840}><Chip p={on('paper', 0.45)} s={46}>ఒక ఆంగ్ల పత్రిక మాట · 2025 జూలై 8</Chip></Box>
@@ -649,7 +652,7 @@ const fix: Scene = ({ t, on, bt }) => {
   const item = (p: number, q: number, n: React.ReactNode, c: string, w: number) => <div style={{ width: w, opacity: clamp(p * 2), transform: `translateY(${(1 - easeOut(clamp(p))) * 30}px)`, borderLeft: `7px solid ${C.gold}`, paddingLeft: 22, visibility: p <= 0 ? 'hidden' : undefined }}><div style={{ height: 128 }}>{q >= 0 ? n : null}</div><Ui s={42} c={C.cream} w={700} style={{ ...light, lineHeight: 1.3 }}>{c}</Ui></div>;
   return (
     <>
-      <Stage3D q={0.6} shadows {...TREASURY_STAGE} cam={cam} exposure={1.45} envIntensity={0.75}><Treasury t={t} lamp={1} stones={1} repair={clamp((t - 0.4) / 11.2)} corridor={false} /></Stage3D>
+      <Stage3D q={0.6} shadows {...TREASURY_STAGE} cam={cam} exposure={1.45} envIntensity={0.75}><Treasury t={t} lamp={1} stones={1} repair={clamp((t - 0.4) / 11.2)} corridor={false} diya={false} /></Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(12,7,4,0) 52%, rgba(12,7,4,0.88) 88%)' }} />
       <Box x={80} y={126}><Tag k="rec" s={40} p={on('days', 0.4, 0.4)} /></Box>
       <Box x={80} y={730}><div style={{ display: 'flex', gap: 26 }}>
@@ -675,7 +678,7 @@ const back: Scene = ({ t, on }) => {
       </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(12,7,4,0.8) 0%, rgba(12,7,4,0.45) 32%, rgba(12,7,4,0) 55%)' }} />
       <Box x={90} y={126}><Tag k="rec" s={40} p={on('jew', 0.4)} /></Box>
-      <Box x={90} y={650}><Rv p={on('date', 0.5)}><Ui s={56} c={C.goldHi} w={800} style={light}>2025 సెప్టెంబరు 23</Ui></Rv><Rv p={on('jew', 0.5)}><Hd s={96} style={{ ...light, lineHeight: 1.35 }}>నగలు తిరిగి<br />రత్న భాండాగారంలోకి</Hd></Rv></Box>
+      <Box x={90} y={590}><Rv p={on('date', 0.5)}><Ui s={56} c={C.goldHi} w={800} style={light}>2025 సెప్టెంబరు 23</Ui></Rv><Rv p={on('jew', 0.5)}><Hd s={96} style={{ ...light, lineHeight: 1.35 }}>నగలు తిరిగి<br />రత్న భాండాగారంలోకి</Hd></Rv></Box>
     </>
   );
 };
@@ -684,7 +687,7 @@ const treasuryKeys: Scene = ({ t, d, on }) => (
     <Art id="04_record_room" from={[0.62, 0.55, 1.08]} to={[0.72, 0.64, 1.3]} u={t / d} dim={0.12} scrim="L" scrimK={0.7} />
     <Paper x={70} y={260} w={960} h={480} p={t / 0.55} from="L" pad="44px 54px">
       <Ui s={46} c={C.red} w={800}>లోపలి గది తాళం చెవులు</Ui>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 34, margin: '30px 0 20px' }}><Icon k="key" s={130} c={C.gold} /><div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 90, color: C.red, opacity: on('rule', 0.4) }}>→</div><Rv p={on('tr', 0.45)}><Hd s={86} c={C.ink} style={{ lineHeight: 1.3, whiteSpace: 'nowrap' }}>జిల్లా ట్రెజరీ</Hd></Rv></div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 34, margin: '30px 0 20px' }}><Icon k="key" s={130} c={C.gold} /><div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 90, color: C.red, opacity: on('rule', 0.4) }}>→</div><div style={{ position: 'relative', width: 560, height: 150 }}><div style={{ position: 'absolute', inset: 0, border: `4px dashed ${C.gold}`, borderRadius: 12, boxSizing: 'border-box', textAlign: 'center', fontFamily: FONT.head, fontSize: 90, lineHeight: '142px', color: C.gold, opacity: clamp((t - 0.6) / 0.4) * (1 - on('tr', 0.3)) }}>?</div><Rv p={on('tr', 0.45)}><Ui s={96} c={C.ink} w={800} style={{ lineHeight: 1.55, whiteSpace: 'nowrap' }}>జిల్లా ట్రెజరీ</Ui></Rv></div></div>
       <Chk p={on('rule', 0.5)} ok s={60}>నిబంధన చెప్పిన చోటే</Chk>
     </Paper>
     <Box x={740} y={240}><Tag k="rec" s={40} p={on('tr', 0.4, 0.3)} /></Box>
@@ -713,9 +716,9 @@ export const SCENES: Record<string, Scene> = { eye, minister, laser, radarTeam, 
 const NIE19 = 'ఆధారం: New Indian Express · 2024 సెప్టెంబరు 19', HANS = 'ఆధారం: The Hans India · 2024 సెప్టెంబరు 25', EPA = 'ఆధారం: US EPA, Ground Penetrating Radar';
 const PTI23 = 'ఆధారం: PTI (Deccan Herald) · 2024 నవంబరు 24', PTI29 = 'ఆధారం: పురావస్తు శాఖ ప్రకటన, PTI (OrissaPOST) · 2025 జూలై 29', ORG = 'ఆధారం: Organiser · 2026 మార్చి 26';
 export const META: Record<string, SceneMeta> = {
-  eye: {}, minister: { src: 'ఆధారం: OdishaTV · 2024 సెప్టెంబరు 2' },
+  eye: { label: 'ఉదాహరణ చిత్రం' }, minister: { src: 'ఆధారం: OdishaTV · 2024 సెప్టెంబరు 2' },
   laser: { recon: true, src: NIE19 }, radarTeam: { src: HANS, label: 'ఊహాచిత్రం' }, ngri: { src: HANS },
-  how: { src: EPA }, bat: { src: EPA }, wet: { src: EPA },
+  how: { src: EPA, label: 'ఉదాహరణ చిత్రం' }, bat: { src: EPA }, wet: { src: EPA, label: 'ఉదాహరణ చిత్రం' },
   depthQ: {}, report45: { src: PTI23 }, received: { src: PTI23 }, statement: { src: PTI29 }, words: { src: PTI29 },
   whose: { src: 'ఆధారం: OdishaTV · 2024 నవంబరు 1' },
   seaNews: { src: ORG, label: 'ఊహాచిత్రం' }, seaPath: { src: ORG, label: 'ఊహాచిత్రం' }, townNot: { src: ORG, label: 'ఊహాచిత్రం' }, estimate: { src: ORG }, twoTunnels: {},
