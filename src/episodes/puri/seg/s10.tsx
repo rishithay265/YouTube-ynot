@@ -30,14 +30,23 @@ const R4: QRow = { s: 'none' };
 const OPEN: QRow = { s: 'open' };
 
 // ════════════════════════════════════════════════════════════════ p91  the board comes back
-const recap: Scene = ({ t, T, on }) => (
+const recap: Scene = ({ t, T, on }) => {
+  const f = on('sfx_swoosh', 0.25, 0.75);
+  // the plain board and the board with row 1 lit, cross-faded: 'plus-lighter' in its own group makes the sum an exact blend
+  const board = (focus?: number) => <QBoard t={T} title="మొదట్లో అడిగిన ప్రశ్నలు" p={clamp((t + 0.15) / 0.5)} rp={[0, 0.16, 0.32, 0.48].map((k) => clamp((t - 0.15 - k) / 0.4))} rows={[OPEN, OPEN, OPEN, OPEN]} focus={focus} />;
+  return (
   <>
     <Ground t={T} tone="teak" lx={0.5} ly={0.2} />
     <AbsoluteFill style={{ transform: `scale(${1 + 0.018 * t})` }}>
-      <QBoard t={T} title="మొదట్లో అడిగిన ప్రశ్నలు" p={clamp((t + 0.15) / 0.5)} rp={[0, 0.16, 0.32, 0.48].map((k) => clamp((t - 0.15 - k) / 0.4))} rows={[OPEN, OPEN, OPEN, OPEN]} focus={on('sfx_swoosh', 0.1, 0.75) > 0 ? 0 : undefined} />
+      {f <= 0 ? board() : f >= 1 ? board(0) : (
+        <AbsoluteFill style={{ isolation: 'isolate' }}>
+          <AbsoluteFill style={{ opacity: 1 - f }}>{board()}</AbsoluteFill>
+          <AbsoluteFill style={{ opacity: f, mixBlendMode: 'plus-lighter' }}>{board(0)}</AbsoluteFill>
+        </AbsoluteFill>)}
     </AbsoluteFill>
   </>
-);
+  );
+};
 
 // ════════════════════════════════════════════════════════════════ p92  snakes
 const AMP = 50, PER = 236;
@@ -407,7 +416,7 @@ const report: Scene = (sp) => {
     { t: ti - 0.3, pos: [0.02, 0.3, 0.62], look: [-0.17, 0.035, 0], fov: 35 },
     { t: d + 1, pos: [-0.12, 0.2, 0.52], look: [-0.13, 0.04, 0], fov: 35 },
   ], t), t, 0.3);
-  const inn = on('in', 0.4), a = 1 - on('in', 0.25);
+  const inn = on('in', 0.4), a = 1 - on('in', 0.25, -0.25);
   return (
     <>
       <Stage3D cam={cam} q={0.65} shadows exposure={1.1} envIntensity={0.75} envRot={t * 6}>

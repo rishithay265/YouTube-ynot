@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Img, cancelRender, continueRender, delayRender, getStaticFiles, staticFile, useCurrentFrame } from 'remotion';
 import { loadFont } from '@remotion/fonts';
-import { W, H, FONT, C, clamp, lerp, smooth, easeOut, backOut, Rv, Paper, Hd, Bd, Ui, Mark, Tag, TAGS, Stamp, Kicker, Icon, shadow } from '../padmanabha/kit';
+import { W, H, FONT, C, clamp, lerp, smooth, easeOut, backOut, Rv, Paper, Hd, Bd, Ui, Mark, Tag, TAGS, Kicker, Icon, shadow } from '../padmanabha/kit';
 import type { TagKind } from '../padmanabha/kit';
 
 // The 2D kit of "పూరీ రత్న భాండాగారం". Everything the earlier film's kit has (fonts, palette, Paper, Tag, Stamp, Mark, …) is
@@ -9,6 +9,21 @@ import type { TagKind } from '../padmanabha/kit';
 // ribbon, quote and document cards, counters, date stamps, lower thirds. Every component is a pure function of its props:
 // pass progress values (0..1) from sp.on(...) or sp.t; nothing here reads the frame.
 export * from '../padmanabha/kit';
+
+/** Rubber stamp (this one replaces the earlier film's: a local export wins over `export *`). Without `low` it is the same stamp.
+ *  low: room under the words for letters with a consonant written below the line (ద్దాం, చ్చి, ల్లో). The box grows by the same
+ *  amount up and down and negative margins take the growth back, so its centre and the layout around it do not move. */
+export const Stamp: React.FC<{ p: number; c?: string; s?: number; rot?: number; low?: boolean; style?: React.CSSProperties; children: React.ReactNode }> = ({ p, c = C.red, s = 60, rot = -7, low = false, style, children }) => {
+  if (p <= 0) return null;
+  const k = 1 + (1 - easeOut(p)) * 0.9;
+  const top = low ? LOW_TOP : 0.16, bot = low ? LOW_BOT : 0.02; const grow = (top + bot - 0.18) / 2;
+  return (
+    <div style={{ display: 'inline-block', fontFamily: FONT.head, fontSize: s, color: c, border: `${Math.max(4, s * 0.09)}px solid ${c}`, borderRadius: 14, padding: `${s * top}px ${s * 0.5}px ${s * bot}px`,
+      ...(low ? { margin: `${-s * grow}px 0` } : null),
+      transform: `rotate(${rot}deg) scale(${k})`, opacity: clamp(p * 2.2) * 0.92, background: 'rgba(255,246,226,0.9)', whiteSpace: 'nowrap', lineHeight: 1.4, ...style }}>{children}</div>
+  );
+};
+const LOW_TOP = 0.12, LOW_BOT = 0.22;  // padding of a `low` stamp, in font sizes
 
 // Digits and Latin punctuation of the heading face. Ramabhadra's own Latin glyphs are a generic Arial-like bold (and its
 // ellipsis is three dashes), so this film sets them in Noto Serif Telugu at weight 800, registered under the same family name:
@@ -351,20 +366,21 @@ type QuoteProps = {
   /** who said it, by office only (కమిటీ అధ్యక్షుడు) */ who: string;
   /** when (2024 జూలై 18) */ date?: string;
   /** claim tag shown at the top right of the card */ tag?: TagKind;
+  /** other words on that tag, same colour (మాకు తెలియదు) */ tagLabel?: string;
   /** top-left corner and width (default 310, 300, 1300); the height follows the text */ x?: number; y?: number; w?: number;
   /** font size of the words (default 52) */ s?: number;
   rot?: number; from?: 'R' | 'L' | 'B';
 };
 /** A quote card: the words, who said them (office), the date, with a marker sweep over the words that matter.
  *  The source goes in the scene's META.src (the strip at the bottom-left). */
-export const Quote: React.FC<QuoteProps> = ({ p, text, hl, mark = 0, who, date, tag, x = 310, y = 300, w = 1300, s = 52, rot = 0, from = 'B' }) => {
+export const Quote: React.FC<QuoteProps> = ({ p, text, hl, mark = 0, who, date, tag, tagLabel, x = 310, y = 300, w = 1300, s = 52, rot = 0, from = 'B' }) => {
   if (p <= 0) return null;
   const i = hl ? text.indexOf(hl) : -1;
   const body = i < 0 || !hl ? text : <>{text.slice(0, i)}<Mark p={mark}>{hl}</Mark>{text.slice(i + hl.length)}</>;
   return (
     <Paper x={x} y={y} w={w} p={p} rot={rot} from={from} pad={`${s * 0.9}px ${s * 1.1}px ${s * 0.7}px ${s * 2.3}px`} style={{ borderLeft: `12px solid ${C.red}` }}>
       <div style={{ position: 'absolute', left: s * 0.55, top: s * 0.1, fontFamily: FONT.en, fontWeight: 700, fontSize: s * 4.2, lineHeight: 1, color: C.red, opacity: 0.9 }}>“</div>
-      {tag && <div style={{ position: 'absolute', right: s * 0.7, top: -s * 0.42 }}><Tag k={tag} s={s * 0.62} p={clamp((p - 0.5) * 2)} /></div>}
+      {tag && <div style={{ position: 'absolute', right: s * 0.7, top: -s * 0.42 }}><Tag k={tag} label={tagLabel} s={s * 0.62} p={clamp((p - 0.5) * 2)} /></div>}
       <Rv p={clamp((p - 0.25) / 0.75)} dy={14}><Bd s={s} w={700} style={{ lineHeight: 1.55 }}>{body}</Bd></Rv>
       <Rv p={clamp((p - 0.5) / 0.5)} dy={10} style={{ display: 'flex', alignItems: 'baseline', gap: s * 0.36, marginTop: s * 0.5, flexWrap: 'wrap' }}>
         <div style={{ width: s * 1.1, height: 4, background: C.red, alignSelf: 'center', marginTop: -s * 0.1 }} />
@@ -525,11 +541,12 @@ type LowerProps = {
   /** main line: who or what this is (పాములు పట్టే బృందం) */ title: string;
   /** second line, smaller (టార్చిలైట్లు, కట్టర్లతో) */ sub?: string;
   /** claim tag at the right end */ tag?: TagKind;
+  /** other words on that tag, same colour (మాకు తెలియదు) */ tagLabel?: string;
   /** bottom-left corner (default 90, 930): the label grows upward and to the right from it */ x?: number; y?: number;
   /** size of the main line in px (default 46) */ s?: number;
 };
 /** A lower-third label: a dark bar with a gold edge that wipes in from the left. */
-export const Lower: React.FC<LowerProps> = ({ p, title, sub, tag, x = 90, y = 930, s = 46 }) => {
+export const Lower: React.FC<LowerProps> = ({ p, title, sub, tag, tagLabel, x = 90, y = 930, s = 46 }) => {
   if (p <= 0) return null;
   const e = easeOut(p);
   return (
@@ -540,7 +557,7 @@ export const Lower: React.FC<LowerProps> = ({ p, title, sub, tag, x = 90, y = 93
           <div style={{ fontFamily: FONT.head, fontSize: s, color: C.cream, lineHeight: 1.3, whiteSpace: 'nowrap' }}>{title}</div>
           {sub && <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: s * 0.64, color: C.goldHi, lineHeight: 1.35, whiteSpace: 'nowrap', opacity: clamp(p * 2 - 0.8), marginTop: s * 0.26, paddingBottom: s * 0.06 }}>{sub}</div>}
         </div>
-        {tag && <Tag k={tag} s={s * 0.6} p={clamp(p * 2 - 0.9)} />}
+        {tag && <Tag k={tag} label={tagLabel} s={s * 0.6} p={clamp(p * 2 - 0.9)} />}
       </div>
     </div>
   );
@@ -633,7 +650,15 @@ export const KitDemo: React.FC = () => {
           lines={['రెండు తాళాలు, పైన కమిటీ ముద్ర', 'తాళం చెవులు ప్రభుత్వ ట్రెజరీలో ఉండాలి', 'ప్రభుత్వ ప్రత్యేక ఉత్తర్వు ఇస్తేనే తెరవాలి', 'ఆరు నెలల తనిఖీ వీటికి వర్తించదు']}>
           <div style={{ position: 'absolute', right: 70, bottom: 60 }}><Stamp p={at(4.6)} s={56}>బయటికి రాలేదు</Stamp></div>
         </DocCard>
-        <Box x={1330} y={220} w={520}><Chk p={at(1)} ok c={C.cream}>నిబంధన: 2 తాళాలు</Chk><Chk p={at(2)} c={C.cream}>ఉన్నవి: 3 తాళాలు</Chk><div style={{ marginTop: 30 }}><Tag k="unk" p={at(3)} s={40} /></div></Box></>}
+        <Box x={1330} y={220} w={520}><Chk p={at(1)} ok c={C.cream}>నిబంధన: 2 తాళాలు</Chk><Chk p={at(2)} c={C.cream}>ఉన్నవి: 3 తాళాలు</Chk><div style={{ marginTop: 30 }}><Tag k="unk" p={at(3)} s={40} /></div></Box>
+        {t > 5.65 && <AbsoluteFill><Ground t={T} tone="night" />
+          {/* 29.8 s: plain stamp on the left, low on the right, same place; then tags with other words */}
+          {[false, true].map((low) => <React.Fragment key={String(low)}>
+            <Box x={low ? 1010 : 110} y={150}><Stamp p={1} s={56} rot={-4} c={C.rec} low={low}>తేదీలతో సరిచూద్దాం</Stamp></Box>
+            <Box x={0} y={low ? 540 : 340} w={W} style={{ textAlign: 'center' }}><Stamp p={1} s={66} rot={-3} low={low}>పత్రికల్లో వచ్చిన రూపంలోనే చదివాం</Stamp></Box></React.Fragment>)}
+          <Box x={110} y={760}><Tag k="unk" s={46} /></Box><Box x={620} y={760}><Tag k="unk" s={46} label="మాకు తెలియదు" /></Box><Box x={1130} y={760}><Tag k="unk" s={46} label="మాకు కనిపించలేదు" /></Box>
+          <Lower p={1} x={110} y={980} title="విచారణ" sub="2024 జూలై 15" tag="unk" tagLabel="మాకు కనిపించలేదు" />
+          <Quote p={1} x={1010} y={850} w={760} s={34} text="వార్తల్లో వెతికాం." who="మేము" tag="unk" tagLabel="మాకు తెలియదు" /></AbsoluteFill>}</>}
       {page === 5 && <><Art id="13_count_table" dim={0.35} scrim="L" />
         <DateStamp p={at(0.2, 1.1)} date="2024 జూలై 14" day="ఆదివారం" time="మధ్యాహ్నం 1:28" pt={at(1.6)} x={110} y={150} s={120} />
         <Stat p={at(2.2)} n={12838} count cp={at(2.4, 1.6)} unit="భరీలు" kicker="1978 లెక్క · బంగారం" cap="454 బంగారు వస్తువుల బరువు" x={110} y={560} w={900} />

@@ -38,6 +38,8 @@ const squig = (x: number, y: number, w: number, seed: number) => {
   return d;
 };
 const INK = '#3a2414';
+/** Blend of two '#rrggbb' colours. */
+const blend = (a: string, b: string, u: number) => `rgb(${[1, 3, 5].map((i) => Math.round(lerp(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), u))).join(',')})`;
 const pop = (p: number) => 1 + 0.1 * Math.sin(clamp(p) * Math.PI);
 const Full: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', left: 0, top: 0, ...style }}>{children}</svg>;
 const G2: React.FC = () => (
@@ -143,8 +145,8 @@ const day: Scene = ({ t, T, on }) => {
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, #1d2140 0%, #7a3a34 45%, #b8672d 58%, #3c2414 58.2%, #1b110a 100%)', opacity: eve }} />
       <Full>
         <G2 />
-        <circle cx={sunX} cy={sunY + 260 * eve} r={54} fill={eve > 0.5 ? '#FF9E4A' : '#FFF1C2'} style={{ filter: `drop-shadow(0 0 40px ${eve > 0.5 ? '#FF9E4A' : '#FFF1C2'})` }} />
-        <rect x={0} y={627} width={W} height={H - 627} fill={eve > 0.5 ? '#3c2414' : '#8a6238'} opacity={0.999} />
+        <circle cx={sunX} cy={sunY + 260 * eve} r={54} fill={blend('#FFF1C2', '#FF9E4A', eve)} style={{ filter: `drop-shadow(0 0 40px ${blend('#FFF1C2', '#FF9E4A', eve)})` }} />
+        <rect x={0} y={627} width={W} height={H - 627} fill={blend('#8a6238', '#3c2414', eve)} opacity={0.999} />
         <rect x={0} y={627} width={W} height={H - 627} fill="#1b110a" opacity={0.35 + 0.35 * eve} />
         {([true, false] as const).map((up) => { const u = up ? go : ret; return (
           <g key={String(up)} fill="none"><path d={arc(up)} stroke="rgba(27,17,10,0.55)" strokeWidth={16} /><path d={arc(up)} stroke="rgba(255,246,226,0.55)" strokeWidth={5} strokeDasharray="16 14" />
@@ -210,8 +212,8 @@ const test: Scene = (sp) => {
 
 // ---------------------------------------------------------------- p81 yellow, white and red velvet (3D)
 const TRX = [-0.5, 0, 0.5];
-const Gather: React.FC<{ k: number; color: 'yellow' | 'white' | 'red'; seed: number }> = ({ k, color, seed }) => k <= 0.05 ? null : (   // the cloth is drawn up around the piece and tied
-  <group position={[0, TRAY_Y * 0.6, 0]} scale={[mix(1.55, 1, k), mix(0.2, 1, ss(0.05, 1, k)), mix(1.25, 1, k)]}><VelvetWrap color={color} size={1.05} seed={seed} /></group>
+const Gather: React.FC<{ k: number; color: 'yellow' | 'white' | 'red'; seed: number }> = ({ k, color, seed }) => k <= 0 ? null : (   // the cloth is drawn up around the piece and tied
+  <group position={[0, TRAY_Y * 0.6, 0]} scale={[mix(1.55, 1, k), mix(0.04, 1, k), mix(1.25, 1, k)]}><VelvetWrap color={color} size={1.05} seed={seed} /></group>
 );
 const velvet: Scene = ({ t, T, on }) => {
   const cam = handheld(camPath([{ t: -1.5, pos: [-0.95, 0.42, 0.72], look: [-0.5, 0.05, 0], fov: 36 }, { t: 3.2, pos: [-0.05, 0.7, 1.24], look: [0.0, 0.06, 0], fov: 36 }, { t: 8, pos: [0.4, 0.56, 1.16], look: [0.1, 0.08, 0], fov: 36 }], t), t, 0.2);
@@ -219,7 +221,7 @@ const velvet: Scene = ({ t, T, on }) => {
   const lab: [string, string, string, string, string][] = [['బంగారం', 'పసుపు', 'yellow', '#C98A17', '#fff'], ['వెండి', 'తెలుపు', 'white', '#F4EFE2', C.ink], ['ఇతర వస్తువులు', 'ఎరుపు', 'red', C.red, '#fff']];
   const tray = (i: number, color: 'yellow' | 'white' | 'red', kids: React.ReactNode) => (
     <group position={[TRX[i], 0, 0]} rotation={[0, [0.1, 0, -0.1][i], 0]}>
-      <VelvetTray color={color}>{g[i] < 0.08 && <group position={[0, TRAY_Y * ss(0, 0.07, g[i]), 0]} scale={[1 - 0.4 * ss(0, 0.08, g[i]), 1 - 0.97 * ss(0, 0.07, g[i]), 1 - 0.4 * ss(0, 0.08, g[i])]}>{kids}</group>}</VelvetTray><Gather k={g[i]} color={color} seed={i + 1} />
+      <VelvetTray color={color}>{g[i] < 0.6 && <group position={[0, TRAY_Y * 0.65 * ss(0.03, 0.36, g[i]), 0]} scale={[1 - 0.45 * ss(0, 0.5, g[i]), 1 - 0.65 * ss(0.03, 0.36, g[i]), 1 - 0.45 * ss(0, 0.5, g[i])]}>{kids}</group>}</VelvetTray><Gather k={g[i]} color={color} seed={i + 1} />
     </group>
   );
   return (
@@ -305,7 +307,7 @@ const site: Scene = ({ t, d, T, on }) => {
           <div style={{ height: 66, background: '#D9D2C2', display: 'flex', alignItems: 'center', gap: 16, paddingLeft: 30 }}>{['#c65b4e', '#d9a441', '#5f9a6a'].map((c) => <span key={c} style={{ width: 22, height: 22, borderRadius: 11, background: c }} />)}<div style={{ marginLeft: 20, width: 900, height: 38, borderRadius: 19, background: '#fff' }} /></div>
           <Rv p={clamp((t - 0.35) / 0.45)} style={{ position: 'absolute', left: 70, right: 70, top: 92, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: `4px solid ${C.ink}`, paddingBottom: 4 }}><Ui s={74} w={800} c={C.ink} style={{ lineHeight: 1.2, opacity: on('site', 0.4, -0.3) }}>OdishaBytes</Ui><Ui s={52} c={C.red} w={800}>2026 ఏప్రిల్ 12</Ui></Rv>
           <Box x={70} y={204} w={1380}><Rv p={on('site', 0.5, 0.9)}><Hd s={66} c={C.ink}>బయటి గది · ఆ సైట్ రాసిన అంకె</Hd></Rv></Box>
-          {on('n147') <= 0 && <svg width={1380} height={420} style={{ position: 'absolute', left: 70, top: 330 }}>{Array.from({ length: 7 }, (_, i) => <rect key={i} x={0} y={14 + i * 54} width={(i === 6 ? 700 : 1380 - ((i * 97) % 160)) * clamp((t - 0.6) / 0.5 - i * 0.35)} height={18} fill="rgba(42,26,14,0.2)" rx={9} />)}</svg>}
+          {on('n147', 0.25, -0.25) < 1 && <svg width={1380} height={420} style={{ position: 'absolute', left: 70, top: 330, opacity: 1 - on('n147', 0.25, -0.25) }}>{Array.from({ length: 7 }, (_, i) => <rect key={i} x={0} y={14 + i * 54} width={(i === 6 ? 700 : 1380 - ((i * 97) % 160)) * clamp((t - 0.6) / 0.5 - i * 0.35)} height={18} fill="rgba(42,26,14,0.2)" rx={9} />)}</svg>}
           {row(304, a, 'ఈసారి లెక్కకు వచ్చిన నగలు', 147, '#B98A34')}{row(474, b, '1978 జాబితాలో అక్కడ ఉన్నవి', 118, '#6d5a44', on('n147', 0.5, 2.0), on('n147', 0.8, 2.3))}
           {why > 0 && <><Box x={70 + 118 * U} y={395} w={29 * U} h={58} style={{ background: `repeating-linear-gradient(45deg, ${C.unk} 0 12px, #8fa0b0 12px 24px)`, backgroundPositionX: T * 14, borderRadius: 6, opacity: clamp(why * 2) }} />
             <svg width={1520} height={810} style={{ position: 'absolute', left: 0, top: 0, opacity: clamp(why * 2) }}><path d={`M${70 + 118 * U} 462 V${lerp(462, 550, easeOut(why))} M${70 + 147 * U} 462 V${lerp(462, 550, easeOut(why))}`} stroke={C.unk} strokeWidth={4} strokeDasharray="10 8" /></svg></>}
@@ -483,7 +485,10 @@ const puzzle: Scene = ({ t, T, on }) => {
       {face(true, clamp((t + 0.1) / 0.5), 90 - gap / 2 + 40, 'కమిటీ అధ్యక్షుడు', 'నవంబరు', <Hd s={98} c={C.ink} style={{ lineHeight: 1.35 }}>1978 జాబితాలో<br />లేవు</Hd>)}
       {face(false, aug, 990 + gap / 2 + 10, 'అధికారులు', 'ఆగస్టు', <><Hd s={74} c={C.ink} style={{ lineHeight: 1.35 }}>గది లోపల</Hd><Rv p={on('big', 0.4)}><Hd s={74} c={C.ink} style={{ lineHeight: 1.35, whiteSpace: 'nowrap' }}><Mark p={on('big', 0.8)}>లెక్కించలేనంత పెద్దవి</Mark></Hd></Rv></>)}
       {jam > 0.02 && <Full>{[-1, 1].flatMap((s) => [-1, 0, 1].map((k) => [s, k])).map(([s, k]) => <line key={`${s}${k}`} x1={965 + 9 * k} y1={490 + s * 116} x2={965 + (12 + 14 * jam) * k} y2={490 + s * (140 + 70 * jam - 16 * Math.abs(k))} stroke={C.red} strokeWidth={7} strokeLinecap="round" opacity={clamp(jam * 1.6)} />)}</Full>}
-      <Box x={0} y={806} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 40 }}><Rv p={on('fit', 0.4)}><Hd s={86} style={light}>ఎలా సరిపోతాయి?</Hd></Rv><Tag k="unk" p={un} s={54} label="వార్తల్లో స్పష్టత లేదు" /></Box>
+      <Box x={0} y={806} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 40 }}>
+        {/* the tag holds its place from the start; the question stands in the middle and slides left just before the tag comes */}
+        <div style={{ transform: `translateX(${296 * (1 - smooth(on('unclear', 0.45, -0.45)))}px)` }}><Rv p={on('fit', 0.4)}><Hd s={86} style={light}>ఎలా సరిపోతాయి?</Hd></Rv></div>
+        <div style={{ opacity: un > 0 ? 1 : 0 }}><Tag k="unk" p={un > 0 ? un : 1} s={54} label="వార్తల్లో స్పష్టత లేదు" /></div></Box>
     </>
   );
 };
@@ -504,13 +509,13 @@ const guess: Scene = ({ t, d, T, on }) => {
         {bes > 0 ? <g opacity={bes}><g transform={`translate(540 ${705 + float})`}><NecklaceArt dashed /></g><g fill="none" stroke={C.goldHi} strokeWidth={4} strokeDasharray="10 9"><circle cx={342} cy={800 - float} r={44} /><circle cx={342} cy={800 - float} r={30} /><circle cx={738} cy={800 - float} r={44} /><circle cx={738} cy={800 - float} r={30} /></g></g>
           : <text x={540} y={830} textAnchor="middle" fontFamily="'Ramabhadra'" fontSize={270} fill={C.goldHi} opacity={on('what', 0.4)}>?</text>}
       </Full>
-      <Box x={0} y={140} w={W} style={{ textAlign: 'center', opacity: 1 - mv }}><Rv p={clamp((t - 0.1) / 0.4)}><Hd s={150} style={light}>వాటిలో ఏముంది?</Hd></Rv></Box>
+      <Box x={0} y={140} w={W} style={{ textAlign: 'center', opacity: 1 - smooth(on('years', 0.35, -0.35)) }}><Rv p={clamp((t - 0.1) / 0.4)}><Hd s={150} style={light}>వాటిలో ఏముంది?</Hd></Rv></Box>
       <Box x={1000} y={130} w={860}>
         {y > 0 && <div style={{ opacity: clamp(on('years', 0.3)) }}><Hd s={78} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>121 ఏళ్ల క్రితం</Hd><Ui s={46} c={C.cream} style={light}>చివరిసారి జరిగిన</Ui></div>}
         <Rv p={bes}><Hd s={124} style={{ ...light, lineHeight: 1.3 }}>రఘునాథ బేష</Hd></Rv>
       </Box>
       <Paper x={1000} y={500} w={840} h={262} p={who} from="R" rot={0.6} pad="34px 48px"><Hd s={78} c={C.ink} style={{ lineHeight: 1.3 }}>“ఆ నగలు ఉండొచ్చు”</Hd><Rule m={12} /><Ui s={42} c={C.red} w={800} style={{ whiteSpace: 'nowrap' }}>ఒక సీనియర్ సేవకుడు · 2026 నవంబరు</Ui></Paper>
-      <Box x={1000} y={806} style={{ display: 'flex', alignItems: 'center', gap: 34 }}><Tag k="bel" p={one} s={50} label="ఒక్కరి అంచనా" /><Stamp p={on('not', 0.3)} s={58} rot={-4}>నిర్ధారణ కాదు</Stamp></Box>
+      <Box x={1000} y={806} style={{ display: 'flex', alignItems: 'center', gap: 34 }}><Tag k="bel" p={one} s={50} label="ఒక్కరి అంచనా" /><Stamp low p={on('not', 0.3)} s={58} rot={-4}>నిర్ధారణ కాదు</Stamp></Box>
     </>
   );
 };

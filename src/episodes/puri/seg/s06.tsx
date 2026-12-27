@@ -111,7 +111,7 @@ const said: Scene = ({ t, on }) => {
     <>
       <Art id="03_snake_team" from={[0.4, 0.55, 1.06]} to={[0.76, 0.5, 1.33]} u={(t + 4.9) / ART_U} dim={0.18 + 0.22 * smooth(t / 0.8)} />
       <Box x={0} y={0} style={{ transform: `translate(${-14 * smooth(second)}px, ${lerp(0, -6, t / 13)}px)` }}>
-        <Quote p={clamp((t - 0.1) / 0.6)} x={90} y={175} w={1130} s={56} rot={-0.6} from="L" text="మమ్మల్ని లోపలి గదిలోకి పిలవలేదు." hl="పిలవలేదు" mark={on('notcalled', 0.6)} who="బృందం నాయకుడు" date="2024 జూలై 14, ఆ రోజే" tag="rec" />
+        <Quote p={clamp((t - 0.1) / 0.6)} x={880} y={175} w={960} s={56} rot={-0.6} from="R" text="మమ్మల్ని లోపలి గదిలోకి పిలవలేదు." hl="పిలవలేదు" mark={on('notcalled', 0.6)} who="బృందం నాయకుడు" date="2024 జూలై 14, ఆ రోజే" tag="rec" />
       </Box>
       <Box x={0} y={0} style={{ transform: `translateY(${lerp(6, -8, t / 13)}px)` }}>
         <Quote p={second} x={780} y={575} w={1060} s={60} rot={0.5} from="R" text="లోపల పాము లేదు, మా సేవల అవసరం రాలేదు." hl="అవసరం రాలేదు" mark={on('service', 0.6)} who="బృందంలో ఒకరు" date="2024 జూలై 18" tag="rec" />
@@ -344,18 +344,19 @@ const Mic: React.FC<{ c: string; h?: number }> = ({ c, h = 420 }) => (
 );
 const ask: Scene = ({ t, d, T, on }) => {
   const a = on('ans', 0.6), q = on('q', 0.5);
+  const out = clamp((t - (d - 0.4)) / 0.34), go: React.CSSProperties = out > 0 ? { opacity: 1 - out, transform: `translateY(${-70 * out * out}px)` } : {}; // the texts leave before the next scene fades in
   const mics: [number, number, string, number][] = [[130, -17, '#7a4a20', 0], [430, -9, '#41586b', 0.12], [1290, 9, '#6b2b24', 0.06], [1590, 17, '#3f5b3c', 0.18]];
   return (
     <>
       <Ground t={T} tone="teak" lx={0.5} ly={0.35} />
       {mics.map(([x, r, c, dl], i) => { const p = easeOut(clamp((t - dl) / 0.8)); return <Box key={i} x={x} y={620 + (1 - p) * 420 - 14 * Math.sin(T * 0.9 + i * 2) + 150 * smooth(a)} style={{ transform: `rotate(${-r + 1.5 * Math.sin(T * 0.7 + i)}deg)`, transformOrigin: '50% 100%' }}><Mic c={c} h={560} /></Box>; })}
-      <AbsoluteFill style={{ transform: `scale(${1 + 0.04 * (t / d)})` }}>
+      <AbsoluteFill style={go}><AbsoluteFill style={{ transform: `scale(${1 + 0.04 * (t / d)})` }}>
         <Paper x={260} y={190} w={1400} h={310} p={clamp(t / 0.45)} rot={-0.6} pad="40px 60px">
           <Ui s={46} c={C.red} w={800}>అడిగిన ప్రశ్న</Ui>
           <Rv p={Math.max(q, clamp((t - 0.25) / 0.5) * 0.999)} dy={16}><Hd s={112} c={C.ink} style={{ whiteSpace: 'nowrap' }}>లోపల ఏమేం నగలు చూశారు?</Hd></Rv>
         </Paper>
         <Box x={0} y={600} w={1920} style={{ textAlign: 'center' }}>{a > 0 && <div style={{ display: 'inline-block', transform: `translateY(${(1 - easeOut(a)) * 60}px)`, opacity: clamp(a * 2), background: C.red, borderRadius: 14, padding: '14px 60px 14px', boxShadow: '0 24px 50px rgba(0,0,0,0.6)' }}><Hd s={86} c="#fff" style={{ whiteSpace: 'nowrap', lineHeight: 1.4, marginTop: -4 }}>కమిటీ అధ్యక్షుడి జవాబు</Hd></div>}</Box>
-      </AbsoluteFill>
+      </AbsoluteFill></AbsoluteFill>
     </>
   );
 };
@@ -470,19 +471,22 @@ const Thumb: React.FC<{ i: number; grey: number }> = ({ i, grey }) => {
 const wallAt = (i: number, tt: number): [number, number] => { const col = i % 5, rw = Math.floor(i / 5); return [-120 + col * 470 + (rw % 2 ? -1 : 1) * tt * 14 + (rw % 2 ? 60 : -40), 60 + rw * 278 - 30]; };
 const VideoWall: React.FC<{ tt: number; grey: number; hide?: boolean; children?: React.ReactNode }> = ({ tt, grey, hide }) => <>{Array.from({ length: 20 }, (_, i) => { if (hide && i === OURS) return null; const [x, y] = wallAt(i, tt); return <div key={i} style={{ position: 'absolute', left: x, top: y }}><Thumb i={i} grey={grey} /></div>; })}</>;
 
-const request: Scene = ({ t, T, on }) => {
+const request: Scene = ({ t, d, T, on }) => {
   const made = on('made', 0.8);
+  const out = clamp((t - (d - 0.37)) / 0.33); // the card and the pills leave, so that the next scene starts from the bare wall
   const pill = (p: number, icon: React.ReactNode, s: string) => p <= 0 ? null : <div style={{ display: 'flex', alignItems: 'center', gap: 24, background: DARKER, border: `3px solid ${C.gold}`, borderRadius: 20, padding: '18px 40px 14px 28px', opacity: clamp(p * 2), transform: `translateY(${(1 - backOut(p)) * 40}px)`, boxShadow: '0 20px 40px rgba(0,0,0,0.6)' }}>{icon}<Hd s={72} style={{ whiteSpace: 'nowrap' }}>{s}</Hd></div>;
   return (
     <>
       <AbsoluteFill style={{ background: '#0d0805' }} />
-      <VideoWall tt={t} grey={made} />
+      <VideoWall tt={t + REQ_LEN - d} grey={made} />
       <AbsoluteFill style={{ background: `rgba(10,6,3,${0.3 + 0.12 * made})` }} />
+      <AbsoluteFill style={out > 0 ? { opacity: 1 - out, transform: `scale(${1 - 0.05 * out * out})`, transformOrigin: '50% 45%' } : undefined}>
       <Quote p={clamp((t - 0.05) / 0.6)} x={210} y={210} w={1500} s={60} rot={-0.4} text="రత్న భాండాగారం గురించి కల్పిత సమాచారం ప్రచారం చేయవద్దని మీడియాను, యూట్యూబర్లను కోరుతున్నాం." hl="కల్పిత సమాచారం ప్రచారం చేయవద్దని" mark={on('made', 1.5)} who="కమిటీ అధ్యక్షుడు" date="2024 జూలై 18" tag="rec" />
       <Box x={0} y={722} w={1920} style={{ display: 'flex', justifyContent: 'center', gap: 60, transform: `translateY(${4 * Math.sin(T * 1.2)}px)` }}>
         {pill(on('media', 0.45), <Icon k="news" s={92} c={C.goldHi} />, 'మీడియా')}
         {pill(on('yt', 0.45), <div style={{ width: 108, height: 76, borderRadius: 20, background: C.red, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><svg width={36} height={38}><path d="M3 3 L33 19 L3 35 Z" fill="#fff" /></svg></div>, 'యూట్యూబర్లు')}
       </Box>
+      </AbsoluteFill>
     </>
   );
 };
@@ -491,7 +495,7 @@ const DARKER = 'rgba(20,11,6,0.95)';
 const ours: Scene = (sp) => {
   const { t, on } = sp;
   const tt = t + REQ_LEN; const [x0, y0] = wallAt(OURS, tt);
-  const z = smooth(clamp(t / 0.95)), open = on('therefore', 0.6), sheet = easeOut(on('therefore', 0.7, 0.25)), k = lerp(1, 1.9, z), k2 = lerp(k, 1.62, smooth(open));
+  const z = smooth(clamp((t - 0.12) / 0.83)), lit = smooth(clamp(t / 0.3)), open = on('therefore', 0.6), sheet = easeOut(on('therefore', 0.7, 0.25)), k = lerp(1, 1.9, z), k2 = lerp(k, 1.62, smooth(open));
   const x = lerp(lerp(x0, 542, z), 90, smooth(open)), y = lerp(lerp(y0, 190, z), 215, smooth(open));
   const src: [string, 'doc' | 'book' | 'news', number][] = [['ఆలయ నిబంధనలు, 1960', 'book', on('therefore', 0.35, 0.85)], ['కోర్టు ఆదేశాలు', 'doc', on('main', 0.35)], ['శాసనసభ సమాధానాలు', 'doc', on('main', 0.35, 0.5)], ['పురావస్తు శాఖ ప్రకటనలు', 'doc', on('src', 0.35)], ['ఆనాటి వార్తలు', 'news', on('desc', 0.35)]];
   return (
@@ -499,7 +503,7 @@ const ours: Scene = (sp) => {
       <AbsoluteFill style={{ background: '#0d0805' }} />
       <VideoWall tt={tt} grey={1} hide />
       <AbsoluteFill style={{ background: `rgba(10,6,3,${lerp(0.42, 0.8, z)})` }} />
-      <div style={{ position: 'absolute', left: x, top: y, transform: `scale(${k2})`, transformOrigin: '0 0', borderRadius: 16, boxShadow: `0 20px 60px rgba(0,0,0,0.7), 0 0 ${40 * z}px rgba(255,205,110,0.4)` }}><Thumb i={OURS} grey={0} /></div>
+      <div style={{ position: 'absolute', left: x, top: y, transform: `scale(${k2})`, transformOrigin: '0 0', borderRadius: 16, boxShadow: `0 20px 60px rgba(0,0,0,${0.7 * lit}), 0 0 ${40 * z}px rgba(255,205,110,0.4)` }}><Thumb i={OURS} grey={0} />{lit < 1 && <div style={{ position: 'absolute', inset: 0, borderRadius: 16, background: `rgba(10,6,3,${0.42 * (1 - lit)})` }} />}</div>
       <Box x={0} y={705} w={1920} style={{ textAlign: 'center', opacity: 1 - clamp(open * 3) }}><Rv p={on('us', 0.4)}><Hd s={92} style={{ ...light, whiteSpace: 'nowrap' }}>ఆ మాట మాకూ వర్తిస్తుంది</Hd></Rv></Box>
       <Box x={90} y={680} w={715}>
         <Rv p={on('therefore', 0.4, 0.7)}><Hd s={62} style={{ ...light, whiteSpace: 'nowrap' }}>ఆ మాట మాకూ వర్తిస్తుంది</Hd></Rv>

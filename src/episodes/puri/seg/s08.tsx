@@ -296,7 +296,7 @@ const Disc: React.FC<{ s: number; T: number }> = ({ s, T }) => {
   );
 };
 const bhari: Scene = ({ t, T, on }) => {
-  const so = on('so', 0.6), k = smooth(so);
+  const so = on('so', 0.6), k = smooth(on('so', 0.5, -0.42));      // the coin shrinks first, then the card comes in under it
   return (
     <>
       <Ground t={T} tone="teak" lx={0.25} ly={0.45} />
@@ -420,7 +420,9 @@ const split: Scene = (sp) => {
   return (
     <>
       <Stage3D shadows {...TREASURY_CUT_STAGE} q={0.65} cam={cam}>
-        <Treasury t={T} cutaway="top" lamp={1} outerLamp={mix(0.35, 0.9, ss(-0.4, 0.8, since(sp, 'rest')))} diya={false} />
+        <Treasury t={T} cutaway="top" lamp={0} outerLamp={mix(0.35, 0.9, ss(-0.4, 0.8, since(sp, 'rest')))} diya={false} />
+        {/* the inner lamp's light without its flame, which was a stray spark on the floor from above (same place and strength as lamp={1} in the cutaway) */}
+        <LampLight pos={[TREASURY.lampSpot[0], 0.62, TREASURY.lampSpot[2]]} t={T} intensity={1.35 * 0.45} color="#ffca96" flame={false} distance={9} />
         <GoldStack n={a} per={4} scale={BS} position={IN1} rotation={[0, 0.3, 0]} />
         <GoldStack n={Math.min(41, b)} per={4} scale={BS} position={F1} rotation={[0, 0.3, 0]} seed={2} />
         <GoldStack n={Math.max(0, b - 41)} per={4} scale={BS} position={F2} rotation={[0, 0.3, 0]} seed={3} />

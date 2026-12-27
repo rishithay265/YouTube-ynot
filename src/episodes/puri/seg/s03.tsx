@@ -69,7 +69,8 @@ const Leaf: React.FC<{ p: number; x: number; y: number; m: string; d: string; no
 const DEG = Math.PI / 180;
 const KINDS = { woodCupboard: WoodCupboard, steelCupboard: SteelCupboard, woodChest: WoodChest, ironChest: IronChest };
 const Containers: React.FC = () => <>{TREASURY.containers.map((s, i) => { const K = KINDS[s.kind]; return <K key={i} position={s.pos} rotation={[0, s.rot * DEG, 0]} seed={i + 1} />; })}</>;
-const GateLocks: React.FC<{ t: number; sealOn?: number }> = ({ t, sealOn = 1 }) => <>{TREASURY.gateLocks.map((p, i) => <Padlock key={i} position={p} seed={i + 1} metal={i === 2 ? 'brass' : 'iron'} seal={i === sealOn} sway={0.5 * Math.sin(t * 1.1 + i)} />)}</>;
+/** Iron, brass, iron with the lac seal: the same three locks as in every other segment. */
+const GateLocks: React.FC<{ t: number; sealOn?: number }> = ({ t, sealOn = 2 }) => <>{TREASURY.gateLocks.map((p, i) => <Padlock key={i} position={p} seed={i + 1} metal={i === 1 ? 'brass' : 'iron'} seal={i === sealOn} sway={0.5 * Math.sin(t * 1.1 + i)} />)}</>;
 
 const shut33: Scene = (sp) => {
   const { t, on } = sp;
@@ -112,7 +113,7 @@ const grille: Scene = (sp) => {
         <Treasury t={t} lamp={0} outerLamp={0.42} shadowFrom="none" corridor={false} />
         <Containers />
         <GateLocks t={t} />
-        <SearchLamp pos={[0.35, 2.12, 3.1]} target={target} on={ss(tl - 0.1, tl + 0.25, t)} angle={10} intensity={1.15} cone={0.26} castShadow />
+        <SearchLamp pos={[0.35, 2.12, 3.1]} target={target} on={ss(tl - 0.1, tl + 0.25, t)} angle={10} intensity={1.15} cone={cut ? 0 : 0.26} castShadow />{/* from the side the drawn beam only cuts a hard-edged patch into the doorway's stone */}
         <Dust t={t} centre={[0, 1.3, -1.8]} size={[3, 1.8, 2.8]} count={260} light={[target[0] * 0.4, 1.3, -1.6]} reach={1.7} mote={0.01} color="#dfe8ff" />
         {cut && <IronPipe position={[0.005, 1.22, 0.5]} length={3} travel={2.35} push={push} />}
       </Stage3D>
@@ -127,7 +128,7 @@ const grille: Scene = (sp) => {
 // p27: the three locks of the inner door; one still carries its lac seal
 const seal: Scene = (sp) => {
   const { t, on } = sp;
-  const L = TREASURY.gateLocks, m = L[1]; const t3 = at(sp, 'three'), tk = at(sp, 'lac'), tpf = at(sp, 'proof');
+  const L = TREASURY.gateLocks, m = L[2]; const t3 = at(sp, 'three'), tk = at(sp, 'lac'), tpf = at(sp, 'proof');
   const cam = handheld(camPath([
     { t: -1.5, pos: [-0.75, 1.45, 2.45], look: [0.0, 1.08, 0.35], fov: 42 },
     { t: t3 + 0.45, pos: [-0.1, 1.2, 1.95], look: [0.12, 1.06, 0.35], fov: 42 },
@@ -162,7 +163,7 @@ const report: Scene = (sp) => {
     { t: -1, pos: [-0.62, 0.5, 0.92], look: [-0.2, 0.05, 0], fov: 36 },
     { t: 7.5, pos: [0.04, 0.34, 0.78], look: [-0.17, 0.05, 0], fov: 34 },
   ], t), t, 0.3);
-  const f = clamp01((t - t0 + 0.5) / 0.55), y = 0.42 * (1 - f * f);
+  const f = clamp01((t - t0 + 0.75) / 0.8), y = 0.8 * (1 - f * f); // starts above the lamp, so its shadow slides in with it
   return (
     <>
       <Stage3D cam={cam} q={0.6} shadows exposure={1.15}>
@@ -509,7 +510,7 @@ const search: Scene = (sp) => {
         <Box x={yr(2018) - 120} y={y + 34} w={420} style={{ textAlign: 'center' }}><Rv p={found}><Ui s={46} w={800} c={C.goldHi}>2018 మార్చి</Ui></Rv></Box>
         <Box x={620} y={y - 165} w={800} style={{ textAlign: 'center' }}><Rv p={on('none', 0.4)}><div style={big(66, C.goldHi)}>ఎక్కడా కనిపించలేదు</div></Rv></Box>
         <Paper x={110} y={690} w={1130} p={on('odia', 0.5, 0.2)} pad="26px 40px 16px" from="B"><div style={{ display: 'flex', alignItems: 'center', gap: 28 }}><Icon k="news" s={84} c={C.unk} /><div><Bd s={48} w={700}>ఆనాటి ఒడియా పత్రికలు</Bd><Rv p={on('notsearched', 0.4)}><Bd s={48} w={900} c={C.red}>మేము వెతకలేదు</Bd></Rv></div></div></Paper>
-        <Box x={1290} y={735}><Rv p={on('cant', 0.4, -0.5)}><Stamp p={on('cant', 0.35, -0.5)} s={58} c={C.unk} rot={-4}>తేల్చి చెప్పలేం</Stamp></Rv></Box>
+        <Box x={1290} y={735}><Rv p={on('cant', 0.4, -0.5)}><Stamp low p={on('cant', 0.35, -0.5)} s={58} c={C.unk} rot={-4}>తేల్చి చెప్పలేం</Stamp></Rv></Box>
       </Drift>
     </>
   );
@@ -878,7 +879,7 @@ const voices: Scene = (sp) => {
         {nd < 1 && <div style={{ position: 'absolute', left: 50, top: 214, display: 'flex', alignItems: 'center', gap: 34, opacity: clamp((b - 0.45) * 2.4) * (1 - nd), transform: `translateX(${-40 * easeOut(nd)}px)` }}><Room85 t={T} /><Ui s={43} w={800} c={C.ink} style={{ lineHeight: 1.5 }}>లోపలి గది తెరిచినప్పుడు<br />అక్కడే ఉన్నారు</Ui></div>}
         <Rv p={on('nodup', 0.5, 0.1)}><Hd s={72} c={C.ink} style={{ lineHeight: 1.45 }}>తనకు తెలిసినంతలో<br /><Mark p={on('nodup', 0.9, 0.9)}>డూప్లికేట్ చెవులే లేవు</Mark></Hd></Rv>
       </>)}
-      <Box x={0} y={832} w={1920} style={{ textAlign: 'center', opacity: 1 - none }}><Chip s={48} p={both}>రెండూ ఆనాటి వార్తల్లో ఉన్నట్టే</Chip></Box>
+      <Box x={0} y={832} w={1920} style={{ textAlign: 'center', opacity: 1 - on('none', 0.25, -0.27) }}><Chip s={48} p={both}>రెండూ ఆనాటి వార్తల్లో ఉన్నట్టే</Chip></Box>
       <Box x={0} y={824} w={1920} style={{ textAlign: 'center' }}><Rv p={none}><div style={big(74, C.goldHi)}>మేము ఏ నిర్ణయానికీ రావడం లేదు</div></Rv></Box>
     </>
   );

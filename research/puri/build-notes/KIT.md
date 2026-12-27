@@ -202,7 +202,7 @@ Board props: `p` the board arrives · `rp` `[0..1 x 4]` each row arrives · `foc
 
 **Legend**: the three claim tags. `p` 0..1 for all, or `[rec, bel, unk]` · `x, y` (120, 300) · `s` (44) · `dir` `'col' | 'row'` · `notes` show the meaning (yes in a column) · `hi` one tag lit · `tone`. The notes need a calm, dark ground. `<Legend p={[on('rec'), on('bel'), on('unk')]} />`
 
-**Tag**: the claim tag itself. `k`: `rec` పత్రాల్లో ఉంది · `bel` నమ్మకం · `unk` ఎవరికీ తెలియదు · `s` (34) · `p` · `label` other words. Every claim on screen wears one. `<Tag k="bel" p={on('belief')} s={40} />`
+**Tag**: the claim tag itself. `k`: `rec` పత్రాల్లో ఉంది · `bel` నమ్మకం · `unk` ఎవరికీ తెలియదు · `s` (34) · `p` · `label` other words, same colour (`<Tag k="unk" label="మాకు తెలియదు" />` when the narrator says only "we do not know"; `Lower` and `Quote` take the same as `tagLabel`, a `QBoard` row as `text`). Every claim on screen wears one. `<Tag k="bel" p={on('belief')} s={40} />`
 
 ### Small parts
 | component | props |
@@ -218,7 +218,7 @@ Board props: `p` the board arrives · `rp` `[0..1 x 4]` each row arrives · `foc
 | `TRow` | year at the left, text at the right: `p y (text) s (40) yw (250) c` |
 | `Rule` | line that draws itself: `p m (22) c` |
 | `Mark` | marker sweep around words inside a text: `p c` |
-| `Stamp` | rubber stamp: `p s (60) c rot (-7)`; short duration (0.3 s) looks right |
+| `Stamp` | rubber stamp: `p s (60) c rot (-7)`; short duration (0.3 s) looks right. `low`: room under the words, for letters with a consonant below the line (ద్దాం, చ్చి, ల్లో); the centre stays in place. A `padding` or `margin` in `style` overrides it |
 | `Icon` | line icons: `k` lock doc book news q x ok key lamp, `s c` |
 | `QIcon` | the four question icons: `k` snake tunnel jewel key, `s c w` |
 | `SafeGuide` | draws the safe area (remove when done) |

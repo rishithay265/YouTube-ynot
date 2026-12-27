@@ -77,7 +77,7 @@ const order: Scene = ({ t, d, on }) => (
     <Art id="10_court" from={[0.47, 0.5, 1.08]} to={[0.42, 0.42, 1.26]} u={t / d} ease dim={0.04 + 0.2 * on('sfx_paper')} />
     <Years appear={t / 0.6} v={lerp(2018, 2023, smooth(on('five', 1.7)))} />
     <DocCard p={on('sfx_paper', 0.6)} x={860} y={330} w={990} s={50} rot={-0.6 + 0.05 * t} from="R" kicker="2023 సెప్టెంబరు 29" title="ఒడిశా హైకోర్టు ఆదేశం" lines={['నగల లెక్కను పర్యవేక్షించడానికి', 'ఉన్నత స్థాయి కమిటీ వేయండి']} lp={[on('ask'), on('hl')]} hl={1} hlP={on('hl', 0.8, 0.3)}>
-      <div style={{ position: 'absolute', right: 44, top: 40 }}><Stamp p={on('sfx_stamp', 0.3)} s={46}>రాష్ట్ర ప్రభుత్వానికి</Stamp></div>
+      <div style={{ position: 'absolute', right: 44, top: 40 }}><Stamp low p={on('sfx_stamp', 0.3)} s={46}>రాష్ట్ర ప్రభుత్వానికి</Stamp></div>
     </DocCard>
   </>
 );
@@ -169,17 +169,17 @@ const DatePad: React.FC<{ year: number; reel?: number; glow?: number; tone?: str
   </div>;
 };
 const sameDate: Scene = ({ t, T, on }) => {
-  const b = smooth(on('back', 1.7)), g = on('same', 0.5), up = smooth(on('q1', 0.7));
+  const b = smooth(on('back', 1.7)), g = on('same', 0.5), up = smooth(on('q1', 0.6, -0.25)), lastOut = 1 - on('q1', 0.22, -0.3);
   const cx = lerp(650, 1060, b), lx = lerp(650, 240, b), ty = lerp(190, 140, up), sc = lerp(1, 0.86, up), bob = 4 * Math.sin(T * 0.9);
   return <>
     <Ground t={T} tone="night" lx={0.5} ly={0.35} />
     {b > 0 && <div style={{ position: 'absolute', left: lx, top: ty - bob, transform: `rotate(${-1.6 * b}deg) scale(${sc})`, transformOrigin: '50% 0' }}><DatePad year={lerp(2024, 1985, b)} glow={g} tone="#6b4526" /></div>}
     <div style={{ position: 'absolute', left: cx, top: ty + bob, transform: `rotate(${1.2 * b}deg) scale(${(0.94 + 0.06 * easeOut(t / 0.6)) * sc})`, transformOrigin: '50% 0', opacity: clamp(t / 0.3) }}><DatePad year={2024} glow={g} /></div>
     {b > 0.6 && <Box x={760} y={lerp(700, 584, up)} w={400} style={{ textAlign: 'center', opacity: clamp((b - 0.6) * 4), zIndex: 2 }}><Chip s={66} c={C.goldHi} style={{ fontFamily: FONT.head, padding: '10px 34px 4px' }}>39 ఏళ్ల క్రితం</Chip></Box>}
-    {up <= 0 && <Box x={0} y={830} w={W} style={{ textAlign: 'center' }}><Chip p={on('last')} s={48}>లోపలి గది చివరిసారి తెరిచిన రోజు</Chip></Box>}
+    {lastOut > 0 && <Box x={0} y={830} w={W} style={{ textAlign: 'center', opacity: lastOut }}><Chip p={on('last')} s={48}>లోపలి గది చివరిసారి తెరిచిన రోజు</Chip></Box>}
     {up > 0 && <Box x={0} y={710} w={W} style={{ display: 'flex', justifyContent: 'center', gap: 50 }}>
-      <Chip p={on('q1', 0.5, 0.2)} s={52} hold>కావాలని ఎంచుకున్నదా?</Chip><Chip p={on('q2', 0.5)} s={52} hold>అనుకోకుండా కలిసి వచ్చిందా?</Chip></Box>}
-    <Box x={0} y={850} w={W} style={{ textAlign: 'center' }}><div style={{ display: 'inline-block' }}><Tag k="unk" p={on('unk', 0.25)} s={50} /></div></Box>
+      <Chip p={on('q1', 0.4, 0.25)} s={52} hold>కావాలని ఎంచుకున్నదా?</Chip><Chip p={on('q2', 0.5)} s={52} hold>అనుకోకుండా కలిసి వచ్చిందా?</Chip></Box>}
+    <Box x={0} y={850} w={W} style={{ textAlign: 'center' }}><div style={{ display: 'inline-block' }}><Tag k="unk" label="మాకు తెలియదు" p={on('unk', 0.25)} s={50} /></div></Box>
   </>;
 };
 
@@ -323,20 +323,29 @@ const outerOpen: Scene = (sp) => {
   </>;
 };
 const HOLD = ['గజపతి మహారాజు', 'ఆలయ పాలనా యంత్రాంగం', 'భండార్ మేకాప్ సేవకుడు'];
+// how a door lock opens here: the body drops, then swings LEG_TURN degrees round the shackle's left leg, its front toward the camera
+const LEG = 0.035, LEG_TURN = 48;
+const openFor = (lift: number, swing: number) => { // the Padlock's own open value that gives this drop and this part of the swing
+  const y = (swing * LEG_TURN) / 118;
+  return swing <= 0 ? 0.38 * lift : 0.38 + 0.62 * (0.5 - Math.sin(Math.asin(1 - 2 * y) / 3));
+};
 const holders: Scene = (sp) => {
   const { t, d, on } = sp, cam = camPath([{ t: -1, pos: [0.9, 1.3, 6.55], look: [0.1, 1.05, 5.34], fov: 50 }, { t: d + 1, pos: [0.62, 1.2, 6.5], look: [0.13, 1.045, 5.34], fov: 50 }], t);
-  const w = since(sp, 'sfx_tick');
+  const w = since(sp, 'sfx_tick'), swing = (i: number) => ss(0.36, 0.94, w - i * 0.09);
   return <>
     <Stage3D {...TREASURY_STAGE} exposure={1.25} shadows q={0.68} cam={cam}>
       <Treasury t={t} lamp={0} outerLamp={0} corridorLamp={0.5} shadowFrom="corridor" />
       <LampLight pos={[-0.75, 1.6, 6.5]} t={t} intensity={0.55} flame={false} color="#ffd9ab" distance={5} />
-      {DL.map((p, i) => { const k = on(`k${i + 1}`, 1.1), tr = ss(0, 0.45, w - i * 0.12), op = ss(0.4, 1.0, w - i * 0.12), a = 1 - ss(0.25, 0.42, w - i * 0.12);
+      {/* low and close to the locks, with a short reach: it lights the keys and the lock fronts, not the stone beside the door */}
+      <LampLight pos={[0.25, 0.85, 6.05]} t={t} seed={7} intensity={0.21} flame={false} color="#ffe2bd" distance={1.25} />
+      {DL.map((p, i) => { const k = on(`k${i + 1}`, 1.1), tr = ss(0, 0.3, w - i * 0.09), sw = swing(i), op = openFor(ss(0.2, 0.4, w - i * 0.09), sw);
         return <React.Fragment key={i}>
-          <Padlock position={p} seed={i + 1} metal={i === 1 ? 'brass' : 'iron'} open={op} />
-          {k > 0 && a > 0 && <Key size="large" metal={i === 1 ? 'iron' : 'brass'} position={add(p, kh)} insert={smooth(clamp(k * 1.05))} turn={tr} gap={0.3} />}
+          <group position={p} scale={[-1, 1, 1]}><Padlock seed={i + 1} metal={i === 1 ? 'brass' : 'iron'} open={op} /></group>
+          {/* the key stays in its lock and goes with it */}
+          {k > 0 && <group position={add(p, [-LEG, -0.027 * ss(0, 0.45, op), 0])} rotation={[0, sw * LEG_TURN * DEG, 0]}><Key size="large" metal={i === 1 ? 'steel' : 'brass'} position={add(kh, [LEG, 0, 0])} insert={smooth(clamp(k * 1.05))} turn={tr} gap={0.3} /></group>}
         </React.Fragment>; })}
     </Stage3D>
-    {DL.map((p, i) => { const at = project(cam, add(p, [0.06, -0.1, 0.02])); return <Pin key={i} p={on(`k${i + 1}`, 0.7)} at={at} to={[Math.max(at[0] + 170, 1010), Math.min(at[1], 905)]} s={48}>{HOLD[i]}</Pin>; })}
+    {DL.map((p, i) => { const a = swing(i) * LEG_TURN * DEG, at = project(cam, add(p, [-LEG + (0.06 + LEG) * Math.cos(a) + 0.02 * Math.sin(a), -0.1 - 0.025 * clamp(a * 4), 0.02 * Math.cos(a) - (0.06 + LEG) * Math.sin(a)])); return <Pin key={i} p={on(`k${i + 1}`, 0.7)} at={at} to={[1010, Math.min(project(cam, add(p, [0.06, -0.1, 0.02]))[1], 905)]} s={48}>{HOLD[i]}</Pin>; })}
     {/* out of the dark: this is the moment before the door opened */}
     <div style={{ position: 'absolute', inset: 0, background: '#050302', opacity: 1 - smooth((t - 0.1) / 0.55) }} />
     <Box x={110} y={150}><Chip p={clamp(t / 0.25)} s={56} c={C.goldHi}>తెరిచే ముందు</Chip></Box>
@@ -453,7 +462,9 @@ const cutLocks: Scene = (sp) => {
 // ── p46 how small, and the promise ───────────────────────────────────────────────────────────────────────────────────
 const sizes: Scene = ({ t, d, on }) => {
   const cam = camPath([{ t: -1, pos: [-0.22, 0.4, 0.4], look: [0.02, 0.01, 0.02], fov: 33 }, { t: d + 1, pos: [0.13, 0.3, 0.38], look: [0.035, 0.012, 0.03], fov: 31 }], t);
-  const L: V3 = [-0.06, 0.05, 0.02], K: V3 = [0.098, 0.006, 0.055];
+  const L: V3 = [-0.06, 0.05, 0.02], sm = on('small', 0.6);
+  // one line to the outer side of each key's head, so that no line crosses a key
+  const K = [[project(cam, [0.0745, 0.004, 0.0755]), [1120, 300]], [project(cam, [0.1385, 0.004, 0.058]), [1500, 300]]];
   return <>
     <Stage3D cam={cam} shadows exposure={1.25} q={0.75}>
       <LampLight pos={[-0.34, 0.46, 0.3]} t={t} castShadow intensity={0.3} flame={false} />
@@ -465,7 +476,10 @@ const sizes: Scene = ({ t, d, on }) => {
       <Dust t={t} light={[-0.2, 0.2, 0.1]} centre={[0, 0.2, -0.2]} size={[1, 0.4, 0.3]} count={50} mote={0.003} reach={0.5} />
     </Stage3D>
     <Pin p={clamp((t - 0.3) / 0.6)} at={project(cam, L)} to={[330, 300]} s={54} anchor="c">తాళం</Pin>
-    <Pin p={on('small', 0.6)} at={project(cam, K)} to={[1540, 300]} s={54} anchor="c" c={C.goldHi}>చెవులు: చాలా చిన్నవి</Pin>
+    {sm > 0 && <svg width={W} height={H} style={{ position: 'absolute', left: 0, top: 0 }}>{K.map(([a, b], i) => <g key={i} strokeLinecap="round">
+      {['rgba(20,10,4,0.75)', C.goldHi].map((c, j) => <line key={j} x1={a[0]} y1={a[1]} x2={lerp(a[0], b[0], easeOut(sm))} y2={lerp(a[1], b[1], easeOut(sm))} stroke={c} strokeWidth={j ? 4 : 9} />)}
+      <circle cx={a[0]} cy={a[1]} r={8 * backOut(sm)} fill={C.goldHi} stroke="rgba(20,10,4,0.8)" strokeWidth={4} /></g>)}</svg>}
+    <div style={{ position: 'absolute', left: 1310, top: 300, transform: 'translate(-50%, -50%)', whiteSpace: 'nowrap' }}><Chip p={clamp(sm * 1.6 - 0.6)} s={54} c={C.goldHi}>చెవులు: చాలా చిన్నవి</Chip></div>
     <Lower p={on('who', 0.5)} title="న్యాయ శాఖ మంత్రి మాట" sub="2024 జూలై 15 · తెరిచిన మరుసటి రోజు" y={930} s={56} tag="rec" />
   </>;
 };
@@ -483,7 +497,7 @@ const inquiry: Scene = ({ t, T, on }) => {
       <div style={{ position: 'absolute', inset: 0, transformOrigin: '0 50%', transform: `rotateY(${-158 * o}deg)`, background: 'linear-gradient(160deg,#dcae6c,#bd8743)', borderRadius: 10, backfaceVisibility: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.35)', padding: 60, boxSizing: 'border-box' }}>
         <Ui s={44} w={800} c={C.redDeep}>విచారణ</Ui>
         <Hd s={86} c={C.ink} style={{ lineHeight: 1.35 }}>ఆ చెవులు ఎందుకు సరిపోలేదు?</Hd>
-        <div style={{ position: 'absolute', right: 60, bottom: 70 }}><Stamp p={on('sfx_paper', 0.3)} s={84}>విచారిస్తాం</Stamp></div>
+        <div style={{ position: 'absolute', right: 60, bottom: 70 }}><Stamp low p={on('sfx_paper', 0.3)} s={84}>విచారిస్తాం</Stamp></div>
       </div>
     </Box>
     <Box x={1030} y={230} w={800}>
@@ -493,7 +507,7 @@ const inquiry: Scene = ({ t, T, on }) => {
         <div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: 84, lineHeight: 1.25, color: C.goldHi, whiteSpace: 'nowrap' }}>{2024 + Math.floor(m / 12)} {MON[m % 12]}</div>
         <div style={{ height: 14, width: 740, borderRadius: 7, background: 'rgba(255,246,226,0.18)', marginTop: 10 }}><div style={{ height: 14, width: `${((k - 6) / 29) * 100}%`, borderRadius: 7, background: C.gold }} /></div>
       </div>}
-      <Rv p={on('none', 0.4)} style={{ marginTop: 44 }}><Hd s={64}>ఫలితం కనిపించలేదు</Hd><div style={{ marginTop: 22 }}><Tag k="unk" s={46} p={on('none', 0.4, 0.3)} /></div></Rv>
+      <Rv p={on('none', 0.4)} style={{ marginTop: 44 }}><Hd s={64}>ఫలితం కనిపించలేదు</Hd><div style={{ marginTop: 22 }}><Tag k="unk" label="మాకు తెలియదు" s={46} p={on('none', 0.4, 0.3)} /></div></Rv>
     </Box>
   </>;
 };
@@ -504,7 +518,7 @@ const minister: Scene = ({ t, T, on }) => {
   return <>
     <Ground t={T} tone="stone" lx={0.75} ly={0.5} />
     <YearRibbon at={2026} from={2024} appear={t / 0.5} p={on('year', 1.3)} y={136} />
-    {q <= 0 && <DateStamp p={on('year', 1.0, 0.3)} date="2026 ఏప్రిల్ 23" time="న్యాయ శాఖ మంత్రి ఇంకో మాట" pt={on('said', 0.4)} x={150} y={430} s={170} />}
+    <DateStamp o={1 - on('q', 0.27, -0.17)} p={on('year', 1.0, 0.3)} date="2026 ఏప్రిల్ 23" time="న్యాయ శాఖ మంత్రి ఇంకో మాట" pt={on('said', 0.4)} x={150} y={430} s={170} />
     <Quote p={q} x={90} y={340} w={1060} s={56} text="డూప్లికేట్ అని చూపించిన ఆ చెవులు పూర్తిగా తప్పుడు చెవులు. వాటికి ఏ తాళంతోనూ సంబంధం లేదు." hl="పూర్తిగా తప్పుడు చెవులు" mark={on('sfx_stamp', 0.7)} who="న్యాయ శాఖ మంత్రి" date="2026 ఏప్రిల్ 23" rot={-0.5} from="L" />
     {q > 0 && <Box x={1230} y={330} w={620} h={600} style={{ opacity: clamp(q * 1.6) }}>
       <svg width={620} height={600} viewBox="0 0 620 600" style={{ overflow: 'visible' }}>
@@ -525,7 +539,7 @@ const onlyWord: Scene = ({ t, T, on }) => (
       l={<><div style={{ display: 'flex', gap: 30, alignItems: 'center' }}><svg width={150} height={140} viewBox="0 0 150 140" style={{ flex: 'none' }}><path d="M12 14 H138 V96 H70 L38 128 V96 H12 Z" fill="none" stroke={C.red} strokeWidth={8} strokeLinejoin="round" /><path d="M38 42 H112 M38 66 H92" stroke={C.red} strokeWidth={8} strokeLinecap="round" /></svg><Bd s={58} w={800} style={{ lineHeight: 1.35 }}>“తప్పుడు చెవులు”</Bd></div><Bd s={46} style={{ marginTop: 34 }}>2026 ఏప్రిల్ 23న చెప్పారు</Bd></>}
       r={<div style={{ display: 'flex', gap: 36, alignItems: 'center' }}>
         <svg width={230} height={290} viewBox="0 0 230 290"><path d="M10 10 H160 L220 70 V280 H10 Z M160 10 V70 H220" fill="none" stroke={C.inkSoft} strokeWidth={6} strokeDasharray="18 14" strokeDashoffset={-t * 14} /><text x={115} y={200} textAnchor="middle" fontFamily={FONT.ui} fontWeight={800} fontSize={130} fill={C.inkSoft} opacity={0.6}>?</text></svg>
-        <div><Rv p={on('none', 0.4)} hold><Bd s={58} w={800} c={C.red} style={{ lineHeight: 1.35 }}>మాకు కనిపించలేదు</Bd></Rv><div style={{ marginTop: 26 }}><Tag k="unk" s={42} p={on('none', 0.4, 0.35)} /></div></div>
+        <div><Rv p={on('none', 0.4)} hold><Bd s={58} w={800} c={C.red} style={{ lineHeight: 1.35 }}>మాకు కనిపించలేదు</Bd></Rv><div style={{ marginTop: 26 }}><Tag k="unk" label="మాకు తెలియదు" s={42} p={on('none', 0.4, 0.35)} /></div></div>
       </div>} />
   </>
 );

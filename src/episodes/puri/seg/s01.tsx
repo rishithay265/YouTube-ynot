@@ -212,7 +212,7 @@ const locks: Scene = (sp) => {
       <Box x={110} y={140}>
         {stat('three', '3', 'తాళాలు', C.cream)}
         {stat('two', '2', 'తాళం చెవులు', C.goldHi, 0.25)}
-        {stat('none', '0', 'సరిపోయినవి', '#FF7A62', 0.3)}
+        {stat('none', '0', 'సరిపోయినవి', '#FF7A62', 0.64)}
       </Box>
     </>
   );
@@ -294,7 +294,7 @@ const board: Scene = (sp) => {
           ]} />
         {/* the question itself stays covered until the key close-up asks it */}
         {four > 0 && <Box x={432} y={776} w={670} h={96} style={{ opacity: clamp(four * 4), transform: `translateX(${(1 - easeOut(four)) * -40}px)`, boxSizing: 'border-box', borderRadius: 16, background: '#3a2616', border: '3px dashed rgba(231,178,74,0.6)', display: 'flex', alignItems: 'center', paddingLeft: 34 }}><Hd s={58} c={C.goldHi} style={{ marginTop: 12, whiteSpace: 'nowrap' }}>నాలుగో ప్రశ్న</Hd></Box>}
-        <Box x={1130} y={196}><Stamp p={Math.min(on('dates', 0.3), 1 - four * 1.5)} s={56} rot={-4} c={C.rec}>తేదీలతో సరిచూద్దాం</Stamp></Box>
+        <Box x={1130} y={196}><Stamp low p={Math.min(on('dates', 0.3), 1 - four * 1.5)} s={56} rot={-4} c={C.rec}>తేదీలతో సరిచూద్దాం</Stamp></Box>
       </AbsoluteFill>
     </>
   );
@@ -345,7 +345,7 @@ const sources: Scene = (sp) => {
         </Box>
       )}
       <Box x={0} y={lerp(150, 128, g)} w={1920} style={{ textAlign: 'center' }}>
-        <Rv p={on('s1', 0.5)}><Hd s={92} style={{ ...light, lineHeight: 1.25 }}>{h > 0.5 ? 'ఈ మూడింటిని ఇలా చదివాం' : <>మా <span style={{ color: C.goldHi }}>ఆధారాలు</span></>}</Hd></Rv>
+        <Rv p={on('s1', 0.5)}><Hd s={92} style={{ ...light, lineHeight: 1.25, opacity: h > 0.5 ? clamp((h - 0.5) / 0.3) : 1 - clamp((h - 0.22) / 0.26) }}>{h > 0.5 ? 'ఈ మూడింటిని ఇలా చదివాం' : <>మా <span style={{ color: C.goldHi }}>ఆధారాలు</span></>}</Hd></Rv>
       </Box>
       {/* the newspaper page the three were read in */}
       {g > 0 && (
@@ -377,7 +377,7 @@ const sources: Scene = (sp) => {
           </div>
         );
       })}
-      <Box x={0} y={806} w={1920} style={{ textAlign: 'center' }}><Stamp p={on('press', 0.35, 0.25)} s={66} rot={-3}>పత్రికల్లో వచ్చిన రూపంలోనే చదివాం</Stamp></Box>
+      <Box x={0} y={806} w={1920} style={{ textAlign: 'center' }}><Stamp low p={on('press', 0.35, 0.25)} s={66} rot={-3}>పత్రికల్లో వచ్చిన రూపంలోనే చదివాం</Stamp></Box>
     </>
   );
 };
@@ -548,7 +548,7 @@ const map: Scene = (sp) => {
         const X = q.p[0] * s + ox + q.lx, Y = q.p[1] * s + oy + q.ly;
         return (
           <div key={q.k} style={{ position: 'absolute', top: Y - 62, ...(q.a === 'start' ? { left: X } : { right: 1920 - X }) }}>
-            <Rv p={p} dx={q.a === 'start' ? -24 : 24} dy={0}><Hd s={60} c="#fff" style={{ background: 'rgba(126,23,16,0.94)', borderRadius: 12, padding: '10px 24px 0', lineHeight: 1.3, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(0,0,0,0.45)', width: 'fit-content', marginLeft: q.a === 'end' ? 'auto' : 0 }}>{q.n}</Hd></Rv>
+            <Rv p={p} dx={q.a === 'start' ? -24 : 24} dy={0}><Hd s={60} c="#fff" style={{ background: 'rgba(126,23,16,0.94)', borderRadius: 12, padding: '1px 24px 9px', lineHeight: 1.3, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(0,0,0,0.45)', width: 'fit-content', marginLeft: q.a === 'end' ? 'auto' : 0 }}>{q.n}</Hd></Rv>
             {q.sub && <Rv p={on(q.k, 0.4, 0.3)} dy={-10}><Ui s={40} style={{ background: 'rgba(24,14,8,0.86)', color: C.goldHi, borderRadius: 10, padding: '6px 20px 0', whiteSpace: 'nowrap', width: 'fit-content', marginTop: 6, marginLeft: q.a === 'end' ? 'auto' : 0 }}>{q.sub}</Ui></Rv>}
           </div>
         );
@@ -563,8 +563,8 @@ const bridge: Scene = (sp) => {
   const { t, d, on } = sp; const tr = at(sp, 'rule', 4.8);
   const cam = handheld(camPath([
     { t: -1.2, pos: [0.34, 0.27, 0.5], look: [0.05, 0.03, 0.03], fov: 34 },
-    { t: tr - 0.6, pos: [0.12, 0.33, 0.6], look: [-0.05, 0.05, 0.02], fov: 38 },
-    { t: d + 1, pos: [-0.14, 0.44, 0.62], look: [-0.13, 0.055, 0.0], fov: 41 },
+    { t: tr - 0.6, pos: [0.12, 0.33, 0.6], look: [-0.05, 0.09, 0.02], fov: 42 },
+    { t: d + 1, pos: [-0.14, 0.44, 0.62], look: [-0.13, 0.105, 0.0], fov: 45 },
   ], t), t, 0.3);
   return (
     <>

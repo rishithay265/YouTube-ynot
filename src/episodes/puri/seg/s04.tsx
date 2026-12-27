@@ -162,7 +162,7 @@ const door: Scene = (sp) => {
   );
 };
 const dated: Scene = ({ T, t, on }) => {
-  const up = smooth(on('y1466', 0.8)), kg = on('king', 0.6);
+  const up = smooth(on('y1466', 0.65, -0.45)), kg = on('king', 0.6);
   return (
     <>
       <Ground t={T} tone="stone" lx={0.4} ly={0.2} />
@@ -301,7 +301,7 @@ const worn: Scene = (sp) => {
         <Dust t={t} centre={[-1.4, 1.0, 0.7]} size={[1.6, 1.4, 0.8]} light={[-2.0, 1.3, 0.7]} count={140} mote={0.008} />
       </Stage3D>
       <Box x={1010} y={300} w={840}>
-        <Rv p={Math.min(on('feel', 0.5, -0.5), 1 - on('cent', 0.3))}><Hd s={92} style={light}>గోడను తడుముతూ<br />నడిచిన యాత్రికులు</Hd></Rv>
+        <Rv p={Math.min(on('feel', 0.5, -0.5), 1 - on('cent', 0.3, -0.25))}><Hd s={92} style={light}>గోడను తడుముతూ<br />నడిచిన యాత్రికులు</Hd></Rv>
       </Box>
       <Box x={1010} y={300} w={840}>
         <Rv p={on('cent', 0.5, 0.1)}><Hd s={84} c={C.goldHi} style={light}>శతాబ్దాల స్పర్శ</Hd></Rv>
@@ -400,11 +400,11 @@ const Pin: React.FC<{ x: number; y: number; p: number; c: string; ring?: number;
 
 // ---------------------------------------------------------------- p36
 const elephants: Scene = ({ t, d, on }) => {
-  const s2 = on('suna', 0.6);
+  const s2 = on('suna', 0.6), out = on('suna', 0.3, -0.32);
   return (
     <>
       <Art id="07_elephants" from={[0.2, 0.62, 1.32]} to={[0.72, 0.42, 1.12]} u={t / d} scrim="T" scrimK={0.72} />
-      <Box x={90} y={150} w={1740} style={{ opacity: 1 - s2, transform: `translateX(${-70 * easeOut(s2)}px)` }}>
+      <Box x={90} y={150} w={1740} style={{ opacity: 1 - out, transform: `translateX(${-70 * easeOut(out)}px)` }}>
         <Rv p={on('sixteen', 0.5)}><div style={{ display: 'flex', alignItems: 'baseline', gap: 30, ...light }}><Hd s={220} c={C.goldHi} style={{ lineHeight: 1.05 }}>16</Hd><Hd s={108}>ఏనుగుల మీద సంపద</Hd></div></Rv>
         <Tag k="bel" p={on('trad', 0.4)} s={50} label="సంప్రదాయం చెబుతుంది" style={{ marginTop: 6 }} />
       </Box>
@@ -426,7 +426,7 @@ const noeleph: Scene = ({ t, T, on }) => {
           {LINES.map(([k, ic, tx], i) => <Rv key={k} p={clamp((t - 0.25 - i * 0.12) / 0.4)} dx={-30} dy={0} style={{ display: 'flex', alignItems: 'center', gap: 26, height: 126 }}><Orn k={ic} s={78} /><Hd s={62} c="#E9D4A0">{tx}</Hd></Rv>)}
         </Box>
         <Box x={1080} y={200}><Crop id="07_elephants" w={720} h={410} cx={0.27} cy={0.66} z={2300} style={{ border: `4px solid ${C.gold}`, filter: `grayscale(${on('none', 0.5)}) brightness(${1 - 0.35 * on('none', 0.5)})`, opacity: clamp((t - 0.7) / 0.5) }} /></Box>
-        <Box x={1080} y={360} w={720} style={{ textAlign: 'center' }}><Stamp p={on('none', 0.3)} s={86}>ప్రస్తావన లేదు</Stamp></Box>
+        <Box x={1080} y={360} w={720} style={{ textAlign: 'center' }}><Stamp low p={on('none', 0.3)} s={86}>ప్రస్తావన లేదు</Stamp></Box>
         <Box x={1080} y={690} w={720} style={{ textAlign: 'center' }}><Hd s={92} style={light}>ఏనుగులు?</Hd></Box>
       </div>}
       {sb > 0 && <div style={{ position: 'absolute', inset: 0, transform: `translateX(${260 * (1 - sb)}px)`, opacity: sb }}>
@@ -455,6 +455,10 @@ const split: Scene = ({ t, T, on }) => (
 );
 
 // ---------------------------------------------------------------- p37
+/** Two crossed swords, in the line style of QIcon. */
+const Swords: React.FC<Ln> = ({ s = 84, c = C.gold, w = 4.5 }) => (
+  <svg width={s} height={s} viewBox="0 0 64 64" style={{ flex: 'none', display: 'block' }}><g {...stroke(c, w)}>{[1, -1].map((k) => <g key={k} transform={`translate(32 0) scale(${k} 1)`}><path d="M-24 8 L14 46" /><path d="M5 50 L18 37" /><path d="M14 46 L23 55" /></g>)}</g></svg>
+);
 const panji: Scene = ({ t, d, on }) => {
   const story = (k: string, y: number, tx: string, ic: React.ReactNode) => { const q = on(k, 0.5), f = easeOut(on('from', 0.7, -0.1)); return (
     <Rv p={q} dx={60} dy={0} style={{ position: 'absolute', left: 1190, top: y, transform: `translateX(${-20 * f + (1 - easeOut(q)) * 60}px)` }}><div style={{ width: 660, whiteSpace: 'nowrap', background: 'rgba(24,14,8,0.9)', borderLeft: `9px solid ${C.gold}`, borderRadius: 10, padding: '26px 34px 16px', display: 'flex', gap: 28, alignItems: 'center' }}>{ic}<Hd s={76}>{tx}</Hd></div></Rv>); };
@@ -464,7 +468,7 @@ const panji: Scene = ({ t, d, on }) => {
       <Art id="08_palm_leaf" from={[0.56, 0.5, 1.04]} to={[0.46, 0.48, 1.22]} u={t / d} vig={0.4} />
       <Box x={1160} y={170}><Chip p={clamp((t - 0.2) / 0.5)} s={52} bg="rgba(126,23,16,0.94)">ఇక్కడ ఒక జాగ్రత్త</Chip></Box>
       {story('wealth', 320, 'పాత సంపద కథలు', <QIcon k="jewel" s={84} />)}
-      {story('raids', 500, 'దాడుల కథలు', <Icon k="lock" s={84} c={C.gold} />)}
+      {story('raids', 500, 'దాడుల కథలు', <Swords s={84} />)}
       <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>{[395, 575].map((y) => <path key={y} d={`M1160 ${y} C 1060 ${y}, 1000 ${y + 10}, ${820 + (y - 395) * 0.2} ${500 + (y - 395) * 0.45}`} fill="none" stroke={C.red} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={`${smooth(f)} 1`} opacity={f > 0 ? 0.95 : 0} />)}</svg>
       <Box x={1090} y={700}><Rv p={on('from', 0.5)}><div style={{ background: 'rgba(24,14,8,0.92)', border: `3px solid ${C.gold}`, borderRadius: 14, padding: '22px 44px 12px' }}><Ui s={42} c={C.goldHi}>చాలావరకు వచ్చింది ఇక్కడి నుంచే</Ui><Hd s={104} style={{ lineHeight: 1.3 }}>మాదలా పాంజి</Hd></div></Rv></Box>
     </>
@@ -494,7 +498,7 @@ const eighteen: Scene = ({ t, d, on }) => {
 };
 const RAIDS: [string, string][] = [['', 'రక్తబాహు'], ['1340', 'ఇలియాస్ షా'], ['1360', 'ఫిరోజ్ షా తుగ్లక్'], ['1509', 'ఇస్మాయిల్ ఘాజీ'], ['1568', 'కాలాపహాడ్'], ['1592', 'సులేమాన్, ఉస్మాన్'], ['1601', 'మీర్జా ఖుర్రం'], ['1610', 'కేశోదాస్ మారు'], ['1611', 'కల్యాణ్ మల్ల'], ['1617', 'ముకర్రం ఖాన్'], ['1621', 'మీర్జా అహ్మద్ బేగ్'], ['1645', 'మీర్జా మక్కీ']];
 const magazine: Scene = ({ t, d, T, on }) => {
-  const sc = smooth(over(t, 4.6, d + 0.2)) * 678;
+  const sc = smooth(over(t, 5.0, d - 0.8)) * 178; // about two rows, then at rest with the top row clear of the mask
   return (
     <>
       <Ground t={T} tone="desk" lx={0.7} />
@@ -507,7 +511,7 @@ const magazine: Scene = ({ t, d, T, on }) => {
           <Kicker s={40}>ఒక వ్యాసం</Kicker>
           <Hd s={74} c={C.ink} style={{ lineHeight: 1.25 }}>ఆలయం మీద దాడులు</Hd>
           <Rv p={on('base', 0.5)} hold><div style={{ display: 'flex', alignItems: 'center', gap: 20, marginTop: 6 }}><Icon k="book" s={62} c={C.bel} /><Bd s={46}><Mark p={on('base', 0.7)}>మాదలా పాంజి ఆధారంగా</Mark></Bd></div></Rv>
-          <div style={{ position: 'relative', height: 420, marginTop: 16, overflow: 'hidden', borderTop: `3px solid ${C.line}`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%)' }}>
+          <div style={{ position: 'relative', height: 420, marginTop: 16, overflow: 'hidden', borderTop: `3px solid ${C.line}`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 5%, #000 84%, transparent 100%)' }}>
             {Array.from({ length: 6 }, (_, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 16 + i * 84, height: 84, opacity: clamp(on('art', 0.4, 0.25 + i * 0.09)) * (1 - on('names', 0.3, -0.5)), borderBottom: `2px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: 60, boxSizing: 'border-box' }}><div style={{ width: 130, height: 30, borderRadius: 6, background: 'rgba(179,38,30,0.4)' }} /><div style={{ width: 300 + ((i * 137) % 260), height: 26, borderRadius: 6, background: 'rgba(42,26,14,0.28)' }} /></div>)}
             <div style={{ transform: `translateY(${16 - sc}px)` }}>
               {RAIDS.map(([y, n], i) => <Rv key={n} p={on('names', 0.4, -0.5 + i * 0.12)} dx={-24} dy={0} hold><div style={{ display: 'flex', alignItems: 'center', height: 84, borderBottom: `2px solid ${C.line}` }}><Hd s={56} c={C.red} style={{ width: 200 }}>{y || '—'}</Hd><Bd s={50}>{n}</Bd></div></Rv>)}
@@ -559,7 +563,9 @@ const gift: Scene = ({ t, T, on }) => {
 const coins: Scene = (sp) => {
   const { t, d, on } = sp;
   const n0 = sp.bt.cues.now - sp.bt.s - 0.9, o0 = sp.bt.cues.one - sp.bt.s;
-  const fall = ss(n0, o0 - 0.05, t), up = ss(o0 - 0.35, o0 + 0.5, t);
+  // the pile thins out with the counter down to its first coin; that very coin, lying flat on the cloth, is then lifted and stood up
+  const lift = o0 - 0.12, fall = ss(n0, lift, t), up = ss(lift, o0 + 0.55, t), left = 1 - fall;
+  const pile = Math.min(400, 1 + 399 * left, 1 + 999 * Math.pow(left, 1.65));
   const cam = camPath([
     { t: -0.8, pos: [-0.3, 0.2, 0.42], look: [0.05, 0.03, 0], fov: 34 },
     { t: 2.2, pos: [0.02, 0.15, 0.4], look: [0.07, 0.035, 0], fov: 34 },
@@ -570,14 +576,15 @@ const coins: Scene = (sp) => {
         <LampLight pos={[-0.34, 0.42, 0.26]} t={t} intensity={0.12} castShadow flame={false} distance={3} />
         <pointLight position={[0.4, 0.3, -0.35]} color="#ffb060" intensity={0.12} distance={2} decay={2} />
         <Floor size={[7, 7]} mat={mat('velvetRed', { tint: '#8c6f68' })} tile={TILE.velvetRed} position={[0, 0, 0]} receiveShadow />
-        <CoinPile max={400} count={up > 0.02 ? 0 : mix(400, 1, fall)} spread={0.1} />
-        {up > 0.02 && <Coin position={[0, mix(0.006, 0.05, up), 0]} scale={mix(1, 2.7, up)} turn={0.05 + (t - o0) * 0.22} lean={mix(-50, 6, up)} />}
+        <CoinPile max={400} count={t < lift ? pile : 0} spread={0.1} />
+        {/* the fine coin already covers the pile's plain first coin while the last others leave, so its face does not change in the clear */}
+        {t >= lift - 0.2 && <group position={[mix(-0.00047, 0, up), mix(0.00155, 0.05, up), mix(-0.00698, 0, up)]} rotation={[0, (0.05 + (Math.max(t, lift) - o0) * 0.22) * Math.PI * 2, 0]}><group rotation={[(up - 1) * Math.PI / 2, 0, 0]}><Coin scale={mix(1.01, 2.7, up)} lean={6 * up} /></group></group>}
         <Dust t={t} centre={[0, 0.16, 0]} size={[0.7, 0.3, 0.4]} light={[-0.2, 0.3, 0.15]} reach={0.5} count={70} mote={0.0022} />
       </Stage3D>
       <Box x={1040} y={190} w={820}>
         <div style={light}>
           <Rv p={t / 0.4} dx={50} dy={0}><Counter to={1} from={1000} p={fall > 0 ? 1 - Math.pow(1 - fall, 0.55) : 0} s={270} /></Rv>
-          <div style={{ position: 'relative', height: 130 }}><Box x={0} y={0}><Rv p={Math.min(clamp((t - 0.3) / 0.4), 1 - on('one', 0.25, -0.2))}><Hd s={88}>బంగారు నాణేలు</Hd></Rv></Box><Box x={0} y={0}><Rv p={on('one', 0.35)}><Hd s={88}>మిగిలింది ఒక్కటే</Hd></Rv></Box></div>
+          <div style={{ position: 'relative', height: 130 }}><Box x={0} y={0}><Rv p={Math.min(clamp((t - 0.3) / 0.4), 1 - on('one', 0.25, -0.26))}><Hd s={88}>బంగారు నాణేలు</Hd></Rv></Box><Box x={0} y={0}><Rv p={on('one', 0.35)}><Hd s={88}>మిగిలింది ఒక్కటే</Hd></Rv></Box></div>
           <Tag k="rec" p={on('gave', 0.4, 0.3)} s={42} />
         </div>
       </Box>
@@ -614,7 +621,7 @@ const gate: Scene = ({ t, d, on }) => {
     <>
       <Stage3D shadows {...TREASURY_STAGE} q={0.6} exposure={1.3} cam={cam}>
         <Treasury t={t} lamp={0} outerLamp={0.75} corridor={false} shadowFrom="outer" />
-        {TREASURY.gateLocks.map((p, i) => <Padlock key={i} position={p} metal={i === 1 ? 'brass' : 'iron'} sway={1.2 * Math.sin(t * 1.1 + i)} />)}
+        {TREASURY.gateLocks.map((p, i) => <Padlock key={i} position={p} seed={i + 1} metal={i === 1 ? 'brass' : 'iron'} seal={i === 2} sway={1.2 * Math.sin(t * 1.1 + i)} />)}
       </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(270deg, rgba(6,3,1,0) 38%, rgba(6,3,1,0.82) 78%)' }} />
       <Box x={100} y={330} w={1100}>

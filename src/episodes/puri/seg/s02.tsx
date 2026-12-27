@@ -103,6 +103,13 @@ const haze = (hi: number): { bg: string; fog: [string, number, number] } => {
   const c = `rgb(${ch.join(',')})`;
   return { bg: c, fog: [c, 24, 85] };
 };
+/** The name of the building; `cut` carries it on and fades it out, so that it does not vanish in one frame. */
+const RatnaTitle: React.FC<{ small: number; name: number; tag: number; o?: number }> = ({ small, name, tag, o = 1 }) => (
+  <Box x={90} b={150} style={{ opacity: o }}>
+    <Rv p={small} dx={-30} dy={0} style={{ display: 'flex', alignItems: 'center', gap: 30 }}><Chip s={56} c={C.goldHi}>చిన్న రాతి కట్టడం</Chip><Tag k="rec" s={38} p={tag} /></Rv>
+    <Rv p={name} dx={-50} dy={0} hold><Hd s={150} style={{ textShadow: '0 5px 26px rgba(0,0,0,0.95), 0 2px 3px #000', lineHeight: 1.2 }}>రత్న భాండాగారం</Hd></Rv>
+  </Box>
+);
 const temple: Scene = ({ t, d, on }) => {
   const cam = templeCam(t, d), hi = ss(5.6, 7.6, t), leave = out(on('north', 0.5));
   return (
@@ -113,10 +120,7 @@ const temple: Scene = ({ t, d, on }) => {
         <Pin p={on('jaga', 0.6)} at={proj(cam, [2.32, 4.4, 0.8])} dx={-250} dy={-170} s={50}>జగమోహనం</Pin>
       </AbsoluteFill>}
       <Pin p={on('north', 0.6) * out(on('name', 0.3))} at={proj(cam, [1.5, 1.3, 2.72])} dx={-330} dy={-190} s={46}>ఉత్తర ద్వారానికి ఆనుకుని</Pin>
-      <Box x={90} b={150}>
-        <Rv p={on('small', 0.5)} dx={-30} dy={0} style={{ display: 'flex', alignItems: 'center', gap: 30 }}><Chip s={56} c={C.goldHi}>చిన్న రాతి కట్టడం</Chip><Tag k="rec" s={38} p={on('name', 0.4, 0.3)} /></Rv>
-        <Rv p={on('name', 0.6)} dx={-50} dy={0} hold><Hd s={150} style={{ textShadow: '0 5px 26px rgba(0,0,0,0.95), 0 2px 3px #000', lineHeight: 1.2 }}>రత్న భాండాగారం</Hd></Rv>
-      </Box>
+      <RatnaTitle small={on('small', 0.5)} name={on('name', 0.6)} tag={on('name', 0.4, 0.3)} />
     </AbsoluteFill>
   );
 };
@@ -125,6 +129,7 @@ const cut: Scene = ({ t, on }) => {
   return (
     <AbsoluteFill>
       <Stage3D shadows {...TEMPLE_STAGE} {...haze(1 - 0.3 * ss(0, 1.5, t))} q={0.6} cam={cam}><TempleComplex t={t + 14.2} highlight="ratna" highlightAmt={1 - 0.3 * ss(0, 1.5, t)} cut={ss(-0.1, 1.9, t)} /></Stage3D>
+      {t < 0.36 && <RatnaTitle small={1} name={1} tag={1} o={1 - smooth(clamp(t / 0.36))} />}
       <Box x={90} b={150}><Rv p={on('two', 0.35)} dy={30}><Hd s={150} c={C.goldHi} style={{ textShadow: '0 5px 26px rgba(0,0,0,0.95), 0 2px 3px #000', lineHeight: 1.2 }}>2 గదులు</Hd></Rv></Box>
     </AbsoluteFill>
   );
@@ -589,7 +594,7 @@ const nolist: Scene = ({ t, d, T, on }) => {
 };
 const reasons: Scene = ({ t, d, T, on }) => {
   const clipG = (x: number, y: number, r: number, i: number, big: string, small: string) => {
-    const p = clamp((t - 0.1 - i * 0.15) / 0.45);
+    const p = on('papers', 0.45, i * 0.28);
     return p > 0 && (
       <div style={{ position: 'absolute', left: x, top: y + (1 - easeOut(p)) * -200, opacity: clamp(p * 2), transform: `rotate(${r + (1 - easeOut(p)) * 8}deg)` }}>
         <Paper x={0} y={0} w={572} h={320} pad="34px 36px" style={{ borderRadius: 2 }}>
@@ -642,7 +647,7 @@ const HC = 'ఆధారం: ఒడిశా హైకోర్టు తీర�
 const R = (n: string) => `ఆధారం: శ్రీ జగన్నాథ ఆలయ నిబంధనలు, 1960 · నిబంధన ${n}`;
 const ASM = 'ఆధారం: శాసనసభలో లిఖిత సమాధానం · OrissaPOST, 2019 నవంబరు 26';
 export const META: Record<string, SceneMeta> = {
-  temple: { src: ASI, label: 'నమూనా చిత్రం' }, cut: { src: ASI, recon: true, nofade: true }, rooms: { src: ASI, recon: true },
+  temple: { src: ASI, recon: true }, cut: { src: ASI, recon: true, nofade: true }, rooms: { src: ASI, recon: true },
   blueprint: { src: HC, label: 'నమూనా గీత · అసలు ప్లాన్ కాదు' }, affidavit: { src: HC, label: 'ఊహాచిత్రం' },
   doors: { src: 'ఆధారం: PTI, 2018 ఏప్రిల్ 3 · పురావస్తు శాఖ ప్రకటన, 2025 జూలై 29 · Orissa Review, 2011 జూలై' },
   rules: { src: R('5(1)') }, trays: { src: R('5(1)'), label: 'నమూనా చిత్రం · అసలు నగలు కావు' },

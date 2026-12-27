@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import type { Scene, SceneMeta } from '../shell';
 import { since } from '../shell';
 import { Art, Box, C, Chip, Counter, DocCard, FONT, Ground, Hd, Bd, Ui, Icon, Lower, Paper, QBoard, Quote, Rv, Stamp, Tag, Chk, backOut, clamp, easeOut, lerp, light, seeded, shadow, smooth } from '../kit';
-import { Ball, Block, Copies, Cyl, Floor, Stage3D, boxGeo, mat, camPath, handheld, ss, type Cam as Cam3, type Copy } from '../three/base';
+import { Ball, Block, Copies, Cyl, Floor, LampLight, Stage3D, boxGeo, mat, camPath, handheld, ss, type Cam as Cam3, type Copy } from '../three/base';
 import { TREASURY, TREASURY_STAGE, Treasury, WALL_SECTION_STAGE, WallSection } from '../three/sets';
 import { ClothBundle, GprCart, Padlock, RadarWaves, SteelCupboard } from '../three/props';
 
@@ -259,7 +259,7 @@ const how: Scene = (sp) => {
       <Box x={80} y={830}><Chip p={Math.min(on('send', 0.45), 1 - on('change', 0.3))} s={54}>రేడియో తరంగాలు <span style={{ color: '#ffc266' }}>లోపలికి</span></Chip></Box>
       <Lead at={proj(cam, [2.25, -0.55, 0])} x={1500} y={420} p={Math.min(on('stone', 0.4), 1 - on('time', 0.3))} s={50}>రాయి</Lead>
       <Lead at={proj(cam, [1.75, -1.12, 0])} x={1180} y={890} p={on('void', 0.4)} s={50}>ఖాళీ · <span style={{ color: C.goldHi }}>ఉదాహరణ మాత్రమే</span></Lead>
-      <Box x={80} y={830}><Chip p={Math.min(on('part', 0.45), 1 - on('clock', 0.3))} s={54}>కొంత భాగం <span style={{ color: '#9fe6ff' }}>వెనక్కి</span> వస్తుంది</Chip></Box>
+      <Box x={80} y={830}><Chip p={Math.min(on('part', 0.45), 1 - on('clock', 0.3, -0.3))} s={54}>కొంత భాగం <span style={{ color: '#9fe6ff' }}>వెనక్కి</span> వస్తుంది</Chip></Box>
       <Paper x={64} y={128} w={640} h={404} p={on('time', 0.6)} pad={20} from="L"><Radargram p={clamp((t - tm - 0.3) / 6)} w={600} h={300} hit={on('depth', 0.8)} /><Ui s={40} w={700} c={C.ink} style={{ marginTop: 12, textAlign: 'center' }}>రాడార్ చిత్రం · నమూనా</Ui></Paper>
       <Watch x={735} y={130} s={170} p={on('time', 0.5)} run={timer} />
       {dp > 0 && <Svg><g stroke={C.goldHi} strokeWidth={6} strokeLinecap="round"><line x1={top[0]} y1={top[1]} x2={top[0]} y2={lerp(top[1], bot[1], easeOut(dp))} /><line x1={top[0] - 26} y1={top[1]} x2={top[0] + 26} y2={top[1]} />{dp > 0.8 && <line x1={bot[0] - 26} y1={bot[1]} x2={bot[0] + 26} y2={bot[1]} />}</g></Svg>}
@@ -352,7 +352,7 @@ const depthQ: Scene = ({ t, d, T, on }) => {
         <line x1={160} y1={y} x2={780} y2={y} stroke="#fff3d2" strokeWidth={5} strokeDasharray="16 14" strokeDashoffset={-T * 20} />
       </Svg><QMark at={[470, y - 4]} p={on('how', 0.5)} t={T} s={150} /></AbsoluteFill>
       <Box x={930} y={250} w={900}><Rv p={t / 0.5}><Hd s={78} style={{ ...light, lineHeight: 1.4 }}>ఎంత లోతు వరకు<br />స్పష్టంగా చదవగలిగారు?</Hd></Rv></Box>
-      <Box x={930} y={560} w={900}><Rv p={on('none', 0.5)}><Bd s={54} c={C.cream} w={700} style={light}>మేము చూసిన ఏ వార్తలోనూ లేదు</Bd><div style={{ marginTop: 30 }}><Tag k="unk" s={48} p={on('none', 0.5, 0.4)} /></div></Rv></Box>
+      <Box x={930} y={560} w={900}><Rv p={on('none', 0.5)}><Bd s={54} c={C.cream} w={700} style={light}>మేము చూసిన ఏ వార్తలోనూ లేదు</Bd><div style={{ marginTop: 30 }}><Tag k="unk" label="మాకు తెలియదు" s={48} p={on('none', 0.5, 0.4)} /></div></Rv></Box>
     </>
   );
 };
@@ -439,7 +439,7 @@ const received: Scene = ({ t, d, T, on }) => {
           <svg width={432} height={330}>{Array.from({ length: 8 }, (_, i) => <rect key={i} x={0} y={8 + i * 40} width={i % 4 === 3 ? 250 : 432 - ((i * 37) % 50)} height={12} rx={6} fill="rgba(42,26,14,0.24)" />)}</svg></div>
       </div>}
       <Box x={90} y={180}><Rv p={(t + 0.05) / 0.45}><Hd s={86} style={light}>నివేదిక అందింది</Hd></Rv><Rv p={on('date', 0.5)}><Ui s={52} c={C.goldHi} w={800} style={light}>2024 నవంబరు 23</Ui></Rv></Box>
-      <Box x={90} y={430}><Rv p={Math.min(clamp((t - 0.8) / 0.5), 1 - on('floor', 0.3, -0.35))}><Ui s={46} c={C.goldHi} w={700} style={light}>చెప్పినది</Ui><Hd s={66} style={light}>ఆలయ ముఖ్య పాలనాధికారి</Hd></Rv></Box>
+      <Box x={90} y={430}><Rv p={Math.min(on('who', 0.5), 1 - on('floor', 0.3, -0.35))}><Ui s={46} c={C.goldHi} w={700} style={light}>చెప్పినది</Ui><Hd s={66} style={light}>ఆలయ ముఖ్య పాలనాధికారి</Hd></Rv></Box>
       <Fl T={T}><Quote p={on('floor', 0.6)} x={80} y={440} w={900} s={52} text="నేలకు, గోడకు నష్టం జరిగిన సూచనలు అందులో ఉన్నాయి." hl="నష్టం జరిగిన సూచనలు" mark={on('signs', 0.9)} who="ఆలయ ముఖ్య పాలనాధికారి" tag="rec" from="L" /></Fl>
       {void d}
     </>
@@ -450,18 +450,22 @@ const statement: Scene = (sp) => {
   // two small antennas: one goes up and down the wall, one along the floor; what they have passed stays lit
   const a = Math.max(0, since(sp, 'inwall')), b = Math.max(0, since(sp, 'under')), run = (q: number, len: number) => 0.5 - 0.5 * Math.cos((Math.PI * q) / len), rest = 1 - on('none', 0.5, 0.2);
   const ya = 26 + 440 * run(a, 3.2), xb = 320 + 400 * run(b, 3.6), da = a >= 3.2 ? 1 : run(a, 3.2), db = b >= 3.6 ? 1 : run(b, 3.6);
+  // before the scan starts the two antennas come into place: one up to the top of the wall, one rolling in along the floor
+  const inW = smooth(on('who', 1.1, 0.7)), inF = smooth(on('who', 2.9, 1.0));
   const waves = (cx: number, cy: number, dx: number, dy: number, k: number) => [0, 1, 2, 3].map((i) => { const u = ((T * 0.95 + i / 4) % 1), R0 = 22 + u * 170, g = 0.62, A = Math.atan2(dy, dx); return <path key={i} d={`M${cx + R0 * Math.cos(A - g)} ${cy + R0 * Math.sin(A - g)} A${R0} ${R0} 0 0 1 ${cx + R0 * Math.cos(A + g)} ${cy + R0 * Math.sin(A + g)}`} fill="none" stroke="#fff0c0" strokeWidth={8} strokeLinecap="round" opacity={k * rest * Math.sin(Math.PI * u) * 0.95} />; });
   return (
     <>
       <Ground t={T} tone="desk" lx={0.7} ly={0.35} />
       <AbsoluteFill style={{ transform: `translateX(${-14 * (t / d)}px) scale(${1 + 0.03 * (t / d)})`, transformOrigin: '80% 40%' }}>
         <SectionDrawing x={1300} y={170} s={0.72} p={t / 0.8}>
-          {a > 0 && <><rect x={40} y={0} width={230} height={26 + 470 * da} fill="#ffc266" opacity={0.26 * clamp(a * 3)} />{waves(262, ya, -1, 0, clamp(a * 2))}<rect x={270} y={ya - 30} width={40} height={60} rx={8} fill="#d2951f" stroke="#2a1a0e" strokeWidth={4} opacity={clamp(a * 3) * rest} /></>}
-          {b > 0 && <><rect x={280} y={500} width={40 + 440 * db} height={238} fill="#ffc266" opacity={0.24 * clamp(b * 3)} />{waves(xb, 506, 0, 1, clamp(b * 2))}<g opacity={clamp(b * 3) * rest}><rect x={xb - 36} y={452} width={72} height={38} rx={8} fill="#d2951f" stroke="#2a1a0e" strokeWidth={4} /><circle cx={xb - 22} cy={490} r={9} fill="#222" /><circle cx={xb + 22} cy={490} r={9} fill="#222" /></g></>}
+          {a > 0 && <><rect x={40} y={0} width={230} height={26 + 470 * da} fill="#ffc266" opacity={0.26 * clamp(a * 3)} />{waves(262, ya, -1, 0, clamp(a * 2))}</>}
+          {inW > 0 && <rect x={270 + 130 * (1 - inW)} y={ya - 30} width={40} height={60} rx={8} fill="#d2951f" stroke="#2a1a0e" strokeWidth={4} opacity={clamp(inW * 3) * rest} />}
+          {b > 0 && <><rect x={280} y={500} width={40 + 440 * db} height={238} fill="#ffc266" opacity={0.24 * clamp(b * 3)} />{waves(xb, 506, 0, 1, clamp(b * 2))}</>}
+          {inF > 0 && <g opacity={clamp(inF * 12) * rest} transform={`translate(${400 * (1 - inF)} 0)`}><rect x={xb - 36} y={452} width={72} height={38} rx={8} fill="#d2951f" stroke="#2a1a0e" strokeWidth={4} /><circle cx={xb - 22} cy={490} r={9} fill="#222" /><circle cx={xb + 22} cy={490} r={9} fill="#222" /></g>}
           {([[155, 250], [520, 620]] as const).map(([cx, cy], i) => <g key={i} transform={`translate(${cx} ${cy}) scale(${backOut(clamp(ok * 1.5 - i * 0.4))})`}><circle r={74} fill={C.rec} stroke={C.paper} strokeWidth={8} /><path d="M-34 4 L-10 30 L38 -26" fill="none" stroke={C.paper} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" /></g>)}
         </SectionDrawing>
       </AbsoluteFill>
-      <Box x={110} y={320}><Rv p={Math.min(t / 0.5, 1 - on('who', 0.3))}><Hd s={150} c={C.goldHi} style={light}>2025</Hd><Hd s={120} style={light}>జూలై 29</Hd></Rv></Box>
+      <Box x={110} y={320}><Rv p={Math.min(t / 0.5, 1 - on('who', 0.3, -0.3))}><Hd s={150} c={C.goldHi} style={light}>2025</Hd><Hd s={120} style={light}>జూలై 29</Hd></Rv></Box>
       <DocCard p={on('who', 0.7)} x={60} y={136} w={1180} s={50} kicker="2025 జూలై 29 · అధికారిక ప్రకటన" title="పురావస్తు శాఖ"
         lines={['గోడల లోపల గానీ, నేల కింద గానీ దాగిన గదులు, అరలు ఉన్నాయేమో తెలుసుకోవడానికి రాడార్ సర్వే చేశాం.', 'దాగిన ఖాళీలు ఏవీ లేవని ఆ నివేదిక నిర్ధారించింది.']} lp={[on('inwall', 0.5), on('none', 0.5)]} hl={1} hlP={on('none', 1.6, 0.4)} />
       <Box x={790} y={112}><Tag k="rec" s={40} p={on('who', 0.4, 0.7)} /></Box>
@@ -647,11 +651,11 @@ const leak: Scene = ({ t, on }) => {
 };
 const rust: Scene = ({ t, on }) => {
   const cam = handheld(camPath([{ t: -1.5, pos: [0.9, 1.9, -1.0], look: [-0.5, 3.5, -3.6], fov: 50 }, { t: 3, pos: [0.35, 2.55, -1.35], look: [-0.45, 3.75, -3.2], fov: 46 }, { t: 9, pos: [-0.35, 2.75, -1.5], look: [-0.75, 3.7, -3.4], fov: 46 }], t), t, 0.6);
-  const risk = on('risk', 0.5);
+  const risk = on('risk', 0.5, 0.15), old = on('risk', 0.25, -0.1);      // the old lines are gone before the new one starts
   return (
     <>
       <Stage3D q={0.6} shadows {...TREASURY_STAGE} cam={cam} exposure={1.7} envIntensity={0.75}><Treasury t={t} lamp={1} stones={1} corridor={false} dust={0.4} /><pointLight position={[-0.2, 2.3, -1.9]} color="#ffc98a" intensity={5.5} distance={5} decay={2} /><Water t={t + 0.6} /></Stage3D>
-      <Box x={90} y={760 }><div style={{ opacity: 1 - risk }}><Rv p={on('beam', 0.45)}><Ui s={50} c={C.goldHi} w={800} style={light}>పైకప్పును మోసే పాత ఇనుప దూలాలు</Ui></Rv><Rv p={on('rust', 0.45)}><Hd s={92} style={light}>తుప్పు పట్టాయి</Hd></Rv></div></Box>
+      <Box x={90} y={760 }><div style={{ opacity: 1 - old }}><Rv p={on('beam', 0.45)}><Ui s={50} c={C.goldHi} w={800} style={light}>పైకప్పును మోసే పాత ఇనుప దూలాలు</Ui></Rv><Rv p={on('rust', 0.45)}><Hd s={92} style={light}>తుప్పు పట్టాయి</Hd></Rv></div></Box>
       <Box x={0} y={690} w={1920} style={{ textAlign: 'center' }}><Rv p={risk}><Ui s={54} c={C.cream} w={700} style={light}>సంపదకు, కట్టడానికి అసలు ముప్పు</Ui></Rv><div style={{ transform: `scale(${0.7 + 0.3 * backOut(on('water', 0.45))})`, opacity: on('water', 0.2) }}><Hd s={170} c="#9fdcf2" style={light}>నీరు</Hd></div></Box>
     </>
   );
@@ -759,7 +763,9 @@ const back: Scene = ({ t, on }) => {
   return (
     <>
       <Stage3D q={0.6} shadows {...TREASURY_STAGE} cam={cam} exposure={1.45} envIntensity={0.7}>
-        <Treasury t={t} lamp={1} gate={1} repair={1} corridor={false} />
+        {/* the inner lamp gives its light but is not drawn: alone on the new floor it looked like a stray bowl. The rest is what lamp={1} gives. */}
+        <Treasury t={t} lamp={0} outerLamp={0.7} diya={false} shadowFrom="none" dust={1 / 0.15} gate={1} repair={1} corridor={false} />
+        <LampLight pos={[TREASURY.lampSpot[0], 0.62, TREASURY.lampSpot[2]]} t={t} intensity={1.35} color="#ffca96" flame={false} castShadow distance={9} />
         {TREASURY.newInner.map((s, i) => <SteelCupboard key={i} position={s.pos} rotation={[0, (s.rot * Math.PI) / 180, 0]} seed={i + 1} open={i === 1 ? 1 - ss(1.6, 4.4, t) : i === 2 ? 1 - ss(2.6, 5.4, t) : 0} />)}
         <Block size={[1.3, 0.42, 0.46]} mat="teak" r={0.008} position={[1.2, 0.216, -3.35]} castShadow receiveShadow />
         {[0, 1, 2].map((i) => <ClothBundle key={i} position={[0.8 + i * 0.4, 0.43, -3.35]} rotation={[0, i, 0]} />)}
@@ -804,10 +810,10 @@ export const SCENES: Record<string, Scene> = { eye, minister, laser, radarTeam, 
 const NIE19 = 'ఆధారం: New Indian Express · 2024 సెప్టెంబరు 19', HANS = 'ఆధారం: The Hans India · 2024 సెప్టెంబరు 25', EPA = 'ఆధారం: US EPA, Ground Penetrating Radar';
 const PTI23 = 'ఆధారం: PTI (Deccan Herald) · 2024 నవంబరు 24', PTI29 = 'ఆధారం: పురావస్తు శాఖ ప్రకటన, PTI (OrissaPOST) · 2025 జూలై 29', ORG = 'ఆధారం: Organiser · 2026 మార్చి 26';
 export const META: Record<string, SceneMeta> = {
-  eye: { label: 'ఉదాహరణ చిత్రం' }, minister: { src: 'ఆధారం: OdishaTV · 2024 సెప్టెంబరు 2' },
+  eye: { label: 'ఉదాహరణ చిత్రం' }, minister: { src: 'ఆధారం: OdishaTV · 2024 సెప్టెంబరు 2', label: 'ఉదాహరణ చిత్రం' },
   laser: { recon: true, src: NIE19 }, radarTeam: { src: HANS, label: 'ఊహాచిత్రం' }, ngri: { src: HANS },
   how: { src: EPA, label: 'ఉదాహరణ చిత్రం' }, bat: { src: EPA }, wet: { src: EPA, label: 'ఉదాహరణ చిత్రం' },
-  depthQ: {}, report45: { src: PTI23 }, received: { src: PTI23, label: 'ఉదాహరణ చిత్రం' }, statement: { src: PTI29 }, words: { src: PTI29 },
+  depthQ: { label: 'ఉదాహరణ చిత్రం' }, report45: { src: PTI23 }, received: { src: PTI23, label: 'ఉదాహరణ చిత్రం' }, statement: { src: PTI29, label: 'ఉదాహరణ చిత్రం' }, words: { src: PTI29 },
   whose: { src: 'ఆధారం: OdishaTV · 2024 నవంబరు 1' },
   seaNews: { src: ORG, label: 'ఊహాచిత్రం' }, seaPath: { src: ORG, label: 'ఊహాచిత్రం' }, townNot: { src: ORG, label: 'ఊహాచిత్రం' }, estimate: { src: ORG }, twoTunnels: {},
   leak: { recon: true, src: 'ఆధారం: New Indian Express · 2025 జూలై 8' }, rust: { recon: true, src: 'ఆధారం: New Indian Express · 2025 జూలై 8' },
