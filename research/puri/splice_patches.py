@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Splice re-rendered stretches into the 30-second chunks of the Puri film.
 
-  python3 research/puri/splice_patches.py [--wait] [--swap]
+  [SPLICE_SHARD=k/n] python3 research/puri/splice_patches.py [--wait] [--swap]
 
 Reads out/puri/patches/list.txt ("first last" frame numbers, one patch per line) and the patch files
 out/puri/patches/pFFFFF_LLLLL.mp4 written by render_patches.sh. For every chunk that contains patched
@@ -29,6 +29,9 @@ def frames(path):
 patches = [tuple(map(int, l.split())) for l in open(f'{P}/list.txt') if l.strip()]
 pfile = lambda a, b: f'{P}/p{a:05d}_{b:05d}.mp4'
 chunks = sorted({c for a, b in patches for c in range(a // CH, b // CH + 1)})
+# SPLICE_SHARD=k/n: this process builds only every n-th chunk (to run n copies side by side); --swap needs the full list
+SH_K, SH_N = (int(x) for x in os.environ.get('SPLICE_SHARD', '0/1').split('/'))
+mine = [c for i, c in enumerate(chunks) if i % SH_N == SH_K]
 
 
 def plan(c):
@@ -73,13 +76,13 @@ def main():
     wait, swap = '--wait' in sys.argv, '--swap' in sys.argv
     done, failed = set(), set()
     while True:
-        for c in chunks:
+        for c in mine:
             if c in done or c in failed: continue
             if ready(c): (done if build(c) else failed).add(c)
-        if len(done) + len(failed) == len(chunks) or not wait: break
+        if len(done) + len(failed) == len(mine) or not wait: break
         time.sleep(20)
-    print(f'{len(done)} of {len(chunks)} chunks spliced, {len(failed)} failed, {len(chunks) - len(done) - len(failed)} waiting for patches', flush=True)
-    if swap and len(done) == len(chunks):
+    print(f'{len(done)} of {len(mine)} chunks spliced, {len(failed)} failed, {len(mine) - len(done) - len(failed)} waiting for patches', flush=True)
+    if swap and SH_N == 1 and len(done) == len(chunks):
         os.makedirs(V1, exist_ok=True)
         for c in chunks:
             n = f'c{c:03d}.mp4'
