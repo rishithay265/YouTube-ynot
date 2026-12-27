@@ -62,7 +62,7 @@ def build(c):
     fc = ''.join(f'[{i}:v]trim=start_frame={a}:end_frame={b + 1},setpts=PTS-STARTPTS[s{i}];' for i, (_, a, b) in enumerate(segs))
     fc += ''.join(f'[s{i}]' for i in range(len(segs))) + f'concat=n={len(segs)}:v=1:a=0,fps=30[v]'
     cmd += ['-filter_complex', fc, '-map', '[v]', '-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuvj420p',
-            '-color_range', 'pc', '-colorspace', 'bt470bg', '-threads', os.environ.get('SPLICE_THREADS', '3'), '-movflags', '+faststart', out + '.part.mp4']
+            '-color_range', 'pc', '-colorspace', 'bt470bg', '-threads', os.environ.get('SPLICE_THREADS', '3'), '-video_track_timescale', '90000', '-movflags', '+faststart', out + '.part.mp4']
     r = subprocess.run(cmd, capture_output=True, text=True)
     have = frames(out + '.part.mp4')
     if r.returncode != 0 or have != want:
