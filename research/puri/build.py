@@ -113,7 +113,7 @@ def seg_timeline(al, seg):
 
     def said(a, b, n=60): return ' '.join(w['w'] for w in W[a:min(b, a + n)]) + (' …' if b - a > n else '')
 
-    def find(phrase, a, b, what):
+    def find(phrase, a, b, what, beat_a=None):
         for alt in phrase.split('|'):
             ph = [norm(x) for x in alt.split() if norm(x)]
             if not ph: raise BuildError(f'{where}: {what}: the phrase "{phrase}" has no Telugu word in it')
@@ -124,6 +124,8 @@ def seg_timeline(al, seg):
         for i in range(a, b - len(ph) + 1):          # same words, but the last one only begins the same way
             if all(W[i + j]['n'] == ph[j] for j in range(len(ph) - 1)) and W[i + len(ph) - 1]['n'].startswith(ph[-1]):
                 hint = f'\n  did you mean: "{" ".join(w["w"] for w in W[i:i + len(ph)])}" ? (whole words must match)'; break
+        if beat_a is not None and any(all(W[i + j]['n'] == ph[j] for j in range(len(ph))) for i in range(beat_a, a)):
+            hint = '\n  it is spoken EARLIER in this beat: list the cues in spoken order (each is searched from the cue before it onwards)'
         raise BuildError(f'{where}: {what}: phrase not found: "{phrase}"{hint}\n  words searched ({b - a}): {said(a, b, 400)}')
 
     starts = []
@@ -159,7 +161,7 @@ def seg_timeline(al, seg):
             if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name): raise BuildError(f'{where}: beat {k}: cue name "{name}" must look like "keys" or "sfx_stamp_2"')
             m = re.fullmatch(r'(.*?)\s*@\s*([+-]\d+(?:\.\d+)?)\s*', ph); off = 0.0
             if m: ph, off = m.group(1), float(m.group(2))
-            at = find(ph, at, z, f'beat {k} (p {b["p"]}, scene "{b["scene"]}") cue "{name}"')
+            at = find(ph, at, z, f'beat {k} (p {b["p"]}, scene "{b["scene"]}") cue "{name}"', a)
             cues[name] = round(LEAD + W[at]['s'] - PRE_CUE + off, 3)
         bt = dict(scene=b['scene'], p=b['p'], s=s, e=0.0, last=round(LEAD + W[z - 1]['e'], 3), ch=max(n for n, c in enumerate(chs) if c <= s + 1e-6), cues=cues)
         if b.get('mood'): bt['mood'] = b['mood']
@@ -175,6 +177,260 @@ def scene_warnings(seg, tl):
     src = open(path, encoding='utf8').read()
     names = sorted({b['scene'] for b in tl['beats'] if not re.search(r'(?<![A-Za-z0-9_])' + re.escape(b['scene']) + r'\s*[:,(=}]', src)})
     return [f'scene "{n}" is in beats/s{seg}.json but not found in seg/s{seg}.tsx' for n in names]
+
+
+# ---------------------------------------------------------------- captions
+# Number phrases of this script -> digits (checked against FACTS.md). Matched on whole words, longest first; the matched words
+# become one piece that a caption break can never cut. Counts under ten stay in words ("మూడు తాళాలు") unless they are part of a date.
+Y = {1466: 'పద్నాలుగు వందల అరవై ఆరు', 1891: 'పద్దెనిమిది వందల తొంభై ఒకటి', 1893: 'పద్దెనిమిది వందల తొంభై మూడు', 1926: 'పంతొమ్మిది వందల ఇరవై ఆరు',
+     1960: 'పంతొమ్మిది వందల అరవై', 1978: 'పంతొమ్మిది వందల డెబ్బై ఎనిమిది', 1984: 'పంతొమ్మిది వందల ఎనభై నాలుగు', 1985: 'పంతొమ్మిది వందల ఎనభై ఐదు',
+     2018: 'రెండు వేల పద్దెనిమిది', 2019: 'రెండు వేల పంతొమ్మిది', 2023: 'రెండు వేల ఇరవై మూడు', 2024: 'రెండు వేల ఇరవై నాలుగు',
+     2025: 'రెండు వేల ఇరవై ఐదు', 2026: 'రెండు వేల ఇరవై ఆరు'}
+MD = [('జూలై', 14, 'పద్నాలుగు', '|న|ను'), ('జూలై', 18, 'పద్దెనిమిది', ''), ('జూలై', 7, 'ఏడు', '|న'), ('జూలై', 23, 'ఇరవై మూడు', 'న'), ('జూలై', 29, 'ఇరవై తొమ్మిది', 'న'),
+      ('మార్చి', 22, 'ఇరవై రెండు', ''), ('మార్చి', 25, 'ఇరవై ఐదు', ''), ('ఏప్రిల్', 3, 'మూడు', 'న'), ('ఏప్రిల్', 4, 'నాలుగు', '|న|కు'), ('ఏప్రిల్', 12, 'పన్నెండు', 'న'),
+      ('ఏప్రిల్', 20, 'ఇరవై', 'న'), ('ఏప్రిల్', 23, 'ఇరవై మూడు', 'న'), ('మే', 13, 'పదమూడు', 'న'), ('జూన్', 4, 'నాలుగు', 'న'), ('జూన్', 13, 'పదమూడు', 'న'),
+      ('సెప్టెంబరు', 18, 'పద్దెనిమిది', 'న'), ('సెప్టెంబరు', 23, 'ఇరవై మూడు', 'న'), ('నవంబరు', 23, 'ఇరవై మూడు', 'న'), ('డిసెంబరు', 17, 'పదిహేడు', 'న'), ('డిసెంబరు', 18, 'పద్దెనిమిది', 'న')]
+DIGITS = (
+ [(w + x, f'{n}{x}') for n, w in Y.items() for x in ('', 'లో', 'లోనే', 'కి')] +
+ [(f'{m} {w}{x}', f'{m} {n}{x}') for m, n, w, xs in MD for x in xs.split('|')] +
+ [(f'{yw} {m} {w}{x}', f'{y} {m} {n}{x}') for y, yw in Y.items() for m, n, w, xs in MD for x in xs.split('|')] + [
+ ('సెప్టెంబరు ఇరవై ఒకటి ఇరవై రెండు తేదీల్లో', 'సెప్టెంబరు 21, 22 తేదీల్లో'), ('పంతొమ్మిది వందల అరవైల్లో', '1960ల్లో'),
+ ('ఒంటి గంట ఇరవై ఎనిమిది నిమిషాలు', '1:28'), ('ఒంటి గంట ఇరవై ఎనిమిది నిమిషాలకు', '1:28కి'), ('రెండు గంటల ఇరవై ఐదు నిమిషాలకు', '2:25కు'),
+ ('ఐదు గంటల ఇరవై నిమిషాల', '5:20'), ('తొమ్మిది గంటల యాభై ఒక్క నిమిషాలకు', '9:51కి'), ('ఒంటి గంట తర్వాత', '1 గంట తర్వాత'),
+ ('ముప్పై మూడేళ్లు', '33 ఏళ్లు'), ('ముప్పై తొమ్మిదేళ్ల', '39 ఏళ్ల'), ('నలభై ఎనిమిదేళ్ల', '48 ఏళ్ల'), ('నలభై ఏళ్లకు', '40 ఏళ్లకు'), ('ఐదు వందల అరవై ఏళ్ల', '560 ఏళ్ల'),
+ ('నూట ఇరవై ఒక్క సంవత్సరాల', '121 సంవత్సరాల'), ('పది రోజుల', '10 రోజుల'), ('డెబ్బై రెండు రోజులు', '72 రోజులు'), ('ఇరవై ఒక్క రోజులు', '21 రోజులు'), ('తొంభై ఐదు పని దినాలు', '95 పని దినాలు'),
+ ('పది మందికి', '10 మందికి'), ('పది మంది', '10 మంది'), ('పదకొండు మంది', '11 మంది'), ('పదహారు మంది', '16 మంది'), ('పదిహేడు మంది', '17 మంది'),
+ ('మూడు వందల ఇరవై నాలుగు పేజీల', '324 పేజీల'), ('నలభై ఐదు పేజీల', '45 పేజీల'), ('ఇరవై రెండు లక్షల రూపాయలకు', '22 లక్షల రూపాయలకు'),
+ ('పన్నెండు శాసనాలు', '12 శాసనాలు'), ('పదహారు ఏనుగుల', '16 ఏనుగుల'), ('పదహారు బండ్లు', '16 బండ్లు'), ('పద్దెనిమిది సార్లు', '18 సార్లు'), ('పది దాడుల్లో', '10 దాడుల్లో'), ('వెయ్యి బంగారు నాణేలు', '1,000 బంగారు నాణేలు'),
+ ('ఐదు వందల ఇరవై రాళ్లను', '520 రాళ్లను'), ('పదిహేను దూలాల', '15 దూలాల'),
+ ('ఎనిమిది వందల ముప్పై ఏడు వస్తువుల', '837 వస్తువుల'), ('ఆరు వందల రెండు వస్తువులను', '602 వస్తువులను'), ('నాలుగు వందల ముప్పై మూడు', '433'), ('నాలుగు వందల యాభై నాలుగు', '454'),
+ ('పన్నెండు వేల ఎనిమిది వందల ముప్పై ఎనిమిది భరీలు', '12,838 భరీలు'), ('పదకొండున్నర గ్రాములకు', '11.5 గ్రాములకు'), ('నూట యాభై కిలోలు', '150 కిలోలు'), ('నూట ఇరవై ఎనిమిది కిలోలు', '128 కిలోలు'), ('పది గ్రాములుగా', '10 గ్రాములుగా'),
+ ('రెండు వందల తొంభై మూడు', '293'), ('ఇరవై రెండు వేల నూట యాభై మూడు భరీలు', '22,153 భరీలు'), ('నాలుగు వేల మూడు వందల అరవై నాలుగు భరీలే', '4,364 భరీలే'), ('పద్నాలుగు వస్తువులను', '14 వస్తువులను'),
+ ('డెబ్బై ఎనిమిది లెక్క', '1978 లెక్క'), ('డెబ్బై ఎనిమిది జాబితాలో', '1978 జాబితాలో'), ('డెబ్బై ఎనిమిది జాబితాలోని', '1978 జాబితాలోని'), ('డెబ్బై ఎనిమిది జాబితాలోనూ', '1978 జాబితాలోనూ'),
+ ('ఇరవై ఆరు నగలు', '26 నగలు'), ('నూట నలభై ఏడు నగలు', '147 నగలు'), ('నూట పద్దెనిమిది', '118'), ('పద్నాలుగు కిలోలు', '14 కిలోలు'), ('డెబ్బై నుంచి డెబ్బై ఐదు శాతం', '70 నుంచి 75 శాతం'),
+ ('జీ పీ ఆర్', 'జీపీఆర్'), ('ఎన్ జీ ఆర్ ఐ', 'ఎన్\u200cజీఆర్\u200cఐ'), ('ఐ ఐ టీ గాంధీనగర్', 'ఐఐటీ గాంధీనగర్')])
+# names and set phrases a caption break must not cut (the last word may carry any ending)
+NAMES = ['జగన్నాథ స్వామి', 'జగన్నాథ ఆలయ', 'పూరీ జగన్నాథ ఆలయ', 'బలభద్ర స్వామి', 'సుభద్రా దేవి', 'కపిలేంద్ర దేవుడ', 'గజపతి కపిలేంద్ర దేవుడ', 'గజపతి మహారాజు', 'రామచంద్ర దేవుడు', 'మొదటి రామచంద్ర', 'రత్న భాండాగార', 'రత్న భండార్',
+ 'బాహర భండార్', 'భితర భండార్', 'భండార్ మేకాప్', 'మాదలా పాంజి', 'జయ విజయ ద్వారం', 'సునా బేష', 'రఘునాథ బేష', 'న్యాయ శాఖ మంత్రి', 'న్యాయ శాఖ మంత్రే', 'పురావస్తు శాఖ', 'ముఖ్య పాలనాధికారి', 'కమిటీ అధ్యక్షుడ', 'ఒడిశా హైకోర్టు',
+ 'ఒడిశా ప్రభుత్వ పత్రిక', 'స్నేక్ హెల్ప్ లైన్ సభ్యులు', 'కృష్ణా నది', 'జాతీయ భూభౌతిక పరిశోధన సంస్థ', 'సమాచార హక్కు చట్టం', 'విపత్తు సహాయక దళం', 'పాములు పట్టే', 'లేజర్ స్కాన్', 'రాడార్ సర్వే', 'తాళం చెవ', 'తాళం చెవుల',
+ 'లోపలి గది', 'బయటి గది', 'న్యాయ విచారణ', 'విశ్రాంత హైకోర్టు న్యాయమూర్తి', 'విశ్రాంత సుప్రీంకోర్టు న్యాయమూర్తి', 'స్ట్రాంగ్ రూము', 'స్టెయిన్లెస్ స్టీల్ దూలా', 'డూప్లికేట్ తాళం', 'డూప్లికేట్ చెవు', 'మట్టి ప్రమిద', 'వార్తా సైట్', 'ఆజ్ఞా మాల', 'రాష్ట్ర ప్రభుత్వ', 'పూరీ జిల్లా ఎస్పీ', 'ప్రమాణ పత్ర', 'దక్షిణ దేశ']
+# number words, to find the phrases left in words (and to keep a small count next to its noun)
+NUMW = re.compile('^(ఒక్క$|ఒక్కరి$|రెండ|మూడ|నాలుగ|ఐద|ఆరు|ఆరేళ్ల|ఏడు|ఎనిమిద|తొమ్మిద|పది|పదక|పదహ|పన్నె|పద్నా|పద్దె|పంతొ|ఇరవై|ముప్పై|నలభై|యాభై|అరవై|డెబ్బై|ఎనభై|తొంభై|వంద|నూట|వేల$|వెయ్యి|లక్ష|కోట్ల|ఒంటి$)')
+LEANR = ('ఆ', 'ఈ', 'ఏ', 'ఒక', 'ఇంకో', 'మరో', 'కొన్ని', 'కొద్ది', 'చిన్న', 'పాత', 'కొత్త', 'ప్రతి', 'చాలా', 'అసలు', 'సుమారు')   # these lean on the word after them
+ANEW = ('కానీ', 'కాబట్టి', 'అందుకే', 'అంటే', 'లేదా')                                                  # good words to open a caption
+TAIL = ('అని', 'అన్న', 'అనే', 'అన్నది', 'లేదు', 'లేదని', 'కాదు', 'మాత్రం', 'మాత్రమే', 'కూడా', 'వరకు', 'పైగా', 'తర్వాత', 'ముందు', 'నుంచి', 'మీద', 'దగ్గర', 'గురించి', 'ప్రకారం', 'పక్కన', 'ఉంది', 'ఉన్నాయి',
+        'చెప్పారు', 'అన్నారు', 'వల్ల', 'వల్లే', 'కోసం', 'కింద', 'లోపల', 'బయట', 'ఉన్న', 'గుండా', 'ఎదుట', 'లేవు', 'ఉన్నారు', 'లో', 'చేత', 'వైపు', 'నాటికి')  # these lean on the word before them
+
+
+def caption_pieces(al):
+    """the words of each paragraph with number phrases turned into digits -> [[{text, s, e, glue}]]; and a report."""
+    rules = sorted((([norm(x) for x in ph.split()], out) for ph, out in DIGITS), key=lambda r: -len(r[0]))
+    names = [[norm(x) for x in n.split()] for n in NAMES]
+    paras = [[] for _ in al.paras]
+    for w in al.words: paras[w['p']].append(w)
+    used = {}; left = {}; out = []
+    for p, ws in enumerate(paras):
+        toks = []; i = 0
+        while i < len(ws):
+            hit = next((r for r in rules if [w['n'] for w in ws[i:i + len(r[0])]] == r[0]), None)
+            if hit:
+                k = len(hit[0]); last = ws[i + k - 1]['w']; tail = re.search(r'[^\u0C00-\u0C7F\u200c]*$', last).group(0)
+                src = ' '.join(w['w'] for w in ws[i:i + k]); used.setdefault((src.rstrip('.,?'), hit[1]), []).append(p)
+                toks.append(dict(text=hit[1] + tail, s=ws[i]['s'], e=ws[i + k - 1]['e'], n=[w['n'] for w in ws[i:i + k]], num=False)); i += k; continue
+            w = ws[i]; num = bool(NUMW.match(w['n']))
+            if num and w['n'] not in ('మూడోదాని', 'రెండూ'): left.setdefault(' '.join(x['w'] for x in ws[i:i + 2]), []).append(p)
+            toks.append(dict(text=w['w'], s=w['s'], e=w['e'], n=[w['n']], num=num)); i += 1
+        for j, t in enumerate(toks): t['glue'] = (t['num'] or t['text'] in LEANR) and t['text'][-1] not in ',.?'         # no break after this piece
+        flat = [(n, j) for j, t in enumerate(toks) for n in t['n']]
+        for nm in names:
+            for a in range(len(flat) - len(nm) + 1):
+                if all(flat[a + k][0] == nm[k] for k in range(len(nm) - 1)) and flat[a + len(nm) - 1][0].startswith(nm[-1]):
+                    for j in range(flat[a][1], flat[a + len(nm) - 1][1]):
+                        if toks[j]['text'][-1] not in ',.?': toks[j]['glue'] = True
+        out.append(toks)
+    return out, used, left
+
+
+def captions(al, path, maxc=66):
+    """One caption per sentence. A long one is cut where it costs least: at commas and at the pauses the narrator makes, never inside
+    a number or a name, never leaving a word that leans on the one before it at the start of a caption."""
+    paras, used, left = caption_pieces(al)
+    ln = lambda ts: sum(len(t['text']) + 1 for t in ts) - 1
+
+    def split(ts):
+        if ln(ts) <= maxc: return [ts]
+        n = len(ts); INF = 1e9; best = [INF] * (n + 1); prev = [0] * (n + 1); best[0] = 0
+        parts = max(2, -(-ln(ts) // maxc)); goal = ln(ts) / parts
+        def brk(j):                                           # cost of a break before piece j
+            a, b = ts[j - 1], ts[j]
+            if a['glue']: return 60
+            c = 6 - 14 * min(0.4, max(0, b['s'] - a['e']))
+            if a['text'][-1] in ',;:': c -= 5
+            if b['n'][0] in TAIL: c += 9
+            if b['n'][0] in ANEW: c -= 2
+            if a['n'][-1] in TAIL or a['n'][-1].endswith(('ప్పుడు', 'క')): c -= 2
+            return c
+        for j in range(1, n + 1):
+            for i in range(j):
+                L = ln(ts[i:j])
+                c = best[i] + (brk(i) if i else 0) + ((L - goal) / 11) ** 2 + (max(0, L - maxc) * 1.5) + (12 if j - i < 2 else 0)
+                if c < best[j]: best[j] = c; prev[j] = i
+        cuts = []; j = n
+        while j: cuts.append(ts[prev[j]:j]); j = prev[j]
+        return cuts[::-1]
+
+    caps = []
+    for toks in paras:
+        sents = []; cur = []
+        for t in toks:
+            cur.append(t)
+            if t['text'][-1] in '.?!': sents.append(cur); cur = []
+        if cur: sents.append(cur)
+        joined = []                                           # a one-word sentence would only flash: join it to its neighbour
+        for s in sents:
+            if joined and ln(joined[-1]) + ln(s) + 1 <= 50 and (ln(s) < 16 or ln(joined[-1]) < 16) and s[0]['s'] - joined[-1][-1]['e'] < 1.0: joined[-1] = joined[-1] + s
+            else: joined.append(s)
+        for s in joined: caps += [(LEAD + c[0]['s'], LEAD + c[-1]['e'], c) for c in split(s)]
+
+    def lines(ts):                                            # two balanced lines when it does not fit one
+        full = ' '.join(t['text'] for t in ts)
+        if len(full) <= 42 or len(ts) < 2: return full
+        def cost(j):
+            a = ts[j - 1]
+            return abs(ln(ts[:j]) - ln(ts[j:])) + (40 if a['glue'] else 0) - (8 if a['text'][-1] in ',.?' else 0) + (10 if ts[j]['n'][0] in TAIL else 0)
+        j = min(range(1, len(ts)), key=cost)
+        return ' '.join(t['text'] for t in ts[:j]) + '\n' + ' '.join(t['text'] for t in ts[j:])
+
+    def ts_(t):
+        ms = int(round(max(0, t) * 1000)); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}'
+    buf = []
+    for n, (a, b, c) in enumerate(caps):
+        nxt = caps[n + 1][0] if n + 1 < len(caps) else b + 1.5
+        end = min(max(b + 0.25, a + 1.0, a + ln(c) / 17), nxt - 0.09)
+        buf.append(f'{n + 1}\n{ts_(a - 0.05)} --> {ts_(end)}\n{lines(c)}\n')
+    write_atomic(path, '\n'.join(buf))
+    rep = [f'number phrases shown as digits: {len(used)}'] + [f'  {a}  ->  {b}   (p {", ".join(map(str, sorted(set(ps))))})' for (a, b), ps in used.items()]
+    rep += [f'number words left in words (counts under ten, "a second", and the like): {len(left)}', '  ' + ' · '.join(f'{k} (p{ps[0]})' for k, ps in left.items())]
+    return len(caps), '\n'.join(rep)
+
+
+# ---------------------------------------------------------------- the sound mix
+def mix(al, meta, tls):
+    """voice + an original drone-and-bell bed + the effects the beats ask for -> public/puri/mix.wav. Returns (LUFS, true peak, seconds)."""
+    import numpy as np
+    from scipy.signal import butter, sosfilt
+    rng = np.random.default_rng(14); N = int(round(meta['total'] * SR)); F = np.float32
+
+    def load(path):
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        return np.frombuffer(raw, F).copy()
+    def loud(path):
+        o = subprocess.run(['ffmpeg', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', o)[-1])
+    def write(path, x):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', path], input=memoryview(np.ascontiguousarray(x, F)).cast('B'), check=True)
+    tt = lambda d: np.arange(int(d * SR)) / SR
+    nrm = lambda x: x / (np.abs(x).max() + 1e-9)
+    lp = lambda x, f: sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x)
+    def put(buf, at, snd, g, pan=0.0):
+        a = max(0, int(at * SR)); n = min(len(snd), len(buf) - a)
+        if n > 0:
+            buf[a:a + n, 0] += (snd[:n] * g * np.cos((pan + 1) * np.pi / 4)).astype(F); buf[a:a + n, 1] += (snd[:n] * g * np.sin((pan + 1) * np.pi / 4)).astype(F)
+
+    def pluck(f0, d=5.5):                                      # one tanpura string: the bright band climbs as it rings
+        t = tt(d); o = np.zeros_like(t)
+        for n in range(1, 26):
+            c = 4 + 13 * (1 - np.exp(-t * 0.8)); o += (1 / n ** 0.75) * (0.35 + np.exp(-((n - c) ** 2) / 10)) * np.sin(2 * np.pi * f0 * n * t + n) * np.exp(-t * (0.45 + n * 0.03))
+        o = nrm(lp(o, 3800)); a = int(0.012 * SR); o[:a] *= np.linspace(0, 1, a); return o * (1 - t / d) ** 1.1
+    def bell(f0, d=7.0):                                       # a small temple bell: detuned pairs, so it beats as it fades
+        t = tt(d); o = np.zeros_like(t)
+        for r, amp, dec in ((0.5, 0.4, 0.45), (1, 1, 0.7), (2.0, 0.5, 1.1), (2.76, 0.35, 1.5), (5.4, 0.16, 2.4)):
+            for det in (-0.5, 0.5): o += amp * np.sin(2 * np.pi * (f0 * r + det) * t) * np.exp(-t * dec)
+        return nrm(o) * np.minimum(1, (d - t) / 0.5)
+    def string(f0, d=3.6):                                     # a soft struck string for the few melody notes
+        t = tt(d); o = sum((1 / n ** 1.5) * np.sin(2 * np.pi * f0 * n * (1 + 0.0004 * n * n) * t) * np.exp(-t * (0.9 + 0.7 * n)) for n in range(1, 9))
+        o = nrm(o); a = int(0.006 * SR); o[:a] *= np.linspace(0, 1, a); return o * np.minimum(1, (d - t) / 0.4)
+    def thump(f0, d=0.9):                                      # the low pulse of the tense beats: felt more than heard
+        t = tt(d); return nrm(np.sin(2 * np.pi * (f0 * t + 9 * (1 - np.exp(-t * 26)) / 26)) * np.exp(-t * 6.5)) * np.minimum(1, t / 0.012)
+
+    # moods per beat: (tanpura, low pad, warm pad, pulse)
+    LV = {'calm': (.70, .50, .12, 0), 'tense': (.28, .90, 0, .8), 'warm': (.68, .35, .75, 0), 'reveal': (.45, .65, .55, .25)}
+    beats = [b for s in sorted(tls) for b in tls[s]['beats']]
+    CR = 100; M = N // (SR // CR) + 2; lv = np.tile(np.array(LV['calm'], F), (M, 1))
+    for b in beats: lv[int(b['s'] * CR):int(b['e'] * CR)] = LV[b.get('mood') or 'calm']
+    k = np.hanning(3 * CR); k /= k.sum()
+    lv = np.stack([np.convolve(np.pad(lv[:, c], (len(k) // 2, len(k) - 1 - len(k) // 2), 'edge'), k, 'valid') for c in range(4)], 1)
+    ctl = np.arange(M) * (SR // CR)
+    gain = lambda at, c: float(np.interp(at * CR, np.arange(M), lv[:, c]))
+
+    SA = 130.81                                                # Sa = C, a tone below the earlier film
+    music = np.zeros((N, 2), F)
+    st = {'Pa': pluck(SA * 0.75), 'Sa1': pluck(SA), 'Sa2': pluck(SA * 1.003), 'Sa': pluck(SA / 2)}
+    f = 0.0; cyc = 5.6
+    while f < meta['total']:
+        for j, (s, pan) in enumerate((('Pa', -0.3), ('Sa1', 0.1), ('Sa2', 0.3), ('Sa', -0.1))):
+            at = f + j * cyc / 4 + rng.uniform(-0.03, 0.03); put(music, at, st[s], 0.5 * rng.uniform(0.82, 1.0) * gain(max(0, at), 0), pan)
+        f += cyc
+    for a in range(0, N, 20 * SR):                             # the pads, twenty seconds at a time (the whole film would not fit in memory)
+        n = min(20 * SR, N - a); i = np.arange(a, a + n); t = i / SR; L = [np.interp(i, ctl, lv[:, c]) for c in range(3)]
+        s = lambda r, ph=0.0: np.sin(2 * np.pi * ((SA * r * t) % 1.0) + ph)
+        low = (0.6 * s(0.5) + 0.25 * s(0.75) + 0.25 * s(1) + 0.12 * s(1.004)) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.05 * t)) * 0.35 * L[1]
+        for ch, ph in ((0, 0.0), (1, 1.1)):
+            wm = sum(s(2 * r * (1 + 0.0012 * (ch * 2 - 1)), q + ph) for q, r in enumerate((1, 1.25, 1.5, 2))) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.07 * t + ph)) * 0.07 * L[2]
+            music[a:a + n, ch] += (low + wm).astype(F)
+    th = thump(SA / 2.667); t0 = 0.0
+    while t0 < meta['total']:                                  # a slow double pulse, only where a beat is tense or reveals something
+        g = gain(t0, 3)
+        if g > 0.03: put(music, t0, th, 0.42 * g); put(music, t0 + 0.34, th, 0.22 * g)
+        t0 += 1.9
+    # a short phrase of two or three struck notes in the breath before some paragraphs, so that the bed is not a plain drone
+    PH = {'calm': ((1.5, 1.25, 1), (1, 1.125, 1.25), (2, 1.6667, 1.5)), 'warm': ((1.25, 1.5, 2), (1.6667, 1.5, 1.25), (1.5, 1.6667, 2)), 'reveal': ((1, 1.5, 2), (1.5, 2)), 'tense': ((1.0667, 1),)}
+    mood_at = lambda x: next((b.get('mood') or 'calm' for b in beats if b['s'] <= x < b['e']), 'calm')
+    notes = {}; lastp = -20.0
+    for p in range(1, len(al.paras)):
+        i = al.first[p]; at = LEAD + al.words[i - 1]['e'] - 0.05
+        if at - lastp < 14: continue
+        lastp = at; m = mood_at(at + 0.6); ph = PH[m][int(rng.integers(len(PH[m])))]
+        for j, r in enumerate(ph):
+            if r not in notes: notes[r] = string(SA * 2 * r)
+            put(music, at + j * 0.42, notes[r], (0.20 if m != 'tense' else 0.11) * (1 - 0.15 * j), 0.25 - 0.2 * j)
+    fi, fo = int(2.5 * SR), int(5.0 * SR)
+    music[:fi] *= np.linspace(0, 1, fi, dtype=F)[:, None]; music[-fo:] *= (np.linspace(1, 0, fo, dtype=F) ** 1.5)[:, None]
+
+    fx = np.zeros((N, 2), F); bl = bell(SA * 4); bh = bell(SA * 6, 5.0); count = {}
+    for c in meta['chapters'][1:]: put(fx, c['s'] + 0.05, bl, 0.16, -0.1)
+    put(fx, meta['voiceEnd'] + 0.3, bl, 0.18, 0.0)
+    def lib(name):
+        m = sorted(glob.glob(os.path.join(ROOT, 'library', 'sfx', name + '-*.mp3')))
+        if not m: raise BuildError(f'library/sfx has no {name}-*.mp3')
+        return nrm(load(m[0]))
+    SND = {'sfx_stamp': (lib('stamp'), .30, .1), 'sfx_paper': (lib('paper_land'), .25, -.2), 'sfx_tick': (lib('counter_tick'), .22, .2), 'sfx_swoosh': (lib('swoosh'), .16, 0), 'sfx_draw': (lib('select_draw'), .18, .15), 'sfx_bell': (bh, .14, 0)}
+    for b in beats:
+        for name, at in b['cues'].items():
+            if not name.startswith('sfx_'): continue
+            key = next((x for x in SFX_PREFIX if name.startswith(x)), None)
+            if not key: print(f'   warning: cue "{name}" (p {b["p"]}) names no known sound: use one of {", ".join(SFX_PREFIX)}'); continue
+            snd, g, pan = SND[key]; put(fx, at, snd, g, pan); count[key] = count.get(key, 0) + 1
+
+    v = load(VOICE); voice = np.zeros((N, 2), F); o = int(LEAD * SR); n = min(len(v), N - o); voice[o:o + n] = v[:n, None]
+    os.makedirs(os.path.dirname(MIXOUT), exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='mix_', dir=os.path.join(ROOT, 'out', 'puri')) as tmp:
+        pv, pm, pf, pre, out = (os.path.join(tmp, x) for x in ('voice.wav', 'music.wav', 'fx.wav', 'pre.wav', 'mix.wav'))
+        write(pv, voice); write(pm, music); write(pf, fx); del voice, music, fx
+        vg = -16.0 - loud(pv)[0]; mg = -31.0 - loud(pm)[0]
+        # voice to -16 LUFS, the bed about 15 LU under it and ducked a little more while he speaks
+        graph = (f'[0:a]highpass=f=70,volume={vg:.2f}dB,asplit=2[v][key];[1:a]volume={mg:.2f}dB[mus];[mus][key]sidechaincompress=threshold=0.02:ratio=2.5:attack=80:release=700:makeup=1[duck];'
+                 f'[2:a]volume=-9dB[fx];[v][duck][fx]amix=inputs=3:normalize=0[m]')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pv, '-i', pm, '-i', pf, '-filter_complex', graph, '-map', '[m]', '-c:a', 'pcm_f32le', pre], check=True)
+        # final pass: one gain for the whole film to -14 LUFS and a 4x oversampled limiter under -1.5 dB true peak (no pumping)
+        g = -14.0 - loud(pre)[0]
+        for _ in range(3):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', f'volume={g:.3f}dB,aresample={SR * 4},alimiter=limit={10 ** (-1.8 / 20):.4f}:attack=4:release=60:level=0,aresample={SR}', '-c:a', 'pcm_s16le', out], check=True)
+            I, tp = loud(out)
+            if abs(I + 14) <= 0.15: break
+            g += -14.0 - I
+        dur = os.path.getsize(out) / (SR * 4); os.replace(out, MIXOUT); os.chmod(MIXOUT, 0o644)
+    return I, tp, dur, count
 
 
 def fmt(t): return f'{int(t // 60)}:{t % 60:05.2f}'
@@ -210,7 +466,7 @@ def main():
                     cues = '  '.join(f'{k}@{v - b["s"]:.1f}' for k, v in b['cues'].items())
                     print(f'   {b["s"]:8.2f}  {b["e"] - b["s"]:5.1f}s  p{b["p"]:<2d} {b["scene"]:<16s} {cues}')
             for w in scene_warnings(seg, tl): print(f'   warning: {w}')
-    if failed: sys.exit(1)
+    if failed and not (a.captions or a.mix): sys.exit(1)
     if not a.quiet and not a.seg:
         print(f'total {meta["total"]:.2f} s ({meta["total"] / 60:.2f} min), {meta["len"]} frames')
         for c in meta['chapters']: print(f'  {int(c["s"] // 60)}:{int(c["s"] % 60):02d}  {c["title"]}')
@@ -218,7 +474,12 @@ def main():
         n, report = captions(al, os.path.join(HERE, 'captions_te.srt'))
         print(report); print(f'captions {n} -> research/puri/captions_te.srt')
     if a.mix:
-        print('mix', mix(al, meta), 'LUFS')
+        for seg in ids:                              # segments not built in this run (or broken now): their last good timeline
+            path = os.path.join(TLDIR, f's{seg}.json')
+            if seg not in tls and os.path.exists(path): tls[seg] = json.load(open(path, encoding='utf8'))
+        I, tp, dur, count = mix(al, meta, tls)
+        print(f'mix -> public/puri/mix.wav  {I:.1f} LUFS  true peak {tp:.1f} dB  {dur:.2f} s (film {meta["total"]:.2f} s)  effects: {count or "none asked for"}')
+    if failed: sys.exit(1)
 
 
 if __name__ == '__main__':

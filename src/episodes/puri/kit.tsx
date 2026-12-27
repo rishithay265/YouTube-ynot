@@ -262,8 +262,8 @@ export const QBoard: React.FC<QBoardProps> = ({ rows, compact, p = 1, rp, focus,
                 <div style={{ flex: 'none', width: 62, height: 62, borderRadius: '50%', border: `3px solid ${C.gold}`, color: C.goldHi, fontFamily: FONT.ui, fontWeight: 800, fontSize: 36, lineHeight: '68px', textAlign: 'center', boxSizing: 'border-box' }}>{i + 1}</div>
                 <QIcon k={q.k} s={70} c={C.gold} />
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontFamily: FONT.head, fontSize: (w >= 1400 ? 62 : 52) * (r.note ? 0.86 : 1), color: C.cream, lineHeight: 1.3, whiteSpace: 'nowrap', marginTop: r.note ? 6 : 10 }}>{q.q}</div>
-                  {r.note && <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: 29, color: 'rgba(255,246,226,0.8)', lineHeight: 1.3, whiteSpace: 'nowrap', opacity: done, marginTop: 4 }}>{r.note}</div>}
+                  <div style={{ fontFamily: FONT.head, fontSize: (w >= 1400 ? 62 : 52) * (r.note ? 0.8 : 1), color: C.cream, lineHeight: 1.3, whiteSpace: 'nowrap', marginTop: r.note ? 2 : 10 }}>{q.q}</div>
+                  {r.note && <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: 29, color: 'rgba(255,246,226,0.8)', lineHeight: 1.3, whiteSpace: 'nowrap', opacity: done, marginTop: 15 }}>{r.note}</div>}
                 </div>
               </div>
               <div style={{ position: 'absolute', right: 40, top: (rowH - chipH) / 2, width: chipW, height: chipH, transform: `scale(${0.8 + 0.2 * backOut(rpI)})` }}>
@@ -299,12 +299,12 @@ export const YearRibbon: React.FC<YearRibbonProps> = ({ at, from, p = 1, appear 
   const px = (i: number) => pad + i * step; const lineY = 82; const e = easeOut(appear);
   const moving = ifr !== ia && p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0;
   return (
-    <div style={{ position: 'absolute', left: x, top: y, width: w, height: 112, borderRadius: 18, background: 'rgba(24,14,8,0.84)', border: `1.5px solid ${GOLD_LINE}`, boxShadow: '0 14px 36px rgba(0,0,0,0.5)',
+    <div style={{ position: 'absolute', left: x, top: y, width: w, height: 112, borderRadius: 18, background: 'rgba(24,14,8,0.94)', border: `1.5px solid ${GOLD_LINE}`, boxShadow: '0 14px 36px rgba(0,0,0,0.5)',
       opacity: clamp(appear * 1.5), transform: `translateY(${(1 - e) * 40}px)` }}>
       <div style={{ position: 'absolute', left: px(0), top: lineY, width: (w - pad * 2) * e, height: 3, background: 'rgba(255,246,226,0.28)' }} />
       <div style={{ position: 'absolute', left: px(0), top: lineY, width: Math.max(0, px(pos) - px(0)) * e, height: 3, background: C.gold }} />
       {/* the scale is not even: a break mark between 1466 and 1926 */}
-      <div style={{ position: 'absolute', left: (px(0) + px(1)) / 2 - 9, top: lineY - 11, width: 18, height: 25, background: 'rgba(24,14,8,1)', transform: 'skewX(-20deg)', borderLeft: '3px solid rgba(255,246,226,0.5)', borderRight: '3px solid rgba(255,246,226,0.5)', boxSizing: 'border-box' }} />
+      <div style={{ position: 'absolute', left: (px(0) + px(1)) / 2 - 9, top: lineY - 11, width: 18, height: 25, background: 'rgb(26,16,10)', transform: 'skewX(-20deg)', borderLeft: '3px solid rgba(255,246,226,0.5)', borderRight: '3px solid rgba(255,246,226,0.5)', boxSizing: 'border-box' }} />
       {YEARS.map((yr, i) => {
         const near = clamp(1 - Math.abs(i - pos)); const past = i <= pos + 0.01; const k = smooth(near);
         return (
@@ -317,7 +317,7 @@ export const YearRibbon: React.FC<YearRibbonProps> = ({ at, from, p = 1, appear 
       })}
       <div style={{ position: 'absolute', left: px(pos) - 13, top: lineY - 11.5, width: 26, height: 26, background: C.goldHi, transform: `rotate(45deg) scale(${1 + 0.35 * moving})`, borderRadius: 4,
         boxShadow: `0 0 ${18 + 26 * moving}px rgba(255,205,100,0.95), 0 0 0 4px rgba(24,14,8,0.9)` }} />
-      {note && <div style={{ position: 'absolute', left: px(ia) - 200, top: 118, width: 400, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 700, fontSize: 30, color: C.cream, textShadow: shadow, opacity: clamp((p - 0.6) / 0.4) }}>{note}</div>}
+      {note && <div style={{ position: 'absolute', left: px(ia) - 300, top: 122, width: 600, textAlign: 'center', opacity: clamp((p - 0.6) / 0.4) }}><span style={{ display: 'inline-block', fontFamily: FONT.ui, fontWeight: 700, fontSize: 30, lineHeight: 1.3, color: C.goldHi, background: 'rgba(24,14,8,0.94)', border: `1.5px solid ${GOLD_LINE}`, borderRadius: 24, padding: '7px 22px 2px', whiteSpace: 'nowrap' }}>{note}</span></div>}
     </div>
   );
 };
@@ -513,12 +513,12 @@ export const Lower: React.FC<LowerProps> = ({ p, title, sub, tag, x = 90, y = 93
   if (p <= 0) return null;
   const e = easeOut(p);
   return (
-    <div style={{ position: 'absolute', left: x, bottom: H - y, display: 'flex', alignItems: 'stretch', opacity: clamp(p * 2), clipPath: `inset(-40px ${(1 - e) * 100}% -40px -40px)` }}>
+    <div style={{ position: 'absolute', left: x, bottom: H - y, display: 'flex', alignItems: 'stretch', opacity: clamp(p * 2), clipPath: `inset(-40px calc(${(1 - e) * 100}% - ${50 * e}px) -60px -40px)` }}>
       <div style={{ width: 10, background: C.gold, borderRadius: '5px 0 0 5px' }} />
       <div style={{ background: 'linear-gradient(90deg, rgba(24,14,8,0.94), rgba(24,14,8,0.82))', padding: `${s * 0.3}px ${s * 0.75}px ${s * 0.16}px ${s * 0.55}px`, borderRadius: '0 12px 12px 0', boxShadow: '0 14px 34px rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', gap: s * 0.6 }}>
         <div>
           <div style={{ fontFamily: FONT.head, fontSize: s, color: C.cream, lineHeight: 1.3, whiteSpace: 'nowrap' }}>{title}</div>
-          {sub && <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: s * 0.64, color: C.goldHi, lineHeight: 1.35, whiteSpace: 'nowrap', opacity: clamp(p * 2 - 0.8), marginTop: s * 0.08, paddingBottom: s * 0.06 }}>{sub}</div>}
+          {sub && <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: s * 0.64, color: C.goldHi, lineHeight: 1.35, whiteSpace: 'nowrap', opacity: clamp(p * 2 - 0.8), marginTop: s * 0.26, paddingBottom: s * 0.06 }}>{sub}</div>}
         </div>
         {tag && <Tag k={tag} s={s * 0.6} p={clamp(p * 2 - 0.9)} />}
       </div>
@@ -615,7 +615,7 @@ export const KitDemo: React.FC = () => {
         </DocCard>
         <Box x={1330} y={220} w={520}><Chk p={at(1)} ok c={C.cream}>నిబంధన: 2 తాళాలు</Chk><Chk p={at(2)} c={C.cream}>ఉన్నవి: 3 తాళాలు</Chk><div style={{ marginTop: 30 }}><Tag k="unk" p={at(3)} s={40} /></div></Box></>}
       {page === 5 && <><Art id="13_count_table" dim={0.35} scrim="L" />
-        <DateStamp p={at(0.2, 1.1)} date="2024 జూలై 14" day="ఆదివారం" time="మధ్యాహ్నం 1:28" pt={at(1.6)} x={110} y={150} />
+        <DateStamp p={at(0.2, 1.1)} date="2024 జూలై 14" day="ఆదివారం" time="మధ్యాహ్నం 1:28" pt={at(1.6)} x={110} y={150} s={120} />
         <Stat p={at(2.2)} n={12838} count cp={at(2.4, 1.6)} unit="భరీలు" kicker="1978 లెక్క · బంగారం" cap="454 బంగారు వస్తువుల బరువు" x={110} y={560} w={900} />
         <Box x={1180} y={600}><Counter to={324} p={at(3, 1.2)} s={150} unit="పేజీలు" /></Box>
         <Paper x={1160} y={170} w={640} p={at(1)} pad="30px 40px"><Stat p={at(1.2)} n="3" unit="తాళాలు" cap="లోపలి గది తలుపుకు" tone="ink" x={40} y={24} w={560} s={130} /><div style={{ height: 250 }} /></Paper></>}

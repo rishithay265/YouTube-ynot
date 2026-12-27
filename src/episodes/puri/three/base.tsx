@@ -96,24 +96,25 @@ export function handheld(cam: Cam, t: number, amount = 1, seed = 0): Cam {
 // ── procedural noise fields (tileable, cached) ───────────────────────────────────────────────────────────────────────
 const fieldCache = new Map<string, Float32Array>();
 
-function fbm(seed: number, cells0: number, octaves: number, N: number): Float32Array {
-  const key = `${seed}/${cells0}/${octaves}/${N}`;
+// Tileable value noise with cx x cy cells in its first octave, scaled so that nearly all values fall in 0..1 around 0.5.
+function fbm(seed: number, cx: number, cy: number, octaves: number, N: number): Float32Array {
+  const key = `${seed}/${cx}/${cy}/${octaves}/${N}`;
   const hit = fieldCache.get(key);
   if (hit) return hit;
-  const out = new Float32Array(N * N), r = rng(seed);
+  const out = new Float32Array(N * N), r = rng(seed * 131 + cx * 17 + cy * 7);
   const xi0 = new Int32Array(N), xi1 = new Int32Array(N), wx = new Float32Array(N);
   let amp = 1;
-  for (let o = 0, L = cells0; o < octaves && L <= N; o++, L *= 2) {
-    const lat = new Float32Array(L * L);
+  for (let o = 0, LX = Math.min(cx, N), LY = Math.min(cy, N); o < octaves; o++) {
+    const lat = new Float32Array(LX * LY);
     for (let i = 0; i < lat.length; i++) lat[i] = r();
-    const s = L / N;
+    const sx = LX / N, sy = LY / N;
     for (let x = 0; x < N; x++) {
-      const fx = x * s, i0 = Math.floor(fx), f = fx - i0;
-      xi0[x] = i0 % L; xi1[x] = (i0 + 1) % L; wx[x] = f * f * f * (f * (f * 6 - 15) + 10);
+      const fx = x * sx, i0 = Math.floor(fx), f = fx - i0;
+      xi0[x] = i0 % LX; xi1[x] = (i0 + 1) % LX; wx[x] = f * f * f * (f * (f * 6 - 15) + 10);
     }
     for (let y = 0; y < N; y++) {
-      const fy = y * s, j0 = Math.floor(fy), f = fy - j0, wy = f * f * f * (f * (f * 6 - 15) + 10);
-      const r0 = (j0 % L) * L, r1 = ((j0 + 1) % L) * L, row = y * N;
+      const fy = y * sy, j0 = Math.floor(fy), f = fy - j0, wy = f * f * f * (f * (f * 6 - 15) + 10);
+      const r0 = (j0 % LY) * LX, r1 = ((j0 + 1) % LY) * LX, row = y * N;
       for (let x = 0; x < N; x++) {
         const w = wx[x], a = lat[r0 + xi0[x]], b = lat[r0 + xi1[x]], c = lat[r1 + xi0[x]], d = lat[r1 + xi1[x]];
         const top = a + (b - a) * w, bot = c + (d - c) * w;
@@ -121,22 +122,28 @@ function fbm(seed: number, cells0: number, octaves: number, N: number): Float32A
       }
     }
     amp *= 0.5;
+    if (LX * 2 > N && LY * 2 > N) break;
+    LX = Math.min(N, LX * 2); LY = Math.min(N, LY * 2);
   }
-  let lo = Infinity, hi = -Infinity;
-  for (let i = 0; i < out.length; i++) { if (out[i] < lo) lo = out[i]; if (out[i] > hi) hi = out[i]; }
-  const k = 1 / (hi - lo);
-  for (let i = 0; i < out.length; i++) out[i] = (out[i] - lo) * k;
+  let sum = 0, sq = 0;
+  for (let i = 0; i < out.length; i++) { sum += out[i]; sq += out[i] * out[i]; }
+  const mean = sum / out.length, k = 0.17 / Math.sqrt(sq / out.length - mean * mean);
+  for (let i = 0; i < out.length; i++) out[i] = clamp01(0.5 + (out[i] - mean) * k);
   fieldCache.set(key, out);
   return out;
 }
 
-// Sampler on a field: s(x, y, kx, ky, ox, oy) reads the field at integer frequency multipliers kx, ky (tileable).
+// Sampler: s(x, y, kx, ky, ox, oy) = noise with 4kx x 4ky cells per tile (its own field, so nothing repeats inside a tile).
 type Samp = (x: number, y: number, kx: number, ky: number, ox?: number, oy?: number) => number;
-const samp = (F: Float32Array, N: number): Samp => {
-  const M = N - 1;
-  return (x, y, kx, ky, ox = 0, oy = 0) => F[((y * ky + oy) & M) * N + ((x * kx + ox) & M)];
+const samp = (seed: number, N: number, octaves: number): Samp => {
+  const M = N - 1, bank: Float32Array[] = [];
+  return (x, y, kx, ky, ox = 0, oy = 0) => {
+    const F = bank[kx * 512 + ky] ?? (bank[kx * 512 + ky] = fbm(seed, 4 * kx, 4 * ky, octaves, N));
+    return F[((y + oy) & M) * N + ((x + ox) & M)];
+  };
 };
-const fields = (N: number) => ({ a: samp(fbm(11, 4, 8, N), N), b: samp(fbm(29, 4, 8, N), N) });
+// a, b: rough noise; s: smooth noise (two octaves) whose level lines make unbroken veins and cracks
+const fields = (N: number) => ({ a: samp(11, N, 6), b: samp(29, N, 6), s: samp(47, N, 2) });
 
 // Cellular noise: d = distance to the nearest feature point (0..1 in cell units), id = random value of that cell.
 function worley(seed: number, cells: number, N: number) {
@@ -205,7 +212,7 @@ const canvasTex = (N: number, data: Uint8ClampedArray, srgb: boolean) => {
   const g = c.getContext('2d')!, img = g.createImageData(N, N);
   img.data.set(data); g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = srgb ? 4 : 1;
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   return t;
 };
@@ -267,28 +274,29 @@ function stoneBlock(L: Layers, o: StoneOpt, a: Samp, b: Samp, r: () => number, x
     if (!whole) {
       const dx = Math.min(xx - x0, x1 - 1 - xx) + 0.5, dy = Math.min(y - y0, y1 - 1 - y) + 0.5;
       let d = dx < rc && dy < rc ? rc - Math.hypot(rc - dx, rc - dy) : Math.min(dx, dy);
-      d += (a(x, y, 3, 3) - 0.5) * sh * 0.9;
-      d -= Math.max(0, b(x, y, 5, 5, 77, 31) - 0.6) * sh * 7 * wear;
+      d += (a(x, y, 5, 5) - 0.5) * sh * 1.5;
+      d -= Math.max(0, b(x, y, 6, 6, 77, 31) - 0.62) * sh * 9 * wear;
       const e = ss(jw, jw + sh, d);
       p = 1 - (1 - e) * (1 - e);
       jm = 1 - ss(jw - 0.8, jw + 0.8, d);
-      near = 1 - ss(jw, jw + sh * 3.5, d);
+      near = 1 - ss(jw, jw + sh * 5, d);
     }
     const n1 = a(x, y, 1, 1, ox, oy), n2 = a(x, y, 4, 4, oy, ox), g = b(x, y, 16, 16, ox, 0), fol = a(x, y, 1, 28, ox, fo);
-    const pitv = b(x, y, 9, 9, oy, 40), pit = ss(0.68, 0.84, pitv);
+    const pitv = b(x, y, 14, 14, oy, 40), pit = ss(0.72, 0.92, pitv) * ss(0.4, 0.7, a(x, y, 2, 2, oy, ox));
+    const speck = a(x, y, 60, 60, ox, 9);
     const st = ss(0.5, 0.78, a(x, y, 1, 1, 300, 650)) * o.stain;
-    const sk = ss(0.56, 0.82, b(x, y, 11, 1, 5, 200)) * ss(0.25, 0.6, a(x, y, 2, 1, 90, 400)) * o.stain;
+    const sk = ss(0.56, 0.82, b(x, y, 11, 1, 5, 200)) * ss(0.25, 0.6, a(x, y, 2, 1, 90, 400)) * (o.dust > 0 ? 0 : o.stain); // rain streaks: walls only
     const tm = ss(0.35, 0.7, n2);
-    let k = lum * (0.8 + 0.36 * (0.6 * n1 + 0.4 * n2)) * (0.95 + 0.1 * fol) * (0.93 + 0.14 * g);
-    k *= (1 - 0.42 * st) * (1 - 0.3 * sk) * (1 - 0.45 * pit) * (1 - 0.3 * near);
+    let k = lum * (0.8 + 0.36 * (0.6 * n1 + 0.4 * n2)) * (0.95 + 0.1 * fol) * (0.9 + 0.2 * g) * (0.88 + 0.24 * speck);
+    k *= (1 - 0.42 * st) * (1 - 0.3 * sk) * (1 - 0.4 * pit) * (1 - 0.2 * near);
     let cr = mix(tint[0], tint2[0], tm) * k, cg = mix(tint[1], tint2[1], tm) * k, cb = mix(tint[2], tint2[2], tm) * k;
     const grey = (cr + cg + cb) / 3, ds = 0.5 * st + 0.2 * near;
     cr = mix(cr, grey * 0.96, ds); cg = mix(cg, grey, ds); cb = mix(cb, grey * 1.04, ds);
     const jd = o.dust;
-    const jr = mix(0.2 * cr, 150 * (0.7 + 0.3 * g), jd), jg = mix(0.2 * cg, 134 * (0.7 + 0.3 * g), jd), jb = mix(0.2 * cb, 114 * (0.7 + 0.3 * g), jd);
+    const jr = mix(0.42 * cr, 150 * (0.7 + 0.3 * g), jd), jg = mix(0.4 * cg, 134 * (0.7 + 0.3 * g), jd), jb = mix(0.38 * cb, 114 * (0.7 + 0.3 * g), jd);
     const j = i * 4;
     L.col[j] = mix(cr, jr, jm); L.col[j + 1] = mix(cg, jg, jm); L.col[j + 2] = mix(cb, jb, jm); L.col[j + 3] = 255;
-    L.h[i] = (p - 1) * o.depth + hOff + (n1 - 0.5) * 5 + (n2 - 0.5) * 2.2 + (g - 0.5) * 0.9 + (fol - 0.5) * 0.7 - pit * 2.6;
+    L.h[i] = (p - 1) * o.depth + hOff + (n1 - 0.5) * 5 + (n2 - 0.5) * 2.2 + (g - 0.5) * 2 + (speck - 0.5) * 1 + (fol - 0.5) * 1 - pit * 2.6;
     const pol = o.polish * ss(0.35, 0.75, 0.5 * n1 + 0.5 * a(x, y, 2, 2, 700, 100)) * p;
     L.ro[i] = clamp01(0.86 + 0.12 * g - 0.3 * pol + 0.1 * jm);
     L.me[i] = 0;
@@ -312,7 +320,7 @@ function velvet(base: V3): Layers {
   const { a, b } = fields(512);
   return paint(512, (x, y, o) => {
     const nap = a(x, y, 1, 1, 40, 90) * 0.55 + a(x, y, 2, 3, 70, 10) * 0.45, fib = b(x, y, 61, 67), dir = b(x, y, 1, 22, 100, 7);
-    const k = (0.74 + 0.4 * ss(0.3, 0.72, nap)) * (0.9 + 0.2 * fib) * (0.95 + 0.1 * dir);
+    const k = (0.7 + 0.24 * ss(0.3, 0.72, nap)) * (0.85 + 0.3 * fib) * (0.95 + 0.1 * dir);
     o.r = base[0] * k; o.g = base[1] * k; o.b = base[2] * k;
     o.h = (fib - 0.5) * 0.1 + (nap - 0.5) * 0.5 + (dir - 0.5) * 0.06; o.ro = 1;
   });
@@ -324,25 +332,25 @@ export const MAT_NAMES = [
 ] as const;
 export type MatName = (typeof MAT_NAMES)[number];
 
-type Spec = { tile: [number, number]; relief: number; gen: () => Layers; sheen?: string; env?: number };
+type Spec = { macro?: number; tile: [number, number]; relief: number; gen: () => Layers; sheen?: string; env?: number };
 const SPEC: Record<MatName, Spec> = {
   // khondalite laid in courses: one tile = 2.4 m x 2.4 m, eight courses
-  stone: { tile: [2.4, 2.4], relief: 1.6, gen: () => genStone({ N: 1024, seed: 3, rows: WALL_ROWS, len: [0.2, 0.36], joint: 1.3, shoulder: 5, depth: 9, tints: KHONDALITE, dust: 0, polish: 0, stain: 1 }) },
+  stone: { macro: 1, tile: [2.4, 2.4], relief: 1.6, gen: () => genStone({ N: 1024, seed: 3, rows: WALL_ROWS, len: [0.2, 0.36], joint: 1, shoulder: 3.2, depth: 7, tints: KHONDALITE, dust: 0, polish: 0, stain: 0.8 }) },
   // the same stone as large floor slabs: 3 m x 3 m, five rows, dust in the joints, foot polish
-  stoneFloor: { tile: [3, 3], relief: 1.5, gen: () => genStone({ N: 1024, seed: 8, rows: FLOOR_ROWS, len: [0.24, 0.42], joint: 1.6, shoulder: 5, depth: 6, tints: KHONDALITE, dust: 0.55, polish: 1, stain: 0.8 }) },
-  // one unbroken weathered face (pillars, lintels, carved blocks): 1.2 m
-  stoneBlock: { tile: [1.2, 1.2], relief: 1.4, gen: () => genStone({ N: 512, seed: 5, rows: null, len: [1, 1], joint: 0, shoulder: 1, depth: 0, tints: [KHONDALITE[0], KHONDALITE[2]], dust: 0, polish: 0, stain: 0.7 }) },
+  stoneFloor: { macro: 1, tile: [3, 3], relief: 1.5, gen: () => genStone({ N: 1024, seed: 8, rows: FLOOR_ROWS, len: [0.24, 0.42], joint: 1.3, shoulder: 3.2, depth: 4, tints: KHONDALITE, dust: 0.55, polish: 1, stain: 0.8 }) },
+  // one unbroken weathered face (pillars, lintels, carved blocks): 1.8 m
+  stoneBlock: { macro: 1, tile: [1.8, 1.8], relief: 1.6, gen: () => genStone({ N: 1024, seed: 5, rows: null, len: [1, 1], joint: 0, shoulder: 1, depth: 0, tints: [KHONDALITE[0], KHONDALITE[2]], dust: 0, polish: 0, stain: 0.45 }) },
   granite: {
     tile: [0.5, 0.5], relief: 1.2, gen: () => {
-      const { a, b } = fields(512), W = worley(71, 120, 512), W2 = worley(72, 46, 512);
+      const { a, b } = fields(512), W = worley(71, 190, 512), W2 = worley(72, 90, 512);
       return paint(512, (x, y, o, i) => {
         const id = W.id[i], d = W.d[i], big = W2.id[i], n = a(x, y, 1, 1), g = b(x, y, 32, 32);
         let v: V3, ro = 0.62;
-        if (id < 0.15) { v = [44, 44, 46]; ro = 0.36; }
-        else if (id < 0.47) { v = [142, 143, 143]; ro = 0.5; }
-        else if (id < 0.84) { v = [204, 201, 194]; }
-        else { v = [184, 172, 166]; }
-        if (big > 0.9) v = [58, 58, 60];
+        if (id < 0.15) { v = [66, 66, 69]; ro = 0.36; }
+        else if (id < 0.47) { v = [128, 129, 131]; ro = 0.5; }
+        else if (id < 0.84) { v = [164, 163, 160]; }
+        else { v = [152, 145, 142]; }
+        if (big > 0.92) v = [74, 74, 77];
         const k = (0.9 + 0.16 * n) * (0.92 + 0.16 * g) * (1 - 0.18 * ss(0.55, 0.95, d));
         o.r = v[0] * k; o.g = v[1] * k; o.b = v[2] * k;
         o.h = (g - 0.5) * 0.06 - ss(0.6, 1, d) * 0.03; o.ro = ro + 0.1 * g;
@@ -350,17 +358,20 @@ const SPEC: Record<MatName, Spec> = {
     },
   },
   plaster: {
-    tile: [1.5, 1.5], relief: 1.5, gen: () => {
-      const { a, b } = fields(512);
-      return paint(512, (x, y, o) => {
+    macro: 0.6, tile: [2.6, 2.6], relief: 1.6, gen: () => {
+      const { a, b, s } = fields(1024);
+      const lineAt = (x: number, y: number) => s(x, y, 1, 1) - 0.5 + (a(x, y, 6, 6) - 0.5) * 0.05;
+      return paint(1024, (x, y, o) => {
         const n = a(x, y, 1, 1), n2 = a(x, y, 4, 4, 10, 50), g = b(x, y, 24, 24), trowel = b(x, y, 1, 9, 300, 0);
-        const zone = ss(0.42, 0.62, b(x, y, 1, 1, 222, 333));
-        const crack = (1 - ss(0, 0.007, Math.abs(a(x, y, 2, 2, 200, 300) - 0.5))) * zone;
-        const flake = ss(0.7, 0.725, a(x, y, 2, 2, 77, 400) * 0.72 + b(x, y, 7, 7) * 0.28);
+        const zone = ss(0.52, 0.68, b(x, y, 1, 1, 222, 333));
+        // a hairline: distance in pixels to the level line, so its width stays even
+        const lv = lineAt(x, y), gr = Math.hypot(lineAt(x + 1, y) - lv, lineAt(x, y + 1) - lv);
+        const crack = zone > 0 && gr > 0.0006 ? (1 - ss(0.5, 1.9, Math.abs(lv) / gr)) * zone : 0;
+        const flake = ss(0.72, 0.74, a(x, y, 3, 3, 77, 400) * 0.72 + b(x, y, 7, 7) * 0.28);
         const damp = ss(0.5, 0.85, b(x, y, 1, 2, 50, 50));
         const k = (0.88 + 0.16 * n) * (0.95 + 0.1 * g) * (1 - 0.24 * damp) * (1 - 0.6 * crack);
         const fk = 0.8 + 0.3 * n2;
-        o.r = mix(216 * k, 148 * fk, flake); o.g = mix((206 - 4 * damp) * k, 124 * fk, flake); o.b = mix((188 - 6 * damp) * k, 102 * fk, flake);
+        o.r = mix(196 * k, 148 * fk, flake); o.g = mix((184 - 4 * damp) * k, 124 * fk, flake); o.b = mix((164 - 6 * damp) * k, 102 * fk, flake);
         o.h = (trowel - 0.5) * 1.6 + (n2 - 0.5) * 0.9 + (g - 0.5) * 0.3 - crack * 0.9 - flake * 2.2;
         o.ro = 0.9; o.ao = 1 - 0.5 * crack;
       });
@@ -368,10 +379,10 @@ const SPEC: Record<MatName, Spec> = {
   },
   chlorite: {
     tile: [0.6, 0.6], relief: 6, env: 1.2, gen: () => {
-      const { a, b } = fields(512);
+      const { a, b, s } = fields(512);
       return paint(512, (x, y, o) => {
         const n = a(x, y, 1, 1), n2 = a(x, y, 4, 4, 91, 17), g = b(x, y, 16, 16);
-        const v1 = 1 - ss(0, 0.012, Math.abs(b(x, y, 2, 2, 40, 200) - 0.5)), v2 = 1 - ss(0, 0.008, Math.abs(a(x, y, 3, 3, 300, 77) - 0.47));
+        const v1 = 1 - ss(0, 0.012, Math.abs(s(x, y, 1, 1, 40, 200) - 0.5 + (b(x, y, 5, 5) - 0.5) * 0.12)), v2 = 1 - ss(0, 0.008, Math.abs(s(x, y, 2, 2, 300, 77) - 0.42 + (a(x, y, 7, 7) - 0.5) * 0.1));
         const k = 0.78 + 0.26 * n + 0.22 * n2;
         o.r = 24 * k + v1 * 24 + v2 * 12; o.g = 30 * k + v1 * 27 + v2 * 14; o.b = 28 * k + v1 * 24 + v2 * 12;
         o.h = (n - 0.5) * 0.5 + (n2 - 0.5) * 0.08 + (g - 0.5) * 0.012 - v1 * 0.03;
@@ -384,11 +395,11 @@ const SPEC: Record<MatName, Spec> = {
     tile: [1.2, 0.4], relief: 2.2, gen: () => {
       const { a, b } = fields(512);
       return paint(512, (x, y, o) => {
-        const rcv = (y / 512) * 9 + a(x, y, 1, 2) * 2.4 + a(x, y, 2, 6, 77, 31) * 0.4, f = rcv - Math.floor(rcv);
+        const rcv = (y / 512) * 9 + a(x, y, 1, 1) * 2.6 + a(x, y, 1, 6, 77, 31) * 0.35, f = rcv - Math.floor(rcv);
         const late = ss(0.5, 0.93, f) * (1 - ss(0.93, 1, f));
-        const fib = b(x, y, 1, 46), fib2 = b(x, y, 2, 131, 33, 71), pore = ss(0.64, 0.8, a(x, y, 22, 190, 11, 400)), grime = a(x, y, 1, 1, 222, 111);
+        const fib = b(x, y, 1, 46), fib2 = b(x, y, 2, 131, 33, 71), pore = ss(0.64, 0.8, a(x, y, 5, 100, 11, 400)), grime = a(x, y, 1, 1, 222, 111);
         const k = mix(1, 0.56, late * 0.9) * (0.88 + 0.24 * fib) * (0.94 + 0.12 * fib2) * (1 - 0.4 * pore) * (0.74 + 0.36 * grime);
-        o.r = 154 * k; o.g = (102 - 8 * late) * k; o.b = (58 - 8 * late) * k;
+        o.r = 134 * k; o.g = (88 - 8 * late) * k; o.b = (52 - 8 * late) * k;
         o.h = -late * 0.1 - pore * 0.22 + (fib - 0.5) * 0.12 + (fib2 - 0.5) * 0.05;
         o.ro = clamp01(0.5 + 0.2 * fib2 + 0.2 * pore - 0.1 * late + 0.1 * (1 - grime));
       });
@@ -412,7 +423,7 @@ const SPEC: Record<MatName, Spec> = {
       return paint(512, (x, y, o) => {
         const n = a(x, y, 1, 1), n2 = a(x, y, 3, 3, 40, 80), bub = ss(0.8, 0.9, b(x, y, 14, 14, 9, 90)), thick = n * 0.65 + n2 * 0.35;
         const t = ss(0.3, 0.75, thick), k = 1 - 0.3 * bub;
-        o.r = mix(180, 104, t) * k; o.g = mix(34, 10, t) * k; o.b = mix(22, 12, t) * k;
+        o.r = mix(134, 92, t) * k; o.g = mix(15, 8, t) * k; o.b = mix(16, 11, t) * k;
         o.h = thick * 1.8 + (n2 - 0.5) * 0.3 - bub * 0.35; o.ro = 0.18 + 0.16 * b(x, y, 6, 6, 1, 1);
       });
     },
@@ -423,7 +434,7 @@ const SPEC: Record<MatName, Spec> = {
       return paint(512, (x, y, o, i) => {
         const d = W.d[i], id = W.id[i], n = a(x, y, 2, 2), g = b(x, y, 16, 16), pit = ss(0.66, 0.82, b(x, y, 6, 6, 300, 100));
         const dish = 1 - ss(0, 0.85, d), k = 0.78 + 0.44 * n;
-        o.r = mix((46 + (id - 0.5) * 10) * k, 96, pit * 0.75); o.g = mix(43 * k, 54, pit * 0.75); o.b = mix((42 - (id - 0.5) * 8) * k, 32, pit * 0.75);
+        o.r = mix((84 + (id - 0.5) * 14) * k, 98, pit * 0.75); o.g = mix(80 * k, 58, pit * 0.75); o.b = mix((78 - (id - 0.5) * 10) * k, 38, pit * 0.75);
         o.h = -0.32 * dish * (0.4 + id) + (n - 0.5) * 0.35 + (g - 0.5) * 0.07 - pit * 0.3;
         o.ro = clamp01(0.44 + 0.2 * n + 0.34 * pit); o.me = 0.9 - 0.7 * pit;
       });
@@ -436,7 +447,7 @@ const SPEC: Record<MatName, Spec> = {
         const m = ss(0.36, 0.56, a(x, y, 1, 1, 9, 9) * 0.6 + a(x, y, 4, 4, 50, 90) * 0.3 + b(x, y, 12, 12) * 0.1);
         const v = b(x, y, 3, 3, 7, 300), g = b(x, y, 24, 24, 1, 2), fl = a(x, y, 8, 8, 400, 20), och = ss(0.58, 0.9, fl) * 0.6, k = 0.78 + 0.44 * g;
         const ik = 0.85 + 0.3 * a(x, y, 2, 2);
-        o.r = mix(48 * ik, mix(mix(84, 152, v), 186, och) * k, m); o.g = mix(44 * ik, mix(mix(40, 78, v), 114, och) * k, m); o.b = mix(43 * ik, mix(22, 34, v) * k + 20 * och, m);
+        o.r = mix(62 * ik, mix(mix(76, 126, v), 156, och) * k, m); o.g = mix(57 * ik, mix(mix(38, 66, v), 98, och) * k, m); o.b = mix(54 * ik, mix(22, 34, v) * k + 20 * och, m);
         o.h = m * (0.45 + 0.7 * fl + 0.35 * g) + (1 - m) * (a(x, y, 2, 2) - 0.5) * 0.2;
         o.ro = mix(0.5, 0.95, m); o.me = mix(0.9, 0, m);
       });
@@ -470,24 +481,24 @@ const SPEC: Record<MatName, Spec> = {
       return paint(512, (x, y, o, i) => {
         const tar = ss(0.4, 0.72, a(x, y, 1, 1) * 0.55 + a(x, y, 3, 3, 60, 10) * 0.3 + b(x, y, 10, 10) * 0.15);
         const ver = ss(0.74, 0.86, b(x, y, 5, 5, 130, 260)) * tar, g = b(x, y, 20, 20), k = 0.92 + 0.16 * g;
-        o.r = mix(mix(200, 104, tar * 0.85), 74, ver * 0.7) * k + s[i] * 18; o.g = mix(mix(152, 72, tar * 0.85), 104, ver * 0.7) * k + s[i] * 14; o.b = mix(mix(64, 34, tar * 0.85), 86, ver * 0.7) * k + s[i] * 6;
+        o.r = mix(mix(186, 92, tar * 0.85), 74, ver * 0.7) * k + s[i] * 18; o.g = mix(mix(150, 72, tar * 0.85), 104, ver * 0.7) * k + s[i] * 14; o.b = mix(mix(78, 40, tar * 0.85), 86, ver * 0.7) * k + s[i] * 6;
         o.h = (a(x, y, 2, 2, 9, 3) - 0.5) * 0.14 - s[i] * 0.05 + ver * 0.08; o.ro = clamp01(mix(0.24, 0.62, tar) + ver * 0.25 - s[i] * 0.08); o.me = 1 - ver * 0.8 - tar * 0.15;
       });
     },
   },
   gold: {
-    tile: [0.2, 0.2], relief: 3, env: 1.2, gen: () => {
+    tile: [0.2, 0.2], relief: 3, env: 2.4, gen: () => {
       const { a, b } = fields(512), s = scr(53, 120, 90);
       return paint(512, (x, y, o, i) => {
         const grime = ss(0.5, 0.82, a(x, y, 2, 2, 5, 5) * 0.6 + b(x, y, 8, 8) * 0.4), g = b(x, y, 20, 20), k = 0.95 + 0.1 * g;
-        o.r = mix(255, 186, grime * 0.4) * k; o.g = mix(194, 124, grime * 0.4) * k + s[i] * 10; o.b = mix(88, 44, grime * 0.4) * k + s[i] * 8;
+        o.r = mix(255, 200, grime * 0.4) * k; o.g = mix(200, 132, grime * 0.4) * k + s[i] * 10; o.b = mix(88, 44, grime * 0.4) * k + s[i] * 8;
         o.h = (a(x, y, 3, 3) - 0.5) * 0.2 + (b(x, y, 12, 12) - 0.5) * 0.03 - s[i] * 0.03; o.ro = clamp01(0.19 + 0.2 * grime + 0.06 * g - s[i] * 0.05); o.me = 1;
       });
     },
   },
-  velvetYellow: { tile: [0.3, 0.3], relief: 2, sheen: '#ffe9a0', gen: () => velvet([206, 150, 26]) },
-  velvetWhite: { tile: [0.3, 0.3], relief: 2, sheen: '#ffffff', gen: () => velvet([226, 219, 204]) },
-  velvetRed: { tile: [0.3, 0.3], relief: 2, sheen: '#ff9a8a', gen: () => velvet([140, 16, 26]) },
+  velvetYellow: { tile: [0.3, 0.3], relief: 2, sheen: '#ffe9a0', gen: () => velvet([200, 138, 14]) },
+  velvetWhite: { tile: [0.3, 0.3], relief: 2, sheen: '#b8b0a4', gen: () => velvet([204, 197, 183]) },
+  velvetRed: { tile: [0.3, 0.3], relief: 2, sheen: '#ff9a8a', gen: () => velvet([132, 10, 20]) },
 };
 
 /** Size in metres covered by one repeat of each material's texture: [along U, along V]. */
@@ -530,8 +541,22 @@ export function mat(name: MatName, o: MatOpt = {}): THREE.MeshStandardMaterial {
     envMapIntensity: (s.env ?? 1) * (o.env ?? 1), color: new THREE.Color(o.tint ?? '#ffffff'),
   };
   const m = s.sheen
-    ? new THREE.MeshPhysicalMaterial({ ...common, sheen: 1, sheenRoughness: 0.5, sheenColor: new THREE.Color(s.sheen) })
+    ? new THREE.MeshPhysicalMaterial({ ...common, sheen: 0.45, sheenRoughness: 0.35, sheenColor: new THREE.Color(s.sheen) })
     : new THREE.MeshStandardMaterial(common);
+  // Speed: roughness, metalness and occlusion share one texture, so read it once instead of three times.
+  // Large stone and plaster surfaces also get one extra blurred, enlarged read of the colour map, which lightens and darkens
+  // broad areas so the repeats do not show on big walls.
+  const amt = (s.macro ?? 0).toFixed(2);
+  m.onBeforeCompile = (sh) => {
+    let f = sh.fragmentShader
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * texelRoughness.b;')
+      .replace('#include <aomap_fragment>', THREE.ShaderChunk.aomap_fragment.replace('texture2D( aoMap, vAoMapUv ).r', 'texelRoughness.r'));
+    if (s.macro) f = f.replace('#include <map_fragment>', `#include <map_fragment>
+      { vec3 m1 = texture2D(map, vMapUv * 0.137 + vec2(0.31, 0.77), 5.0).rgb, m0 = textureLod(map, vec2(0.5), 12.0).rgb;
+        diffuseColor.rgb *= mix(vec3(1.0), clamp((mix(m1 / m0, vec3(m1.g / m0.g), 0.8) - 1.0) * 1.5 + 1.0, 0.55, 1.45), ${amt}); }`);
+    sh.fragmentShader = f;
+  };
+  m.customProgramCacheKey = () => `puri${amt}`;
   const b = o.bump ?? 1;
   m.normalScale.set(b, b);
   m.name = key;
@@ -626,12 +651,12 @@ export function cylGeo(rTop: number, rBottom: number, h: number, m?: MatName, o:
   });
 }
 
-/** Sphere of radius r, UVs in metres (whole repeats around, so there is no seam). */
+/** Sphere of radius r, UVs in metres (whole repeats around, so no seam; a ball much smaller than one tile has a seam on its -X side). */
 export function ballGeo(r: number, m?: MatName, o: { seg?: number; tile?: [number, number] } = {}): THREE.BufferGeometry {
   const tile = tileOf(m, o.tile), seg = o.seg ?? 32;
   return cached(`ball|${r}|${seg}|${tile}`, () => {
     const g = new THREE.SphereGeometry(r, seg, Math.round(seg * 0.6)), uv = g.attributes.uv as THREE.BufferAttribute;
-    const around = Math.max(1, Math.round((2 * Math.PI * r) / tile[0]));
+    const turns = (2 * Math.PI * r) / tile[0], around = turns < 0.8 ? turns : Math.round(turns);
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * around, (uv.getY(i) * Math.PI * r) / tile[1]);
     return g;
   });
@@ -746,24 +771,24 @@ export type LampLightProps = {
   color?: string;
   /** flicker depth 0..0.3 (default 0.08) */ flicker?: number;
   /** cast shadows (the one shadow light of the shot). Costs six shadow passes. */ castShadow?: boolean;
-  /** shadow map size per cube face: 512 (default) or 1024 */ shadowSize?: number;
+  /** shadow map size per cube face: 1024 (default) or 512 */ shadowSize?: number;
   /** reach in metres after which the light is cut to zero (default 14) */ distance?: number;
   /** draw the flame: true, false, or a size multiplier (1 = 6 cm tall) */ flame?: boolean | number;
   /** halo strength around the flame 0..1 (default 0.5) */ halo?: number;
   seed?: number;
 };
 /** Warm point light with a flickering flame sprite. */
-export const LampLight: React.FC<LampLightProps> = ({ pos, t, intensity = 1, color = '#ffb46a', flicker: fl = 0.08, castShadow = false, shadowSize = 512, distance = 14, flame = true, halo = 0.5, seed = 0 }) => {
+export const LampLight: React.FC<LampLightProps> = ({ pos, t, intensity = 1, color = '#ffbe80', flicker: fl = 0.08, castShadow = false, shadowSize = 1024, distance = 14, flame = true, halo = 0.5, seed = 0 }) => {
   const f = flicker(t, fl, seed), wob = drift(t * 6, fl * 4, seed + 3);
   const fs = flame === true ? 1 : flame === false ? 0 : flame;
   const sway = Math.sin(t * 7.3 + seed) * 0.5 + Math.sin(t * 17.1 + seed * 2) * 0.3;
   return (
     <group position={pos}>
       <pointLight position={[wob[0], wob[1] * 0.5, wob[2]]} intensity={9 * intensity * f} color={color} distance={distance} decay={2} castShadow={castShadow}
-        shadow-mapSize={[shadowSize, shadowSize]} shadow-bias={-0.0025} shadow-normalBias={0.02} shadow-camera-near={0.04} shadow-camera-far={distance} shadow-radius={1.5} />
+        shadow-mapSize={[shadowSize, shadowSize]} shadow-bias={-0.004 / distance} shadow-normalBias={0.008} shadow-camera-near={0.04} shadow-camera-far={distance} shadow-radius={2.5} />
       {fs > 0 && (
         <>
-          <sprite position={[wob[0] * 0.5, -0.012 * fs, wob[2] * 0.5]} center={[0.5 - sway * 0.03, 0.16]} scale={[0.034 * fs * (1 + 0.05 * sway), 0.068 * fs * (1 + (f - 1) * 2), 1]} renderOrder={21}>
+          <sprite position={[wob[0] * 0.5, -0.012 * fs, wob[2] * 0.5]} center={[0.5 - sway * 0.03, 0.16]} scale={[0.044 * fs * (1 + 0.05 * sway), 0.068 * fs * (1 + (f - 1) * 2), 1]} renderOrder={21}>
             <spriteMaterial map={spriteTex('flame')} transparent depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} fog={false} />
           </sprite>
           {halo > 0 && <Glow pos={[0, 0.02 * fs, 0]} size={0.55 * fs} color="#ff9a3c" opacity={halo * 0.55 * f} />}
@@ -811,7 +836,7 @@ const beamMaterial = () => {
     m = new THREE.ShaderMaterial({
       uniforms: { uColor: { value: new THREE.Color('#ffffff') }, uOpacity: { value: 0.3 } },
       vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vL; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vL = uv.y; gl_Position = projectionMatrix * mv; }',
-      fragmentShader: 'uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vV; varying float vL; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); float a = pow(f, 2.2) * pow(vL, 1.6) * smoothstep(0.0, 0.08, 1.0 - vL) * uOpacity; gl_FragColor = vec4(uColor * a, a); }',
+      fragmentShader: 'uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vV; varying float vL; void main(){ float f = abs(dot(normalize(vN), normalize(vV))); float a = pow(f, 2.2) * pow(vL, 1.2) * smoothstep(0.0, 0.08, 1.0 - vL) * uOpacity; a += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.012 * step(0.002, a); gl_FragColor = vec4(uColor, max(a, 0.0)); }',
       transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
     });
     coneMat.set('beam', m);
@@ -860,12 +885,12 @@ export type DustProps = {
   /** distance in metres at which a mote has lost most of its light (default 1.6) */ reach?: number;
   /** mote size in metres (default 0.012) */ mote?: number;
   color?: string;
-  /** overall brightness 0..1 (default 0.5) */ opacity?: number;
+  /** overall brightness 0..1 (default 0.9) */ opacity?: number;
   /** drift speed multiplier (default 1 = a few millimetres per second) */ speed?: number;
   seed?: number;
 };
 /** Dust motes hanging in the air, drifting slowly, catching the lamp. */
-export const Dust: React.FC<DustProps> = ({ t, centre = [0, 1.2, 0], size = [4, 2.4, 4], count = 240, light, reach = 1.6, mote = 0.012, color = '#ffd9a8', opacity = 0.5, speed = 1, seed = 1 }) => {
+export const Dust: React.FC<DustProps> = ({ t, centre = [0, 1.2, 0], size = [4, 2.4, 4], count = 240, light, reach = 1.6, mote = 0.012, color = '#ffd9a8', opacity = 0.9, speed = 1, seed = 1 }) => {
   const base = useMemo(() => {
     const r = rng(seed * 31 + 7), a = new Float32Array(count * 8);
     for (let i = 0; i < a.length; i++) a[i] = r();
@@ -922,12 +947,12 @@ const grainTile = () => {
 };
 
 /** Vignette and film grain as a DOM layer (put it over a Stage3D or any 2D shot). Both strengths are 0..1. */
-export const FilmLook: React.FC<{ vignette?: number; grain?: number; frame?: number }> = ({ vignette = 0.5, grain = 0.07, frame }) => {
+export const FilmLook: React.FC<{ vignette?: number; grain?: number; frame?: number }> = ({ vignette = 0.5, grain = 0.04, frame }) => {
   const cur = useCurrentFrame(), f = frame ?? cur, r = rng(f * 7 + 3);
   return (
     <>
       {vignette > 0 && <AbsoluteFill style={{ pointerEvents: 'none', background: `radial-gradient(ellipse 78% 82% at 50% 48%, rgba(6,3,1,0) 42%, rgba(6,3,1,${0.32 * vignette}) 68%, rgba(6,3,1,${0.72 * vignette}) 88%, rgba(6,3,1,${0.94 * vignette}) 100%)` }} />}
-      {grain > 0 && <AbsoluteFill style={{ pointerEvents: 'none', backgroundImage: `url(${grainTile()})`, backgroundSize: '256px 256px', backgroundPosition: `${Math.floor(r() * 256)}px ${Math.floor(r() * 256)}px`, mixBlendMode: 'overlay', opacity: grain * 2.2 }} />}
+      {grain > 0 && <AbsoluteFill style={{ pointerEvents: 'none', backgroundImage: `url(${grainTile()})`, backgroundSize: '384px 384px', backgroundPosition: `${Math.floor(r() * 384)}px ${Math.floor(r() * 384)}px`, mixBlendMode: 'overlay', opacity: grain * 2.2 }} />}
     </>
   );
 };
@@ -946,10 +971,10 @@ function envTexture(kind: 'lamp' | 'day'): THREE.DataTexture {
     const d: V3 = [Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)];
     let r: number, g: number, b: number;
     if (kind === 'lamp') {
-      const fl = Math.max(0, -d[1]), k1 = lobe(d, key, 0.003), k2 = lobe(d, key, 0.09), s1 = lobe(d, side, 0.16), s2 = lobe(d, back, 0.1);
-      r = 0.016 + 0.07 * fl + 26 * k1 + 1.1 * k2 + 0.3 * s1 + 0.16 * s2;
-      g = 0.011 + 0.042 * fl + 15 * k1 + 0.62 * k2 + 0.17 * s1 + 0.09 * s2;
-      b = 0.007 + 0.02 * fl + 6 * k1 + 0.26 * k2 + 0.08 * s1 + 0.045 * s2;
+      const fl = Math.max(0, -d[1]), fr = 0.18 * Math.max(0, d[2]), k1 = lobe(d, key, 0.003), k2 = lobe(d, key, 0.09), s1 = lobe(d, side, 0.16), s2 = lobe(d, back, 0.1);
+      r = 0.02 + fr + 0.09 * fl + 26 * k1 + 1.7 * k2 + 0.55 * s1 + 0.3 * s2;
+      g = 0.015 + 0.68 * fr + 0.057 * fl + 16 * k1 + 1.06 * k2 + 0.34 * s1 + 0.19 * s2;
+      b = 0.011 + 0.4 * fr + 0.03 * fl + 7.5 * k1 + 0.55 * k2 + 0.18 * s1 + 0.11 * s2;
     } else {
       const up = Math.max(0, d[1]), dn = Math.max(0, -d[1]), hz = Math.pow(1 - Math.abs(d[1]), 6), s1 = lobe(d, sun, 0.002), s2 = lobe(d, sun, 0.12);
       r = d[1] > 0 ? mix(0.75, 0.2, Math.sqrt(up)) : mix(0.5, 0.3, dn);
@@ -987,7 +1012,7 @@ export type Stage3DProps = {
   envIntensity?: number;
   /** turns the surroundings about the vertical axis, degrees (moves the flame's reflection) */
   envRot?: number;
-  /** vignette 0..1 (default 0.45) and film grain 0..1 (default 0.07) laid over the canvas */
+  /** vignette 0..1 (default 0.45) and film grain 0..1 (default 0.04) laid over the canvas */
   vignette?: number;
   grain?: number;
   style?: React.CSSProperties;
@@ -1011,7 +1036,7 @@ const Rig: React.FC<{ cam: Cam; exposure: number; env: EnvKind; envIntensity: nu
 };
 
 /** The 3D stage: a canvas with filmic tone mapping whose camera is set from props on every frame. */
-export const Stage3D: React.FC<Stage3DProps> = ({ cam, q = 0.75, shadows = false, exposure = 1, bg = '#050302', fog, env = 'lamp', envIntensity = 1, envRot = 0, vignette = 0.45, grain = 0.07, style, children }) => {
+export const Stage3D: React.FC<Stage3DProps> = ({ cam, q = 0.75, shadows = false, exposure = 1, bg = '#050302', fog, env = 'lamp', envIntensity = 1, envRot = 0, vignette = 0.45, grain = 0.04, style, children }) => {
   const { width, height } = useVideoConfig();
   const w = Math.round(width * q), h = Math.round(height * q), clear = bg !== 'none';
   const dpr = typeof window === 'undefined' ? 1 : Math.min(1, window.devicePixelRatio || 1);
@@ -1057,9 +1082,9 @@ const Shelf: React.FC<{ shadows: boolean }> = ({ shadows }) => {
       {SHELF_LOW.map((n, i) => sample(n, i, 0.725, -0.28))}
       {SHELF_HIGH.map((n, i) => sample(n, i, 1.225, -0.5))}
       {/* lamp stand */}
-      <Cyl radius={[0.012, 0.016]} height={0.92} mat="iron" position={[0.16, 0.46, 0.42]} castShadow />
-      <Cyl radius={[0.07, 0.11]} height={0.03} mat="iron" position={[0.16, 0.015, 0.42]} castShadow receiveShadow />
-      <Cyl radius={[0.065, 0.03]} height={0.035} mat="brass" position={[0.16, 0.935, 0.42]} castShadow />
+      <Cyl radius={[0.012, 0.016]} height={1.14} mat="iron" position={[0.16, 0.57, 0.75]} castShadow />
+      <Cyl radius={[0.07, 0.11]} height={0.03} mat="iron" position={[0.16, 0.015, 0.75]} castShadow receiveShadow />
+      <Cyl radius={[0.055, 0.03]} height={0.03} mat="brass" position={[0.16, 1.155, 0.75]} castShadow />
     </>
   );
 };
@@ -1070,9 +1095,9 @@ const MaterialsShot: React.FC<{ t: number; day?: boolean; shadows?: boolean }> =
     { t: 4, pos: [0.1, 1.22, 1.95], look: [0.05, 0.99, -0.4] },
     { t: 8, pos: [0.85, 1.14, 2.1], look: [0.2, 0.98, -0.4], fov: 38 },
   ], t), t, 0.6);
-  const lamp: V3 = [0.16, 1.0, 0.42];
+  const lamp: V3 = [0.16, 1.22, 0.75];
   return (
-    <Stage3D cam={cam} shadows={shadows} exposure={day ? 0.9 : 1.15} bg={day ? '#b9c8d6' : '#050302'} fog={day ? undefined : ['#050302', 4, 12]} env={day ? 'day' : 'lamp'} envIntensity={day ? 0.9 : 1}>
+    <Stage3D cam={cam} shadows={shadows} exposure={day ? 0.8 : 1.35} bg={day ? '#b9c8d6' : '#050302'} fog={day ? undefined : ['#050302', 4, 12]} env={day ? 'day' : 'lamp'} envIntensity={day ? 0.9 : 1}>
       {day ? <DayLight azimuth={35} elevation={46} castShadow={shadows} target={[0, 0.8, 0]} area={3} /> : <LampLight pos={lamp} t={t} castShadow={shadows} />}
       <Shelf shadows={shadows} />
       {!day && <Dust t={t} light={lamp} centre={[0, 1.1, 0.6]} size={[3.5, 2, 2.2]} />}
@@ -1080,9 +1105,39 @@ const MaterialsShot: React.FC<{ t: number; day?: boolean; shadows?: boolean }> =
   );
 };
 
+// Night court with a sweeping search light: checks SearchLight, Copies, fog, Dust and ContactShadow.
+const PILLARS: Copy[] = [-3, -1, 1, 3].flatMap((x) => [-1, -4].map((z): Copy => ({ p: [x * 1.3, 1.6, z] })));
+const CAPS: Copy[] = PILLARS.map((c): Copy => ({ p: [c.p[0], 3.3, c.p[2]] }));
+const SearchShot: React.FC<{ t: number }> = ({ t }) => {
+  const aim: V3 = [-6 + t * 1.1, 1.7, -6];
+  return (
+    <Stage3D cam={handheld(orbit([0, 1.6, -2.5], 8.6, 0.5, -10 + t * 2.2, 42), t)} shadows exposure={1.1} bg="#05070b" fog={['#05070b', 7, 26]} envIntensity={0.35}>
+      <hemisphereLight args={['#33476b', '#120d08', 0.5]} />
+      <Floor size={[24, 18]} mat="stoneFloor" position={[0, 0, 0]} receiveShadow />
+      <Panel size={[24, 5]} mat="stone" position={[0, 2.5, -6]} receiveShadow />
+      <Copies geometry={boxGeo(0.55, 3.2, 0.55, 'stoneBlock', { r: 0.03 })} material="stoneBlock" items={PILLARS} castShadow receiveShadow />
+      <Copies geometry={boxGeo(0.85, 0.25, 0.85, 'stoneBlock', { r: 0.03 })} material="stoneBlock" items={CAPS} castShadow receiveShadow />
+      {PILLARS.map((c, i) => <ContactShadow key={i} pos={[c.p[0], 0, c.p[2]]} size={1.3} box />)}
+      <SearchLight pos={[4.6, 4.6, 1.2]} target={aim} angle={10} intensity={1.4} castShadow />
+      <LampLight pos={[0, 0.5, 0.6]} t={t} intensity={0.6} flame={1.6} />
+      <Dust t={t} centre={[0, 2, 0]} size={[9, 4, 7]} light={[0, 0.5, 0.6]} />
+    </Stage3D>
+  );
+};
+
+// Two stages mounted at once between 3 s and 5 s: checks cross-fades and shared materials.
+const CrossfadeShot: React.FC<{ t: number }> = ({ t }) => (
+  <AbsoluteFill style={{ background: '#000' }}>
+    {t < 5 && <MaterialsShot t={t} />}
+    {t >= 3 && <AbsoluteFill style={{ opacity: ss(3, 5, t) }}><SearchShot t={t - 3} /></AbsoluteFill>}
+  </AbsoluteFill>
+);
+
 export const GALLERY_BASE: Record<string, React.FC<{ t: number }>> = {
   materials: ({ t }) => <MaterialsShot t={t} />,
   'materials-day': ({ t }) => <MaterialsShot t={t} day />,
+  searchlight: SearchShot,
+  crossfade: CrossfadeShot,
   'materials-noshadow': ({ t }) => <MaterialsShot t={t} shadows={false} />,
   'materials-day-noshadow': ({ t }) => <MaterialsShot t={t} day shadows={false} />,
 };
