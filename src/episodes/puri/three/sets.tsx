@@ -1,5 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useLayoutEffect, useMemo } from 'react';
 import { AbsoluteFill } from 'remotion';
+import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   ContactShadow, Copies, DayLight, Dust, Floor, LampLight, SearchLight, Stage3D, camPath, clamp01, cylGeo, handheld, mat, mix, rng, ss,
@@ -732,9 +733,31 @@ const Pennant: React.FC<{ t: number; len: number; h: number; pos: V3; rot?: numb
   return <mesh geometry={geo.n} position={pos} rotation={[0, rot, 0]} castShadow frustumCulled={false}><meshStandardMaterial vertexColors side={THREE.DoubleSide} roughness={0.8} /></mesh>;
 };
 
+/** how much of the sky, the horizon haze and the background is left at highlight k (linear light) */
+const skyLeft = (k: number): V3 => [1 - 0.45 * k, 1 - 0.46 * k, 1 - 0.44 * k];
+/** Dims the stage's fog and background with the sky dome while the highlight is on, so that no bright band shows at the horizon.
+ *  A fog that is already at or below the dimmed haze (a night scene, or a caller that dims it itself) is left alone.
+ *  It works inside the draw call and puts the colours back after it, so the stage's own props are never changed. */
+const HorizonDim: React.FC<{ hi: number }> = ({ hi }) => {
+  const scene = useThree((s) => s.scene);
+  // Set during render, like the stage's Rig: ThreeCanvas draws the frame in an effect that runs before ours would.
+  if (hi > 0) {
+    const left = skyLeft(hi), haze = new THREE.Color('#f3e6d0'), saved: [THREE.Color, THREE.Color][] = [];
+    const dim = (c: THREE.Color) => {
+      saved.push([c, c.clone()]);
+      const k = (now: number, full: number, f: number) => now * Math.min(1, Math.max(f, (full * f) / Math.max(now, 1e-5)));
+      c.setRGB(k(c.r, haze.r, left[0]), k(c.g, haze.g, left[1]), k(c.b, haze.b, left[2]), THREE.LinearSRGBColorSpace);
+    };
+    scene.onBeforeRender = () => { if (scene.fog) dim(scene.fog.color); if (scene.background instanceof THREE.Color) dim(scene.background); };
+    scene.onAfterRender = () => { for (const [c, was] of saved.splice(0)) c.copy(was); };
+  } else { scene.onBeforeRender = () => {}; scene.onAfterRender = () => {}; }
+  useLayoutEffect(() => () => { scene.onBeforeRender = () => {}; scene.onAfterRender = () => {}; }, [scene]);
+  return null;
+};
+
 export type TempleProps = {
   /** seconds: the flag */ t: number;
-  /** 'ratna' lights the annex warmly and lets the rest fall back */ highlight?: 'ratna' | null;
+  /** 'ratna' lights the annex warmly and lets the rest fall back (halls, ground, horizon haze and sky together) */ highlight?: 'ratna' | null;
   /** strength of the highlight 0..1, to fade it in (default 1 when highlight is set) */ highlightAmt?: number;
   /** 0..1: the annex roof lifts away */ cut?: number;
   /** false = bring your own light */ lights?: boolean;
@@ -746,7 +769,8 @@ export const TempleComplex: React.FC<TempleProps> = ({ t, highlight = null, high
   const e = ss(0, 1, cut), up = 9.5 * ss(0, 0.6, cut), side = -13 * ss(0.35, 1, cut); void e;
   return (
     <group>
-      {sky && <mesh geometry={skyGeo()} renderOrder={-10} frustumCulled={false}><meshBasicMaterial vertexColors side={THREE.BackSide} fog={false} depthWrite={false} toneMapped={false} color={new THREE.Color(1 - 0.45 * hi, 1 - 0.46 * hi, 1 - 0.44 * hi)} /></mesh>}
+      <HorizonDim hi={hi} />
+      {sky && <mesh geometry={skyGeo()} renderOrder={-10} frustumCulled={false}><meshBasicMaterial vertexColors side={THREE.BackSide} fog={false} depthWrite={false} toneMapped={false} color={new THREE.Color(...skyLeft(hi))} /></mesh>}
       <group scale={TS}>
         <mesh geometry={T.stone} material={stone} castShadow receiveShadow />
         <mesh geometry={T.dark} material={vmat('stoneBlock', '#fbfbfb')} />

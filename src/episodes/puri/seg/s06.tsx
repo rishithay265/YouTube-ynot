@@ -4,7 +4,7 @@ import type { Scene, SceneMeta, SP } from '../shell';
 import { since } from '../shell';
 import { Art, Bd, Box, C, Chip, Counter, DateStamp, FONT, Ground, Hd, Icon, Lower, Paper, QBoard, QIcon, Quote, Rv, Stamp, Tag, Ui, backOut, clamp, easeOut, lerp, light, seeded, shadow, smooth } from '../kit';
 import type { QRow } from '../kit';
-import { Stage3D, camPath, handheld, ss, LampLight } from '../three/base';
+import { Stage3D, camPath, handheld, mix, ss, LampLight } from '../three/base';
 import { Treasury, TREASURY, TREASURY_STAGE } from '../three/sets';
 import { IronChest, LacSeal, Padlock, SteelCupboard, WoodChest, WoodCupboard, keyholeAt } from '../three/props';
 
@@ -13,28 +13,46 @@ import { IronChest, LacSeal, Padlock, SteelCupboard, WoodChest, WoodCupboard, ke
 //   research/puri/stills.sh src/episodes/puri/entries/s06.entry.tsx PuriSeg <outDir> <t1,t2,...> 0.5
 
 // ---------------------------------------------------------------- small drawings
-/** Two entwined cords with calm heads, like the serpent stones under temple trees. A carved motif, not an animal. pathLength = 1 draws it. */
-const KNOT = (() => {
-  const n = 120, H0 = 620, A = 74; const mk = (sg: number) => {
-    let d = '';
-    for (let i = 0; i <= n; i++) { const u = i / n; const a = A * (1 - 0.35 * u) * Math.sin(u * Math.PI * 4) * sg; d += `${i ? 'L' : 'M'}${(130 + a).toFixed(1)} ${(H0 - u * (H0 - 118)).toFixed(1)}`; }
-    return d + ` C ${130 + sg * 26} 84, ${130 + sg * 66} 84, ${130 + sg * 60} 46`;
+/** A carved naga stone, like those under temple trees: two bodies that cross twice, tapering to the tail, with plain flat hoods, cut into a slab with an arched top. A carved motif, not an animal. */
+const NAGA = (() => {
+  const n = 90, TAU = Math.PI * 2;
+  const at = (sg: number, u: number) => { const a = (30 + 19 * u) * Math.sin(Math.PI / 2 + u * TAU) * sg; return [150 + a, 592 - u * 352]; }; // u 0 = tail, 1 = neck
+  const body = (sg: number) => { // a ribbon that grows from 5 to 34 wide
+    const L: string[] = [], R: string[] = [];
+    for (let i = 0; i <= n; i++) { const u = i / n, [x, y] = at(sg, u), [x2, y2] = at(sg, u + 0.004), l = Math.hypot(x2 - x, y2 - y), w = 2.5 + 14.5 * Math.pow(u, 0.6), nx = (-(y2 - y) / l) * w, ny = ((x2 - x) / l) * w; L.push(`${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)}`); R.unshift(`${(x - nx).toFixed(1)} ${(y - ny).toFixed(1)}`); }
+    return `M${L.concat(R).join(' L')} Z`;
   };
-  return [mk(1), mk(-1)];
+  const mid = (sg: number) => Array.from({ length: n + 1 }, (_, i) => { const [x, y] = at(sg, i / n); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join(' ');
+  return { a: body(1), b: body(-1), ma: mid(1), mb: mid(-1), neck: [at(1, 1), at(-1, 1)] };
 })();
-const NagaKnot: React.FC<{ p: number; h?: number; c?: string; bg?: string }> = ({ p, h = 660, c = C.goldHi, bg = '#20130a' }) => (
-  <svg width={(h * 260) / 660} height={h} viewBox="0 0 260 660" style={{ display: 'block', overflow: 'visible' }}>
-    {KNOT.map((d, i) => (
-      <g key={i} fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d={d} pathLength={1} stroke={bg} strokeWidth={34} strokeDasharray={`${clamp(p)} 2`} />
-        <path d={d} pathLength={1} stroke={c} strokeWidth={22} strokeDasharray={`${clamp(p)} 2`} />
-        <path d={d} pathLength={1} stroke={bg} strokeWidth={5} strokeDasharray={`${clamp(p)} 2`} opacity={0.75} />
+const NagaStone: React.FC<{ p: number; h?: number }> = ({ p, h = 660 }) => {
+  const slab = 'M22 640 V170 C22 80 78 26 150 14 C222 26 278 80 278 170 V640 Z';
+  const cut = { fill: 'url(#s06naga)', stroke: '#33261a', strokeWidth: 5, strokeLinejoin: 'round' as const };
+  // a plain raised hood: narrow at the neck, wide above, a flat rounded top
+  const hood = (x: number, y: number, a: number) => <g transform={`translate(${x} ${y}) rotate(${a}) scale(0.88 1)`}>
+    <path d="M-16 14 C-18 -12 -46 -40 -46 -78 C-46 -112 -26 -126 0 -126 C26 -126 46 -112 46 -78 C46 -40 18 -12 16 14 Z" {...cut} />
+    <path d="M-20 -30 Q0 -20 20 -30 M-29 -50 Q0 -38 29 -50 M-33 -70 Q0 -58 33 -70" fill="none" stroke="#4a3826" strokeWidth={4} strokeLinecap="round" opacity={0.7} /></g>;
+  return (
+    <svg width={(h * 300) / 660} height={h} viewBox="0 0 300 660" style={{ display: 'block', overflow: 'visible', opacity: clamp(p * 2.2), filter: 'drop-shadow(0 26px 34px rgba(0,0,0,0.65))' }}>
+      <defs>
+        <linearGradient id="s06slab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8d7a62" /><stop offset="0.55" stopColor="#5f5040" /><stop offset="1" stopColor="#3a3025" /></linearGradient>
+        <linearGradient id="s06naga" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="250" y2="600"><stop offset="0" stopColor="#d9bd8c" /><stop offset="0.5" stopColor="#ad9068" /><stop offset="1" stopColor="#7c6548" /></linearGradient>
+        <filter id="s06grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves={4} seed={4} /><feColorMatrix type="matrix" values="0 0 0 0 0.06  0 0 0 0 0.04  0 0 0 0 0.02  0 0 0 1.7 -0.72" /><feComposite in2="SourceGraphic" operator="in" /></filter>
+      </defs>
+      <path d="M4 640 H296 V658 H4 Z" fill="#4a3d2f" stroke="#1d140c" strokeWidth={3} />
+      <path d={slab} fill="url(#s06slab)" stroke="#1d140c" strokeWidth={4} />
+      <path d="M44 618 V174 C44 98 90 52 150 40 C210 52 256 98 256 174 V618 Z" fill="rgba(20,12,6,0.42)" stroke="rgba(255,230,185,0.28)" strokeWidth={3} />
+      <g opacity={smooth((p - 0.25) / 0.6)}>
+        <path d={NAGA.a} {...cut} /><path d={NAGA.ma} fill="none" stroke="rgba(255,240,205,0.35)" strokeWidth={3} />
+        <path d={NAGA.b} {...cut} /><path d={NAGA.mb} fill="none" stroke="rgba(255,240,205,0.35)" strokeWidth={3} />
+        {/* the upper crossing: the first body passes over the second */}
+        <clipPath id="s06over"><rect x={0} y={282} width={300} height={96} /></clipPath><g clipPath="url(#s06over)"><path d={NAGA.a} {...cut} /><path d={NAGA.ma} fill="none" stroke="rgba(255,240,205,0.35)" strokeWidth={3} /></g>
+        {hood(NAGA.neck[1][0], NAGA.neck[1][1], -3)}{hood(NAGA.neck[0][0], NAGA.neck[0][1], 3)}
       </g>
-    ))}
-    {[1, -1].map((s) => <g key={s} opacity={clamp((p - 0.96) / 0.04)}><ellipse cx={130 + s * 60} cy={36} rx={27} ry={35} fill={c} stroke={bg} strokeWidth={4} transform={`rotate(${s * -14} ${130 + s * 60} 36)`} /><circle cx={130 + s * 54} cy={30} r={4} fill={bg} /></g>)}
-    <path d="M52 640 H208" stroke={c} strokeWidth={8} strokeLinecap="round" opacity={clamp(p * 3)} />
-  </svg>
-);
+      <path d={slab} fill="#000" filter="url(#s06grain)" opacity={0.8} />
+    </svg>
+  );
+};
 const Person: React.FC<{ s?: number; c: string; style?: React.CSSProperties }> = ({ s = 60, c, style }) => (
   <svg width={s} height={s * 1.25} viewBox="0 0 40 50" style={{ display: 'block', ...style }}><circle cx={20} cy={13} r={9.5} fill={c} /><path d="M3 49 C3 33 10 26 20 26 C30 26 37 33 37 49 Z" fill={c} /></svg>
 );
@@ -48,7 +66,7 @@ const Clock: React.FC<{ h: number; m: number; s?: number; face?: string }> = ({ 
   </svg>
 );
 
-const HOOK: QRow[] = [{ s: 'bel', from: 'bel' }, { s: 'bel', from: 'bel' }, { s: 'bel', from: 'bel' }, { s: 'none', from: 'none' }];
+const HOOK: QRow[] = [{ s: 'bel' }, { s: 'open' }, { s: 'open' }, { s: 'none' }];
 
 // ---------------------------------------------------------------- p49
 const title: Scene = ({ t, d, T, on }) => {
@@ -57,7 +75,7 @@ const title: Scene = ({ t, d, T, on }) => {
     <>
       <Ground t={T} tone="stone" lx={0.5} ly={0.4} />
       <AbsoluteFill style={{ transform: `scale(${z})` }}>
-        <Box x={250} y={190}><NagaKnot p={smooth(t / 1.0)} h={640} /></Box>
+        <Box x={200} y={170}><NagaStone p={clamp(t / 0.7)} h={680} /></Box>
         <Box x={640} y={330} w={1200}>
           <Rv p={clamp((t - 0.05) / 0.4)}><Hd s={96} c={C.cream} style={light}>మరి</Hd></Rv>
           <Rv p={on('snakes', 0.4)} dy={40}><Hd s={250} c={C.goldHi} style={{ ...light, lineHeight: 1.2, whiteSpace: 'nowrap' }}>పాములు?</Hd></Rv>
@@ -157,7 +175,7 @@ const row: Scene = ({ t, d, T, on }) => {
     <>
       <Ground t={T} tone="stone" lx={0.2} ly={0.4} />
       <AbsoluteFill style={{ transform: `scale(${1 + 0.03 * (t / d)})` }}>
-        <Box x={110} y={215} style={{ opacity: 0.95 }}><NagaKnot p={smooth(t / 0.9)} h={600} /></Box>
+        <Box x={96} y={190}><NagaStone p={clamp(t / 0.6)} h={640} /></Box>
         <Paper x={430} y={175} w={1390} h={660} p={a} from="R" pad="46px 60px">
           <div style={{ display: 'flex', alignItems: 'center', gap: 26 }}><QIcon k="snake" s={96} c={C.red} w={5} /><Hd s={92} c={C.ink} style={{ whiteSpace: 'nowrap' }}>పాములు కాపలా ఉన్నాయా?</Hd></div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 36, margin: '26px 0 30px' }}><Tag k="bel" s={54} label="భక్తుల నమ్మకం" p={clamp((t - 0.2) / 0.4)} /></div>
@@ -166,28 +184,31 @@ const row: Scene = ({ t, d, T, on }) => {
           <div style={{ position: 'absolute', right: 56, bottom: 44 }}><Stamp p={w} s={62} c={C.rec} rot={-4}>అధికారుల మాట</Stamp></div>
         </Paper>
       </AbsoluteFill>
-      <QBoard compact p={clamp((t - 0.2) / 0.4)} focus={0} rows={[{ s: 'bel', from: 'bel' }, ...HOOK.slice(1)]} />
+      <QBoard compact p={clamp((t - 0.2) / 0.4)} focus={0} rows={HOOK} rp={[1 - 0.45 * Math.sin(on('word', 0.7) * Math.PI), 1, 1, 1]} />
     </>
   );
 };
 
 // ---------------------------------------------------------------- p52, p53 in the reconstructed room
 const KIND = { woodCupboard: WoodCupboard, steelCupboard: SteelCupboard, woodChest: WoodChest, ironChest: IronChest };
-const Seven: React.FC = () => <>{TREASURY.containers.map((s, i) => { const K = KIND[s.kind]; return <K key={i} position={s.pos} rotation={[0, (s.rot * Math.PI) / 180, 0]} seed={i + 1} />; })}</>;
+const Seven: React.FC = () => <>{TREASURY.containers.map((s, i) => { const K = KIND[s.kind]; const rot: [number, number, number] = [0, (s.rot * Math.PI) / 180, 0];
+  return s.kind === 'ironChest' ? <IronChest key={i} position={s.pos} rotation={rot} seed={i + 1} locks={1} /> : <K key={i} position={s.pos} rotation={rot} seed={i + 1} locked={i === 0} />; })}</>; // locks as in S05 (H30)
 
 const shut: Scene = ({ t, on }) => {
-  const cam = handheld(camPath([{ t: -1.5, pos: [1.75, 1.75, -0.7], look: [-0.9, 0.95, -4], fov: 58 }, { t: 4.5, pos: [0.9, 1.5, -1.15], look: [-0.9, 0.95, -4.1] }, { t: 10.5, pos: [-0.3, 1.25, -1.6], look: [-0.9, 1.0, -4.2] }], t), t, 0.5);
+  // low along the shut doors of the cupboards, then along the lids of the two wooden chests
+  const cam = handheld(camPath([{ t: -1, pos: [-0.1, 1.0, -2.75], look: [-1.0, 1.05, -4.1], fov: 40 }, { t: 1.9, pos: [-0.45, 0.95, -2.35], look: [-1.55, 0.85, -3.9], fov: 42 }, { t: 4.2, pos: [-0.55, 0.92, -1.15], look: [-1.6, 0.42, -2.45], fov: 44 }, { t: 10, pos: [-0.35, 0.86, -0.75], look: [-1.42, 0.5, -2.3], fov: 44 }], t), t, 0.4);
   const away = 1 - on('once', 0.35);
   return (
     <>
-      <Stage3D q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}><Treasury t={t} outerLamp={0.4} corridor={false} /><Seven /><LampLight pos={[-0.7, 1.35, -1.5]} t={t} intensity={0.35} flame={false} halo={0} /></Stage3D>
-      <Box x={100} y={690}>
+      <Stage3D q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}><Treasury t={t} outerLamp={0.4} corridor={false} /><Seven /><LampLight pos={[-0.4, 1.2, -1.9]} t={t} intensity={0.3} flame={false} halo={0} /></Stage3D>
+      <Box x={0} y={0} w={1920} h={1080} style={{ background: 'linear-gradient(270deg, rgba(10,6,3,0.88) 0%, rgba(10,6,3,0.6) 38%, rgba(10,6,3,0) 62%)', opacity: 0.35 + 0.65 * on('once', 0.6) }} />
+      <Box x={1010} y={600} w={850}>
         <div style={{ opacity: away }}>
           <div style={{ display: 'flex', gap: 24 }}><Chip p={on('cup')} s={54}>బీరువాలు</Chip><Chip p={on('chest')} s={54}>పెట్టెలు</Chip></div>
           <Rv p={on('not', 0.35)} style={{ marginTop: 14 }}><Hd s={128} c={C.goldHi} style={light}>తెరవలేదు</Hd></Rv>
         </div>
       </Box>
-      <Quote p={on('once', 0.6)} x={90} y={600} w={1500} s={52} from="L" text="తరలింపు ఒకేసారి పూర్తి చేయాలి, ఆ రోజు అది సాధ్యం కాదు" hl="ఒకేసారి పూర్తి చేయాలి" mark={on('once', 0.9, 0.5)} who="అధికారుల మాట" date="2024 జూలై 14" tag="rec" />
+      <Quote p={on('once', 0.6)} x={960} y={250} w={890} s={54} from="R" text="తరలింపు ఒకేసారి పూర్తి చేయాలి, ఆ రోజు అది సాధ్యం కాదు" hl="ఒకేసారి పూర్తి చేయాలి" mark={on('once', 0.9, 0.5)} who="అధికారుల మాట" date="2024 జూలై 14" tag="rec" />
     </>
   );
 };
@@ -227,20 +248,30 @@ const reopen: Scene = (sp) => {
   const { t, on } = sp;
   const o = since(sp, 'open');
   const at = t - o; // scene time of the "open" cue
-  const cam = handheld(camPath([
-    { t: -1.5, pos: [-0.75, 1.62, 3.75], look: [-0.85, 1.1, 0], fov: 46 },
-    { t: at - 0.2, pos: [-0.45, 1.55, 3.0], look: [-0.5, 1.1, 0] },
-    { t: at + 1.4, pos: [0.0, 1.5, 1.5], look: [0.0, 1.05, -2], fov: 50 },
-    { t: at + 3.2, pos: [0.25, 1.5, -0.35], look: [-0.5, 0.95, -4], fov: 60 },
-    { t: at + 6.5, pos: [0.2, 2.35, -0.55], look: [-0.05, 0.25, -3.3], fov: 68 }], t), t, 0.6);
-  const dOut = 1 - ss(0, 0.6, o);
-  const list: [string, string, number][] = [['3', 'చెక్క బీరువాలు', 0], ['1', 'స్టీల్ బీరువా', 0.35], ['2', 'చెక్క పెట్టెలు', 1.0], ['1', 'ఇనుప పెట్టె', 1.35]];
+  const X = at - 0.85, close = t < X; // X = the cut from the lock to the gate
+  const L = TREASURY.gateLocks, k = keyholeAt(), un = t - 1.35; // the seal comes off, then the lock opens
+  const cam = handheld(close
+    ? camPath([{ t: -1, pos: [0.02, 1.2, 1.2], look: [0.33, 1.02, 0.4], fov: 27 }, { t: X + 1, pos: [0.1, 1.12, 1.08], look: [0.35, 1.0, 0.4], fov: 27 }], t)
+    : camPath([
+      { t: X - 1.2, pos: [-0.5, 1.58, 3.3], look: [-0.45, 1.1, 0], fov: 46 },
+      { t: at + 0.4, pos: [-0.3, 1.54, 2.7], look: [-0.3, 1.1, 0], fov: 46 },
+      { t: at + 1.7, pos: [0.0, 1.5, 1.4], look: [-0.05, 1.05, -2], fov: 50 },
+      { t: at + 3.3, pos: [0.15, 1.52, -0.3], look: [-0.15, 0.95, -4], fov: 58 },
+      { t: at + 7, pos: [0.12, 1.66, -0.18], look: [-0.05, 0.86, -3.8], fov: 60 }], t), t, 0.5);
+  const dOut = 1 - ss(0, 0.6, o), light0 = ss(0.4, 2.1, o);
+  const list: [string, string, number][] = [['3', 'చెక్క బీరువాలు', 0], ['1', 'స్టీల్ బీరువా', 0.15], ['2', 'చెక్క పెట్టెలు', 0.3], ['1', 'ఇనుప పెట్టె', 0.45]];
   return (
     <>
-      <Stage3D q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}><Treasury t={t} gate={ss(0, 1.9, o)} outerLamp={0.6} corridor={false} /><Seven />
-        <LampLight pos={[0.6, 1.5, -1.6]} t={t} intensity={0.5} flame={false} halo={0} />
-        {/* the locks of 14 July: opened, then taken away past the camera before the gate moves */}
-        {TREASURY.gateLocks.slice(0, 2).map((p, i) => { const g = ss(-1.15 + i * 0.3, -0.35 + i * 0.3, o), h = g * g; return g < 1 && <Padlock key={i} position={[p[0] + 1.3 * h, p[1] - 0.5 * h, p[2] + 0.12 * Math.min(1, g * 4) + 2.2 * h]} rotation={[0, 0.5 * h, 0]} metal="brass" seed={i + 2} open={ss(-2.1 + i * 0.3, -1.2 + i * 0.3, o)} />; })}
+      <Stage3D q={0.62} shadows {...TREASURY_STAGE} exposure={1.5} cam={cam}>
+        <Treasury t={t} gate={ss(-0.45, 1.5, o)} lamp={close ? 0 : light0} outerLamp={mix(0.95, 0.5, light0)} shadowFrom={light0 > 0 && !close ? 'inner' : 'none'} corridor={false} />
+        {!close && <Seven />}
+        {!close && light0 > 0 && <LampLight pos={[0.6, 1.5, -1.6]} t={t} intensity={0.5 * light0} flame={false} halo={0} />}
+        {close && <LampLight pos={[-0.35, 1.5, 1.5]} t={t} seed={5} intensity={0.35} flame={false} castShadow />}
+        {/* the new, sealed locks of 14 July, from close by; the gate is only seen after they are off */}
+        {close && L.slice(0, 2).map((p, i) => <React.Fragment key={i}>
+          <Padlock position={p} metal="brass" seed={i + 2} seal={un <= 0} open={ss(0.35 + i * 0.1, 1.5 + i * 0.1, un)} />
+          {un > 0 && un < 0.7 && <LacSeal position={[p[0] + k[0], p[1] + k[1] - 4.9 * un * un, p[2] + k[2] + 0.1 * un]} rotation={[un * 4, 0, un * 2]} r={0.0185} seed={i + 2} />}
+        </React.Fragment>)}
       </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(20deg, rgba(8,5,3,0.85) 8%, rgba(8,5,3,0) 55%)', opacity: dOut }} />
       <DateStamp p={on('date', 0.9)} date="2024 జూలై 18" day="గురువారం" time="ఉదయం 9:51" pt={on('time', 0.5)} y={590} s={98} o={dOut} />
@@ -460,24 +491,25 @@ const DARKER = 'rgba(20,11,6,0.95)';
 const ours: Scene = (sp) => {
   const { t, on } = sp;
   const tt = t + REQ_LEN; const [x0, y0] = wallAt(OURS, tt);
-  const z = smooth(clamp(t / 0.95)), open = on('therefore', 0.7), k = lerp(1, 1.9, z), k2 = lerp(k, 1.62, smooth(open));
+  const z = smooth(clamp(t / 0.95)), open = on('therefore', 0.6), sheet = easeOut(on('therefore', 0.7, 0.25)), k = lerp(1, 1.9, z), k2 = lerp(k, 1.62, smooth(open));
   const x = lerp(lerp(x0, 542, z), 90, smooth(open)), y = lerp(lerp(y0, 190, z), 215, smooth(open));
-  const src: [string, 'doc' | 'book' | 'news', number][] = [['ఆలయ నిబంధనలు, 1960', 'book', on('therefore', 0.35, 0.65)], ['కోర్టు ఆదేశాలు', 'doc', on('main', 0.35)], ['శాసనసభ సమాధానాలు', 'doc', on('main', 0.35, 0.5)], ['పురావస్తు శాఖ ప్రకటనలు', 'doc', on('src', 0.35)], ['ఆనాటి వార్తలు', 'news', on('desc', 0.35)]];
+  const src: [string, 'doc' | 'book' | 'news', number][] = [['ఆలయ నిబంధనలు, 1960', 'book', on('therefore', 0.35, 0.85)], ['కోర్టు ఆదేశాలు', 'doc', on('main', 0.35)], ['శాసనసభ సమాధానాలు', 'doc', on('main', 0.35, 0.5)], ['పురావస్తు శాఖ ప్రకటనలు', 'doc', on('src', 0.35)], ['ఆనాటి వార్తలు', 'news', on('desc', 0.35)]];
   return (
     <>
       <AbsoluteFill style={{ background: '#0d0805' }} />
       <VideoWall tt={tt} grey={1} hide />
       <AbsoluteFill style={{ background: `rgba(10,6,3,${lerp(0.42, 0.8, z)})` }} />
       <div style={{ position: 'absolute', left: x, top: y, transform: `scale(${k2})`, transformOrigin: '0 0', borderRadius: 16, boxShadow: `0 20px 60px rgba(0,0,0,0.7), 0 0 ${40 * z}px rgba(255,205,110,0.4)` }}><Thumb i={OURS} grey={0} /></div>
-      <Box x={0} y={705} w={1920} style={{ textAlign: 'center', opacity: 1 - open }}><Rv p={on('us', 0.4)}><Hd s={92} style={{ ...light, whiteSpace: 'nowrap' }}>ఆ మాట మాకూ వర్తిస్తుంది</Hd></Rv></Box>
+      <Box x={0} y={705} w={1920} style={{ textAlign: 'center', opacity: 1 - clamp(open * 3) }}><Rv p={on('us', 0.4)}><Hd s={92} style={{ ...light, whiteSpace: 'nowrap' }}>ఆ మాట మాకూ వర్తిస్తుంది</Hd></Rv></Box>
       <Box x={90} y={680} w={715}>
-        <Rv p={on('therefore', 0.5, 0.3)}><Hd s={62} style={{ ...light, whiteSpace: 'nowrap' }}>ఆ మాట మాకూ వర్తిస్తుంది</Hd></Rv>
+        <Rv p={on('therefore', 0.4, 0.7)}><Hd s={62} style={{ ...light, whiteSpace: 'nowrap' }}>ఆ మాట మాకూ వర్తిస్తుంది</Hd></Rv>
         <div style={{ display: 'flex', gap: 18, marginTop: 26 }}><Tag k="rec" s={34} p={on('main', 0.4)} /><Tag k="bel" s={34} p={on('src', 0.4)} /></div>
         <div style={{ marginTop: 18 }}><Tag k="unk" s={34} p={on('desc', 0.4)} /></div>
       </Box>
-      <Paper x={880} y={150} w={970} h={790} p={open} from="B" pad="40px 56px">
+      {/* opaque from its first frame: it only slides */}
+      {sheet > 0 && <Box x={0} y={0} style={{ transform: `translateY(${(1 - sheet) * 960}px)` }}><Paper x={880} y={150} w={970} h={790} p={1} pad="40px 56px">
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}><Hd s={82} c={C.ink}>ఆధారాలు</Hd><Ui s={44} c={C.red} w={800}>డిస్క్రిప్షన్‌లో</Ui></div>
-        <div style={{ height: 4, background: C.ink, opacity: 0.7, margin: '4px 0 22px', width: `${easeOut(open) * 100}%` }} />
+        <div style={{ height: 4, background: C.ink, opacity: 0.7, margin: '4px 0 22px', width: `${sheet * 100}%` }} />
         {src.map(([s, ic, p]) => (
           <div key={s} style={{ height: 112, borderBottom: `2px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: 26 }}>
             <Rv p={p} dy={0} dx={-30} style={{ display: 'flex', alignItems: 'center', gap: 26, width: '100%' }}>
@@ -487,7 +519,7 @@ const ours: Scene = (sp) => {
             </Rv>
           </div>
         ))}
-      </Paper>
+      </Paper></Box>}
     </>
   );
 };

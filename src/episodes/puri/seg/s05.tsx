@@ -6,7 +6,7 @@ import { since } from '../shell';
 import { Art, Bd, Box, C, Chip, Compare, DateStamp, DocCard, FONT, Ground, H, Hd, Lower, Mark, Paper, Quote, Rv, Stamp, Tag, Ui, W, YearRibbon, backOut, clamp, easeOut, lerp, shadow, smooth } from '../kit';
 import { Block, ContactShadow, Copies, Cyl, Dust, Floor, LampLight, Panel as Panel3, Stage3D, camPath, handheld, mat, mix, rng, ss, type Cam as Cam3 } from '../three/base';
 import { TREASURY, TREASURY_STAGE, Treasury } from '../three/sets';
-import { ClothBundle, Diya, IronChest, Key, KeyPair, NewTeakChest, Padlock, SteelCupboard, WoodChest, WoodCupboard, keyholeAt, lockLength } from '../three/props';
+import { ClothBundle, Diya, IronChest, Key, KeyPair, NewTeakChest, Padlock, SteelCupboard, TRAY_Y, VelvetTray, WoodChest, WoodCupboard, keyholeAt, lockLength, type PadlockProps } from '../three/props';
 
 // Segment 05, paragraphs 41..48: 2024, the day the inner room was opened, and the keys that did not fit.
 type V3 = [number, number, number];
@@ -59,8 +59,8 @@ const Pin: React.FC<{ p: number; at: [number, number]; to: [number, number]; s?:
 /** A counter tile for the lock and key numbers. */
 const Tile: React.FC<{ p: number; n: string; label: string; c?: string }> = ({ p, n, label, c = C.goldHi }) => p <= 0 ? null : (
   <div style={{ display: 'flex', alignItems: 'center', gap: 28, height: 168, width: 520, boxSizing: 'border-box', padding: '0 34px', borderRadius: 18, background: 'rgba(24,14,8,0.86)', border: `2px solid ${GOLD_LINE}`, borderLeft: `12px solid ${c}`, boxShadow: '0 16px 40px rgba(0,0,0,0.55)', opacity: clamp(p * 1.8), transform: `translateX(${(1 - easeOut(p)) * -60}px)` }}>
-    <div style={{ width: 100, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 800, fontSize: 142, lineHeight: '168px', color: c, transform: `scale(${backOut(p)})`, marginTop: 14 }}>{n}</div>
-    <div style={{ fontFamily: FONT.head, fontSize: 56, lineHeight: 1.3, color: C.cream, whiteSpace: 'nowrap' }}>{label}</div>
+    <div style={{ width: 100, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 800, fontSize: 142, lineHeight: '168px', color: c, transform: `scale(${backOut(p)})`, marginTop: 34 }}>{n}</div>
+    <div style={{ fontFamily: FONT.head, fontSize: 56, lineHeight: 1.3, color: C.cream, whiteSpace: 'nowrap', marginTop: -20 }}>{label}</div>
   </div>
 );
 const Cross: React.FC<{ p: number; at: [number, number]; s?: number }> = ({ p, at, s = 110 }) => p <= 0 ? null : (
@@ -179,7 +179,7 @@ const sameDate: Scene = ({ t, T, on }) => {
     {up <= 0 && <Box x={0} y={830} w={W} style={{ textAlign: 'center' }}><Chip p={on('last')} s={48}>లోపలి గది చివరిసారి తెరిచిన రోజు</Chip></Box>}
     {up > 0 && <Box x={0} y={710} w={W} style={{ display: 'flex', justifyContent: 'center', gap: 50 }}>
       <Chip p={on('q1', 0.5, 0.2)} s={52} hold>కావాలని ఎంచుకున్నదా?</Chip><Chip p={on('q2', 0.5)} s={52} hold>అనుకోకుండా కలిసి వచ్చిందా?</Chip></Box>}
-    <Box x={0} y={850} w={W} style={{ textAlign: 'center' }}><div style={{ display: 'inline-block' }}><Tag k="unk" p={on('unk')} s={50} /></div></Box>
+    <Box x={0} y={850} w={W} style={{ textAlign: 'center' }}><div style={{ display: 'inline-block' }}><Tag k="unk" p={on('unk', 0.25)} s={50} /></div></Box>
   </>;
 };
 
@@ -232,22 +232,25 @@ const Spire: React.FC<{ x: number; y: number; s: number; lit: number; flag?: boo
   </g>
 );
 const lokanath: Scene = ({ t, d, T, on }) => {
-  const u = t / d, r = smooth(on('puja', 1.4)), a: V3 = [500, 720, 0], b: V3 = [1440, 700, 0];
-  const q = (k: number) => { const m = 1 - k; return [m * m * a[0] + 2 * m * k * 960 + k * k * b[0], m * m * a[1] + 2 * m * k * 880 + k * k * b[1]]; }, gp = q(r);
+  // the painting is the Jagannath side; the smaller Lokanath temple stands on a card, and the garland travels from one to the other
+  const r = smooth(on('puja', 0.95, -0.4)), a: [number, number] = [560, 640], b: [number, number] = [1235, 690], m0: [number, number] = [900, 900];
+  const gp = [0, 1].map((k) => { const m = 1 - r; return m * m * a[k] + 2 * m * r * m0[k] + r * r * b[k]; });
+  const way = `M${a[0]} ${a[1]} Q ${lerp(a[0], m0[0], r)} ${lerp(a[1], m0[1], r)} ${gp[0]} ${gp[1]}`; // only the part already travelled
   return <>
-    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #f6c98a 0%, #fbe6bd 46%, #d9b47c 62%, #b98a52 100%)' }} />
-    <svg width={W} height={H} viewBox={`${60 * u} ${34 * u} ${W - 120 * u} ${H - 68 * u}`} style={{ position: 'absolute', inset: 0 }}>
-      <circle cx={960} cy={420} r={150} fill="#fff3cf" opacity={0.75} /><circle cx={960} cy={420} r={300} fill="#fff0c0" opacity={0.25} />
-      <path d="M0 640 Q 400 560 900 630 T 1920 600 V1080 H0 Z" fill="#c29a5e" /><path d="M0 700 Q 500 640 1000 704 T 1920 690 V1080 H0 Z" fill="#a97b45" />
-      {Array.from({ length: 13 }, (_, i) => { const x = [60, 160, 250, 740, 830, 925, 1015, 1110, 1200, 1690, 1770, 1850, 700][i], y = 676 + (i % 3) * 12, s = 0.75 + (i % 4) * 0.12, w = 4 * Math.sin(T * 0.9 + i); return <g key={i} transform={`translate(${x} ${y}) scale(${s})`}><path d={`M0 0 Q ${8} -70 ${w} -140`} stroke="#6a4522" strokeWidth={9} fill="none" />{[-75, -35, 10, 50, 90, 135, 190, 230].map((z) => <path key={z} d={`M${w} -140 q ${Math.cos(z * DEG) * 38} ${-Math.sin(z * DEG) * 38 - 12} ${Math.cos(z * DEG) * 74} ${-Math.sin(z * DEG) * 50 + 16}`} stroke="#4d6a2c" strokeWidth={9} fill="none" strokeLinecap="round" />)}</g>; })}
-      <path d={`M${a[0]} ${a[1]} Q 960 880 ${b[0]} ${b[1]}`} fill="none" stroke="#e8cf9c" strokeWidth={46} strokeLinecap="round" />
-      <path d={`M${a[0]} ${a[1]} Q 960 880 ${b[0]} ${b[1]}`} fill="none" stroke={C.red} strokeWidth={8} strokeLinecap="round" strokeDasharray="4 26" pathLength={1000} style={{ clipPath: `inset(0 ${W - gp[0]}px 0 0)` }} />
-      <Spire x={500} y={722} s={0.94} lit={on('lok', 0.5)} T={T} /><Spire x={1440} y={704} s={1.32} lit={0} T={T + 1} />
-      {r > 0 && <g transform={`translate(${gp[0]} ${gp[1] - 40}) scale(${backOut(clamp(r * 6))})`}><circle r={58} fill="#fff6df" stroke={C.red} strokeWidth={6} />{Array.from({ length: 14 }, (_, i) => { const z = (i / 14) * 6.283 + T * 0.4; return <circle key={i} cx={Math.cos(z) * 34} cy={Math.sin(z) * 34} r={10} fill={i % 3 ? '#f08a1e' : '#ffd23e'} stroke="#a94c0a" strokeWidth={1.5} />; })}</g>}
+    <Art id="01_temple_dawn" from={[0.5, 0.5, 1.0]} to={[0.52, 0.52, 1.05]} u={t / d} scrim="L" scrimK={0.35} />
+    <Paper x={130} y={300} w={560} h={520} p={clamp((t - 0.1) / 0.5)} from="L" rot={-1} pad="0">
+      <svg width={560} height={420} viewBox="0 0 560 420" style={{ position: 'absolute', left: 0, top: 0 }}>
+        <circle cx={280} cy={190} r={150} fill="#f8d79a" opacity={0.75} /><path d="M0 380 Q 280 352 560 380 V420 H0 Z" fill="#c29a5e" />
+        <Spire x={290} y={384} s={0.86} lit={on('lok', 0.5)} T={T} />
+      </svg>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: 416, textAlign: 'center' }}><Hd s={58} c={C.ink}>లోకనాథ ఆలయం</Hd></div>
+    </Paper>
+    <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
+      {r > 0 && <g><path d={way} fill="none" stroke="rgba(255,246,226,0.9)" strokeWidth={20} strokeLinecap="round" /><path d={way} fill="none" stroke={C.red} strokeWidth={8} strokeLinecap="round" strokeDasharray="4 24" /></g>}
+      {r > 0 && <g transform={`translate(${gp[0]} ${gp[1]}) scale(${1.1 * backOut(clamp(r * 6))})`}><circle r={58} fill="#fff6df" stroke={C.red} strokeWidth={6} />{Array.from({ length: 14 }, (_, i) => { const z = (i / 14) * 6.283 + T * 0.4; return <circle key={i} cx={Math.cos(z) * 34} cy={Math.sin(z) * 34} r={10} fill={i % 3 ? '#f08a1e' : '#ffd23e'} stroke="#a94c0a" strokeWidth={1.5} />; })}</g>}
     </svg>
-    <Box x={280} y={790} w={440} style={{ textAlign: 'center' }}><Chip p={on('lok')} s={48}>లోకనాథ ఆలయం</Chip></Box>
-    <Box x={1190} y={790} w={500} style={{ textAlign: 'center' }}><Chip p={clamp((t - 0.3) / 0.4)} s={48}>జగన్నాథ ఆలయం</Chip></Box>
-    <Box x={110} y={160}><Chip p={on('puja')} s={54} c={C.goldHi}>సేవకులు పూజ చేశారు</Chip></Box>
+    <Box x={1080} y={800} w={560} style={{ textAlign: 'center' }}><Chip p={clamp((t - 0.3) / 0.4)} s={48}>జగన్నాథ ఆలయం</Chip></Box>
+    <Box x={130} y={160}><Chip p={on('puja')} s={54} c={C.goldHi}>సేవకులు పూజ చేశారు</Chip></Box>
   </>;
 };
 
@@ -306,15 +309,17 @@ const echo: Scene = ({ t, d }) => (
   </>
 );
 const outerOpen: Scene = (sp) => {
-  const { t, d, on } = sp, o = ss(0, 1.7, since(sp, 'open') + 0.6);
+  const { t, d, on } = sp, o = ss(0, 1.5, since(sp, 'open') + 0.85);
   return <>
-    <Stage3D {...TREASURY_STAGE} exposure={1.6} shadows q={0.6} cam={handheld(camPath([{ t: -0.8, pos: [0.95, 1.35, 1.3], look: [-0.1, 1.25, 5.2], fov: 46 }, { t: d + 0.8, pos: [0.55, 1.4, 2.2], look: [-0.05, 1.2, 5.4], fov: 46 }], t), t, 0.7)}>
+    <Stage3D {...TREASURY_STAGE} exposure={1.6} shadows q={0.6} cam={handheld(camPath([{ t: -0.8, pos: [0.95, 1.35, 1.3], look: [0.5, 1.25, 5.2], fov: 46 }, { t: d + 0.8, pos: [0.55, 1.4, 2.1], look: [0.55, 1.2, 5.4], fov: 46 }], t), t, 0.7)}>
       <Treasury t={t} lamp={0} outerLamp={0.3} corridorLamp={0.2 + 1.1 * o} outerDoor={o} shadowFrom="corridor" dust={0} />
       <LampLight pos={[0.1, 1.9, 6.7]} t={t} intensity={2.6 * o} flame={false} color="#ffdcae" distance={7} />
       <Dust t={t} light={[0, 1.4, 5]} centre={[0, 1.4, 4]} size={[2.4, 2.4, 2]} count={320} mote={0.016} reach={2} opacity={o} />
     </Stage3D>
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(8,5,3,0.8) 0%, rgba(8,5,3,0.55) 34%, rgba(8,5,3,0) 52%)', opacity: on('time', 0.6) }} />
     <Lower p={Math.min(clamp((t - 0.2) / 0.5), 1 - on('time', 0.3))} title="మొదట: బయటి గది" y={930} s={64} />
-    <DateStamp p={on('time', 0.9, 0.15)} date="మధ్యాహ్నం 1:28" x={110} y={600} s={150} time="2024 జూలై 14 · బయటి గది తెరిచారు" pt={on('open', 0.4)} />
+    <DateStamp p={on('time', 0.9, 0.15)} date="మధ్యాహ్నం 1:28" x={110} y={600} s={132} time="బయటి గది తెరిచారు" pt={on('open', 0.35, -0.7)} />
+    <div style={{ position: 'absolute', inset: 0, background: '#050302', opacity: smooth((t - d + 0.3) / 0.28) }} />
   </>;
 };
 const HOLD = ['గజపతి మహారాజు', 'ఆలయ పాలనా యంత్రాంగం', 'భండార్ మేకాప్ సేవకుడు'];
@@ -332,7 +337,9 @@ const holders: Scene = (sp) => {
         </React.Fragment>; })}
     </Stage3D>
     {DL.map((p, i) => { const at = project(cam, add(p, [0.06, -0.1, 0.02])); return <Pin key={i} p={on(`k${i + 1}`, 0.7)} at={at} to={[Math.max(at[0] + 170, 1010), Math.min(at[1], 905)]} s={48}>{HOLD[i]}</Pin>; })}
-    <Box x={110} y={160}><Chip p={clamp((t - 0.2) / 0.4)} s={56} c={C.goldHi}>3 తాళాలు · 3 చెవులు</Chip></Box>
+    {/* out of the dark: this is the moment before the door opened */}
+    <div style={{ position: 'absolute', inset: 0, background: '#050302', opacity: 1 - smooth((t - 0.1) / 0.55) }} />
+    <Box x={110} y={160}><Chip p={clamp(t / 0.25)} s={56} c={C.goldHi}>తెరిచే ముందు: 3 తాళాలు · 3 చెవులు</Chip></Box>
     <Box x={110} y={820} style={{ display: 'flex', alignItems: 'center', gap: 24 }}><Chip p={on('sfx_tick', 0.4, 0.4)} s={46} bg="rgba(22,84,56,0.95)">మూడూ సరిగ్గా పని చేశాయి</Chip></Box>
   </>;
 };
@@ -362,34 +369,43 @@ const strongRoom: Scene = (sp) => {
 };
 
 // ── p45 the inner gate ───────────────────────────────────────────────────────────────────────────────────────────────
-const LOCKLOOK: { metal: 'iron' | 'brass'; seal: boolean }[] = [{ metal: 'iron', seal: false }, { metal: 'brass', seal: false }, { metal: 'iron', seal: false }];
+const LOCKLOOK: { metal: 'iron' | 'brass'; seal: boolean }[] = [{ metal: 'iron', seal: false }, { metal: 'brass', seal: false }, { metal: 'iron', seal: true }]; // only one of the three was sealed (H17)
 const tryKeys: Scene = (sp) => {
-  const { t, d, on, bt } = sp, c = (k: string) => bt.cues[k] - bt.s, tr = c('try'), bo = c('both'), no = c('none');
-  const T1 = tr - 0.7, T2 = c('three') + 0.4, T3 = bo - 0.35;
-  const cam = camPath([
-    { t: -1, pos: [0.15, 1.45, 3.4], look: [0.1, 1.14, 0.33], fov: 42 }, { t: c('keys') + 0.5, pos: [0.62, 1.52, 1.72], look: [0.3, 1.42, 0.95], fov: 36 }, { t: c('six') + 0.1, pos: [0.66, 1.5, 1.62], look: [0.32, 1.42, 0.95], fov: 34 },
-    { t: tr - 0.2, pos: [0.92, 1.48, 0.95], look: [0.4, 1.4, 0.45], fov: 34 }, { t: T2 - 0.3, pos: [0.88, 1.46, 0.9], look: [0.4, 1.39, 0.45], fov: 33 }, { t: T2 + 0.5, pos: [0.9, 1.08, 0.92], look: [0.36, 0.99, 0.45], fov: 34 },
-    { t: T3 - 0.1, pos: [0.88, 1.06, 0.9], look: [0.36, 0.98, 0.45], fov: 34 }, { t: no + 0.2, pos: [1.14, 1.14, 1.78], look: [0.14, 1.0, 0.38], fov: 43 }, { t: d + 1, pos: [1.18, 1.14, 1.9], look: [0.12, 1.0, 0.38], fov: 43 },
-  ], t);
-  // key A: lock 1, then lock 2 and 3 · key B: lock 2, then 3 and 1. Each is pushed in, wriggled, drawn out.
-  const seq: { l: number; a: number; b: number }[][] = [[{ l: 0, a: T1, b: T2 - 0.1 }, { l: 2, a: T3, b: d + 9 }], [{ l: 1, a: T2 - 0.4, b: T3 - 0.1 }, { l: 0, a: T3 + 0.2, b: d + 9 }]];
+  const { t, d, on, bt } = sp, c = (k: string) => bt.cues[k] - bt.s, no = c('none');
+  // three shots: the gate · the two keys on their tray · the locks from close by, one after the other, and back to all three
+  const A = c('keys') - 0.1, B = c('six') + 0.3, T1 = B + 0.2, T2 = B + 2.5, T3 = T2 + 1.6;
+  const near = (i: number, k: number): { pos: V3; look: V3; fov: number } => ({ pos: [0.965 - 0.03 * k, GL[i][1] - 0.02, 0.86 - 0.03 * k], look: [0.42, GL[i][1] - 0.085, 0.45], fov: 27 });
+  const cam = t < A
+    ? camPath([{ t: -1, pos: [0.1, 1.4, 3.1], look: [0.12, 1.12, 0.33], fov: 38 }, { t: A + 1, pos: [0.42, 1.36, 2.3], look: [0.2, 1.12, 0.33], fov: 38 }], t)
+    : camPath([{ t: B - 1, ...near(0, 0) }, { t: T2 - 0.5, ...near(0, 1) }, { t: T2 + 0.1, ...near(1, 0) }, { t: T3 - 0.45, ...near(1, 1) }, { t: T3 + 0.15, ...near(2, 0) }, { t: no - 0.35, ...near(2, 1) },
+      { t: no + 0.55, pos: [1.12, 1.16, 1.85], look: [0.1, 1.08, 0.38], fov: 42 }, { t: d + 1, pos: [1.16, 1.16, 1.98], look: [0.08, 1.08, 0.38], fov: 42 }], t);
+  const trayCam = camPath([{ t: A - 1, pos: [-0.17, 0.3, 0.27], look: [0.01, 0.0, -0.005], fov: 18 }, { t: B + 1, pos: [0.06, 0.25, 0.25], look: [0.01, 0.0, -0.005], fov: 17 }], t);
+  // key 1: lock 1, then lock 3 · key 2: lock 2, then lock 1. Each is pushed in, wriggled, drawn out.
+  const seq: { l: number; a: number; b: number }[][] = [[{ l: 0, a: T1, b: T2 - 0.45 }, { l: 2, a: T3, b: d + 9 }], [{ l: 1, a: T2 - 0.1, b: T3 - 0.4 }, { l: 0, a: T3, b: d + 9 }]];
   const key = (s: { l: number; a: number; b: number }[], i: number) => s.map((q, j) => t > q.a && t < q.b ? <Key key={`${i}${j}`} size="small" metal={i ? 'brass' : 'steel'} position={add(GL[q.l], kh)} t={t + i} gap={0.1}
-    insert={ss(q.a, q.a + 0.65, t) * (1 - ss(q.b - 0.4, q.b, t))} sag={10 * ss(q.a + 0.4, q.a + 0.7, t)} jiggle={ss(q.a + 0.65, q.a + 0.85, t) * (1 - ss(Math.min(q.b - 0.6, no), Math.min(q.b - 0.4, no + 0.3), t))} turn={0.12 * Math.sin(t * 9) * ss(q.a + 0.65, q.a + 0.85, t) * (t < no ? 1 : 0)} /> : null);
+    insert={ss(q.a, q.a + 0.55, t) * (1 - ss(q.b - 0.4, q.b, t))} sag={10 * ss(q.a + 0.35, q.a + 0.6, t)} jiggle={ss(q.a + 0.55, q.a + 0.75, t) * (1 - ss(Math.min(q.b - 0.6, no), Math.min(q.b - 0.4, no + 0.3), t))} turn={0.12 * Math.sin(t * 9) * ss(q.a + 0.55, q.a + 0.75, t) * (t < no ? 1 : 0)} /> : null);
+  const ly = mix(mix(GL[0][1], GL[1][1], ss(T2 - 0.5, T2 + 0.1, t)), GL[2][1], ss(T3 - 0.45, T3 + 0.15, t));
   return <>
-    <Stage3D {...TREASURY_STAGE} exposure={1.35} shadows q={0.68} cam={cam}>
+    {t >= A && t < B ? <Stage3D cam={handheld(trayCam, t, 0.15)} shadows exposure={1.15} q={0.7}>
+      <LampLight pos={[-0.36, 0.42, -0.1]} t={t} castShadow intensity={0.13} flame={false} color="#ffd9ab" />
+      <LampLight pos={[0.4, 0.3, 0.3]} t={t} seed={4} intensity={0.05} flame={false} />
+      <Block size={[2, 0.04, 1.2]} mat="teak" r={0.004} position={[0, -0.02, 0]} receiveShadow />
+      <Panel3 size={[3, 1.4]} mat="stone" position={[0, 0.5, -0.7]} receiveShadow />
+      <VelvetTray color="white"><KeyPair position={[0.005, TRAY_Y + 0.008, -0.035]} rotation={[-Math.PI / 2, 0, 0.35]} spread={44} /></VelvetTray>
+    </Stage3D> : <Stage3D {...TREASURY_STAGE} exposure={1.35} envIntensity={t < A ? 0.5 : mix(1.15, 0.5, ss(no - 0.35, no + 0.55, t))} shadows q={0.68} cam={cam}>
       <Treasury t={t} lamp={0} outerLamp={1} shadowFrom="outer" corridor={false} />
       <LampLight pos={[0.0, 1.55, 1.5]} t={t} seed={5} intensity={0.5} flame={false} distance={4} />
-      {GL.map((p, i) => <Padlock key={i} position={p} seed={i + 1} metal={LOCKLOOK[i].metal} sway={0.8 * Math.sin(t * 7 + i) * ss(tr, tr + 0.3, t) * (1 - ss(no, no + 0.6, t))} />)}
-      {t < tr - 0.5 && <group position={[0.36, 1.49 + 0.4 * (1 - ss(0.9, 2.1, t)) + 0.5 * ss(c('six') + 0.2, tr - 0.5, t), 1.02]}>
-        <Cyl radius={0.0012} height={0.8} mat="paper" position={[0, 0.4, 0]} /><KeyPair scale={1.25} rotation={[0, 0.3, 0]} sway={9 * Math.sin(t * 3.2) * Math.exp(-(t - 1) * 0.35)} /></group>}
-      {seq.map(key)}
-    </Stage3D>
-    <Lower p={Math.min(clamp((t - 0.2) / 0.5), 1 - on('keys', 0.3))} title="తర్వాత: లోపలి గది" y={930} s={64} />
-    <Lower p={Math.min(on('keys', 0.5, 0.2), 1 - on('try', 0.3))} title="జిల్లా యంత్రాంగం దగ్గరి 2 చెవులు" sub="6 ఏళ్ల తర్వాత మొదటిసారి తాళాలకు" y={930} s={54} />
+      {/* a small light that goes with the keyhole */}
+      {t >= B && <LampLight pos={[0.5, ly + 0.12, 1.0]} t={t} seed={6} intensity={0.13 * (1 - ss(no - 0.35, no + 0.55, t))} flame={false} distance={1.2} color="#ffe2bd" />}
+      {GL.map((p, i) => <Padlock key={i} position={p} seed={i + 1} metal={LOCKLOOK[i].metal} seal={LOCKLOOK[i].seal && t < A} sway={0.8 * Math.sin(t * 7 + i) * ss(T1 + 0.5, T1 + 0.8, t) * (1 - ss(no, no + 0.6, t))} />)}
+      {t >= B && seq.map(key)}
+    </Stage3D>}
+    <Lower p={Math.min(clamp((t - 0.2) / 0.5), 1 - on('keys', 0.25, -0.35))} title="తర్వాత: లోపలి గది" y={930} s={64} />
+    <Lower p={Math.min(on('keys', 0.5, 0.2), 1 - on('three', 0.3, -0.4))} title="జిల్లా యంత్రాంగం దగ్గరి 2 చెవులు" sub="6 ఏళ్ల తర్వాత ఆ తాళాలకు పెట్టి చూశారు" y={930} s={54} />
     <Box x={90} y={230} style={{ display: 'flex', flexDirection: 'column', gap: 30 }}>
       <Tile p={on('three')} n="3" label="తాళాలు" /><Tile p={on('two')} n="2" label="చెవులు" /><Tile p={on('none')} n="0" label="సరిపోయినవి" c="#ff6a55" />
     </Box>
-    {t > no && GL.map((p, i) => <Cross key={i} p={on('none', 0.35, 0.05 + i * 0.1)} at={project(cam, add(p, [0.13, -0.1, 0.05]))} s={104} />)}
+    {GL.map((p, i) => <Cross key={i} p={on('none', 0.35, 0.35 + i * 0.05)} at={project(cam, add(p, [0.13, -0.1, 0.05]))} s={104} />)}
   </>;
 };
 const papers: Scene = ({ t, d, T, on }) => (
@@ -403,16 +419,30 @@ const papers: Scene = ({ t, d, T, on }) => (
     </div>
   </>
 );
+/** One half of a cut Padlock: 0 = the shackle that stays on its bar, 1 = the body that falls (so the body can slide its own way). */
+const PadHalf: React.FC<PadlockProps & { half: 0 | 1 }> = ({ half, ...p }) => {
+  const g = React.useRef<THREE.Group>(null);
+  React.useLayoutEffect(() => { g.current?.children[0]?.children.forEach((c, i) => { c.visible = i === half; }); });
+  return <group ref={g}><Padlock {...p} /></group>;
+};
 const cutLocks: Scene = (sp) => {
-  const { t, d, on, bt } = sp, c0 = bt.cues.three - bt.s - 0.45, at = [c0 + 1.05, c0 + 0.55, c0], dur = 1.7; // the lowest first, so nothing falls on a lock that still hangs
-  const flash = at.reduce((m, a) => Math.max(m, clamp(1 - Math.abs(t - a - 0.2) / 0.16)), 0), jolt = at.reduce((m, a) => { const q = t - a - 0.72; return m + (q > 0 ? Math.exp(-q * 9) * Math.sin(q * 60) : 0); }, 0);
-  const cam = camPath([{ t: -0.8, pos: [1.1, 1.15, 1.75], look: [0.16, 1.08, 0.36], fov: 43 }, { t: d + 0.3, pos: [1.3, 1.1, 2.3], look: [0.06, 0.66, 0.5], fov: 47 }], t);
+  const { t, d, on } = sp, c0 = 0.4, at = [c0 + 1.2, c0 + 0.6, c0], dur = 1.7; // the lowest first, so nothing falls on a lock that still hangs
+  const slide = [-0.46, -0.21, 0.0], free = 0.14 * dur; // where each body comes to rest, side by side on the floor
+  const fl = at.map((a) => clamp(1 - Math.abs(t - a - 0.2) / 0.16)), flash = Math.max(...fl), fy = GL[fl.indexOf(flash)][1];
+  const jolt = at.reduce((m, a) => { const q = t - a - 0.72; return m + (q > 0 ? Math.exp(-q * 9) * Math.sin(q * 60) : 0); }, 0);
+  const cam = camPath([{ t: -1, pos: [1.0, 1.16, 1.95], look: [0.24, 1.04, 0.4], fov: 34 }, { t: at[1] + 0.1, pos: [1.0, 1.12, 1.85], look: [0.24, 0.98, 0.42], fov: 34 }, { t: at[0] + 0.75, pos: [0.9, 0.84, 1.8], look: [0.07, 0.17, 0.52], fov: 32 }, { t: d + 0.5, pos: [0.8, 0.74, 1.62], look: [0.08, 0.1, 0.52], fov: 29 }], t);
   return <>
     <Stage3D {...TREASURY_STAGE} exposure={1.35} shadows q={0.6} cam={{ ...cam, roll: 0.35 * jolt }}>
       <Treasury t={t} lamp={0} outerLamp={0.9} shadowFrom="outer" corridor={false} />
       <LampLight pos={[0.0, 1.55, 1.6]} t={t} seed={5} intensity={0.5} flame={false} distance={4} />
-      <pointLight position={[0.52, 1.2, 0.75]} intensity={2.4 * flash} color="#ffb45a" distance={3} />
-      {GL.map((p, i) => <Padlock key={i} position={p} seed={i + 1} metal={LOCKLOOK[i].metal} cutDur={dur} cut={clamp((t - at[i]) / dur)} drop={p[1] - lockLength()} />)}
+      <LampLight pos={[0.05, 0.7, 1.35]} t={t} seed={8} intensity={0.26} flame={false} distance={2.2} />
+      <pointLight position={[0.3, fy - 0.02, 0.56]} intensity={0.8 * flash} color="#ffb45a" distance={0.9} />
+      {GL.map((p, i) => {
+        const cut = clamp((t - at[i]) / dur), q = t - at[i] - free, look = { seed: i + 1, metal: LOCKLOOK[i].metal, cutDur: dur, cut, drop: p[1] - lockLength() };
+        return cut <= 0 ? <Padlock key={i} position={p} {...look} /> : <React.Fragment key={i}>
+          <PadHalf half={0} position={p} {...look} /><PadHalf half={1} position={[p[0] + slide[i] * easeOut(q / 0.95), p[1], p[2]]} {...look} />
+        </React.Fragment>;
+      })}
     </Stage3D>
     <Box x={100} y={250}><Chip p={clamp((t - 0.1) / 0.4)} s={56}>మేజిస్ట్రేట్ ఎదుట</Chip></Box>
     <Box x={100} y={380}><Rv p={on('cut', 0.35)}><Hd s={104} style={{ textShadow: shadow, lineHeight: 1.25 }}>3 తాళాలనూ<br /><span style={{ color: C.goldHi }}>కోసి తీశారు</span></Hd></Rv></Box>
@@ -474,7 +504,7 @@ const minister: Scene = ({ t, T, on }) => {
     <Ground t={T} tone="stone" lx={0.75} ly={0.5} />
     <YearRibbon at={2026} from={2024} appear={t / 0.5} p={on('year', 1.3)} y={136} />
     {q <= 0 && <DateStamp p={on('year', 1.0, 0.3)} date="2026 ఏప్రిల్ 23" time="న్యాయ శాఖ మంత్రి ఇంకో మాట" pt={on('said', 0.4)} x={150} y={430} s={170} />}
-    <Quote p={q} x={90} y={340} w={1060} s={56} text="డూప్లికేట్ అని చూపించిన ఆ చెవులు పూర్తిగా తప్పుడు చెవులు. వాటికి ఏ తాళంతోనూ సంబంధం లేదు." hl="పూర్తిగా తప్పుడు చెవులు" mark={on('sfx_stamp', 0.7)} who="న్యాయ శాఖ మంత్రి" date="2026 ఏప్రిల్ 23" tag="rec" rot={-0.5} from="L" />
+    <Quote p={q} x={90} y={340} w={1060} s={56} text="డూప్లికేట్ అని చూపించిన ఆ చెవులు పూర్తిగా తప్పుడు చెవులు. వాటికి ఏ తాళంతోనూ సంబంధం లేదు." hl="పూర్తిగా తప్పుడు చెవులు" mark={on('sfx_stamp', 0.7)} who="న్యాయ శాఖ మంత్రి" date="2026 ఏప్రిల్ 23" rot={-0.5} from="L" />
     {q > 0 && <Box x={1230} y={330} w={620} h={600} style={{ opacity: clamp(q * 1.6) }}>
       <svg width={620} height={600} viewBox="0 0 620 600" style={{ overflow: 'visible' }}>
         <defs><linearGradient id="s5lk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8c8378" /><stop offset="0.5" stopColor="#4e473f" /><stop offset="1" stopColor="#2a2521" /></linearGradient><linearGradient id="s5ky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffe6a3" /><stop offset="1" stopColor="#b57a24" /></linearGradient></defs>
@@ -483,7 +513,7 @@ const minister: Scene = ({ t, T, on }) => {
         {[0, 1].map((i) => <g key={i} transform={`translate(${480 + i * 70 + 26 * smooth(br) - sh} ${270 + 6 * Math.sin(T * 1.2 + i)}) rotate(${i ? 14 : -10})`} fill="url(#s5ky)" stroke="#5a3a10" strokeWidth={3}><path d="M-7 -10 H7 V92 H28 V78 H18 V66 H28 V52 H7 Z" /><path d="M0 -76 a34 34 0 1 0 0.1 0 M0 -56 a14 14 0 1 1 -0.1 0" fillRule="evenodd" /></g>)}
       </svg>
       <Cross p={br} at={[348, 270]} s={120} />
-      <Box x={10} y={478} w={600} style={{ textAlign: 'center' }}><Stamp p={on('sfx_stamp', 0.3)} s={74} c="#ff5a46" rot={-4}>తప్పుడు చెవులు</Stamp></Box>
+      <Box x={10} y={478} w={600} style={{ textAlign: 'center' }}><Stamp p={on('sfx_stamp', 0.3)} s={74} c="#ff5a46" rot={-4}>మంత్రి మాట</Stamp></Box>
     </Box>}
   </>;
 };
@@ -527,8 +557,8 @@ const unlocked: Scene = (sp) => {
       <Treasury t={t} gate={1} lamp={1} outerLamp={0.15} corridor={false} stones={1} /><Seven />
     </Stage3D>
     <Box x={0} y={130} w={W} style={{ textAlign: 'center' }}><Chip p={on('state', 0.5)} s={56}>“గది ఉండాల్సిన స్థితిలో కనిపించలేదు”</Chip></Box>
-    <Pin p={on('chests', 0.6)} at={a} to={[Math.max(330, a[0] + 20), 850]} s={48} anchor="c" c={C.goldHi}>తాళాలు లేని పెట్టెలు</Pin>
-    {on('chests') > 0 && b[0] > 60 && my > 0 && <Pin p={on('chests', 0.6, 0.15)} at={b} to={[Math.max(330, a[0] + 20), 850]} s={48} anchor="c" c={C.goldHi}>తాళాలు లేని పెట్టెలు</Pin>}
+    <Pin p={on('chests', 0.6)} at={a} to={[330, 850]} s={48} anchor="c" c={C.goldHi}>తాళాలు లేని పెట్టెలు</Pin>
+    {on('chests') > 0 && b[0] > 60 && my > 0 && <Pin p={on('chests', 0.6, 0.15)} at={b} to={[330, 850]} s={48} anchor="c" c={C.goldHi}>తాళాలు లేని పెట్టెలు</Pin>}
     {[c1, c2].map((c, i) => <Pin key={i} p={on('cup', 0.6, i * 0.12)} at={c} to={[1270, 310]} s={48} anchor="c" c={C.goldHi}>తాళం సరిగా లేని బీరువాలు</Pin>)}
     <Lower p={on('wow', 0.5)} title="“చూసి ఆశ్చర్యపోయాం”" sub="కమిటీ అధ్యక్షుడు · టీవీ ఇంటర్వ్యూ, 2024 జూలై" x={860} y={930} s={56} tag="rec" />
   </>;
@@ -547,7 +577,7 @@ export const META: Record<string, SceneMeta> = {
   garland: { src: 'ఆధారం: OdishaBytes, 2024 జూలై 14', label: 'ఊహాచిత్రం' },
   echo: { recon: true, src: DAY },
   outerOpen: { recon: true, src: DAY, nofade: true },
-  holders: { recon: true, src: 'ఆధారం: OrissaPOST, 2018 జూన్ 5 (చెవులు ఎవరి దగ్గర) · PTI, 2024 జూలై 14' },
+  holders: { recon: true, src: 'ఆధారం: OrissaPOST, 2018 జూన్ 5 (చెవులు ఎవరి దగ్గర) · PTI, 2024 జూలై 14', nofade: true },
   strongRoom: { recon: true, src: DAY },
   tryKeys: { recon: true, src: 'ఆధారం: PTI (OrissaPOST), 2024 జూలై 15' },
   papers: { src: 'ఆధారం: PTI (OrissaPOST), 2024 జూలై 15' },

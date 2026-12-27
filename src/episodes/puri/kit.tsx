@@ -1,5 +1,6 @@
 import React from 'react';
-import { AbsoluteFill, Img, getStaticFiles, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Img, cancelRender, continueRender, delayRender, getStaticFiles, staticFile, useCurrentFrame } from 'remotion';
+import { loadFont } from '@remotion/fonts';
 import { W, H, FONT, C, clamp, lerp, smooth, easeOut, backOut, Rv, Paper, Hd, Bd, Ui, Mark, Tag, TAGS, Stamp, Kicker, Icon, shadow } from '../padmanabha/kit';
 import type { TagKind } from '../padmanabha/kit';
 
@@ -8,6 +9,25 @@ import type { TagKind } from '../padmanabha/kit';
 // ribbon, quote and document cards, counters, date stamps, lower thirds. Every component is a pure function of its props:
 // pass progress values (0..1) from sp.on(...) or sp.t; nothing here reads the frame.
 export * from '../padmanabha/kit';
+
+// Digits and Latin punctuation of the heading face. Ramabhadra's own Latin glyphs are a generic Arial-like bold (and its
+// ellipsis is three dashes), so this film sets them in Noto Serif Telugu at weight 800, registered under the same family name:
+// everything that uses FONT.head picks it up. The space (U+0020) stays Ramabhadra's, so Telugu word spacing and line boxes do not move.
+// When two faces cover the same character the one added LAST wins, so this one waits until the padmanabha kit's face is in.
+if (typeof document !== 'undefined') {
+  const hold = delayRender('Heading digits (public/puri/fonts)');
+  const latinIn = () => Array.from(document.fonts as unknown as Iterable<FontFace>).some((f) => f.family.replace(/["']/g, '') === 'Ramabhadra' && /U\+0+-0*FF\b/i.test(f.unicodeRange));
+  (async () => {
+    while (!latinIn()) await new Promise((r) => setTimeout(r, 10)); // if that face fails to load, the padmanabha kit cancels the render itself
+    const add = (file: string, unicodeRange: string) => loadFont({
+      family: 'Ramabhadra', url: staticFile(`puri/fonts/${file}`), weight: '400', style: 'normal', unicodeRange,
+      ascentOverride: '132.65%', descentOverride: '57.11%', lineGapOverride: '0%', // Ramabhadra's own line metrics
+    });
+    await add('PuriDigits-800.woff2', 'U+0021-007E, U+00B7, U+00D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026');
+    await add('PuriSigns-800.woff2', 'U+20B9'); // the rupee sign, from Noto Serif 800 (the same design)
+    continueRender(hold);
+  })().catch(cancelRender);
+}
 
 /** The label every shot of the inside of the treasury carries (the shell shows it when the scene's META has recon). */
 export const RECON_LABEL = 'నమూనా చిత్రం · నిజమైన ఫోటో కాదు';

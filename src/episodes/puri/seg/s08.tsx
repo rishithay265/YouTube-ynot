@@ -7,7 +7,7 @@ import {
   Art, Ground, Box, Paper, Panel, Chip, Hd, Bd, Ui, En, Sub, Kicker, Rv, Tag, Stamp, Icon, QBoard, YearRibbon, Counter, Rule, Mark,
   C, FONT, W, H, DARK, clamp, lerp, smooth, easeOut, backOut, seeded, inr, light,
 } from '../kit';
-import { Stage3D, camPath, handheld, ss, mix, mat, LampLight, Dust, Floor, Panel as Panel3, type Cam as Cam3 } from '../three/base';
+import { Stage3D, camPath, handheld, ss, mix, mat, Block, LampLight, Dust, Floor, Panel as Panel3, type Cam as Cam3 } from '../three/base';
 import { Treasury, TREASURY, TREASURY_STAGE, TREASURY_CUT_STAGE } from '../three/sets';
 import { Balance, Weight, WeightSet, GoldStack, SteelCupboard, VelvetTray, VelvetWrap, TRAY_Y, Necklace, Bangle, Armlet, EarOrnament } from '../three/props';
 
@@ -152,8 +152,8 @@ const LockBig: React.FC<{ p: number; s: number }> = ({ p, s }) => {     // the s
 };
 const room1926: Scene = ({ t, d, on }) => (
   <>
-    <Art id="04_record_room" from={[0.62, 0.55, 1.08]} to={[0.72, 0.62, 1.26]} u={t / d} scrim="L" scrimK={0.6} />
-    <Panel p={clamp(t / 0.5)} side="L" w={820} y={210} pad="44px 54px 40px">
+    <Art id="04_record_room" from={[0.36, 0.36, 1.36]} to={[0.4, 0.56, 1.27]} u={t / d} scrim="R" scrimK={0.7} />
+    <Panel p={clamp(t / 0.5)} side="R" w={820} y={210} pad="44px 54px 40px">
       <Kicker s={36}>1926 జాబితా ఉన్న చోటు</Kicker>
       <Hd s={92} c={C.ink} style={{ lineHeight: 1.3 }}>పూరీ కలెక్టరేట్</Hd>
       <Rv p={on('room', 0.5, 0.4)}><Bd s={56}>రికార్డు గది</Bd></Rv>
@@ -163,7 +163,7 @@ const room1926: Scene = ({ t, d, on }) => (
         <Rv p={on('locks', 0.4, 0.3)}><Hd s={96} c={C.red} style={{ marginLeft: 20 }}>2 తాళాలు</Hd></Rv>
       </div>
     </Panel>
-    <Box x={60} y={826}><Chip p={on('unseen', 0.35)} s={52} bg="rgba(86,104,122,0.96)">ఈ జాబితాను మేము చూడలేదు</Chip></Box>
+    <Box x={1040} y={826}><Chip p={on('unseen', 0.35)} s={52} bg="rgba(86,104,122,0.96)">ఈ జాబితాను మేము చూడలేదు</Chip></Box>
   </>
 );
 
@@ -321,10 +321,10 @@ const wrong128: Scene = ({ t, T, on }) => {
     <>
       <Ground t={T} tone="desk" />
       <Box x={lerp(500, 120, smooth(on('ten', 0.7, 0.9)))} y={150} w={860} h={600} style={{ opacity: clamp(t / 0.3), transform: `translateY(${(1 - easeOut(clamp(t / 0.6))) * -260}px) rotate(${lerp(-9, -2.6, easeOut(clamp(t / 0.6))) + 0.08 * t}deg)`, background: '#E4DFD2', boxShadow: '0 30px 60px rgba(0,0,0,0.55)', padding: '36px 48px', boxSizing: 'border-box' }}>
-        <div style={{ borderTop: '6px double #3a342b', borderBottom: '3px solid #3a342b', padding: '12px 0 2px', textAlign: 'center' }}><Hd s={64} c="#2c2720">చాలా వార్తల్లో</Hd></div>
-        <div style={{ textAlign: 'center', height: 230 }}><Rv p={on('n128', 0.4)}><Hd s={156} c="#2c2720" style={{ lineHeight: 1.45, whiteSpace: 'nowrap' }}><Strike p={st} h={16}>128 కిలోలు</Strike></Hd></Rv></div>
+        <div style={{ borderTop: '6px double #3a342b', borderBottom: '3px solid #3a342b', padding: '12px 0 16px', textAlign: 'center' }}><Hd s={64} c="#2c2720">చాలా వార్తల్లో</Hd></div>
+        <div style={{ textAlign: 'center', height: 216 }}><Rv p={on('n128', 0.4)}><Hd s={156} c="#2c2720" style={{ lineHeight: 1.45, whiteSpace: 'nowrap' }}><Strike p={st} h={16}>128 కిలోలు</Strike></Hd></Rv></div>
         <svg width={764} height={200} style={{ position: 'absolute', left: 48, top: 380 }}>{Array.from({ length: 10 }, (_, i) => <rect key={i} x={i % 2 ? 400 : 0} y={14 + Math.floor(i / 2) * 36} width={364 - (i > 7 ? 120 : 0)} height={13} fill="rgba(44,39,32,0.28)" />)}</svg>
-        <Box x={48} y={404} w={764} style={{ background: '#E4DFD2' }}><Rv p={on('ten', 0.45)}><Bd s={54} c={C.red} style={{ textAlign: 'center', paddingTop: 20, paddingBottom: 20, borderTop: `3px solid ${C.red}` }}>1 భరీ = <b>10 గ్రా</b> అని లెక్కేస్తే</Bd></Rv></Box>
+        <Box x={48} y={386} w={764} style={{ background: '#E4DFD2' }}><Rv p={on('ten', 0.45)}><Bd s={54} c={C.red} style={{ textAlign: 'center', paddingTop: 26, paddingBottom: 26, borderTop: `3px solid ${C.red}` }}>1 భరీ = <b>10 గ్రా</b> అని లెక్కేస్తే</Bd></Rv></Box>
       </Box>
       <Paper x={1030} y={190} w={790} h={530} p={on('strike', 0.6, 0.5)} rot={1.4} from="R" pad="36px 52px">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Hd s={64} c={C.rec}>అసలు బరువుతో</Hd><Tag k="rec" p={on('strike', 0.4, 1.0)} s={34} /></div><Rule />
@@ -391,7 +391,7 @@ const silverdiff: Scene = ({ t, T, on }) => {
       <Ground t={T} tone="stone" lx={0.5} ly={0.3} />
       <AbsoluteFill style={{ transform: `scale(${1 + 0.004 * t})` }}>
         {card(130, clamp((t + 0.1) / 0.45), '2018', '293', '22,153', C.ink, -1)}
-        {card(1010, on('other', 0.5), '2019 నవంబర్', '236', '18,815', C.red, 1)}
+        {card(1010, on('other', 0.5), '2019 నవంబరు', '236', '18,815', C.red, 1)}
         <Box x={885} y={310} w={150} style={{ textAlign: 'center' }}><div style={{ opacity: clamp(df * 2), transform: `scale(${backOut(df)})`, width: 150, height: 150, borderRadius: '50%', background: C.red, border: '5px solid #fff', boxSizing: 'border-box', boxShadow: '0 14px 34px rgba(0,0,0,0.5)', fontFamily: FONT.en, fontWeight: 700, fontSize: 110, color: '#fff', lineHeight: '146px' }}>≠</div></Box>
       </AbsoluteFill>
       <Box x={0} y={690} w={W} style={{ textAlign: 'center' }}>
@@ -403,18 +403,19 @@ const silverdiff: Scene = ({ t, T, on }) => {
 };
 
 // ---------------------------------------------------------------- p76 where the gold was
-const IN1: V3 = [-0.5, 0, -2.45], F1: V3 = [-1.2, 0, 3.0], F2: V3 = [-0.75, 0, 1.55], DLY: V3 = [0.85, 0, 3.55], BS = 6.4;
-const topOf = (p: V3, bars: number, per: number): V3 => [p[0], Math.ceil(bars / per) * 0.02 * BS, p[2]];
+const IN1: V3 = [-0.5, 0, -2.45], F1: V3 = [-1.2, 0, 3.0], F2: V3 = [-0.75, 0, 1.55], DLY: V3 = [0.2, 0.12, 7.35], BS = 6.4;
+const topOf = (p: V3, bars: number, per: number): V3 => [p[0], p[1] + Math.ceil(bars / per) * 0.02 * BS, p[2]];
 const split: Scene = (sp) => {
   const { t, T, on } = sp;
   const cam = handheld(camPath([
     { t: -1.5, pos: [6.4, 14.4, 4.0], look: [0, 0.2, 0.4], fov: 38 },
     { t: 3.4, pos: [4.6, 8.4, -1.6], look: [-0.1, 0.8, -2.0], fov: 38 },
     { t: 8.8, pos: [5.0, 9.2, -0.9], look: [-0.1, 0.8, -1.5], fov: 38 },
-    { t: 12.2, pos: [5.9, 10.9, 0.8], look: [0, 1.0, 0.2], fov: 40 },
-    { t: 16, pos: [6.0, 11.2, 1.6], look: [0, 1.1, 0.35], fov: 40 },
+    { t: 12.2, pos: [6.8, 13.0, 2.6], look: [0, 0.7, 2.1], fov: 40 },
+    { t: 16, pos: [6.9, 13.2, 3.0], look: [0, 0.7, 2.25], fov: 40 },
   ], t), t, 0.6);
   const a = 44 * ss(0, 1.9, since(sp, 'gold')), b = 82 * ss(0, 1.6, since(sp, 'rest')), c = 3 * ss(0, 0.6, since(sp, 'daily'));
+  const dAt = project(cam, topOf(DLY, 3, 3));
   const third = on('third', 0.5), hi = on('n4364', 0.5), fe = on('fest', 0.5), dl = on('daily', 0.5);
   return (
     <>
@@ -423,6 +424,8 @@ const split: Scene = (sp) => {
         <GoldStack n={a} per={4} scale={BS} position={IN1} rotation={[0, 0.3, 0]} />
         <GoldStack n={Math.min(41, b)} per={4} scale={BS} position={F1} rotation={[0, 0.3, 0]} seed={2} />
         <GoldStack n={Math.max(0, b - 41)} per={4} scale={BS} position={F2} rotation={[0, 0.3, 0]} seed={3} />
+        {/* the daily-use store was a third place, neither of the two rooms: its gold stands outside the walls on its own plinth */}
+        <Block size={[1.5, 0.58, 1.3]} mat="stoneBlock" r={0.02} position={[DLY[0], DLY[1] - 0.29, DLY[2]]} castShadow receiveShadow />
         <GoldStack n={c} per={3} scale={BS} position={DLY} rotation={[0, 0.3, 0]} seed={4} />
       </Stage3D>
       <Box x={70} y={130} w={900}>
@@ -435,10 +438,10 @@ const split: Scene = (sp) => {
         </div>
       </Pin>
       <Pin at={project(cam, topOf(F1, 41, 4))} p={fe} up={70} dx={-60}>
-        <div style={{ background: DARK, border: `2px solid ${C.gold}`, borderRadius: 16, padding: '12px 26px 2px' }}><Ui s={42} c={C.cream}>పండుగల నగలు</Ui><Hd s={72} c={C.goldHi} style={{ lineHeight: 1.3 }}>{inr(8175 * easeOut(on('fest', 0.9)))}</Hd></div>
+        <div style={{ background: DARK, border: `2px solid ${C.gold}`, borderRadius: 16, padding: '12px 26px 2px' }}><Ui s={42} c={C.cream}>పండుగల నగలు</Ui><Hd s={72} c={C.goldHi} style={{ lineHeight: 1.3 }}>{inr(8175 * easeOut(on('fest', 0.9)))} <span style={{ fontSize: 50 }}>భరీలు</span></Hd></div>
       </Pin>
-      <Pin at={project(cam, topOf(DLY, 3, 3))} p={dl} up={20} dx={-310}>
-        <div style={{ background: DARK, border: `2px solid ${C.gold}`, borderRadius: 16, padding: '12px 26px 2px' }}><Ui s={42} c={C.cream}>రోజూ వాడే నగలు</Ui><Hd s={72} c={C.goldHi} style={{ lineHeight: 1.3 }}>{inr(299 * easeOut(on('daily', 0.7)))}</Hd></div>
+      <Pin at={dAt} p={dl} up={80} dx={Math.max(0, 262 - dAt[0])}>
+        <div style={{ background: DARK, border: `2px solid ${C.gold}`, borderRadius: 16, padding: '12px 26px 2px' }}><Ui s={42} c={C.cream}>రోజూ వాడే నగలు</Ui><Hd s={72} c={C.goldHi} style={{ lineHeight: 1.3 }}>{inr(299 * easeOut(on('daily', 0.7)))} <span style={{ fontSize: 50 }}>భరీలు</span></Hd></div>
       </Pin>
       {/* the same gold as one bar: a third and the rest */}
       <Box x={1190} y={820} w={670} style={{ opacity: clamp(third * 1.6) }}>
@@ -469,14 +472,14 @@ const unweighed: Scene = ({ t, T, on }) => {
       <Ground t={T} tone="desk" lx={0.7} ly={0.3} />
       <Paper x={70} y={124} w={840} h={826} p={clamp((t + 0.05) / 0.5)} rot={-0.8} from="L" pad="28px 44px">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Hd s={66} c={C.ink}>1978 జాబితా</Hd><Tag k="rec" p={on('out', 0.4)} s={34} /></div>
-        <div style={{ position: 'relative', height: 690, marginTop: 6 }}>
+        <div style={{ position: 'relative', height: 666, marginTop: 30 }}>
           {[0, 1, 2].map((i) => <div key={i} style={{ position: 'absolute', left: [0, 300, 530][i], width: [290, 220, 222][i], top: 0, textAlign: 'center', borderBottom: `4px solid ${C.red}`, whiteSpace: 'nowrap' }}><Ui s={44} w={800} c={i === 2 ? C.red : C.ink}>{['వస్తువు', 'బరువు', 'విలువ ₹'][i]}</Ui></div>)}
           <svg width={752} height={620} style={{ position: 'absolute', left: 0, top: 74 }}>
             {Array.from({ length: 11 }, (_, i) => <g key={i} fill="none" stroke="#3a2414" strokeWidth={3.4} strokeLinecap="round"><path d={squig(16, 40 + i * 52, 180 + ((i * 47) % 70), 500 + i)} /><path d={squig(350, 40 + i * 52, 110, 600 + i)} /><line x1={0} x2={752} y1={54 + i * 52} y2={54 + i * 52} stroke="rgba(42,26,14,0.2)" strokeWidth={1.5} /></g>)}
             <line x1={296} x2={296} y1={0} y2={610} stroke="rgba(179,38,30,0.4)" strokeWidth={2} /><line x1={526} x2={526} y1={0} y2={610} stroke="rgba(179,38,30,0.4)" strokeWidth={2} />
           </svg>
-          {rp > 0 && <div style={{ position: 'absolute', left: 528, width: 226, top: -6, height: 700, borderRadius: 14, border: `7px solid ${C.red}`, boxSizing: 'border-box', background: 'rgba(255,205,70,0.28)', opacity: clamp(rp * 2), transform: `scale(${1.15 - 0.15 * easeOut(rp)})` }}>
-            <div style={{ position: 'absolute', left: 0, right: 0, top: 290, textAlign: 'center', opacity: on('blank', 0.3) }}><Hd s={84} c={C.red}>ఖాళీ</Hd></div></div>}
+          {rp > 0 && <div style={{ position: 'absolute', left: 528, width: 226, top: 72, height: 594, borderRadius: 14, border: `7px solid ${C.red}`, boxSizing: 'border-box', background: 'rgba(255,205,70,0.28)', opacity: clamp(rp * 2), transform: `scale(${1.15 - 0.15 * easeOut(rp)})` }}>
+            <div style={{ position: 'absolute', left: 0, right: 0, top: 220, textAlign: 'center', opacity: on('blank', 0.3) }}><Hd s={84} c={C.red}>ఖాళీ</Hd></div></div>}
         </div>
       </Paper>
       <Box x={980} y={124} w={880}>
@@ -513,7 +516,7 @@ const crores: Scene = (sp) => {
       </Box>
       <Box x={0} y={716} w={W} style={{ textAlign: 'center' }}>
         {stop <= 0 ? <Chip p={on('said', 0.4)} s={56}>“ఇన్ని కోట్లు” అని ఎవరైనా చెబితే…</Chip>
-          : <div style={{ paddingTop: 20 }}><Stamp p={on('sfx_stamp_2', 0.3, -0.35)} s={104} rot={-4}>ఏ రికార్డులోనూ లేదు</Stamp></div>}
+          : <div style={{ paddingTop: 20 }}><Stamp p={on('sfx_stamp_2', 0.3, -0.35)} s={84} rot={-4} style={{ lineHeight: 1.6, padding: '14px 44px 12px' }}>మాకు ఏ రికార్డులోనూ కనిపించలేదు</Stamp></div>}
       </Box>
     </>
   );
@@ -583,12 +586,12 @@ export const META: Record<string, SceneMeta> = {
   sixties: { src: OR11 },
   cal1978: { src: 'ఆధారం: శాసనసభ సమాధానం · OrissaPOST, 2018 ఏప్రిల్ 26' },
   gold: { src: ASM18, label: SAMPLE },
-  bhari: { src: 'ఆధారం: న్యాయ శాఖ మంత్రి లిఖిత సమాధానం · OrissaPOST, 2019 నవంబర్ 26', nofade: true },
-  wrong128: { src: '128 కిలోల అంకె: The Statesman, 2018 ఏప్రిల్ 26 · భరీ బరువు: OrissaPOST, 2019 నవంబర్ 26' },
+  bhari: { src: 'ఆధారం: న్యాయ శాఖ మంత్రి లిఖిత సమాధానం · OrissaPOST, 2019 నవంబరు 26', nofade: true },
+  wrong128: { src: '128 కిలోల అంకె: The Statesman, 2018 ఏప్రిల్ 26 · భరీ బరువు: OrissaPOST, 2019 నవంబరు 26' },
   silver: { src: ASM18, label: SAMPLE },
-  silverdiff: { src: 'ఆధారం: OdishaBytes, 2024 జూలై 9 · OrissaPOST, 2019 నవంబర్ 26 · తేడా లెక్క మాది', nofade: true },
+  silverdiff: { src: 'ఆధారం: OdishaBytes, 2024 జూలై 9 · OrissaPOST, 2019 నవంబరు 26 · తేడా లెక్క మాది', nofade: true },
   split: { recon: true, src: OR22 },
-  unweighed: { src: 'ఆధారం: శాసనసభ సమాధానాలు · OrissaPOST, 2019 నవంబర్ 26 · The Statesman, 2018 ఏప్రిల్ 26', label: 'ఊహాచిత్రం' },
+  unweighed: { src: 'ఆధారం: శాసనసభ సమాధానాలు · OrissaPOST, 2019 నవంబరు 26 · The Statesman, 2018 ఏప్రిల్ 26', label: 'ఊహాచిత్రం' },
   crores: { src: 'ఆధారం: The Statesman, 2018 ఏప్రిల్ 26 (శాసనసభలో మంత్రి సమాధానం)' },
   magazine: { src: OR22, label: 'ఊహాచిత్రం · అసలు పత్రిక ముఖచిత్రం కాదు' },
   jeweller: { src: OR22, label: 'ఊహాచిత్రం' },

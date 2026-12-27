@@ -138,7 +138,7 @@ const seal: Scene = (sp) => {
   return (
     <>
       <Stage3D cam={cam} q={0.65} shadows {...TREASURY_STAGE} exposure={1.3} envIntensity={0.8}>
-        <Treasury t={t} lamp={0.25} outerLamp={0.35} shadowFrom="none" corridor={false} />
+        <Treasury t={t} lamp={0} diya={false} outerLamp={0.6} shadowFrom="none" corridor={false} />
         <LampLight pos={[-0.35, 1.5, 1.45]} t={t} intensity={0.55} flame={false} castShadow distance={6} />
         <GateLocks t={t} />
       </Stage3D>
@@ -295,9 +295,9 @@ const seventeen: Scene = (sp) => {
   const ts = since(sp, 'sixteen'), floor = 850, doorX = 1650, spK = on('sp', 0.6);
   const tall = Array.from({ length: 16 }, (_, i) => 0.92 + 0.13 * seeded(i * 7 + 3)());
   const men = Array.from({ length: 16 }, (_, i) => {
-    const x0 = 380 + i * 70, delay = 0.2 + (15 - i) * 0.17, k = clamp((ts - delay) / 1), dist = Math.max(0, ts - delay) * 330 * smooth(k), x = Math.min(x0 + dist, doorX + 10);
+    const x0 = 590 + i * 56, delay = 0.15 + (15 - i) * 0.1, k = clamp((ts - delay) / 1), dist = Math.max(0, ts - delay) * 330 * smooth(k), x = Math.min(x0 + dist, doorX + 10);
     const inn = clamp((x - (doorX - 70)) / 80);
-    return { i, x, inn, moving: ts > delay && inn < 1 ? 1 : 0, step: dist / 26 };
+    return { i, x, inn, moving: ts > delay && inn < 1 ? 1 : 0, step: dist / 29 };
   });
   return (
     <>
@@ -404,8 +404,8 @@ const story84: Scene = (sp) => {
       <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(8,4,2,0.85) 0%, rgba(8,4,2,0.55) 40%, rgba(8,4,2,0) 58%)' }} />
       <Box x={96} y={170} w={900}>
         <Rv p={on('y84', 0.5)}><div style={{ ...big(210, C.goldHi), lineHeight: 1.1 }}>1984</div></Rv>
-        <Rv p={on('lamp', 0.45)} style={{ marginTop: 18 }}><div style={big(66)}>నూనె దీపాలతోనే తనిఖీ<span style={{ color: C.goldHi }}>ట</span></div></Rv>
-        <Rv p={on('hiss', 0.45)}><div style={big(66)}>లోపల బుస శబ్దం<span style={{ color: C.goldHi }}>ట</span></div></Rv>
+        <Rv p={on('lamp', 0.45)} style={{ marginTop: 18 }}><div style={big(66)}>నూనె దీపాలతోనే తనిఖీ జరిగింద<span style={{ color: C.goldHi }}>ట</span></div></Rv>
+        <Rv p={on('hiss', 0.45)}><div style={big(66)}>లోపల బుస శబ్దమ<span style={{ color: C.goldHi }}>ట</span></div></Rv>
         <Rv p={on('stop', 0.45)}><div style={big(66)}>తనిఖీ ఆపేశార<span style={{ color: C.goldHi }}>ట</span></div></Rv>
       </Box>
       <Box x={96} y={850} style={{ display: 'flex', gap: 24, alignItems: 'center' }}><Tag k="bel" s={46} p={on('hiss', 0.4, 0.5)} /><Chip s={42} p={on('stop', 0.4, 0.4)}>వార్తా సంస్థ రాసిన కథ</Chip></Box>
@@ -433,10 +433,18 @@ const tendays: Scene = ({ t, d, T, on }) => {
 const doors: Scene = (sp) => {
   const { t, d, T, on } = sp;
   const op = [on('two', 0.8), on('two', 0.8, 0.55)], snd = since(sp, 'sound'), back = on('back', 0.9);
-  const door = (x: number, k: number, dark: string) => (
+  const door = (x: number, k: number, dark: string, n: number) => (
     <g key={x} transform={`translate(${x} 0)`}>
-      <rect x={-20} y={350} width={260} height={400} fill="#8a6038" /><rect x={0} y={376} width={220} height={374} fill={dark} />
-      {[0, 1].map((s) => { const w = 110 * (1 - 0.8 * easeOut(k)); return <g key={s}><rect x={s ? 220 - w : 0} y={376} width={w} height={374} fill="#6b3f1e" stroke="#2c170a" strokeWidth={4} />{[420, 560, 700].map((y) => <rect key={y} x={s ? 220 - w : 0} y={y} width={w} height={12} fill="#2f2a26" />)}</g>; })}
+      <rect x={-34} y={352} width={288} height={400} fill="url(#djm)" /><rect x={-50} y={330} width={320} height={34} fill="url(#dln)" /><path d="M-34 752 V364 H254 V752" fill="none" stroke="rgba(20,8,2,0.55)" strokeWidth={4} /><rect x={-14} y={370} width={248} height={382} fill="none" stroke="rgba(255,214,150,0.25)" strokeWidth={3} />
+      <rect x={0} y={384} width={220} height={368} fill={dark} />
+      {[0, 1].map((s) => { const w = 110 * (1 - 0.8 * easeOut(k)), lx = s ? 220 - w : 0; return (
+        <g key={s}>
+          <rect x={lx} y={384} width={w} height={368} fill="url(#dwd)" stroke="#1c0e05" strokeWidth={4} />
+          {[0.25, 0.5, 0.75].map((q) => <path key={q} d={`M${lx + w * q} 386 V750`} stroke="rgba(25,11,3,0.55)" strokeWidth={3} />)}
+          {[418, 560, 702].map((y) => <g key={y}><rect x={lx} y={y} width={w} height={15} fill="#2f2a26" /><rect x={lx} y={y} width={w} height={3} fill="rgba(255,225,180,0.3)" />{[0.2, 0.8].map((q) => <circle key={q} cx={lx + w * q} cy={y + 8} r={Math.min(4, w / 8)} fill="#85796c" />)}</g>)}
+          <rect x={lx} y={384} width={w} height={368} fill={`rgba(10,4,1,${0.1 + 0.4 * easeOut(k)})`} />
+        </g>); })}
+      <ellipse cx={110} cy={756} rx={170} ry={9} fill={`rgba(8,4,1,${0.4 + 0.05 * n})`} />
     </g>
   );
   return (
@@ -449,14 +457,19 @@ const doors: Scene = (sp) => {
             <div style={{ marginLeft: 20, flex: 1, height: 46, borderRadius: 23, background: C.paper, padding: '4px 26px', fontFamily: FONT.ui, fontWeight: 700, fontSize: 32, color: C.ink, lineHeight: 1.45 }}>ఒడిశా వార్తా సైట్ · 2018 మార్చి 24</div>
           </div>
         </Paper>
+        {/* the picture on the page: a stone wall in lamplight, two doors */}
+        <div style={{ position: 'absolute', left: 130, top: 244, width: 1000, height: 576, overflow: 'hidden', borderRadius: 6, border: `6px solid ${C.ink}`, boxSizing: 'border-box', opacity: clamp((t - 0.2) / 0.4) }}>
+          <StoneWall k="old" row={118} block={300} seed={29} style={{ left: -120, top: -180 }} />
+          <AbsoluteFill style={{ background: 'radial-gradient(520px 430px at 40% 52%, rgba(255,178,86,0.3), rgba(255,150,60,0) 100%), linear-gradient(180deg, rgba(12,6,2,0.8) 0%, rgba(12,6,2,0.42) 45%, rgba(12,6,2,0.25) 88%, rgba(24,12,5,0.94) 88.2%, rgba(12,6,2,0.98) 100%)' }} />
+        </div>
         <Svg style={{ opacity: clamp((t - 0.2) / 0.4) }}>
-          <defs><linearGradient id="mshade" x1="0" x2="1"><stop offset="0" stopColor="rgba(20,8,2,0.35)" /><stop offset="0.6" stopColor="rgba(20,8,2,0)" /><stop offset="1" stopColor="rgba(255,230,190,0.2)" /></linearGradient></defs>
-          <ellipse cx={600} cy={786} rx={440} ry={20} fill="rgba(42,26,14,0.16)" />
-          {door(400, op[0], '#2a170b')}{door(740, op[1], '#080403')}
-          {snd > 0 && [0, 1, 2].map((i) => { const k = (snd * 0.7 + i / 3) % 1; return <path key={i} d={`M${1010 + k * 70} ${520 - 60 - 40 * k} q ${36 + 20 * k} ${60 + 40 * k} 0 ${120 + 80 * k}`} fill="none" stroke={C.bel} strokeWidth={9} strokeLinecap="round" opacity={Math.sin(k * Math.PI)} />; })}
-          {[0, 1, 2].map((i) => { const x = 180 + i * 62 + 90 * smooth((t - 0.6) / 1.4) - 90 * smooth(back); return <Man key={i} x={x} y={780} s={1.05} kind="shirt" shirt={[['#5f7f95', '#526f83'], ['#b9ad97', '#a59980'], ['#a0633f', '#8b5434']][i] as [string, string]} seed={i} step={t * 8} walk={(t > 0.6 && t < 2) || (back > 0 && back < 1) ? 1 : 0} />; })}
+          <defs><linearGradient id="djm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a3a1e" /><stop offset="1" stopColor="#a3713f" /></linearGradient><linearGradient id="dln" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a87a48" /><stop offset="1" stopColor="#5a3a1e" /></linearGradient><linearGradient id="dwd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4c2a12" /><stop offset="0.6" stopColor="#8a5428" /><stop offset="1" stopColor="#5b3416" /></linearGradient><linearGradient id="mshade" x1="0" x2="1"><stop offset="0" stopColor="rgba(20,8,2,0.35)" /><stop offset="0.6" stopColor="rgba(20,8,2,0)" /><stop offset="1" stopColor="rgba(255,230,190,0.2)" /></linearGradient></defs>
+          {door(440, op[0], '#1a0d05', 0)}{door(800, op[1], '#050302', 1)}
+          {/* the sound starts in the dark gap of the second door */}
+          {snd > 0 && [0, 1, 2].map((i) => { const k = (snd * 0.55 + i / 3) % 1, w = 14 + 118 * k, v = 26 + 96 * k; return <path key={i} d={`M${910 - w} ${560 - v} Q ${910 - w - 0.5 * v} 560 ${910 - w} ${560 + v} M${910 + w} ${560 - v} Q ${910 + w + 0.5 * v} 560 ${910 + w} ${560 + v}`} fill="none" stroke={C.goldHi} strokeWidth={8} strokeLinecap="round" opacity={0.9 * Math.sin(k * Math.PI) * clamp(snd * 2)} />; })}
+          {[0, 1, 2].map((i) => { const x = 196 + i * 62 + 90 * smooth((t - 0.6) / 1.4) - 90 * smooth(back); return <Man key={i} x={x} y={780} s={1.05} kind="shirt" shirt={[['#5f7f95', '#526f83'], ['#b9ad97', '#a59980'], ['#a0633f', '#8b5434']][i] as [string, string]} seed={i} step={t * 8} walk={(t > 0.6 && t < 2) || (back > 0 && back < 1) ? 1 : 0} />; })}
         </Svg>
-        <Box x={400} y={838}><Tag k="bel" s={42} p={on('sound', 0.4, 0.5)} /></Box>
+        <Box x={130} y={838}><Tag k="bel" s={42} p={on('sound', 0.4, 0.5)} /></Box>
         <Box x={1180} y={270} w={610}>
           <Rv p={on('two', 0.4)}><Bd s={50} w={700}>2 తలుపులు తెరిచారట</Bd></Rv>
           <Rv p={on('sound', 0.4)} style={{ marginTop: 12 }}><Bd s={50} w={700}>పాముల శబ్దం విన్నారట</Bd></Rv>
@@ -509,23 +522,28 @@ const Jewel: React.FC<{ k: number; x: number; y: number; s?: number; r?: number 
   </g>
 );
 const magazine: Scene = ({ t, d, T, on }) => {
-  const out = on('out', 1.1);
+  const out = on('out', 1.1), arr = clamp((t - 0.1) / 0.6), turn = smooth(on('sfx_paper', 0.9)), pic = on('sfx_paper', 0.4, 0.75);
   return (
     <>
       <Ground t={T} tone="desk" lx={0.25} />
       <Drift u={t / d}>
-        <Box x={110} y={140}><Rv p={t / 0.4}><div style={{ ...big(150, C.goldHi), lineHeight: 1.1 }}>1984</div></Rv></Box>
+        <Box x={110} y={140}><Rv p={(t + 0.1) / 0.4}><div style={{ ...big(150, C.goldHi), lineHeight: 1.1 }}>1984</div></Rv></Box>
         <Box x={560} y={186}><Rv p={on('sfx_paper', 0.45)}><div style={big(68)}>ఒడిశా ప్రభుత్వ పత్రిక <span style={{ color: C.goldHi }}>వేరేగా</span> రాసింది</div></Rv></Box>
-        {on('sfx_paper') > 0 && <div style={{ position: 'absolute', left: 130, top: 370, transform: `translateY(${(1 - easeOut(on('sfx_paper', 0.6))) * 70}px) rotate(-1deg)`, opacity: clamp(on('sfx_paper', 0.4) * 1.5) }}>
+        {arr > 0 && <div style={{ position: 'absolute', left: 130, top: 370, transform: `translateY(${(1 - easeOut(arr)) * 70}px) rotate(-1deg)`, opacity: clamp(arr * 1.5), perspective: 2600, perspectiveOrigin: '50% -20%' }}>
           {/* an open magazine: left page a picture frame, right page the statement */}
           <div style={{ width: 1660, height: 560, display: 'flex', borderRadius: 10, overflow: 'hidden', boxShadow: '0 34px 70px rgba(0,0,0,0.6)' }}>
             <div style={{ flex: 1, background: `linear-gradient(90deg, ${C.paper} 0%, ${C.paper} 82%, #cdb88e 100%)` }} />
             <div style={{ flex: 1, background: `linear-gradient(270deg, ${C.paper} 0%, ${C.paper} 82%, #cdb88e 100%)` }} />
           </div>
           <svg width={1660} height={560} style={{ position: 'absolute', left: 0, top: 0 }}>
-            <rect x={60} y={60} width={300} height={400} rx={10} fill="#3b2412" /><rect x={84} y={90} width={252} height={370} fill="#0a0603" /><path d={`M84 90 h${70} v370 h-70 z M336 90 h-70 v370 h70 z`} fill="#7a4a24" stroke="#2c170a" strokeWidth={4} />
+            <g opacity={pic}><rect x={60} y={60} width={300} height={400} rx={10} fill="#3b2412" /><rect x={84} y={90} width={252} height={370} fill="#0a0603" /><path d={`M84 90 h${70} v370 h-70 z M336 90 h-70 v370 h70 z`} fill="#7a4a24" stroke="#2c170a" strokeWidth={4} /></g>
             {[0, 1, 2].map((i) => { const q = easeOut(clamp(out * 1.5 - i * 0.25)); return <g key={i} opacity={on('repair', 0.4)}><Jewel k={i} x={lerp(210, 470 + i * 122, q)} y={lerp(300, 240 + (i % 2) * 110, q) - Math.sin(q * Math.PI) * 60} s={lerp(0.62, 1.02, q)} r={Math.sin(t * 1.4 + i) * 5} /></g>; })}
           </svg>
+          {/* the page with grey print turns over on the words "government magazine" */}
+          {turn < 1 && <div style={{ position: 'absolute', left: 60, top: 60, opacity: 1 - clamp(turn * 1.2 - 0.2) }}><Greek n={13} w={680} p={1} seed={4} /></div>}
+          {turn < 1 && <div style={{ position: 'absolute', left: 830, top: 0, width: 830, height: 560, transformOrigin: '0 50%', transform: `rotateY(${-180 * turn}deg)`, background: `linear-gradient(270deg, ${C.paper} 0%, ${C.paper} 82%, #cdb88e 100%)`, boxShadow: `0 0 ${50 * Math.sin(turn * Math.PI)}px rgba(40,20,5,0.45)`, filter: `brightness(${1 - 0.22 * Math.sin(turn * Math.PI)})` }}>
+            {turn < 0.5 && <div style={{ position: 'absolute', left: 90, top: 60 }}><Greek n={13} w={660} p={1} seed={9} /></div>}
+          </div>}
           <div style={{ position: 'absolute', left: 60, top: 480, width: 740 }}><Rv p={on('out', 0.4)}><Ui s={44} w={800} c={C.redDeep}>కొన్ని నగలు బయటికి</Ui></Rv></div>
           <div style={{ position: 'absolute', left: 890, top: 60, width: 720 }}>
             <Rv p={on('repair', 0.45)}><Bd s={54} w={700} style={{ lineHeight: 1.5 }}><Mark p={on('repair', 0.7, 0.3)}>మరమ్మతు కోసం</Mark> కొన్ని నగలు బయటికి తీశారు</Bd></Rv>
@@ -675,7 +693,7 @@ const hooks: Scene = ({ t, d, on }) => {
 };
 
 const reasons: Scene = ({ t, d, T, on }) => {
-  const card = (p: number, x: number, date: string, who: string, txt: React.ReactNode, c: string, from: 'L' | 'R', ic: 'lock' | 'key') => (
+  const card = (p: number, x: number, date: string, who: React.ReactNode, txt: React.ReactNode, c: string, from: 'L' | 'R', ic: 'lock' | 'key') => (
     <Paper x={x} y={270} w={830} h={560} p={p} from={from} pad="0" rot={from === 'L' ? -0.7 : 0.7}>
       <div style={{ background: c, color: '#fff', borderRadius: '10px 10px 0 0', padding: '18px 40px 6px', fontFamily: FONT.head, fontSize: 60, lineHeight: 1.4 }}>{date}</div>
       <div style={{ padding: '30px 44px' }}><Bd s={58} w={700} style={{ lineHeight: 1.5 }}>{txt}</Bd></div>
@@ -689,7 +707,7 @@ const reasons: Scene = ({ t, d, T, on }) => {
       <Drift u={t / d}>
         <Box x={0} y={140} w={1920} style={{ textAlign: 'center' }}><Rv p={t / 0.4}><div style={big(72, C.goldHi)}>బయటి నుంచే ఎందుకు చూశారు?</div></Rv></Box>
         {card(clamp((t - 0.05) / 0.5), 100, '2018 ఏప్రిల్ 4', 'అధికారులు', 'లోపలికి వెళ్లాల్సిన అవసరం రాలేదు', C.unk, 'L', 'lock')}
-        {card(on('nokey', 0.5, 0.7), 990, '2018 జూన్ 4', on('agency') > 0 ? 'ఒక వార్తా సంస్థ' : '', <><Mark p={on('nokey', 0.8, 1.2)}>చెవులు అందుబాటులో లేకపోవడం వల్లే</Mark> బయటి నుంచి చూసినట్టు కనిపిస్తోంది</>, C.redDeep, 'R', 'key')}
+        {card(on('nokey', 0.5, 0.7), 990, '2018 జూన్ 4', <Mark p={on('agency', 0.6)}>ఒక వార్తా సంస్థ</Mark>, <><Mark p={on('nokey', 0.8, 1.2)}>చెవులు అందుబాటులో లేకపోవడం వల్లే</Mark> బయటి నుంచి చూసినట్టు కనిపిస్తోంది</>, C.redDeep, 'R', 'key')}
       </Drift>
     </>
   );
@@ -697,21 +715,52 @@ const reasons: Scene = ({ t, d, T, on }) => {
 
 const evening: Scene = (sp) => {
   const { t, d, on } = sp;
-  const k = smooth((t - at(sp, 'eve') + 1.2) / 2.6), sx = lerp(1180, 1640, k), sy = lerp(250, 640, k * k);
+  const k = smooth((t - at(sp, 'eve') + 1.2) / 2.6), sx = lerp(1420, 1620, k), sy = lerp(230, 505, k * k);
   const mix3 = (a: number[], b: number[]) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`;
+  const lamp = on('meet', 0.6) * (1 + 0.015 * Math.sin(t * 8)), WX = 1090, WY = 130, WW = 700, WH = 470; // the window
   return (
     <>
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${mix3([126, 164, 196], [28, 26, 56])} 0%, ${mix3([232, 214, 170], [190, 88, 52])} 62%, ${mix3([240, 226, 190], [232, 140, 70])} 100%)` }} />
-      <Svg>
-        <defs><radialGradient id="sn"><stop offset="0" stopColor="rgba(255,225,150,0.95)" /><stop offset="0.25" stopColor="rgba(255,190,100,0.45)" /><stop offset="1" stopColor="rgba(255,170,80,0)" /></radialGradient></defs>
-        <circle cx={sx} cy={sy} r={260} fill="url(#sn)" /><circle cx={sx} cy={sy} r={56} fill={k > 0.5 ? '#ffb05c' : '#fff0c0'} />
-        {/* roofs */}
-        <path d="M0 760 H240 V700 H420 V740 H640 V690 H900 V750 H1120 V710 H1330 V760 H1560 V700 H1760 V740 H1920 V1080 H0 Z" fill={mix3([120, 96, 76], [38, 22, 26])} />
-        {/* the meeting: a long table, empty chairs seen from the side */}
-        <rect x={0} y={900} width={1920} height={180} fill="#170d08" />
-        {Array.from({ length: 8 }, (_, i) => <g key={i} transform={`translate(${1060 + i * 100} 0)`} opacity={on('meet', 0.5, i * 0.06)}><rect x={0} y={740} width={66} height={120} rx={12} fill="#5d3417" stroke="#2a160a" strokeWidth={5} /><path d="M12 760 v84 M33 760 v84 M54 760 v84" stroke="#8a5328" strokeWidth={5} /></g>)}
-        <g opacity={on('meet', 0.4)}><rect x={1020} y={846} width={860} height={34} rx={6} fill="#a8703c" /><rect x={1020} y={880} width={860} height={90} fill="#6b3f1e" />{Array.from({ length: 8 }, (_, i) => <rect key={i} x={1064 + i * 100} y={836} width={56} height={11} rx={3} fill={C.paper} />)}</g>
-      </Svg>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${mix3([92, 72, 52], [44, 29, 20])} 0%, ${mix3([128, 100, 72], [70, 45, 28])} 100%)` }} />
+      <AbsoluteFill style={{ transform: `scale(${1.02 + 0.04 * (t / d)})`, transformOrigin: '75% 60%' }}>
+        <Svg>
+          <defs>
+            <radialGradient id="sn"><stop offset="0" stopColor="rgba(255,225,150,0.95)" /><stop offset="0.25" stopColor="rgba(255,190,100,0.45)" /><stop offset="1" stopColor="rgba(255,170,80,0)" /></radialGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={mix3([126, 164, 196], [40, 34, 70])} /><stop offset="0.7" stopColor={mix3([232, 214, 170], [200, 96, 54])} /><stop offset="1" stopColor={mix3([240, 226, 190], [236, 146, 74])} /></linearGradient>
+            <linearGradient id="frm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8a5a30" /><stop offset="1" stopColor="#4a2b14" /></linearGradient>
+            <linearGradient id="ttop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7d4c25" /><stop offset="1" stopColor="#b57a42" /></linearGradient>
+            <linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7a4822" /><stop offset="1" stopColor="#3f220e" /></linearGradient>
+            <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="rgba(255,214,140,0.42)" /><stop offset="1" stopColor="rgba(255,196,110,0.06)" /></linearGradient>
+            <radialGradient id="pool"><stop offset="0" stopColor="rgba(255,214,140,0.6)" /><stop offset="1" stopColor="rgba(255,190,100,0)" /></radialGradient>
+            <clipPath id="wclip"><rect x={WX} y={WY} width={WW} height={WH} /></clipPath>
+          </defs>
+          {/* wood panelling and floor */}
+          <rect x={-60} y={690} width={2040} height={210} fill={mix3([92, 58, 32], [54, 31, 16])} /><rect x={-60} y={684} width={2040} height={14} fill="rgba(255,214,150,0.22)" />
+          {Array.from({ length: 15 }, (_, i) => <rect key={i} x={-40 + i * 140} y={720} width={118} height={150} fill="rgba(20,9,3,0.22)" stroke="rgba(255,214,150,0.1)" strokeWidth={3} />)}
+          <rect x={-60} y={896} width={2040} height={240} fill="#1f120a" /><rect x={-60} y={890} width={2040} height={8} fill="#120904" />
+          {/* evening through the window */}
+          <g clipPath="url(#wclip)">
+            <rect x={WX} y={WY} width={WW} height={WH} fill="url(#sky)" />
+            <circle cx={sx} cy={sy} r={230} fill="url(#sn)" /><circle cx={sx} cy={sy} r={46} fill={k > 0.5 ? '#ffb05c' : '#fff0c0'} />
+            <g fill={mix3([120, 104, 92], [46, 26, 32])}>
+              <path d="M1210 600 V500 C 1212 420, 1226 360, 1250 322 H1290 C 1314 360, 1328 420, 1330 500 V600 Z M1238 324 q 32 -22 64 0 z M1267 306 V276 h6 V306 Z M1330 600 V524 L1356 470 H1398 L1424 524 V600 Z" />
+              <path d="M1080 600 V556 H1210 V600 Z M1424 600 V566 H1530 V544 H1610 V572 H1690 V552 H1800 V600 Z" />
+            </g>
+            <path d={`M1270 276 q 16 ${-6 + 3 * Math.sin(t * 5)} 34 2 l-34 12 z`} fill="#b3261e" />
+          </g>
+          <rect x={WX} y={WY} width={WW} height={WH} fill="none" stroke="rgba(0,0,0,0.45)" strokeWidth={14} />
+          <rect x={WX - 14} y={WY - 14} width={WW + 28} height={WH + 28} fill="none" stroke="url(#frm)" strokeWidth={28} />
+          <path d={`M${WX + WW / 3} ${WY} V${WY + WH} M${WX + (2 * WW) / 3} ${WY} V${WY + WH} M${WX} ${WY + 130} H${WX + WW}`} stroke="#5f3a1c" strokeWidth={15} /><path d={`M${WX + WW / 3 - 5} ${WY} V${WY + WH} M${WX + (2 * WW) / 3 - 5} ${WY} V${WY + WH} M${WX} ${WY + 125} H${WX + WW}`} stroke="rgba(255,214,150,0.3)" strokeWidth={3} />
+          <rect x={WX - 46} y={WY + WH + 26} width={WW + 92} height={26} rx={4} fill="#8a5a30" /><rect x={WX - 46} y={WY + WH + 26} width={WW + 92} height={5} fill="rgba(255,226,170,0.45)" /><rect x={WX - 30} y={WY + WH + 52} width={WW + 60} height={14} fill="rgba(0,0,0,0.3)" />
+          {/* the meeting: a long table, empty chairs behind it, a lamp above */}
+          {Array.from({ length: 7 }, (_, i) => <g key={i} transform={`translate(${1098 + i * 100} 0)`}><path d="M2 846 V712 q 0 -16 16 -18 q 21 -6 42 0 q 16 2 16 18 V846 Z" fill="url(#chr)" stroke="#1f0f05" strokeWidth={4} /><path d="M20 716 V840 M39 712 V840 M58 716 V840" stroke="rgba(20,8,2,0.6)" strokeWidth={9} /><path d="M10 706 q 29 -12 58 0" stroke={`rgba(255,214,150,${0.25 + 0.4 * lamp})`} strokeWidth={4} fill="none" /></g>)}
+          <ellipse cx={1445} cy={1010} rx={520} ry={40} fill="rgba(0,0,0,0.55)" />
+          <path d="M1060 930 h30 v84 h-30 z M1800 930 h30 v84 h-30 z" fill="#3a200e" />
+          <path d="M1076 836 H1814 L1880 896 H1010 Z" fill="url(#ttop)" /><path d="M1010 896 H1880 V934 H1010 Z" fill="#5b3417" /><path d="M1010 896 H1880" stroke="rgba(255,222,170,0.5)" strokeWidth={4} />
+          {Array.from({ length: 7 }, (_, i) => { const x = lerp(1125, 1765, i / 6), l = (x - 1445) * 0.05; return <path key={i} d={`M${x - 24} 846 h48 l${l + 5} 26 h-58 z`} fill={C.paper} stroke="rgba(60,35,10,0.5)" strokeWidth={2} />; })}
+          <g opacity={lamp}><path d="M1392 636 H1498 L1830 890 H1060 Z" fill="url(#cone)" /><ellipse cx={1445} cy={866} rx={420} ry={60} fill="url(#pool)" /><circle cx={1445} cy={640} r={120} fill="url(#pool)" /></g>
+          <path d="M1445 -40 V590" stroke="#1a0d05" strokeWidth={6} /><path d="M1420 588 H1470 L1506 640 H1384 Z" fill="#3d5a48" stroke="#16241c" strokeWidth={4} /><ellipse cx={1445} cy={641} rx={58} ry={9} fill={lamp > 0.3 ? '#ffe6ac' : '#6d6350'} />
+        </Svg>
+      </AbsoluteFill>
       <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(14,7,3,0.8) 0%, rgba(14,7,3,0.5) 40%, rgba(14,7,3,0) 62%)' }} />
       <Box x={100} y={150}><Rv p={on('eve', 0.45)}><div style={big(80, C.goldHi)}>ఏప్రిల్ 4, అదే సాయంత్రం</div></Rv><Rv p={on('meet', 0.45)}><div style={big(62)}>ఆలయ కమిటీ సమావేశం</div></Rv></Box>
       <Paper x={100} y={430} w={900} p={on('notfound', 0.5)} from="L" rot={-0.6} pad="36px 48px 26px">
@@ -726,7 +775,9 @@ const evening: Scene = (sp) => {
 // ───────────────────────────────────────────────────────────── p26 the inquiry
 const inquiry: Scene = (sp) => {
   const { t, d, T, on } = sp;
-  const h = since(sp, 'sfx_stamp'), sw = h < -0.45 ? 0 : h < -0.12 ? -26 * smooth((h + 0.45) / 0.33) : h < 0 ? lerp(-26, 24, (h + 0.12) / 0.12) : 24 - 14 * smooth(h / 0.8), hit = clamp(h / 0.5);
+  const h = since(sp, 'sfx_stamp');
+  // the head is left of the pivot, so a positive turn lifts it: rest on the block (0), lift, fall to 0 at the stroke, one small rebound; never below 0
+  const sw = h < -0.16 ? 33 * smooth((h + 0.95) / 0.7) : h < 0 ? 33 * (1 - Math.pow((h + 0.16) / 0.16, 2)) : h < 0.3 ? 5 * Math.sin((Math.PI * h) / 0.3) : 0, hit = clamp(h / 0.5);
   return (
     <>
       <Ground t={T} tone="desk" lx={0.75} ly={0.5} />
@@ -738,9 +789,9 @@ const inquiry: Scene = (sp) => {
           <ellipse cx={1440} cy={850} rx={250} ry={34} fill="rgba(0,0,0,0.45)" />
           <path d="M1240 790 h400 v26 q 0 30 -30 30 h-340 q -30 0 -30 -30 z" fill="url(#gv)" /><rect x={1240} y={786} width={400} height={12} rx={6} fill="#e0a866" />
           {h > 0 && hit < 1 && [0, 1, 2, 3, 4].map((i) => { const a = (-160 + i * 35) * Math.PI / 180, r0 = 200 + 60 * hit, r1 = r0 + 60 * (1 - hit); return <path key={i} d={`M${1440 + r0 * Math.cos(a)} ${790 + 0.6 * r0 * Math.sin(a)} L${1440 + r1 * Math.cos(a)} ${790 + 0.6 * r1 * Math.sin(a)}`} stroke={C.goldHi} strokeWidth={9} strokeLinecap="round" opacity={1 - hit} />; })}
-          <g transform={`rotate(${sw - 24} 1790 700)`}>
+          <g transform={`rotate(${sw} 1790 700)`}>
             <rect x={1440} y={668} width={380} height={30} rx={15} fill="url(#gv)" />
-            <rect x={1376} y={584} width={128} height={206} rx={18} fill="url(#gv)" /><rect x={1366} y={606} width={148} height={26} rx={10} fill="#e0a866" /><rect x={1366} y={742} width={148} height={26} rx={10} fill="#e0a866" /><rect x={1392} y={590} width={12} height={196} fill="rgba(255,235,200,0.35)" />
+            <rect x={1376} y={580} width={128} height={206} rx={18} fill="url(#gv)" /><rect x={1366} y={606} width={148} height={26} rx={10} fill="#e0a866" /><rect x={1366} y={742} width={148} height={26} rx={10} fill="#e0a866" /><rect x={1392} y={590} width={12} height={196} fill="rgba(255,235,200,0.35)" />
           </g>
         </Svg>
       </Drift>
@@ -784,15 +835,27 @@ const label: Scene = ({ t, d, T, on }) => {
     </>
   );
 };
+/** A small picture: someone seen from behind at an open door, lamplight inside. */
+const Room85: React.FC<{ t: number }> = ({ t }) => (
+  <svg width={230} height={226} viewBox="0 0 230 226" style={{ display: 'block', flex: 'none', borderRadius: 8 }}>
+    <defs><radialGradient id="r85" cx="0.5" cy="0.62" r="0.6"><stop offset="0" stopColor="#ffc866" /><stop offset="0.45" stopColor="#a65f22" /><stop offset="1" stopColor="#1e0f06" /></radialGradient><linearGradient id="mshade" x1="0" x2="1"><stop offset="0" stopColor="rgba(20,8,2,0.45)" /><stop offset="0.5" stopColor="rgba(20,8,2,0.1)" /><stop offset="1" stopColor="rgba(255,196,120,0.3)" /></linearGradient></defs>
+    <rect width={230} height={226} fill="#6e4a2a" />
+    {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M0 ${i * 40 + 6} H230 M${30 + (i % 2) * 44} ${i * 40 + 6} v40 M${186 - (i % 2) * 24} ${i * 40 + 6} v40`} stroke="rgba(30,14,4,0.45)" strokeWidth={3} />)}
+    <rect x={44} y={18} width={142} height={186} fill="#9a6d3e" /><rect x={58} y={32} width={114} height={172} fill="url(#r85)" opacity={0.93 + 0.07 * Math.sin(t * 7)} />
+    <path d="M58 32 L80 44 V204 H58 Z M172 32 L150 44 V204 H172 Z" fill="#4a2a14" stroke="#1e0f06" strokeWidth={2} />
+    <rect y={204} width={230} height={22} fill="#2c190c" />
+    <Man x={115} y={210} s={0.72} kind="shirt" />
+  </svg>
+);
 const voices: Scene = (sp) => {
   const { t, d, T, on } = sp;
-  const a = on('one', 0.6), b = on('two', 0.7), both = on('both', 0.8), none = on('none', 0.5);
+  const a = on('one', 0.6), b = on('two', 0.7), both = on('both', 0.8), none = on('none', 0.5), nd = on('nodup', 0.35, -0.2);
   const s1 = since(sp, 'two') - 0.4; // the beam leans to the first card, and comes level when the second is hung
   const tilt = -2.6 * easeOut(a) * (s1 < 0 ? 1 : Math.exp(-s1 * 1.5) * Math.cos(s1 * 4.2)), r = (tilt * Math.PI) / 180, cx = 960, cy = 206, arm = 470;
   const end = (s: number) => [cx + s * arm * Math.cos(r), cy + s * arm * Math.sin(r)];
   const [lx, ly] = end(-1), [rx, ry] = end(1);
   const card = (p: number, x: number, y: number, kids: React.ReactNode) => p > 0 && (
-    <div style={{ position: 'absolute', left: x - 415, top: y + 74, width: 830, height: 470, boxSizing: 'border-box', borderRadius: 10, background: `linear-gradient(165deg, ${C.paper}, ${C.paper2})`, boxShadow: `0 26px 60px rgba(0,0,0,0.5), 0 0 ${40 * Math.sin(both * Math.PI)}px rgba(255,217,138,0.9)`, padding: '40px 50px', opacity: clamp(p * 1.6), transform: `translateY(${(1 - easeOut(p)) * 60}px) rotate(${Math.sin(T * 0.8 + x) * 0.35}deg)`, transformOrigin: '50% -70px' }}>{kids}</div>
+    <div style={{ position: 'absolute', left: x - 415, top: y + 74, width: 830, height: 490, boxSizing: 'border-box', borderRadius: 10, background: `linear-gradient(165deg, ${C.paper}, ${C.paper2})`, boxShadow: `0 26px 60px rgba(0,0,0,0.5), 0 0 ${40 * Math.sin(both * Math.PI)}px rgba(255,217,138,0.9)`, padding: '40px 50px', opacity: clamp(p * 1.6), transform: `translateY(${(1 - easeOut(p)) * 60}px) rotate(${Math.sin(T * 0.8 + x) * 0.35}deg)`, transformOrigin: '50% -70px' }}>{kids}</div>
   );
   return (
     <>
@@ -806,13 +869,14 @@ const voices: Scene = (sp) => {
         <Ui s={50} w={800} c={C.red}>కలెక్టర్</Ui>
         <Ui s={42} w={700} c={C.inkSoft}>కవరు దొరికాక · 2018 జూన్</Ui>
         <div style={{ height: 4, background: C.line, margin: '14px 0 34px' }} />
-        <Hd s={96} c={C.ink} style={{ lineHeight: 1.45 }}><Mark p={on('one', 0.9, 0.3)}>“ఇది స్వామి మహిమ”</Mark></Hd>
+        <Hd s={72} c={C.ink} style={{ lineHeight: 1.45, paddingTop: 52 }}><Mark p={on('one', 0.9, 0.3)}>“ఇది స్వామి మహిమ”</Mark></Hd>
       </>)}
       {card(b, rx, ry, <>
         <Ui s={50} w={800} c={C.red}>1985లో అక్కడే ఉన్న వ్యక్తి</Ui>
-        <Ui s={42} w={700} c={C.inkSoft}>లోపలి గది తెరిచిన రోజు</Ui>
+        <Ui s={42} w={700} c={C.inkSoft}>2018 జూన్‌లో చెప్పిన మాట</Ui>
         <div style={{ height: 4, background: C.line, margin: '14px 0 34px' }} />
-        <Rv p={on('nodup', 0.5)}><Hd s={66} c={C.ink} style={{ lineHeight: 1.45 }}>తనకు తెలిసినంతలో<br /><Mark p={on('nodup', 0.9, 0.9)}>డూప్లికేట్ చెవులే లేవు</Mark></Hd></Rv>
+        {nd < 1 && <div style={{ position: 'absolute', left: 50, top: 214, display: 'flex', alignItems: 'center', gap: 34, opacity: clamp((b - 0.45) * 2.4) * (1 - nd), transform: `translateX(${-40 * easeOut(nd)}px)` }}><Room85 t={T} /><Ui s={46} w={800} c={C.ink} style={{ lineHeight: 1.45 }}>లోపలి గది తెరిచినప్పుడు<br />అక్కడే ఉన్నారు</Ui></div>}
+        <Rv p={on('nodup', 0.5, 0.1)}><Hd s={72} c={C.ink} style={{ lineHeight: 1.45 }}>తనకు తెలిసినంతలో<br /><Mark p={on('nodup', 0.9, 0.9)}>డూప్లికేట్ చెవులే లేవు</Mark></Hd></Rv>
       </>)}
       <Box x={0} y={832} w={1920} style={{ textAlign: 'center', opacity: 1 - none }}><Chip s={48} p={both}>రెండూ ఆనాటి వార్తల్లో ఉన్నట్టే</Chip></Box>
       <Box x={0} y={824} w={1920} style={{ textAlign: 'center' }}><Rv p={none}><div style={big(74, C.goldHi)}>మేము ఏ నిర్ణయానికీ రావడం లేదు</div></Rv></Box>
@@ -823,7 +887,10 @@ const voices: Scene = (sp) => {
 // ───────────────────────────────────────────────────────────── p29 the teaser
 const teaser: Scene = (sp) => {
   const { t, d, T, on } = sp;
-  const k = smooth((t - 0.2) / 3.6), kx = lerp(430, 1010, k) + 8 * Math.sin(t * 1.3), jig = on('work', 0.3) * (1 - on('six', 0.4)) * Math.sin(t * 17) * 2.2;
+  // the key comes up to the keyhole, tries twice, draws back, and waits: it never turns
+  const push = (a: number, d2: number) => { const q = clamp((t - a) / d2); return Math.sin(Math.PI * q) ** 2; };
+  const kx = lerp(430, 1160, smooth((t - 0.1) / 2.3)) + 24 * push(2.5, 0.9) - 34 * smooth((t - 3.1) / 0.7) + 30 * smooth((t - 4) / 0.8) + 24 * push(4.9, 0.9) - 70 * smooth((t - 5.6) / 1.4);
+  const jig = 1.3 * (push(2.5, 0.9) + push(4.9, 0.9)) * Math.sin(t * 15) + 0.8 * Math.sin(t * 1.4);
   return (
     <>
       <Ground t={T} tone="night" lx={0.72} ly={0.45} dust={60} />

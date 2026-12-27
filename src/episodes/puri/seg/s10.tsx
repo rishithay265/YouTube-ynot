@@ -7,7 +7,7 @@ import {
 } from '../kit';
 import { Block, ContactShadow, Dust, LampLight, Panel as Panel3, SearchLight, Stage3D, camPath, handheld, mix, ss, type V3 } from '../three/base';
 import { JV_DOOR, JV_DOOR_STAGE, JayaVijayaDoor, TREASURY, TREASURY_STAGE, Treasury } from '../three/sets';
-import { IronChest, KeyPair, Padlock, PaperStack, SteelCupboard, TriChest, WoodChest, WoodCupboard } from '../three/props';
+import { IronChest, Padlock, PaperStack, SteelCupboard, TriChest, WoodChest, WoodCupboard } from '../three/props';
 
 // Segment 10, paragraphs 91..99: the four questions are answered one by one, then the close.
 //   python3 research/puri/build.py --seg 10
@@ -23,10 +23,10 @@ const Shade: React.FC<{ g: string }> = ({ g }) => <AbsoluteFill style={{ backgro
 const D = 'rgba(12,7,4,';
 
 // the four answers as the film leaves them, in the narrator's words
-const R1: QRow = { s: 'bel', note: '2024: పాము కనిపించలేదు (అధికారుల మాట)' };
-const R2: QRow = { s: 'off', text: 'దాగిన ఖాళీలు లేవు', note: 'పురావస్తు శాఖ మాట · నివేదిక బయటికి రాలేదు' };
-const R3: QRow = { s: 'count', note: 'తుది జవాబు ఇంకా లేదు' };
-const R4: QRow = { s: 'none', note: '324 పేజీల నివేదిక బయటికి రాలేదు' };
+const R1: QRow = { s: 'bel' };
+const R2: QRow = { s: 'off', text: 'దాగిన ఖాళీలు లేవు', note: 'పురావస్తు శాఖ మాట' };
+const R3: QRow = { s: 'count' };
+const R4: QRow = { s: 'none' };
 const OPEN: QRow = { s: 'open' };
 
 // ════════════════════════════════════════════════════════════════ p91  the board comes back
@@ -157,12 +157,12 @@ const noSnake: Scene = (sp) => {
   const { t, d, on } = sp;
   const u = smooth(t / d);
   const cam = handheld(camPath([{ t: -1, pos: [1.35, 1.65, -0.7], look: [-0.5, 0.9, -4], fov: 58 }, { t: d + 0.6, pos: [0.35, 1.5, -1.15], look: [-0.35, 0.7, -4], fov: 55 }], t), t, 0.7);
-  const target: V3 = [lerp(1.7, -1.9, u), 0.55 + 0.3 * Math.sin(t * 1.9), -4.0];
+  const target: V3 = [lerp(0.9, -1.9, u), 0.55 + 0.3 * Math.sin(t * 1.9), -4.0];
   return (
     <>
       <Stage3D cam={cam} q={0.6} shadows {...TREASURY_STAGE} exposure={1.5} envIntensity={0.42}>
         <Treasury t={t} lamp={0.16} outerLamp={0} corridor={false} shadowFrom="none" dust={0.5} />
-        <SearchLight pos={[0.95, 1.85, -0.75]} target={target} angle={15} intensity={0.95} cone={0.3} castShadow />
+        <SearchLight pos={[0.95, 1.85, -0.75]} target={target} angle={15} intensity={mix(0.3, 0.8, ss(0.2, 1.6, t))} cone={0.3} castShadow />
         {TREASURY.containers.map((s, i) => { const K = KIND[s.kind]; return <K key={i} position={s.pos} rotation={[0, s.rot * RAD, 0]} seed={i + 1} />; })}
       </Stage3D>
       <Shade g={`linear-gradient(0deg, ${D}0.9) 0%, ${D}0.35) 34%, ${D}0) 55%)`} />
@@ -349,7 +349,7 @@ const confid: Scene = ({ t, d, T, on }) => {
         <div style={{ position: 'absolute', left: 1010, top: 170, width: 780, height: 700 }}>
           <div style={{ position: 'absolute', left: 30, top: 170, width: 720, height: 520, borderRadius: '18px 18px 14px 14px', background: 'linear-gradient(180deg, #7a4d22, #4d2f14)' }} />
           <div style={{ position: 'absolute', left: 30, top: 132, width: 270, height: 60, borderRadius: '16px 16px 0 0', background: '#7a4d22' }} />
-          <Paper x={110} y={lerp(-30, 230, inn)} w={560} h={400} p={clamp((t + 0.1) / 0.3)} rot={lerp(-3, 0, inn)} pad="34px 40px">
+          <Paper x={110} y={lerp(-30, 300, inn)} w={560} h={400} p={clamp((t + 0.1) / 0.3)} rot={lerp(-3, 0, inn)} pad="34px 40px">
             <Hd s={76} c={C.ink} style={{ textAlign: 'center' }}>తుది నివేదిక</Hd>
             {[92, 80, 96, 60].map((w, i) => <div key={i} style={{ height: 13, borderRadius: 6, background: 'rgba(42,26,14,0.24)', width: `${w}%`, marginTop: 20 }} />)}
           </Paper>
@@ -380,8 +380,8 @@ const GL = TREASURY.gateLocks;
 const keysQ: Scene = (sp) => {
   const { t, d, on } = sp;
   const cam = handheld(camPath([
-    { t: -1, pos: [-0.3, 1.02, 1.55], look: [-0.06, 1.13, 0.4], fov: 42 },
-    { t: d + 1, pos: [0.06, 1.24, 1.62], look: [0.0, 1.11, 0.4], fov: 42 },
+    { t: -1, pos: [-0.3, 1.02, 1.55], look: [-0.06, 1.21, 0.4], fov: 42 },
+    { t: d + 1, pos: [0.06, 1.24, 1.62], look: [0.0, 1.19, 0.4], fov: 42 },
   ], t), t, 0.35);
   return (
     <>
@@ -389,7 +389,6 @@ const keysQ: Scene = (sp) => {
         <Treasury t={t} lamp={0.5} outerLamp={0.25} corridor={false} shadowFrom="none" dust={0} />
         <LampLight pos={[mix(-0.6, 0.0, ss(0, d, t)), 1.62, 1.35]} t={t} intensity={0.62} flame={false} halo={0} castShadow />
         {GL.map((p, i) => <Padlock key={i} position={p} metal={i === 1 ? 'brass' : 'iron'} seal={i === 2} seed={i + 1} sway={0.4 * Math.sin(t * 1.1 + i)} />)}
-        <KeyPair position={[0.17, 1.22, 0.9]} sway={9 * Math.sin(t * 2.1) * Math.exp(-t * 0.12)} />
         <Dust t={t} light={[-0.2, 1.4, 1.1]} centre={[0.2, 1.1, 0.7]} size={[1.2, 1, 0.4]} count={70} mote={0.003} reach={0.9} />
       </Stage3D>
       <Shade g={`linear-gradient(90deg, ${D}0.86) 0%, ${D}0.6) 34%, ${D}0) 58%)`} />
@@ -507,7 +506,7 @@ const waiting: Scene = (sp) => {
         {MONTHS.map((n, i) => { const lit = m >= i, now = Math.floor(m) === i; return <div key={n} style={{ flex: i < 4 ? 0.8 : 1.15, height: 76, borderRadius: 14, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 800, fontSize: 36, lineHeight: '84px', whiteSpace: 'nowrap', color: now ? C.teak : lit ? C.cream : 'rgba(255,246,226,0.4)', background: now ? C.goldHi : lit ? '#56687A' : 'rgba(24,14,8,0.8)', border: '2px solid rgba(231,178,74,0.5)', transform: `scale(${now ? 1.08 : 1})` }}>{n}</div>; })}
       </div>
       <Box x={0} y={214} w={W} style={{ textAlign: 'center' }}>
-        <Rv p={on('end', 0.4, -0.7)}><Hd s={84} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>2026 డిసెంబరు చివరి నాటికి</Hd></Rv>
+        <Rv p={on('end', 0.35, -0.1)}><Hd s={84} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>2026 డిసెంబరు చివరి నాటికి</Hd></Rv>
         <Rv p={ho}><Hd s={84} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>నివేదిక సభ ముందుకు వచ్చిందా?</Hd></Rv>
       </Box>
     </>
@@ -526,7 +525,7 @@ const resolved: Scene = ({ t, d, T, on }) => (
 // ════════════════════════════════════════════════════════════════ p96  the list in stone
 const king: Scene = ({ t, d, on }) => (
   <>
-    <Art id="06_gajapati" from={[0.6, 0.62, 1.24]} to={[0.5, 0.5, 1.06]} u={t / d} ease scrim="R" scrimK={0.9} />
+    <Art id="06_gajapati" from={[0.6, 0.62, 1.24]} to={[0.56, 0.6, 1.14]} u={t / d} ease scrim="R" scrimK={0.9} />
     <Box x={1130} y={150} w={740}>
       <Rv p={clamp((t + 0.05) / 0.5)}><Hd s={150} c={C.goldHi} style={{ ...light, lineHeight: 1.22, whiteSpace: 'nowrap' }}>560 ఏళ్ల</Hd><Hd s={104} style={{ ...light, lineHeight: 1.25 }}>క్రితం</Hd></Rv>
       <Rv p={on('who', 0.5)} style={{ marginTop: 34 }}><Bd s={60} c={C.cream} style={light}>కపిలేంద్ర దేవుడు</Bd></Rv>
@@ -544,8 +543,8 @@ const door: Scene = (sp) => {
   const k = t - at(sp, 'stone', 2.6) + 0.5;
   return (
     <>
-      <Stage3D shadows {...JV_DOOR_STAGE} exposure={1.55} envIntensity={0.95} q={0.62} cam={cam}>
-        <JayaVijayaDoor t={t} light={0.72} worn={0.7} glowRow={k > 0 ? Math.min(20, 8 + Math.floor(k * 5)) : -1} glow={0.55 + 0.45 * Math.abs(Math.sin(k * 5 * Math.PI))} />
+      <Stage3D shadows {...JV_DOOR_STAGE} exposure={1.55} envIntensity={0.5} q={0.62} cam={cam}>
+        <JayaVijayaDoor t={t} light={0.45} worn={0.7} glowRow={k > 0 ? Math.min(20, 8 + Math.floor(k * 5)) : -1} glow={0.55 + 0.45 * Math.abs(Math.sin(k * 5 * Math.PI))} />
         <Dust t={t} centre={[-0.4, 1.6, 1.0]} size={[3.0, 2.2, 1.2]} light={[JV_DOOR.leftJamb[0] - 0.6, 2.3, 1.5]} count={150} />
       </Stage3D>
       <Shade g={`linear-gradient(270deg, ${D}0.82) 0%, ${D}0.5) 36%, ${D}0) 60%)`} />
@@ -560,7 +559,8 @@ const door: Scene = (sp) => {
 // ════════════════════════════════════════════════════════════════ p97  respect, and ask
 const respect: Scene = ({ t, d, on }) => (
   <>
-    <Art id="09_rath" from={[0.44, 0.1, 1.15]} to={[0.54, 0.1, 1.09]} u={t / d} scrim="T" scrimK={0.95} />
+    <Art id="09_rath" from={[0.46, 0.1, 1.24]} to={[0.53, 0.1, 1.18]} u={t / d} scrim="T" scrimK={0.95} />
+    <Shade g={`linear-gradient(180deg, ${D}0.6) 0%, ${D}0.68) 38%, ${D}0) 56%)`} />
     <Box x={0} y={122} w={W} style={{ textAlign: 'center' }}>
       <Rv hold p={clamp((t - 0.1) / 0.5)}><Hd s={72} style={{ ...light, lineHeight: 1.3, whiteSpace: 'nowrap' }}>పూరీ ఖజానాను పాములు కాస్తాయి</Hd></Rv>
       <div style={{ height: 78, marginTop: 2 }}><Tag k="bel" s={52} label="భక్తుల నమ్మకం" p={on('bel', 0.4)} style={{ transformOrigin: '50% 50%' }} /></div>
@@ -691,7 +691,7 @@ export const META: Record<string, SceneMeta> = {
   recap: {}, snakeQ: { src: 'ఆధారం: PTI (OrissaPOST), 2024 జూలై 14', label: 'ఊహాచిత్రం' },
   print: { src: 'మొదటి అచ్చు: Sambad English, 2018 మార్చి 24 · మా వెతుకులాట: 2026 డిసెంబరు వరకు' },
   noSnake: { recon: true, src: 'ఆధారం: PTI (OrissaPOST), 2024 జూలై 14' },
-  section: { src: ASI, label: 'ఉదాహరణ చిత్రం' }, survey: { src: ASI, label: 'నమూనా పత్రం' },
+  section: { recon: true, src: ASI }, survey: { src: ASI, label: 'నమూనా పత్రం' },
   match: { src: 'ఆధారం: PTI (OrissaPOST), 2026 డిసెంబరు 15', label: 'నమూనా పట్టిక' },
   chests: { recon: true, src: 'ఆధారం: New Indian Express, 2026 నవంబరు 28' },
   confid: { src: 'ఆధారం: OrissaPOST, 2026 సెప్టెంబరు 11', label: 'నమూనా పత్రం' },

@@ -223,6 +223,17 @@ Board props: `p` the board arrives · `rp` `[0..1 x 4]` each row arrives · `foc
 | `QIcon` | the four question icons: `k` snake tunnel jewel key, `s c w` |
 | `SafeGuide` | draws the safe area (remove when done) |
 
+### Digits and punctuation in headings
+`FONT.head` is two faces under one family name, "Ramabhadra". Telugu letters and the space are Ramabhadra. Digits, Latin letters and
+punctuation (`! " % ( ) + , - . / : ?` and `· × – — ‘ ’ “ ” • …`) are Noto Serif Telugu at weight 800, from `public/puri/fonts/PuriDigits-800.woff2`.
+`kit.tsx` loads it, so every heading, `Counter`, `Stat`, `DateStamp`, `Stamp` and hand-written `fontFamily: FONT.head` or `"Ramabhadra"` (SVG text too) has it: do nothing.
+Reason: Ramabhadra's own Latin glyphs are an Arial-like bold, and its ellipsis is three low dashes. Do not work around either any more.
+- All digits are equally wide, 0.559 x the font size (0.555 before), so numbers keep their width to within 1%. `?` is 7% narrower than before, brackets 23% wider, `/` 37% wider. Line height and Telugu glyphs are unchanged.
+- `₹` comes from `public/puri/fonts/PuriSigns-800.woff2` (Noto Serif 800, the same design). `≠`, arrows and other symbols are in neither file and fall back to a system font: use an `Icon` or a drawn line.
+- `FONT.ui` numbers (chapter label, times in `DateStamp`, kickers) stay Anek Telugu 800, `FONT.body` numbers stay Noto Serif Telugu.
+- The face applies to the whole page: in `src/Root.tsx` (Remotion Studio) the Padmanabha film shows the new digits too. Its own entry, `src/padmanabha.entry.tsx`, does not load this kit and is unchanged.
+- The file is a subset of `public/padmanabha/fonts/NotoSerifTelugu-normal-900-latin.woff2` fixed at wght 800 (Noto, SIL Open Font License 1.1). The `₹` is a subset of Noto Serif from the Google Fonts repository (same licence), fetched once. A render needs no network.
+
 ### Known limits
 - Titles of Lower, QBoard and DateStamp never wrap: long text runs out. Look at a still with the longest text.
 - Ramabhadra (`FONT.head`) hangs low below the line: leave at least 0.2 x its size before the next line you place by hand.
@@ -356,12 +367,14 @@ Gallery items (`G-<name>`): temple-orbit, temple-ratna, temple-cut, temple-flag,
 | prop | range, default | meaning |
 |---|---|---|
 | `t` | seconds | flag movement |
-| `highlight` | `'ratna'` or `null` (null) | warms the Ratna Bhandar and dims the rest |
+| `highlight` | `'ratna'` or `null` (null) | warms the Ratna Bhandar and dims the rest: halls, ground, sky dome and, with them, the stage's fog and background, so no bright band shows at the horizon |
 | `highlightAmt` | 0..1 (1) | strength of the highlight; animate it to fade in |
 | `cut` | 0..1 (0) | the annex roof lifts away and shows the two rooms |
 | `lights` | bool (true) | false = bring your own light |
 | `sunAzimuth`, `sunElevation` | degrees (-52, 40) | sun direction (0 = from the north, -90 = from the east) and height |
 | `sky` | bool (true) | sky dome |
+
+Do not dim `fog` or `bg` yourself for the highlight: the set does it at every `highlightAmt`. A fog that is already as dark as the dimmed haze or darker (a night scene, or an older scene that dims it by hand) is left alone, so nothing is dimmed twice. Without `highlight` nothing changes.
 
 `TEMPLE` anchors (units): `centre` 0,2.8,0; `annex` 2.32,1.18,3.43; `annexRoof` 2.32,2.48,3.43; `annexGate` 2.32,0.72,3.43; `annexOuterRoom` 2.32,0.68,3.04; `annexInnerRoom` 2.32,0.68,4.02; `spire` 7,6,0; `chakra` 7,12.48,0; `spireTop` 7,13,0; `jagamohana` 2.32,4,0; `nataMandapa` -2.32,2,0; `bhogaMandapa` -6.72,2.4,0; `scale` 0.2.
 ```tsx

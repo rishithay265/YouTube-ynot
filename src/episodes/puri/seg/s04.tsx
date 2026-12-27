@@ -196,11 +196,13 @@ const dated: Scene = ({ T, t, on }) => {
 const LINES: [string, OrnK, string][] = [['crown', 'crown', 'కిరీటం'], ['ear', 'ear', 'కర్ణాభరణాలు'], ['diamond', 'neck', 'హారాలు'], ['feetgem', 'feet', 'బంగారు పాదాలు'], ['bangle', 'bangle', 'కంకణాలు']];
 const GEMS: [string, string, string, boolean][] = [['diamond', 'వజ్రాలు', '#d8efff', false], ['ruby', 'కెంపులు', '#d6243c', false], ['pearl', 'ముత్యాలు', '#f3ead8', true], ['emerald', 'పచ్చలు', '#1f9a63', false]];
 const list: Scene = ({ t, d, T, on }) => {
-  const s1 = smooth(over(t, 0, 6.2)), s2 = smooth(over(t, 5.4, d + 1));
+  // hold the king whole (the top of the painting stays at the top of the frame), slide right until he has left the frame, and only then go down to the carver and the tray
+  const s1 = smooth(over(t, -0.5, 6.2)), s2 = smooth(over(t, 5.4, 11.2)), s3 = smooth(over(t, 9.6, d + 0.6));
+  const z = lerp(lerp(1.26, 1.1, s1), 1.3, s2), px = (W - W * z) * s2, py = (H - H * z) * 0.8 * s3;
   return (
     <>
-      <Art id="06_gajapati" from={[lerp(0.3, 0.42, s1), lerp(0.45, 0.5, s1), lerp(1.24, 1.04, s1)]} to={[0.7, 0.62, 1.3]} u={s2} scrim="R" scrimK={0.45} />
-      <Lower p={Math.min(on('gave', 0.6), 1 - on('crown', 0.4, -0.2))} title="జగన్నాథ స్వామికి సమర్పించిన నగలు" sub="ఊహాచిత్రం · 1466 శాసనం ఆధారంగా" s={56} />
+      <Art id="06_gajapati" from={[(W / 2 - px) / (W * z), (H / 2 - py) / (H * z), z]} scrim="R" scrimK={0.45} />
+      <Lower p={Math.min(on('gave', 0.6), 1 - on('crown', 0.4, -0.2))} title="జగన్నాథ స్వామికి సమర్పించిన నగలు" sub="1466 శాసనం ఆధారంగా" s={56} />
       {on('wrote') > 0 && (
         <Box x={1040} y={132} w={800} h={820} style={{ ...slabStyle((T * 0.05) % 1), padding: '20px 40px', opacity: clamp(on('wrote', 0.5) * 1.5), transform: `translate(${(1 - easeOut(on('wrote', 0.7))) * 160}px, ${3 * Math.sin(T * 0.7)}px)` }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid rgba(231,178,74,0.45)', paddingBottom: 8, marginBottom: 6 }}>
@@ -442,9 +444,12 @@ const split: Scene = ({ t, T, on }) => (
   <>
     <Ground t={T} tone="desk" />
     <div style={{ position: 'absolute', inset: 0, transform: `scale(${1 + 0.008 * t})` }}>
-      <Compare p={t / 0.5} y={190} h={660} lh="నగల జాబితా" rh="ఏనుగుల లెక్క" lc={C.rec} rc={C.bel} mid="≠" pl={clamp((t - 0.4) / 0.5)} pr={on('eleph', 0.4)}
+      <Compare p={t / 0.5} y={190} h={660} lh="నగల జాబితా" rh="ఏనుగుల లెక్క" lc={C.rec} rc={C.bel} pl={clamp((t - 0.4) / 0.5)} pr={Math.max(0.28 * clamp((t - 0.4) / 0.5), on('eleph', 0.4))}
         l={<><div style={{ width: 660, height: 300, ...slabStyle(0.3), display: 'flex', alignItems: 'center', justifyContent: 'space-evenly' }}>{(['crown', 'ear', 'neck', 'bangle'] as const).map((k) => <Orn key={k} k={k} s={122} />)}</div><div style={{ marginTop: 34 }}><Tag k="rec" p={on('rec', 0.35)} s={62} label="రికార్డు" /></div></>}
         r={<><Crop id="07_elephants" w={660} h={300} cx={0.28 + 0.01 * t} cy={0.67} z={2100} /><div style={{ marginTop: 34 }}><Tag k="bel" p={on('trad', 0.35)} s={62} label="సంప్రదాయం" /></div></>} />
+      {/* the empty place waits for its picture; the sign comes only when both sides are there */}
+      <div style={{ position: 'absolute', left: 1026, top: 340, width: 660, height: 300, borderRadius: 10, border: `4px dashed ${C.bel}`, boxSizing: 'border-box', opacity: 0.45 * clamp((t - 0.5) / 0.4) * (1 - on('eleph', 0.35)) }} />
+      {on('eleph') > 0 && <div style={{ position: 'absolute', left: 914, top: 474, width: 92, height: 92, borderRadius: '50%', background: C.paper, border: `4px solid ${C.gold}`, boxSizing: 'border-box', textAlign: 'center', fontFamily: FONT.ui, fontWeight: 800, fontSize: 50, lineHeight: '92px', color: C.ink, transform: `scale(${backOut(on('eleph', 0.4, 0.3))})` }}>≠</div>}
     </div>
   </>
 );
@@ -489,7 +494,7 @@ const eighteen: Scene = ({ t, d, on }) => {
 };
 const RAIDS: [string, string][] = [['', 'రక్తబాహు'], ['1340', 'ఇలియాస్ షా'], ['1360', 'ఫిరోజ్ షా తుగ్లక్'], ['1509', 'ఇస్మాయిల్ ఘాజీ'], ['1568', 'కాలాపహాడ్'], ['1592', 'సులేమాన్, ఉస్మాన్'], ['1601', 'మీర్జా ఖుర్రం'], ['1610', 'కేశోదాస్ మారు'], ['1611', 'కల్యాణ్ మల్ల'], ['1617', 'ముకర్రం ఖాన్'], ['1621', 'మీర్జా అహ్మద్ బేగ్'], ['1645', 'మీర్జా మక్కీ']];
 const magazine: Scene = ({ t, d, T, on }) => {
-  const sc = smooth(over(t, 4.6, d + 0.8)) * 560;
+  const sc = smooth(over(t, 4.6, d + 0.4)) * 640;
   return (
     <>
       <Ground t={T} tone="desk" lx={0.7} />
@@ -502,12 +507,13 @@ const magazine: Scene = ({ t, d, T, on }) => {
           <Kicker s={40}>ఒక వ్యాసం</Kicker>
           <Hd s={74} c={C.ink} style={{ lineHeight: 1.25 }}>ఆలయం మీద దాడులు</Hd>
           <Rv p={on('base', 0.5)} hold><div style={{ display: 'flex', alignItems: 'center', gap: 20, marginTop: 6 }}><Icon k="book" s={62} c={C.bel} /><Bd s={46}><Mark p={on('base', 0.7)}>మాదలా పాంజి ఆధారంగా</Mark></Bd></div></Rv>
-          <div style={{ position: 'relative', height: 500, marginTop: 16, overflow: 'hidden', borderTop: `3px solid ${C.line}`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%)' }}>
+          <div style={{ position: 'relative', height: 428, marginTop: 16, overflow: 'hidden', borderTop: `3px solid ${C.line}`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%)' }}>
             {Array.from({ length: 6 }, (_, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 16 + i * 84, height: 84, opacity: clamp(on('art', 0.4, 0.25 + i * 0.09)) * (1 - on('names', 0.3, -0.5)), borderBottom: `2px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: 60, boxSizing: 'border-box' }}><div style={{ width: 130, height: 30, borderRadius: 6, background: 'rgba(179,38,30,0.4)' }} /><div style={{ width: 300 + ((i * 137) % 260), height: 26, borderRadius: 6, background: 'rgba(42,26,14,0.28)' }} /></div>)}
             <div style={{ transform: `translateY(${16 - sc}px)` }}>
               {RAIDS.map(([y, n], i) => <Rv key={n} p={on('names', 0.4, -0.5 + i * 0.12)} dx={-24} dy={0} hold><div style={{ display: 'flex', alignItems: 'center', height: 84, borderBottom: `2px solid ${C.line}` }}><Hd s={56} c={C.red} style={{ width: 200 }}>{y || '—'}</Hd><Bd s={50}>{n}</Bd></div></Rv>)}
             </div>
           </div>
+          <Rv p={on('names', 0.4, 0.4)}><Bd s={48} c={C.inkSoft} style={{ paddingLeft: 200, opacity: 0.75 }}>… మరికొన్ని</Bd></Rv>
         </Paper>
       </div>
     </>
@@ -525,7 +531,7 @@ const loot: Scene = ({ t, T, on }) => {
       <Box x={1520} y={206}><Tag k="rec" p={on('ten', 0.4, 0.4)} s={40} /></Box>
       <Paper x={150} y={390} w={1620} h={540} p={clamp((t - 0.3) / 0.6)} pad={0} rot={-0.5 + 0.25 * Math.sin(T * 0.4)}>
         <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 560, background: `rgba(179,38,30,${0.12 * m})`, borderLeft: `3px solid ${C.line}` }} />
-        {['సంవత్సరం', 'పత్రిక చెప్పింది', 'ఎంత పోయింది?'].map((h, i) => <Box key={h} x={[50, 350, 1110][i]} y={24}><Ui s={42} c={i === 2 && m > 0 ? C.red : C.inkSoft} w={800}>{h}</Ui></Box>)}
+        {['సంవత్సరం', 'పత్రిక చెప్పింది', 'ఎంత పోయింది?'].map((h, i) => <Box key={h} x={[50, 350, 1110][i]} y={24}><Ui s={42} c={i === 2 && m > 0 ? C.red : C.inkSoft} w={800}>{h}{i === 1 && <span style={{ color: C.red }}> · ఉదాహరణకు 3</span>}</Ui></Box>)}
         <div style={{ position: 'absolute', left: 40, right: 40, top: 98, height: 4, background: C.red }} />
         {LOOT.map(([y, s], i) => { const q = clamp((t - 0.9 - i * 0.55) / 0.45), yy = 118 + i * 136; return (
           <React.Fragment key={y}>
@@ -628,7 +634,7 @@ const OR22 = 'ఆధారం: Odisha Review (ఒడిశా ప్రభుత
 const CARVE = 'నమూనా చిత్రం · అసలు అక్షరాలు కావు';
 export const META: Record<string, SceneMeta> = {
   questions: {}, wall: { src: JASB },
-  door: { src: JASB, label: CARVE }, dated: { src: JASB }, list: { src: JASB }, warn: { src: JASB }, dark: { src: JASB }, worn: { src: JASB, label: CARVE },
+  door: { src: JASB, label: CARVE }, dated: { src: JASB }, list: { src: JASB, label: 'ఊహాచిత్రం' }, warn: { src: JASB }, dark: { src: JASB }, worn: { src: JASB, label: CARVE },
   map: { src: 'ఆధారం: R. సుబ్రహ్మణ్యం, The Suryavamsi Gajapatis of Orissa (1957), అధ్యాయం 3' },
   elephants: { src: TRAD }, noeleph: { src: TRAD }, split: { src: TRAD },
   panji: { src: 'ఆధారం: M.M. చక్రవర్తి, Journal of the Asiatic Society of Bengal (1891 ఫిబ్రవరిలో చదివిన వ్యాసం)' },

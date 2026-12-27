@@ -211,21 +211,21 @@ const test: Scene = (sp) => {
 // ---------------------------------------------------------------- p81 yellow, white and red velvet (3D)
 const TRX = [-0.5, 0, 0.5];
 const Gather: React.FC<{ k: number; color: 'yellow' | 'white' | 'red'; seed: number }> = ({ k, color, seed }) => k <= 0 ? null : (   // the cloth is drawn up around the piece and tied
-  <group position={[0, TRAY_Y * 0.6, 0]} scale={[mix(1.55, 1, k), mix(0.06, 1, k), mix(1.25, 1, k)]}><VelvetWrap color={color} size={1.05} seed={seed} /></group>
+  <group position={[0, TRAY_Y * 0.6, 0]} scale={[mix(1.55, 1, k), mix(0.04, 0.34, ss(0, 0.18, k)) + 0.66 * ss(0.12, 1, k), mix(1.25, 1, k)]}><VelvetWrap color={color} size={1.05} seed={seed} /></group>
 );
 const velvet: Scene = ({ t, T, on }) => {
   const cam = handheld(camPath([{ t: -1.5, pos: [-0.95, 0.42, 0.72], look: [-0.5, 0.05, 0], fov: 36 }, { t: 3.2, pos: [-0.05, 0.7, 1.24], look: [0.0, 0.06, 0], fov: 36 }, { t: 8, pos: [0.4, 0.56, 1.16], look: [0.1, 0.08, 0], fov: 36 }], t), t, 0.2);
-  const inn = [clamp((t + 0.4) / 0.9), on('silver', 0.8, -0.2), on('other', 0.8, -0.1)].map((p) => ss(0, 1, p)), g = [on('silver', 0.9, 0.5), on('red', 0.8, -0.35), on('wrap', 0.75, -0.25)].map((p) => ss(0, 1, p));
+  const g = [on('silver', 0.9, 0.5), on('red', 0.8, -0.35), on('wrap', 0.75, -0.25)].map((p) => ss(0, 1, p));
   const lab: [string, string, string, string, string][] = [['బంగారం', 'పసుపు', 'yellow', '#C98A17', '#fff'], ['వెండి', 'తెలుపు', 'white', '#F4EFE2', C.ink], ['ఇతర వస్తువులు', 'ఎరుపు', 'red', C.red, '#fff']];
-  const tray = (i: number, color: 'yellow' | 'white' | 'red', kids: React.ReactNode) => inn[i] > 0 && (
-    <group position={[TRX[i], 0, (1 - inn[i]) * 0.75]} rotation={[0, [0.1, 0, -0.1][i] + (1 - inn[i]) * 0.5, 0]}>
-      <VelvetTray color={color}>{g[i] < 0.75 && <group scale={[1 - 0.45 * g[i], 1, 1 - 0.45 * g[i]]}>{kids}</group>}</VelvetTray><Gather k={g[i]} color={color} seed={i + 1} />
+  const tray = (i: number, color: 'yellow' | 'white' | 'red', kids: React.ReactNode) => (
+    <group position={[TRX[i], 0, 0]} rotation={[0, [0.1, 0, -0.1][i], 0]}>
+      <VelvetTray color={color}>{g[i] < 0.3 && <group position={[0, TRAY_Y * ss(0, 0.3, g[i]), 0]} scale={[1 - 0.6 * ss(0, 0.3, g[i]), 1 - 0.99 * ss(0, 0.24, g[i]), 1 - 0.6 * ss(0, 0.3, g[i])]}>{kids}</group>}</VelvetTray><Gather k={g[i]} color={color} seed={i + 1} />
     </group>
   );
   return (
     <>
       <Stage3D cam={cam} shadows q={0.7} exposure={1.25} envRot={t * 9}>
-        <LampLight pos={[-0.75, 0.85, 0.75]} t={T} castShadow intensity={0.95} flame={false} />
+        <LampLight pos={[-0.75 + 0.35 * ss(0, 1, on('silver', 1.1, -0.3)) + 0.4 * ss(0, 1, on('other', 1.2, -0.3)), 0.85, 0.75]} t={T} castShadow intensity={0.95} flame={false} />
         <Floor size={[3.4, 2.2]} mat="teak" position={[0, 0, 0]} receiveShadow /><Panel3 size={[7, 3.4]} mat="stone" position={[0, 1.0, -1.1]} receiveShadow />
         {tray(0, 'yellow', <><Necklace position={[-0.06, TRAY_Y, 0]} strands={4} gem="#a3141c" /><Armlet position={[0.12, TRAY_Y, -0.06]} /><Bangle position={[0.12, TRAY_Y, 0.06]} /></>)}
         {tray(1, 'white', <><Necklace metal="silver" position={[-0.07, TRAY_Y, 0]} strands={3} /><Bangle metal="silver" position={[0.1, TRAY_Y, -0.05]} /><Bangle metal="silver" position={[0.115, TRAY_Y, 0.05]} /></>)}
@@ -292,20 +292,21 @@ const sofar: Scene = ({ t, T, on }) => {
 // ---------------------------------------------------------------- p82 one news site's figures
 const site: Scene = ({ t, d, T, on }) => {
   const a = on('n147', 0.9), b = on('n118', 0.9), why = on('why', 0.6), U = 5.9;
-  const row = (y: number, p: number, label: string, n: number, c: string) => (
-    <Box x={70} y={y} w={1400}><Rv p={p}><Bd s={48}>{label}</Bd></Rv>
-      {p > 0 && <div style={{ display: 'flex', alignItems: 'center', gap: 26, height: 96 }}><div style={{ width: n * U * easeOut(p), height: 58, background: c, borderRadius: 6 }} /><Rv p={p} dy={0}><Hd s={82} c={C.ink} style={{ lineHeight: 1.2, marginTop: 10 }}>{n}</Hd></Rv></div>}</Box>
+  const row = (y: number, p: number, label: string, n: number, c: string, lp = p, track = 0) => (
+    <Box x={70} y={y} w={1400}><Rv p={lp}><Bd s={48}>{label}</Bd></Rv>
+      {track > 0 && <div style={{ position: 'absolute', left: 0, top: 91, width: 147 * U * easeOut(track), height: 58, boxSizing: 'border-box', border: '4px dashed rgba(42,26,14,0.38)', borderRadius: 6 }} />}
+      {p > 0 && <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 26, height: 96 }}><div style={{ width: n * U * easeOut(p), height: 58, background: c, borderRadius: 6 }} /><Rv p={p} dy={0}><Hd s={82} c={C.ink} style={{ lineHeight: 1.2, marginTop: 10 }}>{n}</Hd></Rv></div>}</Box>
   );
   return (
     <>
       <Ground t={T} tone="night" lx={0.6} ly={0.3} />
-      <Box x={0} y={0} w={W} h={H} style={{ transform: `scale(${lerp(0.97, 1.015, t / d)})` }}>
+      <Box x={0} y={0} w={W} h={H} style={{ transform: `scale(${0.98 + 0.012 * (t / d) + 0.06 * smooth(on('n147', 4.4)) - 0.045 * smooth(on('n118', 1.4))})`, transformOrigin: '620px 500px' }}>
         <Paper x={200} y={130} w={1520} h={810} p={clamp((t - 0.1) / 0.6)} pad={0} style={{ overflow: 'hidden', background: '#FBF6EA' }}>
           <div style={{ height: 66, background: '#D9D2C2', display: 'flex', alignItems: 'center', gap: 16, paddingLeft: 30 }}>{['#c65b4e', '#d9a441', '#5f9a6a'].map((c) => <span key={c} style={{ width: 22, height: 22, borderRadius: 11, background: c }} />)}<div style={{ marginLeft: 20, width: 900, height: 38, borderRadius: 19, background: '#fff' }} /></div>
-          <Rv p={on('site', 0.5)} style={{ position: 'absolute', left: 70, right: 70, top: 92, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: `4px solid ${C.ink}`, paddingBottom: 4 }}><Ui s={74} w={800} c={C.ink} style={{ lineHeight: 1.2 }}>OdishaBytes</Ui><Ui s={52} c={C.red} w={800}>2026 ఏప్రిల్ 12</Ui></Rv>
+          <Rv p={clamp((t - 0.35) / 0.45)} style={{ position: 'absolute', left: 70, right: 70, top: 92, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', borderBottom: `4px solid ${C.ink}`, paddingBottom: 4 }}><Ui s={74} w={800} c={C.ink} style={{ lineHeight: 1.2, opacity: on('site', 0.4, -0.3) }}>OdishaBytes</Ui><Ui s={52} c={C.red} w={800}>2026 ఏప్రిల్ 12</Ui></Rv>
           <Box x={70} y={204} w={1380}><Rv p={on('site', 0.5, 0.9)}><Hd s={66} c={C.ink}>బయటి గది · ఆ సైట్ రాసిన అంకె</Hd></Rv></Box>
-          {on('n147') <= 0 && on('site') > 0 && <svg width={1380} height={420} style={{ position: 'absolute', left: 70, top: 330 }}>{Array.from({ length: 7 }, (_, i) => <rect key={i} x={0} y={14 + i * 54} width={(i === 6 ? 700 : 1380 - ((i * 97) % 160)) * clamp((on('site', 2.4, 0.9)) * 4 - i * 0.4)} height={18} fill="rgba(42,26,14,0.2)" rx={9} />)}</svg>}
-          {row(304, a, 'ఈసారి లెక్కకు వచ్చిన నగలు', 147, '#B98A34')}{row(474, b, '1978 జాబితాలో అక్కడ ఉన్నవి', 118, '#6d5a44')}
+          {on('n147') <= 0 && <svg width={1380} height={420} style={{ position: 'absolute', left: 70, top: 330 }}>{Array.from({ length: 7 }, (_, i) => <rect key={i} x={0} y={14 + i * 54} width={(i === 6 ? 700 : 1380 - ((i * 97) % 160)) * clamp((t - 0.6) / 0.5 - i * 0.35)} height={18} fill="rgba(42,26,14,0.2)" rx={9} />)}</svg>}
+          {row(304, a, 'ఈసారి లెక్కకు వచ్చిన నగలు', 147, '#B98A34')}{row(474, b, '1978 జాబితాలో అక్కడ ఉన్నవి', 118, '#6d5a44', on('n147', 0.5, 2.0), on('n147', 0.8, 2.3))}
           {why > 0 && <><Box x={70 + 118 * U} y={395} w={29 * U} h={58} style={{ background: `repeating-linear-gradient(45deg, ${C.unk} 0 12px, #8fa0b0 12px 24px)`, backgroundPositionX: T * 14, borderRadius: 6, opacity: clamp(why * 2) }} />
             <svg width={1520} height={810} style={{ position: 'absolute', left: 0, top: 0, opacity: clamp(why * 2) }}><path d={`M${70 + 118 * U} 462 V${lerp(462, 550, easeOut(why))} M${70 + 147 * U} 462 V${lerp(462, 550, easeOut(why))}`} stroke={C.unk} strokeWidth={4} strokeDasharray="10 8" /></svg></>}
           <Box x={70} y={682} w={1380} style={{ display: 'flex', alignItems: 'center', gap: 34 }}><Rv p={why} dy={16}><Hd s={72} c={C.ink}>ఎక్కువ ఎందుకు?</Hd></Rv><Tag k="unk" p={on('not', 0.4)} s={50} label="ఆ వార్తలో లేదు" /></Box>
@@ -465,7 +466,7 @@ const chests: Scene = ({ t, T, on }) => {
 
 // ---------------------------------------------------------------- p85 two statements that do not fit together
 const puzzle: Scene = ({ t, T, on }) => {
-  const aug = on('aug', 0.6), near = smooth(on('two', 0.8)), f = on('fit', 1.6), jam = f > 0 ? Math.abs(Math.sin(f * Math.PI * 3)) * (1 - f) : 0, gap = lerp(120, 42, near) - 44 * jam, un = on('unclear', 0.4);
+  const aug = on('aug', 0.6), near = smooth(on('two', 0.8)), f = on('fit', 1.6), jam = f > 0 ? Math.abs(Math.sin(f * Math.PI * 3)) * (1 - f) : 0, gap = lerp(120, 42, near) - 100 * jam, un = on('unclear', 0.4);
   const LW = 800, LH = 560, Y = 210;
   const piece = (left: boolean) => left
     ? `M14 14 H${LW - 14} V190 h24 a88 88 0 1 1 0 180 h-24 V${LH - 14} H14 z`
@@ -481,7 +482,7 @@ const puzzle: Scene = ({ t, T, on }) => {
       <Ground t={T} tone="stone" lx={0.5} ly={0.4} />
       {face(true, clamp((t + 0.1) / 0.5), 90 - gap / 2 + 40, 'కమిటీ అధ్యక్షుడు', 'నవంబరు', <Hd s={98} c={C.ink} style={{ lineHeight: 1.35 }}>1978 జాబితాలో<br />లేవు</Hd>)}
       {face(false, aug, 990 + gap / 2 + 10, 'అధికారులు', 'ఆగస్టు', <><Hd s={74} c={C.ink} style={{ lineHeight: 1.35 }}>గది లోపల</Hd><Rv p={on('big', 0.4)}><Hd s={74} c={C.ink} style={{ lineHeight: 1.35, whiteSpace: 'nowrap' }}><Mark p={on('big', 0.8)}>లెక్కించలేనంత పెద్దవి</Mark></Hd></Rv></>)}
-      {jam > 0.02 && <Full>{[0, 1, 2, 3, 4].map((i) => <line key={i} x1={1000 + 30 * Math.cos(i * 1.25)} y1={480 + 30 * Math.sin(i * 1.25)} x2={1000 + (60 + 60 * jam) * Math.cos(i * 1.25)} y2={480 + (60 + 60 * jam) * Math.sin(i * 1.25)} stroke={C.red} strokeWidth={8} strokeLinecap="round" opacity={jam} />)}</Full>}
+      {jam > 0.02 && <Full>{[-1, 1].flatMap((s) => [-1, 0, 1].map((k) => [s, k])).map(([s, k]) => <line key={`${s}${k}`} x1={965 + 9 * k} y1={490 + s * 116} x2={965 + (12 + 14 * jam) * k} y2={490 + s * (140 + 70 * jam - 16 * Math.abs(k))} stroke={C.red} strokeWidth={7} strokeLinecap="round" opacity={clamp(jam * 1.6)} />)}</Full>}
       <Box x={0} y={806} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 40 }}><Rv p={on('fit', 0.4)}><Hd s={86} style={light}>ఎలా సరిపోతాయి?</Hd></Rv><Tag k="unk" p={un} s={54} label="వార్తల్లో స్పష్టత లేదు" /></Box>
     </>
   );
@@ -508,7 +509,7 @@ const guess: Scene = ({ t, d, T, on }) => {
         {y > 0 && <div style={{ opacity: clamp(on('years', 0.3)) }}><Hd s={78} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>121 ఏళ్ల క్రితం</Hd><Ui s={46} c={C.cream} style={light}>చివరిసారి జరిగిన</Ui></div>}
         <Rv p={bes}><Hd s={124} style={{ ...light, lineHeight: 1.3 }}>రఘునాథ బేష</Hd></Rv>
       </Box>
-      <Paper x={1000} y={500} w={840} h={262} p={who} from="R" rot={0.6} pad="34px 48px"><Hd s={78} c={C.ink} style={{ lineHeight: 1.3 }}>“ఆ నగలు ఉండొచ్చు”</Hd><Rule m={12} /><Ui s={46} c={C.red} w={800}>ఒక సీనియర్ సేవకుడు</Ui></Paper>
+      <Paper x={1000} y={500} w={840} h={262} p={who} from="R" rot={0.6} pad="34px 48px"><Hd s={78} c={C.ink} style={{ lineHeight: 1.3 }}>“ఆ నగలు ఉండొచ్చు”</Hd><Rule m={12} /><Ui s={46} c={C.red} w={800}>ఒక సీనియర్ సేవకుడు · 2026 నవంబరు</Ui></Paper>
       <Box x={1000} y={806} style={{ display: 'flex', alignItems: 'center', gap: 34 }}><Tag k="bel" p={one} s={50} label="ఒక్కరి అంచనా" /><Stamp p={on('not', 0.3)} s={58} rot={-4}>నిర్ధారణ కాదు</Stamp></Box>
     </>
   );
@@ -551,12 +552,12 @@ const postponed: Scene = ({ t, T, on }) => {
         </Box>
         <Box x={210} y={600}><Stamp p={off} s={150} rot={-13}>వాయిదా</Stamp></Box>
       </div>
-      <Box x={900} y={300} w={960} style={{ opacity: 1 - now }}>
+      <Box x={900} y={300} w={960} style={{ opacity: 1 - on('now', 0.25) }}>
         <Rv p={clamp((t - 0.7) / 0.4)}><Hd s={96} style={light}>జరగాల్సిన లెక్క</Hd></Rv>
         <Rv p={on('ill', 0.45)} style={{ marginTop: 40 }}><Ui s={52} c={C.goldHi} style={light}>కారణం</Ui><Hd s={88} style={{ ...light, whiteSpace: 'nowrap' }}>బృందంలో అనారోగ్యం</Hd><Tag k="rec" s={40} style={{ marginTop: 14 }} /></Rv>
       </Box>
       <Box x={760} y={300} w={1100}>
-        <Rv p={on('now', 0.5, 0.35)}><Hd s={70} c={C.goldHi} style={light}>ఈ వీడియో సిద్ధం చేసే నాటికి</Hd></Rv>
+        <Rv p={on('now', 0.45, 0.45)}><Hd s={70} c={C.goldHi} style={light}>ఈ వీడియో సిద్ధం చేసే నాటికి</Hd></Rv>
         <Rv p={un}><Hd s={158} style={{ ...light, lineHeight: 1.35, whiteSpace: 'nowrap', transform: `scale(${pop(un)})`, transformOrigin: '0 50%' }}>లెక్క పూర్తి కాలేదు</Hd></Rv>
       </Box>
       <QBoard compact t={T} p={on('now', 0.5, 0.6)} focus={2} rows={[{ s: 'bel' }, { s: 'off' }, { s: 'count', from: 'open', p: on('unfinished', 1, 0.3) }, { s: 'none' }]} />
@@ -609,7 +610,7 @@ const views: Scene = ({ t, d, T, on }) => {
   const card = (left: boolean, p: number, lit: number, text: string, hl: string, m: number) => { const [u, v] = text.split(hl); return (
     <Paper x={left ? 80 : 980} y={330} w={860} h={560} p={p} from={left ? 'L' : 'R'} pad="50px 60px" style={{ transform: `translateX(${(1 - easeOut(p)) * (left ? -90 : 90)}px) translateY(${-14 * lit + 4 * Math.sin(T * 0.9 + (left ? 0 : 2))}px) rotate(${left ? -1 : 1}deg) scale(${lerp(0.96, 1, lit)})`, filter: `brightness(${lerp(0.72, 1, lit)})` }}>
       <div style={{ position: 'absolute', left: 40, top: -6, fontFamily: "'Ramabhadra'", fontSize: 200, lineHeight: 1, color: 'rgba(179,38,30,0.2)' }}>“</div>
-      <div style={{ height: 330, display: 'flex', alignItems: 'center' }}><Bd s={68} w={900} style={{ lineHeight: 1.45 }}>{u}<Mark p={m}>{hl}</Mark>{v}</Bd></div><Rule p={p} m={14} /><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Ui s={48} w={800} c={C.red}>{left ? 'ఒక సేవకుడు' : 'మరో సేవకుడు'}</Ui><Tag k="rec" s={34} /></div>
+      <div style={{ height: 330, display: 'flex', alignItems: 'center' }}><Bd s={68} w={900} style={{ lineHeight: 1.45 }}>{u}<Mark p={m}>{hl}</Mark>{v}</Bd></div><Rule p={p} m={14} /><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Ui s={42} w={800} c={C.red} style={{ whiteSpace: 'nowrap' }}>{left ? 'ఒక సేవకుడు' : 'మరో సేవకుడు'} · 2026 సెప్టెంబరు</Ui><Tag k="rec" s={34} /></div>
     </Paper>); };
   return (
     <>
@@ -624,7 +625,7 @@ const views: Scene = ({ t, d, T, on }) => {
 // ---------------------------------------------------------------- p90 what we cannot say
 const unsure: Scene = ({ t, T, on }) => {
   const so = smooth(on('so', 0.8)), a = on('a', 0.5), b = on('b', 0.5);
-  const target = a > 0 ? -9 * easeOut(a) * (1 - smooth(on('b', 0.9))) : 0, tilt = target + 0.7 * Math.sin(T * 1.6), PX = 960, PY = 330, L = 520, ang = rad(tilt);
+  const target = a > 0 ? -6 * easeOut(a) * (1 - smooth(on('b', 0.9))) : 0, tilt = target + 0.7 * Math.sin(T * 1.6), PX = 960, PY = 330, L = 520, ang = rad(tilt);
   const end = (s: number): [number, number] => [PX + s * L * Math.cos(ang), PY + s * L * Math.sin(ang)];
   const sheet = (x: number, cue: string, title: string) => { const p = on(cue, 0.45); return (
     <Box x={x} y={230} w={560} h={620} style={{ opacity: clamp(p * 1.6), transform: `translateY(${(1 - easeOut(p)) * 50}px) rotate(${x < 900 ? -1.5 : 1.5}deg)`, border: '6px dashed rgba(255,217,138,0.75)', borderRadius: 16, boxSizing: 'border-box', background: 'rgba(24,14,8,0.5)', textAlign: 'center', paddingTop: 60 }}><Hd s={92} c={C.goldHi} style={light}>{title}</Hd><Hd s={230} c="rgba(255,246,226,0.35)" style={{ lineHeight: 1.3 }}>?</Hd></Box>); };
@@ -638,7 +639,7 @@ const unsure: Scene = ({ t, T, on }) => {
           {[-1, 1].map((s) => { const [x, y] = end(s); return <g key={s}><path d={`M${x} ${y} L${x - 270} ${y + 300} M${x} ${y} L${x + 270} ${y + 300}`} stroke="#caa04a" strokeWidth={5} /><path d={`M${x - 320} ${y + 298} h640 q-60 92 -320 92 q-260 0 -320 -92 z`} fill="url(#g9)" stroke="#7a4e12" strokeWidth={4} /></g>; })}</Full>
         {([[-1, a, 'ఏమీ పోలేదు', 'ax'], [1, b, 'పోయింది', 'bx']] as [number, number, string, string][]).map(([s, p, txt, cue]) => { const [x, y] = end(s); return (
           <Box key={cue} x={x - 330} y={y + 168 - (1 - easeOut(p)) * 160} w={660} style={{ textAlign: 'center', opacity: clamp(p * 1.6) }}><Hd s={88} style={{ ...light, lineHeight: 1.45, whiteSpace: 'nowrap' }}>{txt}</Hd></Box>); })}
-        {([[-1, 'ax'], [1, 'bx']] as [number, string][]).map(([s, cue]) => <Box key={cue} x={PX + s * L - 300} y={756} w={600} style={{ textAlign: 'center' }}><Rv p={on(cue, 0.35)}><Hd s={104} c={C.goldHi} style={light}>చెప్పలేం</Hd></Rv></Box>)}
+        {([[-1, 'ax'], [1, 'bx']] as [number, string][]).map(([s, cue]) => <Box key={cue} x={PX + s * L - 300} y={800} w={600} style={{ textAlign: 'center' }}><Rv p={on(cue, 0.35)}><Hd s={104} c={C.goldHi} style={light}>చెప్పలేం</Hd></Rv></Box>)}
       </div>}
     </>
   );
@@ -650,7 +651,7 @@ const PTI15 = 'ఆధారం: PTI · OrissaPOST, 2026 డిసెంబరు
 const NIE25 = 'ఆధారం: New Indian Express, 2026 మార్చి 25';
 export const META: Record<string, SceneMeta> = {
   start: { src: NIE25, label: 'ఊహాచిత్రం' },
-  team: { src: 'బృందం జాబితా: New Indian Express, 2026 మార్చి 25' },
+  team: { src: 'బృందం జాబితా: Sambad English, 2026 ఫిబ్రవరి 24' },
   day: { src: 'ఆధారం: PTI · OrissaPOST, 2026 ఏప్రిల్ 13', label: 'ఊహాచిత్రం' },
   test: { src: 'ఆధారం: New Indian Express, 2026 మార్చి 25 · OdishaBytes, 2026 ఏప్రిల్ 9', label: 'ఊహాచిత్రం · నగలు నమూనా మాత్రమే' },
   velvet: { src: NIE25, recon: true },
