@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
   Stage3D, LampLight, SearchLight, Glow, Dust, ContactShadow, Block, Panel, Floor, Copies,
-  boxGeo, camPath, handheld, flicker, mat, rng, TILE,
+  boxGeo, camPath, clamp01, handheld, flicker, mat, mix, rng, ss, TILE,
   type Copy, type MatName, type MatOpt, type V3,
 } from './base';
 
@@ -15,9 +15,6 @@ import {
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const DEG = Math.PI / 180;
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const ss = (e0: number, e1: number, x: number) => { const t = clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
 type GroupProps = { position?: V3; rotation?: V3; scale?: number | V3 };
 
 // ── geometry kit: small generators whose results are merged into one mesh per material ───────────────────────────────
@@ -162,7 +159,7 @@ function pm(name: MatName, o: MatOpt = {}): THREE.Material {
   m.onBeforeCompile = (sh) => {
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
-        ${name === 'teak' ? 'diffuseColor.rgb *= pow(clamp(dot(sampledDiffuseColor.rgb, vec3(0.3, 0.6, 0.1)) / 0.095, 0.2, 4.0), -0.42);' : '' /* finer, calmer grain on furniture */}
+        ${name === 'teak' ? 'diffuseColor.rgb *= pow(clamp(dot(sampledDiffuseColor.rgb, vec3(0.3, 0.6, 0.1)) / 0.095, 0.2, 4.0), -0.25);' : '' /* finer, calmer grain on furniture */}
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.4, 0.45, 0.15))) * vec3(1.06, 1.0, 0.95), ${calm});`)
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness * texelRoughness.b;')
       .replace('#include <aomap_fragment>', THREE.ShaderChunk.aomap_fragment.replace('texture2D( aoMap, vAoMapUv ).r', 'texelRoughness.r'));
@@ -960,7 +957,7 @@ const ntLidBrass = () => build('nt|lidb', () => {
     ...[-1, 1].flatMap((s) => [-1, 1].map((f): Part => ({ g: bx(0.085, 0.045, 0.085, m, 0.008, { k: 1 }), p: [s * (NL / 2 - 0.04), H - 0.0205, f * (ND / 2 - 0.04)] })))];
 });
 // new brass sheet: no tarnish, only the fine dents of the base brass
-const NEWBRASS = () => plain('newbrass', () => { const b = mat('brass'); const m = new THREE.MeshStandardMaterial({ color: '#c79a4a', metalness: 1, roughness: 0.42, normalMap: b.normalMap, vertexColors: true, envMapIntensity: b.envMapIntensity }); m.normalScale.set(0.35, 0.35); return m; });
+const NEWBRASS = () => plain('newbrass', () => { const b = mat('brass'); const m = new THREE.MeshStandardMaterial({ color: '#b48d48', metalness: 1, roughness: 0.48, normalMap: b.normalMap, vertexColors: true, envMapIntensity: b.envMapIntensity }); m.normalScale.set(0.8, 0.8); return m; });
 /** New teak chest, 4.5 ft long, 2.5 ft high and deep, lined with brass sheet. */
 export const NewTeakChest: React.FC<ContainerProps> = (p) => {
   const W = pm('teak', NEWWOOD), B = NEWBRASS(), { open = 0, full = false, locked, seed = 1 } = p;
@@ -1829,15 +1826,15 @@ const VelvetShot: Shot = ({ t }) => {
   );
 };
 const RadarShot: Shot = ({ t }) => {
-  const x = -0.7 + 1.1 * ss(0, 7, t), cam = handheld(camPath([{ t: -1, pos: [-1.4, 1.35, 3.3], look: [-0.2, 0.1, 0], fov: 40 }, { t: 8, pos: [0.9, 0.95, 3.2], look: [0, 0.05, 0] }], t), t, 0.5);
+  const x = -0.7 + 1.1 * ss(0, 7, t), cam = handheld(camPath([{ t: -1, pos: [-1.0, 0.95, 2.5], look: [-0.35, 0.02, 0], fov: 38 }, { t: 8, pos: [0.8, 0.8, 2.6], look: [0.1, 0.02, 0] }], t), t, 0.5);
   return (
     <Stage3D cam={cam} shadows exposure={1.25}>
       <LampLight pos={[0.9, 1.7, 1.4]} t={t} castShadow intensity={1.1} flame={false} />
       <Panel size={[8, 3]} mat="stone" position={[0, 1.5, -1.1]} receiveShadow />
       <Floor size={[8, 1.4]} mat="stoneFloor" position={[0, 0, -0.4]} receiveShadow />
-      <Panel size={[8, 1.4]} mat={mat('stoneBlock', { tint: '#6e625a' })} tile={[1.8, 1.8]} position={[0, -0.7, 0.3]} />
+      <Panel size={[8, 1.4]} mat={mat('stoneBlock', { tint: '#57504a' })} tile={[1.8, 1.8]} position={[0, -0.7, 0.3]} />
       <GprCart travel={x} scan={t / 7} position={[0, 0, 0]} />
-      <RadarWaves p={(t / 2.4) % 1} origin={[x, -0.01, 0.31]} depth={0.7} />
+      <RadarWaves p={(t / 2.4) % 1} origin={[x, -0.01, 0.31]} depth={0.62} width={0.017} />
     </Stage3D>
   );
 };

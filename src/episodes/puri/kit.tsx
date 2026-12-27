@@ -66,7 +66,7 @@ export const SafeGuide: React.FC = () => (
 );
 
 // ---------------------------------------------------------------- backgrounds
-export const ART_IDS = ['01_temple_dawn', '02_towel_team', '03_snake_team', '04_record_room', '05_inscription', '06_gajapati', '07_elephants', '08_palm_leaf', '09_rath', '10_court', '11_radar_team', '12_repair', '13_count_table', '14_jeweller', '15_town_sea'] as const;
+export const ART_IDS = ['01_temple_dawn', '02_towel_team', '03_snake_team', '04_record_room', '06_gajapati', '07_elephants', '08_palm_leaf', '09_rath', '10_court', '11_radar_team', '12_repair', '13_count_table', '14_jeweller', '15_town_sea'] as const;
 export type ArtId = (typeof ART_IDS)[number];
 /** A camera position on a painting: [fx, fy, zoom]. (fx, fy) in 0..1 is the point of the painting placed at the centre of the
  *  frame; zoom 1 shows the whole painting, 2 shows half its width. The picture never leaves the frame edges. */

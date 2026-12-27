@@ -10,7 +10,14 @@ if (!entry || !id || !out || !list) { console.error('usage: stills.mjs <entry.ts
 const browserExecutable = process.env.PURI_CHROME || undefined;
 const chromiumOptions = { gl: process.env.PURI_GL || 'swangle' };
 fs.mkdirSync(out, { recursive: true });
-const serveUrl = await bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve('public') });
+// A slim public folder (only this film's files and the fonts) keeps each bundle small; stills.sh prepares it.
+const publicDir = path.resolve(process.env.PURI_PUBLIC || 'public');
+const serveUrl = await bundle({ entryPoint: path.resolve(entry), publicDir });
+const cleanup = () => { try { fs.rmSync(serveUrl, { recursive: true, force: true }); } catch {} };
+process.on('exit', cleanup);
+process.on('SIGINT', () => process.exit(130));
+process.on('SIGTERM', () => process.exit(143));
+try {
 const composition = await selectComposition({ serveUrl, id, browserExecutable, chromiumOptions });
 for (const t of list.split(',')) {
   const sec = parseFloat(t);
@@ -20,3 +27,4 @@ for (const t of list.split(',')) {
   await renderStill({ composition, serveUrl, frame, output: file, imageFormat: 'jpeg', jpegQuality: 84, scale: parseFloat(scale), browserExecutable, chromiumOptions });
   console.log('still', id, t, file, ((Date.now() - t0) / 1000).toFixed(1) + 's');
 }
+} finally { cleanup(); }

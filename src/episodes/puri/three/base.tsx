@@ -15,9 +15,12 @@ export type V3 = [number, number, number];
 export type Cam = { pos: V3; look: V3; fov?: number; roll?: number; near?: number; far?: number };
 
 // ── small maths ──────────────────────────────────────────────────────────────────────────────────────────────────────
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const ss = (e0: number, e1: number, x: number) => { const t = clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+/** Clamp to 0..1. */
+export const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+/** Straight blend: a at t = 0, b at t = 1. */
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+/** Smooth step: 0 before x = from, 1 after x = to, eased between. ss(1, 3, t) */
+export const ss = (from: number, to: number, x: number) => { const t = clamp01((x - from) / (to - from)); return t * t * (3 - 2 * t); };
 const DEG = Math.PI / 180;
 
 /** Seeded random generator (mulberry32): rng(7)() gives the same 0..1 sequence every time. */
@@ -395,12 +398,12 @@ const SPEC: Record<MatName, Spec> = {
     tile: [1.2, 0.4], relief: 2.2, gen: () => {
       const { a, b } = fields(512);
       return paint(512, (x, y, o) => {
-        const rcv = (y / 512) * 9 + a(x, y, 1, 1) * 2.6 + a(x, y, 1, 6, 77, 31) * 0.35, f = rcv - Math.floor(rcv);
+        const rcv = (y / 512) * 24 + a(x, y, 1, 1) * 2.8 + a(x, y, 1, 6, 77, 31) * 0.5, f = rcv - Math.floor(rcv);
         const late = ss(0.5, 0.93, f) * (1 - ss(0.93, 1, f));
         const fib = b(x, y, 1, 46), fib2 = b(x, y, 2, 131, 33, 71), pore = ss(0.64, 0.8, a(x, y, 5, 100, 11, 400)), grime = a(x, y, 1, 1, 222, 111);
-        const k = mix(1, 0.56, late * 0.9) * (0.88 + 0.24 * fib) * (0.94 + 0.12 * fib2) * (1 - 0.4 * pore) * (0.74 + 0.36 * grime);
-        o.r = 134 * k; o.g = (88 - 8 * late) * k; o.b = (52 - 8 * late) * k;
-        o.h = -late * 0.1 - pore * 0.22 + (fib - 0.5) * 0.12 + (fib2 - 0.5) * 0.05;
+        const k = mix(1, 0.78, late * 0.9) * (0.88 + 0.24 * fib) * (0.94 + 0.12 * fib2) * (1 - 0.4 * pore) * (0.74 + 0.36 * grime);
+        o.r = 116 * k; o.g = (87 - 4 * late) * k; o.b = (60 - 4 * late) * k;
+        o.h = -late * 0.05 - pore * 0.22 + (fib - 0.5) * 0.12 + (fib2 - 0.5) * 0.05;
         o.ro = clamp01(0.5 + 0.2 * fib2 + 0.2 * pore - 0.1 * late + 0.1 * (1 - grime));
       });
     },

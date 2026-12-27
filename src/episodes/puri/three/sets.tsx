@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { AbsoluteFill } from 'remotion';
 import * as THREE from 'three';
 import {
-  ContactShadow, Copies, DayLight, Dust, Floor, LampLight, SearchLight, Stage3D, camPath, cylGeo, handheld, mat, rng,
+  ContactShadow, Copies, DayLight, Dust, Floor, LampLight, SearchLight, Stage3D, camPath, clamp01, cylGeo, handheld, mat, mix, rng, ss,
   type Cam, type Copy, type Stage3DProps, type V3,
 } from './base';
 
@@ -12,9 +12,6 @@ import {
 // Every component is a pure function of its props. API reference: KIT.md, section "3D sets".
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const ss = (e0: number, e1: number, x: number) => { const t = clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
 const DEG = Math.PI / 180;
 type Axis = 'x' | 'y' | 'z';
 
@@ -212,8 +209,8 @@ export const TREASURY = {
     { kind: 'woodCupboard', pos: [-0.72, 0, -4.12], rot: 0, max: [1.05, 2, 0.6] },
     { kind: 'woodCupboard', pos: [0.44, 0, -4.12], rot: 0, max: [1.05, 2, 0.6] },
     { kind: 'steelCupboard', pos: [1.72, 0, -4.12], rot: 0, max: [1, 2, 0.6] },
-    { kind: 'woodChest', pos: [-2.08, 0, -2.95], rot: 90, max: [1.2, 0.9, 0.75] },
-    { kind: 'woodChest', pos: [-2.08, 0, -1.6], rot: 90, max: [1.2, 0.9, 0.75] },
+    { kind: 'woodChest', pos: [-1.9, 0, -2.82], rot: 90, max: [1.2, 0.9, 0.75] },
+    { kind: 'woodChest', pos: [-1.9, 0, -1.6], rot: 90, max: [1.2, 0.9, 0.75] },
     { kind: 'ironChest', pos: [2.05, 0, -2.6], rot: -90, max: [1.2, 0.9, 0.8] },
   ] as (Slot & { kind: SlotKind })[],
   /** six newer cupboards in each room (FACTS H40). Nothing on the +X wall of the inner room, so the side cutaway stays open. */

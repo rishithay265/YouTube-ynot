@@ -43,9 +43,9 @@ set pieces must be there, and nothing may contradict the narration or research/p
 
 ## S04 (p31-40) Where the treasure came from
 - p31 MG: two questions stacked; the answer is "on the temple wall".
-- p32 Art 05_inscription (or a short 3D JayaVijayaDoor shot): 12 inscriptions; one is Gajapati Kapilendra's; dated December 1466 by the scholar who translated it in 1893.
+- p32 a short 3D JayaVijayaDoor shot (painting 05_inscription was removed): 12 inscriptions; one is Gajapati Kapilendra's; dated December 1466 by the scholar who translated it in 1893.
 - p33 Art 06_gajapati: the ornament list appears as engraved lines one by one as named (కిరీటం, కర్ణాభరణాలు, హారాలు, బంగారు పాదాలు, కంకణాలు); then the warning line in red.
-- p34 Art 05_inscription close: the pilgrim's hand; the lower rows fade as "శతాబ్దాల పాటు… అరిగిపోయాయి".
+- p34 3D JayaVijayaDoor close, `worn` (painting 05_inscription was removed): the lower rows fade as "శతాబ్దాల పాటు… అరిగిపోయాయి".
 - p35 MG map of the Telugu country: Rajahmundry under him; Kondavidu ruled by his deputy; an inscription set up by his son in Orugallu (Warangal) fort (say only that: NOT that the son captured Warangal); gifts at Srisailam; died on the bank of the Krishna according to the Madala Panji.
 - p36 Art 07_elephants with tag సంప్రదాయం; then split: "నగల జాబితా = రికార్డు" / "16 ఏనుగులు = సంప్రదాయం"; mention "కొన్ని చోట్ల 16 బండ్లు".
 - p37 Art 08_palm_leaf: మాదలా పాంజి; the 1891 historian's caution as a quote.
@@ -118,7 +118,7 @@ set pieces must be there, and nothing may contradict the narration or research/p
 - p93 Row 2 (tunnel, hidden room): the committee saw none; after laser scan and radar the survey department says no hidden spaces; the survey report is not public.
 - p94 Row 3 (missing jewels): what is counted so far matches, say officials; count unfinished; three old chests to open; final report confidential: "తుది జవాబు మా దగ్గర లేదు".
 - p95 Row 4 (keys): no public answer; the 324-page report; High Court order of February 2026 to place it before the Assembly; a news site in April said soon; no news of it by the end of December 2026. 3D of the padlocks and the two small keys one last time.
-- p96 Art 06_gajapati / 05_inscription: 560 years ago the king had his list carved in stone beside the door every pilgrim uses. Let this breathe.
+- p96 Art 06_gajapati: 560 years ago the king had his list carved in stone beside the door every pilgrim uses. Let this breathe.
 - p97 MG: respect the belief; then the three questions to ask: ఏ సంవత్సరం? ఎవరు చూశారు? ఏ సర్వే?
 - p98 MG: we will report when the count ends and the keys report comes out; "తప్పు కనిపిస్తే కామెంట్లలో చెప్పండి. సరిచేస్తాం."; one small line: చిత్రాలు ఊహాచిత్రాలు · చిత్రాలు, గళం AI సాయంతో రూపొందించినవి.
 - p99 Art 01_temple_dawn slow rise to the flag: "జై జగన్నాథ్" in gold; then "పూరీ రత్న భాండాగారం · TheGodmanFiles". Holds through the outro.

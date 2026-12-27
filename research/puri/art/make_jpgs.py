@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Film copies of the Puri paintings.
 
-    python3 research/puri/art/make_jpgs.py            # all fifteen
+    python3 research/puri/art/make_jpgs.py            # all fourteen in the film
     python3 research/puri/art/make_jpgs.py 03_snake_team 11_radar_team
 
 Reads research/puri/art/<id>.png (the image tool's output, never changed) and writes
@@ -13,7 +13,7 @@ the film rules (no faces, no figure carvings, no letter-like marks, no paper bor
   02  crop inside the cream paper border the tool painted round the picture
   03  the one man standing in clear profile removed; the first seated man's face turned away
   04  letter-like scribble on the book cover at the right edge removed
-  05  crop off the unpainted white paper strip on the left
+  05  NOT USED in the film: its carved rows look like real letters (the film shows the 3D JayaVijayaDoor instead)
   07  fifteen of the 31 painted elephants removed, so that sixteen are left
   09  two tiny figure-like marks on the distant spire removed
   11  figure-like scratches in two narrow niche panels removed; crop off a carved figure at the right edge
@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "..", "..", "public", "puri", "art"))
 W, H = 2560, 1428
 IDS = [
-    "01_temple_dawn", "02_towel_team", "03_snake_team", "04_record_room", "05_inscription",
+    "01_temple_dawn", "02_towel_team", "03_snake_team", "04_record_room",  # 05_inscription is left out on purpose: its carved rows look like real letters
     "06_gajapati", "07_elephants", "08_palm_leaf", "09_rath", "10_court",
     "11_radar_team", "12_repair", "13_count_table", "14_jeweller", "15_town_sea",
 ]

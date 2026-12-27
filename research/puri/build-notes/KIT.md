@@ -1,7 +1,9 @@
 
 ## Paintings (owner: art)
 
-Fifteen JPEGs in `public/puri/art/<id>.jpg`, all 2560 x 1428. Use `staticFile("puri/art/01_temple_dawn.jpg")`.
+**`05_inscription` was removed**: its carved rows looked like real letters. Wherever SEGMENTS.md names it (p32, p34, p96) use the 3D `JayaVijayaDoor` (`worn` for the rubbed lower rows), or `06_gajapati` for p96.
+
+Fourteen JPEGs in `public/puri/art/<id>.jpg`, all 2560 x 1428. Use `staticFile("puri/art/01_temple_dawn.jpg")`.
 The shape is 1.793:1, slightly wider than 16:9, so use `objectFit: "cover"` (a width-only fit leaves about 9 px uncovered at 1080p).
 Sharp up to about 1.33x zoom at 1920 wide; much beyond that it goes soft.
 Focal points are `[fx, fy]` fractions of the picture, 0,0 = top left. Example: `transformOrigin: "65% 9%"` with scale 1.0 to 1.15.
@@ -13,7 +15,6 @@ No deity, no party symbol, no weapon in any of them. "Avoid" = do not push the c
 | 02_towel_team | five barefoot men in cotton cloths from behind, lamp-lit corridor, old door, search light | left (stone wall, x 0-0.50), cream text | [0.66, 0.53] search light; [0.73, 0.28] door | generic corridor, not a record of the real place; scribble-like wood marks on the door |
 | 03_snake_team | five snake rescuers waiting in the shade by a stone wall, hooks and empty cloth bags | right (wall, x 0.52-1), best on a panel: textured, with a door at 0.75 | [0.37, 0.50] the two standing men; [0.17, 0.79] cloth bags | seated men (0.18-0.25, 0.52): parts of cheeks show |
 | 04_record_room | record room, cloth-tied files, brown envelope with red wax seal in window light | none really; use a solid panel on the left (x 0-0.42) | [0.79, 0.73] seal; [0.89, 0.30] window | busy picture |
-| 05_inscription | black stone jamb with rows of carved script, a hand on the worn rows, oil lamp | left (x 0-0.25 clean, to 0.40 with the grey jamb), dark text | [0.70, 0.66] hand; [0.86, 0.90] lamp | the marks are INVENTED: never caption or quote them as the real 1466 text |
 | 06_gajapati | king from behind watching a carver cut a black slab; tray with crown, ear ornaments, necklace, bangles | right (pale courtyard, x 0.65-1) with a soft panel | [0.56, 0.71] tray; [0.33, 0.56] chisel | king's and carver's heads: part-profiles show. Imagined scene, not a portrait |
 | 07_elephants | sixteen elephants with chests on a road to a distant spire at dusk | top left and centre (sky, x 0-0.80, y 0.05-0.40), dark text | [0.90, 0.33] spire; [0.20, 0.68] front elephants | LEGEND: needs the belief tag. Retouched road at (0.62-0.70, 0.50) |
 | 08_palm_leaf | palm-leaf bundles, carved wooden covers, iron stylus, oil lamp on a desk | right (x 0.60-1), dark text | [0.38, 0.47] stylus; [0.47, 0.22] lamp | the writing is invented marks |
@@ -143,6 +144,10 @@ of a chapter and reaches y 110, x 500) and reconstruction label (right). Below i
 - A red slate "scene … is not in SCENES" = a name in the JSON that your module does not export.
 - 3D scenes: see the Stage3D, sets and props sections of this file. 2D components go on top of the stage as normal elements in the same scene.
 
+## Fact warning: p82, "147 against 118"
+FACTS.md has no line for 147 or 118; both rest on one news site: [OdishaBytes, 12 Apr 2026](https://odishabytes.com/puri-jagannath-temples-outer-ratna-bhandar-count-shows-increase-in-jewels-inner-vault-audit-starts-tomorrow/amp) (read: "found 147 ornaments in the Bahara Bhandar, up from 118 recorded during the previous inventory"; it gives no reason and does not say who supplied the figures).
+On screen: no big counter or `Stat` for 147, and never the `rec` tag. Show it only as that site's report, with the site's name and date in the source strip while it is visible, and with the narrator's line that the report does not explain the difference.
+
 ## 2D kit (owner: kit) `import { … } from '../kit'`
 
 Every component is a pure function of its props. `p` is always progress 0..1 (0 = not there, and most render nothing at 0); pass `on('cue', seconds)`.
@@ -235,6 +240,13 @@ Board props: `p` the board arrives · `rp` `[0..1 x 4]` each row arrives · `foc
 Units: metres, seconds, degrees in props (except mesh `rotation` and `Copy.r`, which are radians as in three). +Y is up; a camera at +Z looks toward -Z.
 Everything is a pure function of props: pass `t` in seconds (`frame / 30`). Never use useFrame, timers or Math.random.
 Import from `'../three/base'` (scenes in seg/) or `'./base'` (inside three/).
+
+Small maths used in every example here, exported from `three/base` (import them, do not copy them):
+```tsx
+import { Stage3D, ss, clamp01, mix, Panel as Panel3, type Cam as Cam3 } from '../three/base';
+```
+- `ss(from, to, t)` 0 before `from`, 1 after `to`, eased between. `clamp01(x)`. `mix(a, b, k)` = a at k 0, b at k 1.
+- **Name clash:** `../kit` also exports `Panel` (a 2D paper card) and `Cam` (a camera on a painting, `[fx, fy, zoom]`). A file that uses both must alias the 3D ones as above; in the examples below read `Panel` as `Panel3` and `Cam` as `Cam3`.
 
 Smallest complete shot:
 ```tsx
@@ -334,6 +346,7 @@ Components accept all normal mesh props (`position`, `rotation`, `castShadow`, `
 - Additive things (flame, halo, beam) are drawn over a transparent canvas poorly: avoid them with `bg="none"`.
 
 # 3D sets (owner: sets) `import { … } from '../three/sets'`
+The examples also need `import { Stage3D, ss, clamp01, mix } from '../three/base'`.
 
 Four places: the temple, the treasury, the inscribed door, the wall section. Each goes inside a `Stage3D` and is a pure function of its props. Each set brings its own lights, with **one** shadow light, so do not add another light with `castShadow`. Spread the matching `*_STAGE` settings, or the exposure will be wrong. `V3` = `[x, y, z]`; a `Cam` = `{ pos, look, fov }` and goes straight into `cam=`.
 Film rules that apply here: the treasury inside is OUR reconstruction (show the label; never state its size). The golden gate after the repair is preservative PAINT, not gold. The wall section shows how a survey works, not a finding. The door's script is invented marks: never present it as a quotation.
@@ -382,7 +395,7 @@ Stage settings: `TREASURY_STAGE` for the rooms, `TREASURY_CUT_STAGE` for the cut
 `TREASURY` anchors:
 - `gateLocks[3]` x 0.47, y 1.52 / 1.12 / 0.72, z 0.392; `doorLocks[3]` x 0, y 1.5 / 1.12 / 0.74, z 5.338. Put `<Padlock position={p} />` there unchanged; it hangs in the staple and faces +Z. **Locks do not follow the gate or door**: take them off before you open it. Drop to the floor for `Padlock drop`: lock y minus `lockLength()`.
 - `gateCentre` -0.03,1.02,0.33; `doorCentre` 0,1.02,5.24; `innerCentre` 0,0,-2.45; `outerCentre` 0,0,2.45; `lampSpot` 0.5,0,-2.35 (flame 0.075 above); `outerLampAt` -2.12,1.62,2.55; `corridorLampAt` 0.96,1.72,7.35.
-- Slots `{ pos, rot (DEGREES), max [w,h,d] }`: `containers[7]` (also `kind`: 3 woodCupboard, 1 steelCupboard, 2 woodChest, 1 ironChest), `newInner[6]`, `newOuter[6]`, `oldChests[3]`. Use one inner-room group at a time: they share the same walls.
+- Slots `{ pos, rot (DEGREES), max [w,h,d] }`: `containers[7]` (also `kind`: 3 woodCupboard, 1 steelCupboard, 2 woodChest, 1 ironChest), `newInner[6]`, `newOuter[6]`, `oldChests[3]`. Use one inner-room group at a time: they share the same walls. Every `containers` slot has room for the box to open fully (`open={1}`); keep the positions as they are.
 - `cams`: `corridor, outerToGate, throughGate, innerBack, innerWide, top, side`.
 ```tsx
 const K = { woodCupboard: WoodCupboard, steelCupboard: SteelCupboard, woodChest: WoodChest, ironChest: IronChest };
@@ -429,3 +442,108 @@ Limits: switching `hidden` is a hard change, so set it before the shot and fade 
 
 ## Cost of the sets (single stills at scale 1, `stills.sh`, start-up included)
 Heaviest seen: Treasury with 3 padlocks at the outer door 13.1 s; treasury-walk 12.1-13.3 s; rooms with containers about 12.5 s; cutaways 8-11 s; temple 7-9.5 s; wall chamber 5 s. Most of that is start-up. Time per consecutive video frame was NOT measured.
+
+# 3D props (owner: props) `import { … } from '../three/props'`
+The examples also need `import { Stage3D, ss, clamp01, mix } from '../three/base'`.
+Metres. Everything is a pure function of its props: animate the 0..1 props yourself (`ss(from, to, t)`). Unless a table says otherwise, every component also takes `position`, `rotation` (RADIANS) and `scale`, stands on its **origin = bottom centre**, and faces **+Z**. `seed` (integer) changes the look, not the size. All props cast and receive shadows. No prop carries readable text, a deity or an emblem. Bring your own light (only `Diya light` and `SearchLamp` contain one).
+See them move: `G-locks G-keys G-containers G-containers-close G-lamps G-coins G-balance G-papers G-velvet G-radar G-radar-screen G-repair-parts` (8 s each, in `src/puri-gallery.entry.tsx`; code at the end of props.tsx is good to copy from).
+
+## Locks and keys
+### `Padlock` - origin = where the shackle rests on its bar or staple (inside top of the U); body hangs below
+| prop | range (default) | meaning |
+|---|---|---|
+| `metal` | `'iron' 'brass'` (iron) | the keyhole plate takes the other metal |
+| `style` | `'antique' 'modern'` (antique) | antique body 11.2 x 13.8 x 4.6 cm; modern 7.4 x 6.6 x 3.1 cm |
+| `open` | 0..1 (0) | shackle rises, then the parts swing apart |
+| `cut` | 0..1 (0) | legs cut at 0.04 and 0.14, body falls, bounces, tips onto its back. The cut shackle stays on the bar |
+| `drop` | m (0.6) | from the LOWEST point of the hanging lock to the floor: `barY - floorY - lockLength(style)` |
+| `cutDur` | s (2.2) | seconds that `cut` 0..1 stands for |
+| `sparks` `seal` | bool (true, false) | sparks at the cuts; red lac seal on thread over the keyhole |
+| `sway` | degrees (0) | sideways swing about the bar |
+| `hold` | `'shackle' 'body'` | what stays still while it opens. `'body'`: origin = body centre (lock lying on a table) |
+
+Helpers: `keyholeAt(style)` = keyhole relative to the lock's position; `lockLength(style)` = bar to lowest point; `LOCK[style]` = sizes.
+```tsx
+<Padlock position={[0, 1.2, 0.4]} metal="brass" drop={1.2 - lockLength()} cut={clamp01((t - 2) / 2.2)} />
+```
+### `Key` - axis along Z, handle toward +Z; origin = the keyhole
+`size` large 13.6 cm | small 4.9 cm (`KEY_LEN`), `metal` iron|brass|steel, `insert` 0..1 (0 = tip `gap` metres in front, default 0.03), `turn` 0..1 of `turnDeg` (90), `jiggle` 0..1 (needs `t` seconds), `sag` degrees (0; 6..12 for a small key loose in a big hole), `at` `'hole'|'centre'` (centre = key lying down).
+```tsx
+const k = keyholeAt(); // lock at [0, 1.2, 0.4]
+<Key size="small" position={[k[0], 1.2 + k[1], 0.4 + k[2]]} insert={ss(1, 2, t)} jiggle={ss(2, 2.2, t)} sag={9} t={t} />
+```
+From straight in front a key is seen end-on: look from the side (30 to 50 degrees).
+### `KeyPair` - two keys, iron ring, paper tag. Origin = top of the ring
+`sway` degrees, `spread` degrees between keys (26), `metal`, `size` (steel, small), `tag` (true). `<KeyPair position={[0, 1.4, 0]} sway={5 * Math.sin(t * 3)} />`
+### `LacSeal` `r` metres (0.0175): in the XY plane, facing +Z. `Slip`: paper tag 4 x 6 cm in the XY plane, origin = its hole, `thread` (true); lay it flat with `rotation={[-Math.PI / 2, 0, 0.3]}` at y 0.004.
+### `CutSparks` `pos`, `p` 0..1 (nothing at 0 and 1), `dir` vector, `count` (90), `dur` s (0.9), `size` (1 = about 40 cm). No position prop: use `pos`. `<CutSparks pos={[0, 1, 0]} p={clamp01((t - 1) / 0.9)} />`
+
+## Containers
+`WoodCupboard` `SteelCupboard` `WoodChest` `IronChest` `TriChest` `NewTeakChest`, all with:
+| prop | range (default) | meaning |
+|---|---|---|
+| `open` | 0..1 (0) | doors or lid; give it 2 s or more |
+| `locked` | bool (false) | small padlock(s) on the hasp. Remove (false) before `open` > 0 |
+| `full` | bool (true; false for NewTeakChest) | tied cloth bundles inside. TriChest is always empty |
+| `locks` | 0 1 2 | IronChest only: how many of its two locks are on (overrides `locked`) |
+
+Outside sizes `BOX.*` [w, h, d]: woodCupboard 1.08 x 1.86 x 0.50, steelCupboard 0.92 x 1.96 x 0.48, woodChest 1.05 x 0.60 x 0.56, ironChest 0.96 x 0.64 x 0.60, triChest 1.30 x 0.76 x 0.84, newTeakChest 1.372 x 0.762 x 0.762.
+**Free space behind for an open lid** (or it goes through the wall): WoodChest 0.25, IronChest 0.15, NewTeakChest 0.30, TriChest none. Cupboard doors need about 0.55 in front.
+Turn TriChest 35 to 60 degrees so its triangular end shows. `ClothBundle` (`size`, `tint`) is the bundle on its own.
+```tsx
+<IronChest position={[0.5, 0, -0.4]} locks={t < 2 ? 1 : 0} open={ss(2.3, 4.5, t)} />
+```
+
+## Lamps and pipe
+- `Diya` earthen lamp, 10 cm, spout toward +Z. `t` s (needed), `lit` 0..1 (1), `light` (0 = flame only; 0.07 for a close table shot, about 0.3 to 1 for a room), `castShadow`. Flame centre `DIYA_FLAME` = [0, 0.055, 0.058]. `<Diya t={t} lit={ss(0.5, 1.5, t)} light={0.07} castShadow />`
+- `Flame` alone: `t`, `position`, `size` = height in m (0.034), `on` 0..1.
+- `SearchLamp` `pos` = its glass, `target` = point it shines at (both needed; no position prop), `on` 0..1, `angle` half angle in degrees (9), `intensity` (1 = stone 6 m away; use about 0.02 at 1 m), `cone` 0..1 visible beam (0.3), `length` m, `castShadow`, `color`. `<SearchLamp pos={[0, 1.4, 2]} target={[0, 1, -3]} on={ss(1, 1.4, t)} />`
+- `IronPipe` along Z, origin = its front tip; the rest goes back toward +Z. `length` (3), `radius` (0.011), `push` 0..1 slides it `travel` m along -Z (0.8 x length), `marks` chalk every 0.5 m (true). `<IronPipe position={[0, 1, 0.3]} push={ss(1, 4, t)} />`
+
+## Coins, bars, balance
+- `Coin` 24 mm (`COIN.r` 0.012, `COIN.h` 0.0021), faces +Z, origin = centre. `turn` 0..1 = one full turn, `lean` radians. For a hero shot scale it 3 or more, or put the camera 10 cm away.
+- `CoinPile` `count` shown now (may be animated, down to 0), `max` = full heap (400, keep it constant), `spread` radius in m (0.1). One instanced mesh. `<CoinPile max={400} count={mix(400, 1, ss(1, 5, t))} />`
+- `Balance` 0.52 wide, 0.47 high. `tilt` -1 left pan down .. 0 level .. 1 right pan down, `left` / `right` = things in the pans (origin = pan surface, flat radius 5 cm), `swing` degrees.
+- `GoldBar` 10 x 2 x 4.2 cm (`BAR`), `metal` gold|silver. `GoldStack` / `SilverStack` `n` bars (fractions let the last bar settle), `per` bars in a row (3). `Weight` `size` (1 = 3 x 4 cm). `WeightSet` five weights in a block, 23 cm.
+```tsx
+<Balance tilt={mix(-1, 0, ss(1, 2.5, t))} left={<Weight />} right={<GoldStack n={4} per={2} scale={0.62} />} />
+```
+
+## Papers
+- `PaperStack` 21 x 32 cm (`PAGE`), `pages` (324 = 5 cm thick with card covers and red tape; under 60 = a bare sheaf with the top page showing), `tied`, `cover` colour. Height: `stackHeight(pages)`.
+- `SealedEnvelope` 27 x 13 cm, brown, lying flap side up. `seal` `thread` (true), `bulge` m (0.008).
+- `Register` 25 x 36 x 5.6 cm, `open` 0..1 turns the front half over to the left (then it covers x -0.37 to +0.12), `color` of the cover.
+All writing is pen squiggles. `<PaperStack pages={324} rotation={[0, 0.2, 0]} />`
+
+## Ornaments and velvet
+- `VelvetTray` 42 x 30 cm, `color` yellow|white|red; lay children at y = `TRAY_Y` (0.018).
+- `Necklace` (`metal` gold|silver, `width` 0.17, `length` 0.22, `strands` 1..4 (2), `pendant`, `gem` colour, `bead` radius) lies flat, pendant toward +Z, origin = centre. `Bangle` 6.6 cm. `Armlet` 9 cm (`gem`). `EarOrnament` 5 cm, `hang` (true: origin = top).
+- `VelvetWrap` tied velvet pouch, `color`, `size` (0.7; 1 = 20 cm wide, 18 high).
+```tsx
+<VelvetTray color="yellow"><Necklace position={[-0.08, TRAY_Y, 0]} strands={3} /><Bangle position={[0.1, TRAY_Y, 0]} /></VelvetTray>
+```
+
+## Radar
+- `GprCart` 0.62 long, handle at 1 m. Rolls toward +X; origin = floor under the antenna box. `travel` m rolled (moves it AND turns the wheels), `scan` 0..1 how much of the screen picture is drawn. The screen faces back and up: film it from -X, 1.3 m high. The screen has no numbers.
+- `RadarWaves` `p` 0..1 (leaves at 0, reaches `depth` at 0.5, echo is home at 1; loop with `(t / 2.4) % 1`), `origin`, `dir` ([0,-1,0]), `side` ([1,0,0]; arcs lie in the plane of dir and side), `depth` m (1), `echo` 0..1 (1; 0 = nothing comes back), `spread` half angle in degrees (46), `crests` (3), `width` m (0.02 x depth), `color` (amber, going out), `echoColor` (blue, coming back), `opacity`. No position prop: use `origin`. It adds light, so it only reads on a DARK cut face; keep it 1 cm in front of the face. For a sideways scan of a wall: `dir={[0, 0, -1]} side={[1, 0, 0]}`.
+```tsx
+<GprCart travel={x} scan={t / 7} position={[0, 0, -0.3]} /><RadarWaves p={(t / 2.4) % 1} origin={[x, -0.01, 0.01]} depth={0.7} />
+```
+
+## Repair parts and tusk
+- `StoneBlock` `size` [x,y,z] ([0.6, 0.3, 0.36]), `damaged` 0..1 (chips and cracks, changes in steps of 0.05: use it as a fixed state or behind a cut, not as a slow animation).
+- `SteelBeam` / `RustBeam` along X, origin = CENTRE. `length` (2), `height` of the section (0.2).
+- `GraniteSlab` `size` [x, thickness, z] ([0.9, 0.06, 0.6]).
+- `Tusk` about 60 cm, lying on its side, root at -X, tip at +X.
+`<StoneBlock damaged={0.9} seed={2} /><SteelBeam length={1.9} position={[1, 0.1, 0]} />`
+
+## Cost of the props (single stills at scale 1 through `stills.sh`, start-up included)
+Heaviest: `containers` (all six, open, one shadow lamp, dust) 10.0 to 11.7 s per still. Locks about 10 s, the others 6 to 10 s. Most is start-up. Time per consecutive video frame was NOT measured.
+
+## Known limits of the props
+- `scale` on a prop with textures scales the grain too. Metals need something to reflect: keep the Stage3D `env` on; plain close-ups of gold improve with a slow `envRot`.
+- Lamp light close to brass, paper or the NewTeakChest lining goes near white: move the lamp back or lower `intensity`.
+- The iron of WoodChest, IronChest and TriChest is dark and speckled; give them a light from the front or side.
+- Wood on the base `Block` is a little coarser than on these props.
+- Cut locks always fall straight down and tip backwards, sliding about 10 cm toward +Z: leave that floor free. The floor must be flat.
+- The bundles are the same four shapes repeated. Only TriChest, NewTeakChest (by default) and the opened boxes with `full={false}` are really empty.
