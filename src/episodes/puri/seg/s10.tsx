@@ -58,8 +58,8 @@ const Serpent: React.FC<{ d: string; hood?: boolean }> = ({ d, hood }) => (
         <path d="M0 62 C-26 42 -70 8 -62 -42 C-56 -76 -28 -92 0 -92 C28 -92 56 -76 62 -42 C70 8 26 42 0 62 z" fill="#0d0906" transform="translate(5 9)" opacity={0.85} />
         <path d="M0 62 C-26 42 -70 8 -62 -42 C-56 -76 -28 -92 0 -92 C28 -92 56 -76 62 -42 C70 8 26 42 0 62 z" fill="#8d7150" stroke="#5b4630" strokeWidth={6} />
         <path d="M-46 -40 C-42 -64 -22 -78 0 -78" stroke="#d9b98a" strokeWidth={6} opacity={0.7} />
-        {[-26, -8, 10, 28].map((y, i) => <path key={y} d={`M${-26 + i * 5} ${y} Q0 ${y + 12} ${26 - i * 5} ${y}`} stroke="#5b4630" strokeWidth={5} />)}
-        <circle cx={-15} cy={-54} r={5} fill="#2b1f14" /><circle cx={15} cy={-54} r={5} fill="#2b1f14" />
+        {/* hood bands only: no eyes or mouth, so the carving never reads as a face */}
+        {[-56, -38, -20, -2, 16, 34].map((y, i) => { const w = 40 - Math.abs(i - 1.5) * 7; return <path key={y} d={`M${-w} ${y} Q0 ${y - 7} ${w} ${y}`} stroke="#5b4630" strokeWidth={5} />; })}
       </g>
     )}
   </g>
