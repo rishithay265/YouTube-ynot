@@ -339,7 +339,8 @@ const holders: Scene = (sp) => {
     {DL.map((p, i) => { const at = project(cam, add(p, [0.06, -0.1, 0.02])); return <Pin key={i} p={on(`k${i + 1}`, 0.7)} at={at} to={[Math.max(at[0] + 170, 1010), Math.min(at[1], 905)]} s={48}>{HOLD[i]}</Pin>; })}
     {/* out of the dark: this is the moment before the door opened */}
     <div style={{ position: 'absolute', inset: 0, background: '#050302', opacity: 1 - smooth((t - 0.1) / 0.55) }} />
-    <Box x={110} y={160}><Chip p={clamp(t / 0.25)} s={56} c={C.goldHi}>తెరిచే ముందు: 3 తాళాలు · 3 చెవులు</Chip></Box>
+    <Box x={110} y={150}><Chip p={clamp(t / 0.25)} s={56} c={C.goldHi}>తెరిచే ముందు</Chip></Box>
+    <Box x={110} y={262}><Chip p={clamp((t - 0.35) / 0.35)} s={50}>3 తాళాలు · 3 చెవులు</Chip></Box>
     <Box x={110} y={820} style={{ display: 'flex', alignItems: 'center', gap: 24 }}><Chip p={on('sfx_tick', 0.4, 0.4)} s={46} bg="rgba(22,84,56,0.95)">మూడూ సరిగ్గా పని చేశాయి</Chip></Box>
   </>;
 };
@@ -551,14 +552,13 @@ const unlocked: Scene = (sp) => {
   const { t, d, on } = sp, S = TREASURY.containers;
   const cam = camPath([{ t: -1, pos: [1.35, 1.75, -0.7], look: [-0.9, 0.85, -3.3], fov: 58 }, { t: d * 0.55, pos: [1.1, 1.65, -1.0], look: [-0.95, 0.85, -3.3], fov: 56 }, { t: d + 1, pos: [0.55, 1.6, -0.65], look: [-0.45, 0.9, -3.6], fov: 60 }], t);
   const lab = (i: number, y: number, z = 0): [number, number] => project(cam, add(S[i].pos as V3, i >= 4 ? [0.3, y, z] : [0, y, 0.27]));
-  const a = lab(4, 0.42), b = lab(5, 0.42), c1 = lab(1, 1.05), c2 = lab(2, 1.05), my = Math.min(a[1], b[1]);
+  const a = lab(4, 0.42), c1 = lab(1, 1.05), c2 = lab(2, 1.05);
   return <>
     <Stage3D {...TREASURY_STAGE} exposure={1.45} shadows q={0.62} cam={cam}>
       <Treasury t={t} gate={1} lamp={1} outerLamp={0.15} corridor={false} stones={1} /><Seven />
     </Stage3D>
     <Box x={0} y={130} w={W} style={{ textAlign: 'center' }}><Chip p={on('state', 0.5)} s={56}>“గది ఉండాల్సిన స్థితిలో కనిపించలేదు”</Chip></Box>
     <Pin p={on('chests', 0.6)} at={a} to={[330, 850]} s={48} anchor="c" c={C.goldHi}>తాళాలు లేని పెట్టెలు</Pin>
-    {on('chests') > 0 && b[0] > 60 && my > 0 && <Pin p={on('chests', 0.6, 0.15)} at={b} to={[330, 850]} s={48} anchor="c" c={C.goldHi}>తాళాలు లేని పెట్టెలు</Pin>}
     {[c1, c2].map((c, i) => <Pin key={i} p={on('cup', 0.6, i * 0.12)} at={c} to={[1270, 310]} s={48} anchor="c" c={C.goldHi}>తాళం సరిగా లేని బీరువాలు</Pin>)}
     <Lower p={on('wow', 0.5)} title="“చూసి ఆశ్చర్యపోయాం”" sub="కమిటీ అధ్యక్షుడు · టీవీ ఇంటర్వ్యూ, 2024 జూలై" x={860} y={930} s={56} tag="rec" />
   </>;

@@ -1,13 +1,14 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import * as THREE from 'three';
+import { useThree } from '@react-three/fiber';
 import type { Scene, SceneMeta, SP } from '../shell';
 import { since } from '../shell';
 import {
   Art, Box, C, Chip, DARK, DateStamp, FONT, Ground, Hd, Bd, Ui, Icon, Lower, Paper, QBoard, QIcon, Rv, Stamp, Tag,
   backOut, clamp, easeOut, lerp, light, shadow, smooth,
 } from '../kit';
-import { Stage3D, LampLight, SearchLight, Dust, Block, Panel as Panel3, boxGeo, camPath, handheld, ss, mix, type Cam as Cam3, type V3 } from '../three/base';
+import { Stage3D, LampLight, SearchLight, Dust, Ball, Block, Cyl, Panel as Panel3, boxGeo, camPath, handheld, ss, mix, type Cam as Cam3, type V3 } from '../three/base';
 import { Treasury, TREASURY, TREASURY_STAGE } from '../three/sets';
 import { Padlock, Key, KeyPair, keyholeAt, Register, WoodCupboard, SteelCupboard, WoodChest, IronChest, BOX } from '../three/props';
 
@@ -24,21 +25,22 @@ const Scrim: React.FC<{ side: 'L' | 'R' | 'T' | 'B'; k?: number; w?: number }> =
 
 // ════════════════════════════════════════════════════════════════ p0  the opening day: one take from the passage to the inner gate
 // The people are only shadows on the wall: shapes that are not drawn themselves but do cast a shadow. No faces, no likeness.
-const HALF: [number, number][] = [
-  [0, 1.68], [0.05, 1.667], [0.082, 1.61], [0.08, 1.54], [0.056, 1.485], [0.056, 1.445], [0.12, 1.415], [0.196, 1.385], [0.232, 1.33], [0.25, 1.2], [0.264, 1.02], [0.272, 0.86], [0.262, 0.77], [0.232, 0.77], [0.218, 0.87], [0.203, 1.02], [0.186, 1.14],
-  [0.166, 1.0], [0.182, 0.9], [0.2, 0.72], [0.202, 0.5], [0.186, 0.32], [0.15, 0.27], [0.132, 0.26], [0.118, 0.12], [0.145, 0.02], [0.145, 0], [0.045, 0], [0.05, 0.12], [0.038, 0.27], [0, 0.3],
-];
+const HEAD: [number, number][] = [[0, 1.68], [0.05, 1.667], [0.082, 1.61], [0.08, 1.54], [0.056, 1.485], [0.058, 1.45]];
+const FOOT: [number, number][] = [[0.205, 0.2], [0.142, 0.185], [0.122, 0.09], [0.15, 0.02], [0.15, 0], [0.045, 0], [0.052, 0.09], [0.04, 0.175], [0, 0.165]];
+// arms rest against the body; from the waist down it is one piece of cloth (a dhoti), only the ankles and feet are apart
+const BARE: [number, number][] = [...HEAD, [0.12, 1.415], [0.19, 1.385], [0.222, 1.33], [0.236, 1.2], [0.228, 1.04], [0.236, 0.88], [0.226, 0.79], [0.212, 0.775], [0.236, 0.66], [0.25, 0.5], [0.236, 0.33], ...FOOT];
+const SCARF: [number, number][] = [...HEAD, [0.1, 1.45], [0.19, 1.418], [0.238, 1.35], [0.262, 1.2], [0.27, 1.0], [0.286, 0.84], [0.272, 0.822], [0.262, 0.838], [0.248, 0.818], [0.226, 0.835], [0.232, 0.68], [0.25, 0.5], [0.236, 0.33], ...FOOT];
 const personShape = () => {
-  const s = new THREE.Shape(); s.moveTo(...HALF[0]);
-  HALF.slice(1).forEach(([x, y]) => s.lineTo(x, y));
-  [...HALF].reverse().slice(1).forEach(([x, y]) => s.lineTo(-x, y));
+  const s = new THREE.Shape(); s.moveTo(...BARE[0]);
+  BARE.slice(1).forEach(([x, y]) => s.lineTo(x, y));
+  [...SCARF].reverse().slice(1, -1).forEach(([x, y]) => s.lineTo(-x, y));
   return s;
 };
 // each person is placed by where the shadow of the head should fall on the gate wall (wx, metres), for a torch at (TX, 4.4)
 const TX = 0.12;
 const PEOPLE = ([
-  [-0.98, 2.3, 1.0, 0], [-1.42, 1.95, 1.05, 0.35], [-1.84, 2.45, 0.93, 0.7], [-2.25, 2.1, 1.02, 0.95], [-2.75, 2.4, 0.97, 1.25], [-3.2, 2.05, 1.03, 1.5],
-  [1.0, 2.1, 1.04, 0.15], [1.42, 2.4, 0.93, 0.5], [1.84, 1.95, 1.02, 0.8], [2.27, 2.45, 0.96, 1.1], [2.8, 2.1, 1.0, 1.35],
+  [-1.0, 1.2, 1.0, 0], [-1.47, 0.95, 1.05, 0.35], [-1.95, 1.3, 0.93, 0.7], [-2.42, 1.0, 1.02, 0.95], [-3.0, 2.1, 0.97, 1.25], [-3.65, 2.3, 1.03, 1.5],
+  [1.0, 1.1, 1.04, 0.15], [1.48, 1.35, 0.93, 0.5], [1.96, 0.95, 1.02, 0.8], [2.43, 1.25, 0.96, 1.1], [3.05, 2.1, 1.0, 1.35],
 ] as [number, number, number, number][]).map(([wx, z, h, d]) => ({ x: TX + (wx - TX) * (4.4 - z) / 4.0, z, h, d }));
 const ShadowPeople: React.FC<{ t: number; from: number }> = ({ t, from }) => {
   const geo = React.useMemo(() => new THREE.ShapeGeometry(personShape(), 4), []);
@@ -49,7 +51,7 @@ const ShadowPeople: React.FC<{ t: number; from: number }> = ({ t, from }) => {
         const w = ss(from + q.d * 0.7, from + q.d * 0.7 + 2.2, t); const walk = Math.sin(w * Math.PI); // still at both ends
         const side = Math.sign(q.x);
         const x = q.x + side * (1 - w) * 2.4 + 0.012 * Math.sin(t * 0.8 + i * 2.1);
-        return <mesh key={i} geometry={geo} material={m} castShadow position={[x, 0.02 * walk * Math.abs(Math.sin(t * 5 + i)), q.z]} rotation={[0, 0, 0.012 * Math.sin(t * 0.7 + i)]} scale={[q.h, q.h, 1]} />;
+        return <mesh key={i} geometry={geo} material={m} castShadow position={[x, 0.02 * walk * Math.abs(Math.sin(t * 5 + i)), q.z]} rotation={[0, 0, 0.012 * Math.sin(t * 0.7 + i)]} scale={[q.h * (i % 2 ? 1 : -1), q.h, 1]} />;
       })}
     </>
   );
@@ -121,13 +123,14 @@ const CutterIcon: React.FC<{ s?: number; bite: number }> = ({ s = 150, bite }) =
 };
 const teams: Scene = (sp) => {
   const { t, d, on } = sp; const f = at(sp, 'force', 3.2);
-  const a = smooth(clamp(t / (f + 0.3))), b = smooth(clamp((t - f + 0.35) / 1.1)), c = clamp((t - f) / (d - f));
-  const cam: [number, number, number] = [mix(mix(0.42, 0.36, a), 0.63 + 0.03 * c, b), mix(mix(0.5, 0.54, a), 0.5, b), mix(mix(1.12, 1.27, a), 1.24 + 0.08 * c, b)];
-  const gear = (k: string, icon: React.ReactNode, label: string, y: number) => (
-    <Box x={1150} y={y}>
-      <Rv p={on(k)} dx={60} dy={0}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 34, width: 640, boxSizing: 'border-box', background: DARK, border: '1.5px solid rgba(231,178,74,0.7)', borderRadius: 18, padding: '18px 34px', boxShadow: '0 18px 44px rgba(0,0,0,0.5)' }}>
-          {icon}<Hd s={66} style={{ whiteSpace: 'nowrap', marginTop: 10 }}>{label}</Hd>
+  const a = smooth(clamp(t / (f + 0.3))), b = smooth(clamp((t - f + 0.35) / 0.6)), c = clamp((t - f) / (d - f));
+  const cam: [number, number, number] = [mix(0.42, 0.36, a), mix(0.5, 0.54, a), mix(1.12, 1.27, a)];
+  const wall: [number, number, number] = [0.755 - 0.015 * c, 0.46, 2.05 - 0.07 * c];                       // the empty stone wall beside the men, out of focus: no people under the second name
+  const gear = (k: string, icon: React.ReactNode, label: string, x: number) => (
+    <Box x={x} y={200}>
+      <Rv p={on(k)} dy={50}>
+        <div style={{ width: 800, height: 470, boxSizing: 'border-box', background: DARK, border: '2px solid rgba(231,178,74,0.7)', borderRadius: 24, paddingTop: 34, boxShadow: '0 24px 60px rgba(0,0,0,0.55)', textAlign: 'center' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', height: 270 }}>{icon}</div><Hd s={100} style={{ whiteSpace: 'nowrap', lineHeight: 1.25, marginTop: 6 }}>{label}</Hd>
         </div>
       </Rv>
     </Box>
@@ -135,12 +138,13 @@ const teams: Scene = (sp) => {
   const sweep = since(sp, 'torch');
   return (
     <>
-      <Art id="03_snake_team" from={cam} to={cam} u={0} dim={0.08 + 0.3 * b} scrim="B" scrimK={0.7} />
-      {sweep > 0 && <AbsoluteFill style={{ mixBlendMode: 'screen', opacity: clamp(sweep * 3) * 0.75, background: `radial-gradient(420px 330px at ${lerp(640, 1010, smooth(sweep / 2.4))}px ${520 + 60 * Math.sin(sweep * 1.8)}px, rgba(255,226,160,0.85) 0%, rgba(255,214,140,0.35) 45%, rgba(255,214,140,0) 100%)` }} />}
+      <Art id="03_snake_team" from={cam} to={cam} u={0} dim={0.08} scrim="B" scrimK={0.7} />
+      {b > 0 && <AbsoluteFill style={{ opacity: b }}><AbsoluteFill style={{ filter: 'blur(5px)', transform: 'scale(1.02)' }}><Art id="03_snake_team" from={wall} to={wall} u={0} dim={0.42} scrim="B" scrimK={0.75} /></AbsoluteFill></AbsoluteFill>}
+      {sweep > 0 && <AbsoluteFill style={{ mixBlendMode: 'screen', opacity: clamp(sweep * 3) * 0.75, background: `radial-gradient(420px 330px at ${lerp(420, 1500, smooth(sweep / 2.6))}px ${520 + 60 * Math.sin(sweep * 1.8)}px, rgba(255,226,160,0.85) 0%, rgba(255,214,140,0.35) 45%, rgba(255,214,140,0) 100%)` }} />}
       <Lower p={Math.min(on('snake', 0.6), 1 - clamp((t - f + 0.3) / 0.3))} title="పాములు పట్టే బృందం" sub="బయట సిద్ధంగా ఉంది" s={72} y={925} />
       <Lower p={on('force', 0.6)} title="విపత్తు సహాయక దళం" sub="ఇదీ బయట సిద్ధంగా ఉంది" s={72} y={925} />
-      {gear('torch', <TorchIcon on={clamp(sweep * 4)} />, 'టార్చిలైట్లు', 210)}
-      {gear('cutter', <CutterIcon bite={clamp(Math.abs(Math.sin(Math.max(0, since(sp, 'cutter')) * 3.4)))} />, 'కట్టర్లు', 440)}
+      {gear('torch', <TorchIcon s={270} on={clamp(sweep * 4)} />, 'టార్చిలైట్లు', 140)}
+      {gear('cutter', <CutterIcon s={270} bite={clamp(Math.abs(Math.sin(Math.max(0, since(sp, 'cutter')) * 3.4)))} />, 'కట్టర్లు', 980)}
     </>
   );
 };
@@ -148,10 +152,18 @@ const teams: Scene = (sp) => {
 // ════════════════════════════════════════════════════════════════ p2  three locks, two keys, none fits
 const KH = keyholeAt();
 const GL = TREASURY.gateLocks;
+/** A cord from above the frame that carries the key ring, so that the ring hangs from something. Pivot 0.3 m above `at`. */
+const HungKeys: React.FC<{ at: V3; sway: number }> = ({ at: [x, y, z], sway }) => (
+  <group position={[x, y + 0.3, z]} rotation={[0, 0, sway * 0.12 * RAD]}>
+    <Cyl radius={0.0011} height={0.3} mat="velvetRed" seg={8} position={[0, -0.151, 0]} castShadow />
+    <Ball radius={0.0026} mat="velvetRed" seg={12} position={[0, -0.297, 0.0005]} castShadow />
+    <KeyPair position={[0, -0.3, 0]} sway={sway * 0.88} />
+  </group>
+);
 const locks: Scene = (sp) => {
   const { t, on } = sp;
   const ta = at(sp, 'admin', 3.3), tr = at(sp, 'try', 6.2), tn = at(sp, 'none', 7);
-  const shot = t < ta - 0.1 ? 0 : t < tr - 0.12 ? 1 : 2;
+  const shot = t < ta - 0.1 ? 0 : t < tr - 0.6 ? 1 : 2;
   let cam: Cam3; let lamp: V3 = [-0.25, 1.75, 1.15]; let li = 0.5;
   if (shot === 0) {
     cam = camPath([{ t: -0.6, pos: [0.2, 1.46, 0.78], look: [0.42, 1.41, 0.4], fov: 34 }, { t: at(sp, 'three', 2) - 0.25, pos: [-0.2, 1.14, 1.82], look: [0.12, 1.05, 0.39], fov: 45 }, { t: ta + 2, pos: [-0.12, 1.1, 1.6], look: [0.14, 1.045, 0.39], fov: 46 }], t);
@@ -162,15 +174,17 @@ const locks: Scene = (sp) => {
   } else {
     const L = (i: number, dx: number, dz: number, dy = 0): { pos: V3; look: V3 } => ({ pos: [GL[i][0] + dx, GL[i][1] - 0.1 + dy, GL[i][2] + dz], look: [GL[i][0] - 0.07, GL[i][1] - 0.13, GL[i][2] + 0.02] });
     cam = camPath([
-      { t: tr - 1, ...L(0, -0.27, 0.3, 0.03), fov: 34 }, { t: tr + 0.75, ...L(0, -0.24, 0.27, 0.02) },
-      { t: tr + 1.15, ...L(1, -0.25, 0.28, 0.02) }, { t: tn + 0.75, ...L(1, -0.27, 0.31, 0.01) },
-      { t: sp.d + 0.4, pos: [-0.06, 1.16, 1.25], look: [0.24, 1.08, 0.39], fov: 40 },
+      { t: tr - 1.6, ...L(0, -0.27, 0.3, 0.03), fov: 34 }, { t: tr + 0.36, ...L(0, -0.24, 0.27, 0.02) },
+      { t: tr + 0.78, pos: [GL[0][0] - 0.42, 1.24, GL[0][2] + 0.52], look: [GL[0][0] - 0.1, 1.19, GL[0][2] + 0.02] },   // back a little, so that both locks are in view on the way down
+      { t: tr + 1.18, ...L(1, -0.25, 0.28, 0.02) }, { t: tn + 1.0, ...L(1, -0.27, 0.31, 0.01) },
+      { t: sp.d + 0.5, pos: [-0.12, 1.14, 1.05], look: [0.28, 1.04, 0.39], fov: 38 },
     ], t);
     lamp = [-0.1, cam.look[1] + 0.35, 1.0]; li = 0.3;
   }
   cam = handheld(cam, t, 0.25);
-  const drop = Math.max(0, t - (tn + 0.72));                                        // the second key slips out and falls
-  const k1 = ss(tr - 0.5, tr + 0.15, t), k2 = ss(tr + 0.55, tr + 1.05, t) * (1 - ss(tn + 0.55, tn + 0.8, t));
+  const drop = Math.max(0, t - (tn + 1.0));                                        // the second key slips out and falls
+  // each key stops with its tip in the hole and cannot go further (0.92 = about 40% of its length), then comes back out
+  const k1 = 0.92 * ss(tr - 0.75, tr - 0.2, t) * (1 - ss(tr + 0.3, tr + 0.58, t)), k2 = 0.92 * ss(tr + 0.8, tr + 1.25, t) * (1 - ss(tn + 0.8, tn + 1.05, t));
   const wr = (a: number, b: number) => ss(a, a + 0.12, t) * (1 - ss(b - 0.12, b, t));
   const stat = (k: string, n: string, lab: string, c: string, delay = 0) => {
     const p = on(k, 0.4, delay);
@@ -189,9 +203,9 @@ const locks: Scene = (sp) => {
         <Treasury t={t} lamp={0.55} outerLamp={0.25} corridor={false} shadowFrom="none" dust={0} />
         <LampLight pos={lamp} t={t} intensity={li} flame={false} halo={0} castShadow />
         {GL.map((p, i) => <Padlock key={i} position={p} metal={i === 1 ? 'brass' : 'iron'} seal={i === 2} seed={i + 1} sway={shot === 2 ? (i === 0 ? 1.4 * k1 * Math.sin(t * 13) : i === 1 ? 1.4 * k2 * Math.sin(t * 12) : 0) : 0.3 * Math.sin(t + i)} />)}
-        {shot === 1 && <KeyPair position={[0.085, 1.312, 1.4]} sway={11 * Math.sin((t - ta) * 5.2) * Math.exp(-(t - ta) * 0.7)} />}
-        {shot === 2 && <Key size="small" position={[GL[0][0] + KH[0], GL[0][1] + KH[1], GL[0][2] + KH[2]]} insert={k1} sag={10 * k1} jiggle={wr(tr + 0.12, tr + 0.72)} t={t} gap={0.09} />}
-        {shot === 2 && <Key size="small" position={[GL[1][0] + KH[0], GL[1][1] + KH[1] - 4.9 * drop * drop, GL[1][2] + KH[2] + 0.12 * drop]} rotation={[drop * 5, drop * 2, 0]} insert={k2} sag={10 * k2} jiggle={wr(tr + 1.05, tn + 0.55)} t={t + 3} gap={0.09} />}
+        {shot === 1 && <HungKeys at={[0.085, 1.312, 1.4]} sway={11 * Math.sin((t - ta) * 5.2) * Math.exp(-(t - ta) * 0.7)} />}
+        {shot === 2 && <Key size="small" position={[GL[0][0] + KH[0], GL[0][1] + KH[1], GL[0][2] + KH[2]]} insert={k1} sag={10 * k1} jiggle={wr(tr - 0.25, tr + 0.35)} t={t} gap={0.09} />}
+        {shot === 2 && <Key size="small" position={[GL[1][0] + KH[0], GL[1][1] + KH[1] - 4.9 * drop * drop, GL[1][2] + KH[2] + 0.12 * drop]} rotation={[drop * 5, drop * 2, 0]} insert={k2} sag={10 * k2} jiggle={wr(tr + 1.2, tn + 0.82)} t={t + 3} gap={0.09} />}
         <Dust t={t} light={lamp} centre={[0.2, 1.2, 0.75]} size={[1.2, 1, 0.4]} count={70} mote={0.003} reach={0.9} />
       </Stage3D>
       <Scrim side="L" k={0.85} w={58} />
@@ -205,10 +219,9 @@ const locks: Scene = (sp) => {
 };
 
 // ════════════════════════════════════════════════════════════════ p3  three sayings, over the dark room
-const wardrobe = (skip: number[] = []) => TREASURY.containers.map((s, i) => {
-  if (skip.includes(i)) return null;
+const wardrobe = () => TREASURY.containers.map((s, i) => {
   const K = { woodCupboard: WoodCupboard, steelCupboard: SteelCupboard, woodChest: WoodChest, ironChest: IronChest }[s.kind];
-  return <K key={i} position={s.pos} rotation={[0, s.rot * RAD, 0]} seed={i + 1} />;
+  return <K key={i} position={s.pos} rotation={[0, s.rot * RAD, 0]} seed={i + 1} locked={i === 6} />;
 });
 const DashFrame: React.FC<{ o: number }> = ({ o }) => {
   const m = React.useMemo(() => new THREE.MeshBasicMaterial({ color: '#ffdc8c', transparent: true, depthWrite: false, toneMapped: false }), []);
@@ -226,8 +239,8 @@ const sayings: Scene = (sp) => {
     { t: tu - 0.1, pos: [0.95, 1.6, -0.75], look: [-0.7, 1.0, -3.6], fov: 50 },
     { t: tu + 1.1, pos: [0.75, 1.75, -0.8], look: [-0.25, -0.35, -2.7], fov: 48 },
     { t: ti - 0.1, pos: [0.5, 1.7, -1.0], look: [-0.15, -0.3, -2.7], fov: 48 },
-    { t: ti + 1.2, pos: [0.35, 1.45, -1.55], look: [1.95, 0.2, -2.7], fov: 46 },
-    { t: 12, pos: [0.5, 1.4, -1.75], look: [1.98, 0.2, -2.65], fov: 44 },
+    { t: ti + 1.2, pos: [0.35, 1.45, -1.55], look: [1.95, -0.12, -2.7], fov: 46 },
+    { t: 12, pos: [0.5, 1.4, -1.75], look: [1.98, -0.1, -2.65], fov: 42 },
   ], t), t, 0.8);
   const card = (k: string, icon: 'snake' | 'tunnel' | 'jewel', l1: string, l2: string, tagCue: string, tag: string | undefined, i: number) => {
     const p = on(k, 0.5); if (p <= 0) return null;
@@ -245,8 +258,8 @@ const sayings: Scene = (sp) => {
     <>
       <Stage3D cam={cam} q={0.55} shadows {...TREASURY_STAGE} exposure={1.15}>
         <Treasury t={t} lamp={0.85} corridor={false} outerLamp={0} gate={0} />
-        {wardrobe([6])}
-        <IronChest position={TREASURY.containers[6].pos} rotation={[0, TREASURY.containers[6].rot * RAD, 0]} locks={0} full={false} open={ss(ti - 0.2, ti + 1.9, t)} />
+        {wardrobe()}
+        <LampLight pos={[0.75, 1.15, -1.75]} t={t} intensity={0.5 * ss(ti - 0.1, ti + 1.2, t)} flame={false} halo={0} />
         <group position={[0.12, 0, -2.85]}><DashFrame o={on('tunnel', 0.7) * (1 - on('inside', 0.5)) * (0.65 + 0.25 * Math.sin(t * 4))} /></group>
       </Stage3D>
       <Scrim side="B" k={0.75} w={62} />
@@ -279,6 +292,8 @@ const board: Scene = (sp) => {
             { s: 'bel', text: 'అంటారు', note: 'తేదీలు: 1978 · 2026', p: on('dates', 0.8) },
             { s: 'open' },
           ]} />
+        {/* the question itself stays covered until the key close-up asks it */}
+        {four > 0 && <Box x={432} y={776} w={670} h={96} style={{ opacity: clamp(four * 4), transform: `translateX(${(1 - easeOut(four)) * -40}px)`, boxSizing: 'border-box', borderRadius: 16, background: '#3a2616', border: '3px dashed rgba(231,178,74,0.6)', display: 'flex', alignItems: 'center', paddingLeft: 34 }}><Hd s={58} c={C.goldHi} style={{ marginTop: 12, whiteSpace: 'nowrap' }}>నాలుగో ప్రశ్న</Hd></Box>}
         <Box x={1130} y={196}><Stamp p={Math.min(on('dates', 0.3), 1 - four * 1.5)} s={56} rot={-4} c={C.rec}>తేదీలతో సరిచూద్దాం</Stamp></Box>
       </AbsoluteFill>
     </>
@@ -292,7 +307,7 @@ const where: Scene = (sp) => {
       <Stage3D cam={cam} q={0.65} shadows exposure={1.15} envIntensity={0.8} envRot={t * 14}>
         <LampLight pos={[-0.3, 1.45, 0.42]} t={t} intensity={0.24} flame={false} halo={0} castShadow />
         <Panel3 size={[3, 2]} mat="stoneBlock" position={[0, 1.2, -0.3]} receiveShadow />
-        <KeyPair position={[0.02, 1.3, 0]} sway={13 * Math.sin(t * 3.4 + 0.6) * Math.exp(-t * 0.25)} />
+        <HungKeys at={[0.02, 1.3, 0]} sway={13 * Math.sin(t * 3.4 + 0.6) * Math.exp(-t * 0.25)} />
       </Stage3D>
       <Scrim side="L" k={0.8} w={62} />
       <Box x={110} y={360}>
@@ -403,10 +418,10 @@ const unseen: Scene = (sp) => {
       <Art id="04_record_room" from={[0.66, 0.6, 1.2]} to={[0.72, 0.66, 1.33]} u={t / d} dim={0.28} scrim="L" />
       <Paper x={110} y={140} w={860} h={800} p={e} rot={-1.4 + 0.5 * (t / d)} from="L" pad="50px 60px">
         <Hd s={74} c={C.ink} style={{ lineHeight: 1.3 }}>మేము చూడలేకపోయిన పత్రం</Hd>
-        <div style={{ marginTop: 26 }}>{[100, 92, 97, 60].map((w, i) => <div key={i} style={{ height: 40, width: `${w * easeOut(clamp((t - 0.35 - i * 0.12) / 0.5))}%`, background: '#2b2018', borderRadius: 4, marginBottom: 24 }} />)}</div>
+        <div style={{ marginTop: 26 }}>{[100, 92, 97, 60].map((w, i) => <div key={i} style={{ height: 38, width: `${w * easeOut(clamp((t - 0.35 - i * 0.12) / 0.5))}%`, borderBottom: '5px dashed rgba(42,26,14,0.32)', marginBottom: 26 }} />)}</div>
         <div style={{ position: 'absolute', left: 60, bottom: 74 }}><Stamp p={on('say', 0.3)} s={84} rot={-5}>మేము చూడలేదు</Stamp></div>
       </Paper>
-      <Box x={1080} y={690} w={780}><Rv p={on('say', 0.45, 0.2)}><Hd s={96} style={{ ...light, lineHeight: 1.3 }}>ఆ మాటా<br /><span style={{ color: C.goldHi }}>చెబుతాం</span></Hd></Rv></Box>
+      <Box x={1060} y={170}><Rv p={on('say', 0.45, 0.2)}><Hd s={96} style={{ lineHeight: 1.3, whiteSpace: 'nowrap', background: DARK, border: '1.5px solid rgba(231,178,74,0.6)', borderRadius: 22, padding: '18px 44px 0' }}>ఆ మాటా <span style={{ color: C.goldHi }}>చెబుతాం</span></Hd></Rv></Box>
     </>
   );
 };
@@ -417,6 +432,25 @@ const EdgeBox: React.FC<{ size: V3; o: number }> = ({ size, o }) => {
   const m = React.useMemo(() => new THREE.LineBasicMaterial({ color: '#ffcf70', transparent: true, toneMapped: false }), []);
   m.opacity = o;
   return o <= 0 ? null : <lineSegments geometry={g} material={m} position={[0, size[1] / 2 + 0.01, 0]} />;
+};
+/** Shows its children only below height `h` (metres): the piece is built up in place, inside its wire frame. The shared materials
+ *  are copied (with their shader patch) because the cut belongs to this piece alone. */
+const BuildUp: React.FC<{ h: number; children: React.ReactNode }> = ({ h, children }) => {
+  const g = React.useRef<THREE.Group>(null); const gl = useThree((q) => q.gl);
+  const plane = React.useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), []);
+  plane.constant = h;
+  React.useLayoutEffect(() => {
+    gl.localClippingEnabled = true;
+    const seen = new Map<THREE.Material, THREE.Material>();
+    const cut = (m: THREE.Material) => {
+      if (m.clippingPlanes?.includes(plane)) return m;
+      let c = seen.get(m);
+      if (!c) { c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.clippingPlanes = [plane]; c.clipShadows = true; seen.set(m, c); }
+      return c;
+    };
+    g.current?.traverse((o) => { const q = o as THREE.Mesh; if (q.isMesh) q.material = Array.isArray(q.material) ? q.material.map(cut) : cut(q.material); });
+  }, [gl, plane]);
+  return <group ref={g} visible={h > 0}>{children}</group>;
 };
 const model: Scene = (sp) => {
   const { t, on } = sp;
@@ -436,12 +470,12 @@ const model: Scene = (sp) => {
         <Treasury t={t} lamp={1} corridor={false} outerLamp={0} />
         {order.map((i) => {
           const s = TREASURY.containers[i]; const K = { woodCupboard: WoodCupboard, steelCupboard: SteelCupboard, woodChest: WoodChest, ironChest: IronChest }[s.kind];
-          const f = drop(i), u = clamp((t - f) / 0.5); const fall = 1 - u * u; const after = t - f - 0.5;
-          const bounce = after > 0 && after < 0.22 ? 0.035 * Math.sin((after / 0.22) * Math.PI) : 0;
+          const f = drop(i), size = BOX[s.kind], u = ss(f, f + 0.75, t);
           return (
             <group key={i} position={s.pos} rotation={[0, s.rot * RAD, 0]}>
-              <EdgeBox size={BOX[s.kind]} o={ss(0.9 + i * 0.25, 1.3 + i * 0.25, t) * (1 - ss(f + 0.45, f + 0.8, t))} />
-              {u > 0 && <group position={[0, fall * 1.9 + bounce, 0]}><K seed={i + 1} /></group>}
+              <EdgeBox size={size} o={ss(0.9 + i * 0.25, 1.3 + i * 0.25, t) * (1 - ss(f + 0.65, f + 1.1, t))} />
+              <BuildUp h={u * (size[1] + 0.06)}><K seed={i + 1} /></BuildUp>
+              {u > 0 && u < 1 && <group position={[0, u * size[1], 0]}><EdgeBox size={[size[0], 0.004, size[2]]} o={0.9} /></group>}
             </group>
           );
         })}
@@ -468,8 +502,8 @@ const model: Scene = (sp) => {
 // ════════════════════════════════════════════════════════════════ p7  the map (coast: Natural Earth 1:10m, simplified; 118 px per degree of latitude)
 const PURI: [number, number] = [1335, 188];
 const PLACES: { k: string; n: string; sub: string; p: [number, number]; lx: number; ly: number; a: 'start' | 'end' }[] = [
-  { k: 'raj', n: 'రాజమహేంద్రవరం', sub: '', p: [880, 519], lx: 30, ly: 12, a: 'start' },
-  { k: 'kon', n: 'కొండవీడు', sub: 'రెండూ అప్పటి గజపతి పాలనలో', p: [706, 607], lx: 28, ly: 56, a: 'start' },
+  { k: 'raj', n: 'రాజమహేంద్రవరం', sub: 'గజపతి పాలనలో', p: [880, 519], lx: 30, ly: 12, a: 'start' },
+  { k: 'kon', n: 'కొండవీడు', sub: 'గజపతి పాలనలో', p: [706, 607], lx: 28, ly: 112, a: 'start' },
   { k: 'sri', n: 'శ్రీశైలం', sub: 'గజపతి కానుకలు', p: [550, 629], lx: -30, ly: 26, a: 'end' },
   { k: 'tir', n: 'తిరుపతి', sub: 'నగల నిపుణుడు', p: [612, 917], lx: -30, ly: 6, a: 'end' },
   { k: 'hyd', n: 'హైదరాబాద్', sub: 'రాడార్ పరీక్ష నిపుణులు', p: [507, 473], lx: -30, ly: 0, a: 'end' },
@@ -560,7 +594,7 @@ export const META: Record<string, SceneMeta> = {
   sayings: { recon: true, src: 'ఆధారం: PTI, 2024 జూలై 14, 19 (భక్తులు, స్థానికుల నమ్మకాలు)' },
   board: {},
   where: { label: 'ఊహాచిత్రం' },
-  sources: { label: 'ఊహాచిత్రం' },
+  sources: { label: 'చిత్రలేఖనం' },
   tags: {},
   unseen: { label: 'ఊహాచిత్రం' },
   model: { recon: true, src: 'వర్ణనల ఆధారం: OdishaTV, 2024 జూలై 18 (కమిటీ అధ్యక్షుడి మాటలు)' },

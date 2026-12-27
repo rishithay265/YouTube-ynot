@@ -270,7 +270,7 @@ const reopen: Scene = (sp) => {
         {/* the new, sealed locks of 14 July, from close by; the gate is only seen after they are off */}
         {close && L.slice(0, 2).map((p, i) => <React.Fragment key={i}>
           <Padlock position={p} metal="brass" seed={i + 2} seal={un <= 0} open={ss(0.35 + i * 0.1, 1.5 + i * 0.1, un)} />
-          {un > 0 && un < 0.7 && <LacSeal position={[p[0] + k[0], p[1] + k[1] - 4.9 * un * un, p[2] + k[2] + 0.1 * un]} rotation={[un * 4, 0, un * 2]} r={0.0185} seed={i + 2} />}
+          {i === 1 && un > 0 && un < 0.7 && <LacSeal position={[p[0] + k[0], p[1] + k[1] - 4.9 * un * un, p[2] + k[2] + 0.1 * un]} rotation={[un * 4, 0, un * 2]} r={0.0185} seed={i + 2} />}
         </React.Fragment>)}
       </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(20deg, rgba(8,5,3,0.85) 8%, rgba(8,5,3,0) 55%)', opacity: dOut }} />

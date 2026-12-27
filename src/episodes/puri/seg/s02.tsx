@@ -92,8 +92,8 @@ const Holder: React.FC<{ x: number; y: number; p: number; k: 'sevak' | 'admin'; 
 // ---------------------------------------------------------------- p9, p10: the temple and the two rooms (3D)
 const CLOSE: Cam3 = { pos: [-1.6, 3.6, 9.2], look: [2.35, 1.3, 3.1], fov: 34 };
 const templeCam = (t: number, d: number): Cam3 => camPath([
-  { t: -3, pos: [-14.5, 7.4, 20.5], look: [0.4, 4.6, 0], fov: 38 },
-  { t: 4.6, pos: [-9.4, 7.2, 19.5], look: [2.2, 4.0, 0.4], fov: 38 },
+  { t: -3, pos: [-14.5, 7.4, 20.5], look: [0.4, 5.9, 0], fov: 40 },
+  { t: 4.6, pos: [-9.4, 7.2, 19.5], look: [2.2, 5.2, 0.4], fov: 40 },
   { t: 8.4, pos: [-2.4, 4.3, 10.8], look: [2.35, 1.6, 2.6], fov: 35 },
   { t: d + 0.6, pos: CLOSE.pos, look: CLOSE.look, fov: CLOSE.fov },
 ], t);
@@ -112,9 +112,9 @@ const temple: Scene = ({ t, d, on }) => {
         <Pin p={on('garbha', 0.6)} at={proj(cam, [7, 6.4, 1])} dx={270} dy={-40} s={50}>గర్భగుడి</Pin>
         <Pin p={on('jaga', 0.6)} at={proj(cam, [2.32, 4.4, 0.8])} dx={-250} dy={-170} s={50}>జగమోహనం</Pin>
       </AbsoluteFill>}
-      <Pin p={on('north', 0.6) * out(on('name', 0.3))} at={proj(cam, [2.32, 2.5, 3.43])} dx={-330} dy={-190} s={46}>ఉత్తర ద్వారానికి ఆనుకుని</Pin>
+      <Pin p={on('north', 0.6) * out(on('name', 0.3))} at={proj(cam, [1.5, 1.3, 2.72])} dx={-330} dy={-190} s={46}>ఉత్తర ద్వారానికి ఆనుకుని</Pin>
       <Box x={90} b={150}>
-        <Rv p={on('small', 0.5)} dx={-30} dy={0} style={{ display: 'flex', alignItems: 'center', gap: 30 }}><Ui s={56} c={C.goldHi} w={800} style={{ textShadow: '0 3px 16px #000, 0 1px 3px #000' }}>చిన్న రాతి కట్టడం</Ui><Tag k="rec" s={38} p={on('name', 0.4, 0.3)} /></Rv>
+        <Rv p={on('small', 0.5)} dx={-30} dy={0} style={{ display: 'flex', alignItems: 'center', gap: 30 }}><Chip s={56} c={C.goldHi}>చిన్న రాతి కట్టడం</Chip><Tag k="rec" s={38} p={on('name', 0.4, 0.3)} /></Rv>
         <Rv p={on('name', 0.6)} dx={-50} dy={0} hold><Hd s={150} style={{ textShadow: '0 5px 26px rgba(0,0,0,0.95), 0 2px 3px #000', lineHeight: 1.2 }}>రత్న భాండాగారం</Hd></Rv>
       </Box>
     </AbsoluteFill>
@@ -225,7 +225,8 @@ const DoorArt: React.FC<{ n: number; lit: number; ghost: number; ok: number }> =
   </svg>
 );
 const doors: Scene = ({ t, d, T, on }) => {
-  const as = on('asi', 0.9), e = smooth(as), third = on('third', 0.4) * out(on('heard', 0.8, 1)), clip = Math.min(on('y2018', 0.6), 1 - on('asi', 0.4));
+  // the five others go first, all together; then the two that stay move, low in the frame, and rise to make room for the answer
+  const go = smooth(on('asi', 0.5)), e = smooth(on('asi', 0.9, 0.4)), up = smooth(on('two', 0.55, -0.6)), third = on('third', 0.4) * out(on('heard', 0.8, 1)), clip = Math.min(on('y2018', 0.6), 1 - on('asi', 0.4));
   return (
     <>
       <Ground t={T} tone="stone" lx={0.5} />
@@ -236,8 +237,8 @@ const doors: Scene = ({ t, d, T, on }) => {
           const p = on('seven', 0.45, 0.09 * n), keep = n <= 2, x0 = 105 + (n - 1) * 250, x = keep ? lerp(x0, n === 1 ? 560 : 1150, e) : x0;
           const wob = 4 * Math.sin(T * 0.8 + n);
           return p > 0 && (
-            <div key={n} style={{ position: 'absolute', left: x, top: lerp(268, keep ? 340 : 268, e) + wob * (1 - e), transform: `scale(${backOut(p) * (keep ? 1 + 0.22 * e : 1) * (n === 3 ? 1 + 0.07 * third : 1)})`, transformOrigin: '50% 100%', opacity: keep ? 1 : clamp(1 - 1.25 * on('asi', 1.4, 0.05 * (7 - n))) }}>
-              <DoorArt n={n} lit={n === 3 ? third : 0} ghost={keep ? 0 : e} ok={keep ? on('two', 0.5) : 0} />
+            <div key={n} style={{ position: 'absolute', left: x, top: lerp(268, keep ? 450 - 110 * up : 268, e) + wob * (1 - e), transform: `scale(${backOut(p) * (keep ? 1 + 0.22 * e : 1) * (n === 3 ? 1 + 0.07 * third : 1)})`, transformOrigin: '50% 100%', opacity: keep ? 1 : 1 - go }}>
+              <DoorArt n={n} lit={n === 3 ? third : 0} ghost={keep ? 0 : go} ok={n === 1 ? on('asi', 0.5, 1.2) : n === 2 ? on('mag', 0.5, 0.2) : 0} />
             </div>
           );
         })}
@@ -256,11 +257,11 @@ const doors: Scene = ({ t, d, T, on }) => {
           </Paper>
         )}
         <Box x={0} y={128} w={W} style={{ textAlign: 'center' }}>
-          <Rv p={on('asi', 0.5, 0.3)}><div style={{ display: 'inline-flex', gap: 30 }}><Chip s={48}>పురావస్తు శాఖ</Chip><Chip s={48} p={on('mag', 0.5)} hold>ఒడిశా ప్రభుత్వ పత్రిక</Chip></div></Rv>
+          <Rv p={on('asi', 0.5, 0.42)}><div style={{ display: 'inline-flex', gap: 30 }}><Chip s={48}>పురావస్తు శాఖ</Chip><Chip s={48} p={on('mag', 0.5)} hold>ఒడిశా ప్రభుత్వ పత్రిక</Chip></div></Rv>
         </Box>
         <Box x={0} y={738} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 50 }}>
-          <Rv p={on('two', 0.45)} dy={30}><Hd s={170} c={C.goldHi} style={{ ...light, lineHeight: 1.2 }}>2 గదులే</Hd></Rv>
-          <Tag k="rec" s={48} p={on('two', 0.4, 0.25)} />
+          <Rv p={on('two', 0.35, -0.3)} dy={30}><Hd s={170} c={C.goldHi} style={{ ...light, lineHeight: 1.2 }}>2 గదులే</Hd></Rv>
+          <Tag k="rec" s={48} p={on('two', 0.35, 0)} />
         </Box>
       </Drift>
     </>
@@ -287,7 +288,7 @@ const trays: Scene = ({ t, on }) => {
       <Hd s={112} style={{ textShadow: '0 5px 26px #000, 0 2px 3px #000', lineHeight: 1.25 }}><span style={{ color: C.goldHi }}>{a}</span> {s}</Hd>
     </Box>
   );
-  const f = on('fest', 0.4), dl = on('daily', 0.4);
+  const f = on('fest', 0.2, -0.15), dl = on('daily', 0.2, -0.15);                       // the old words are gone before the new ones start
   return (
     <AbsoluteFill>
       <Stage3D cam={cam} shadows exposure={1.15} q={0.6}>
@@ -310,7 +311,7 @@ const trays: Scene = ({ t, on }) => {
       {lab(Math.min(on('never', 0.45, 0.1), 1 - f), '1', 'ఎప్పుడూ వాడనివి')}
       {lab(Math.min(on('fest', 0.45, 0.1), 1 - dl), '2', 'పండుగలకు మాత్రమే')}
       {lab(on('daily', 0.45, 0.1), '3', 'రోజూ వాడేవి')}
-      <Box x={90} y={140}><Tag k="rec" s={40} p={on('never', 0.4, 0.3)} /></Box>
+      <Box r={90} b={176}><Tag k="rec" s={44} p={on('never', 0.4, 0.3)} /></Box>
     </AbsoluteFill>
   );
 };
@@ -333,7 +334,7 @@ const holders: Scene = ({ t, d, T, on }) => {
   const card = (y: number, p: number, name: string, n: number, c: string) => (
     <Paper x={110} y={y} w={900} h={330} p={p} from="L" pad="34px 44px" rot={n === 1 ? -0.8 : 0.7} style={{ borderLeft: `14px solid ${c}` }}>
       <Hd s={76} c={C.ink}>{name}</Hd>
-      <Rv p={on('keys', 0.4)} dy={10}><Bd s={48} c={C.inkSoft}>{n === 1 ? '1 తాళం చెవి' : '2 తాళాలు · 2 చెవులు'}</Bd></Rv>
+      <Rv p={on('keys', 0.4)} dy={10}><Bd s={48} c={C.inkSoft}>{n === 1 ? '1 తాళం చెవి' : '2 తాళాలు · 2 తాళం చెవులు'}</Bd></Rv>
       <div style={{ position: 'absolute', right: 40, bottom: 34, display: 'flex', gap: 18 }}>{Array.from({ length: n }, (_, i) => <Lock2 key={i} id={`h${n}${i}`} s={122} brass={i === 0} />)}</div>
     </Paper>
   );
@@ -410,7 +411,7 @@ const strict: Scene = ({ t, d, T, on }) => {
             <rect x={30} y={570} width={700} height={26} fill="#d8bd8a" stroke="#4a3018" strokeWidth={4} /><rect x={0} y={596} width={760} height={30} fill="#c3a56f" stroke="#4a3018" strokeWidth={4} />
           </svg>
           <Box x={2080} y={398} w={660} style={{ textAlign: 'center' }}><Hd s={66} c={C.redDeep} style={{ lineHeight: 1.25 }}>ప్రభుత్వ ట్రెజరీ</Hd></Box>
-          <Box x={2030} y={130} w={760} style={{ textAlign: 'center' }}><Rv p={on('tre', 0.5)}><Hd s={78} c={C.goldHi} style={light}>చెవులు ఉండాల్సిన చోటు</Hd></Rv></Box>
+          <Box x={2030} y={130} w={760} style={{ textAlign: 'center' }}><Rv p={on('tre', 0.5)}><Hd s={72} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap' }}>తాళం చెవులు ఉండాల్సిన చోటు</Hd></Rv></Box>
           {k < 1 && [0, 1].map((i) => <div key={i} style={{ opacity: out(clamp((k - 0.93) / 0.07)) }}><Fly p={clamp(k * 1.06 - 0.06 * i)} a={[1320 + i * 200, 600]} b={[2410, 700 + i * 26]} id={`t${i}`} lift={260 - i * 60} s={190} /></div>)}
           <Paper x={2900} y={170} w={840} h={470} p={on('state', 0.5)} rot={1.2} from="R" pad="40px 54px">
             <Kicker s={42}>రాష్ట్ర ప్రభుత్వం</Kicker>
@@ -494,16 +495,16 @@ const check: Scene = ({ t, d, on }) => {
           <line x1={cx} y1={cy} x2={cx + (R - 12) * Math.cos(((a - 90) * Math.PI) / 180)} y2={cy + (R - 12) * Math.sin(((a - 90) * Math.PI) / 180)} stroke={C.redDeep} strokeWidth={13} strokeLinecap="round" />
           <circle cx={cx} cy={cy} r={22} fill={C.redDeep} />
         </svg>
-        <Box x={cx - 232} y={cy - 48} w={200} style={{ textAlign: 'center', opacity: a > 184 && a < 356 ? 0 : 1 }}><Hd s={52} c={C.ink} style={{ whiteSpace: 'nowrap' }}>{a < 200 ? '6 నెలలు' : '12 నెలలు'}</Hd></Box>
+{[[cx + 14, 180], [cx - 214, 360]].map(([x, end]) => <Box key={end} x={x} y={cy - 46} w={200} style={{ textAlign: 'center', opacity: clamp((a - end + 14) / 12) }}><Hd s={54} c={C.ink} style={{ whiteSpace: 'nowrap' }}>6 నెలలు</Hd></Box>)}
         <Box x={1290} y={862}><Tag k="rec" s={40} p={on('verify', 0.4, 0.3)} /></Box>
       </Drift>
     </>
   );
 };
-/** One leaf of a tear-off year calendar: the old year folds down over the new one. */
-const FlapYear: React.FC<{ v: number; s?: number }> = ({ v, s = 220 }) => {
+/** A tear-off calendar that counts decades (10, 20, 30 years): the old leaf folds down over the new one. v = 0..2. */
+const FlapDecade: React.FC<{ v: number; s?: number }> = ({ v, s = 220 }) => {
   const a = Math.floor(v), f = v - a, w = s * 2.75, h = s * 1.5;
-  const face = (n: number, st: React.CSSProperties) => <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${C.paper}, ${C.paper2})`, borderRadius: 14, textAlign: 'center', fontFamily: FONT.head, fontSize: s, lineHeight: `${h * 1.12}px`, color: C.ink, ...st }}>{n}</div>;
+  const face = (n: number, st: React.CSSProperties) => <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, ${C.paper}, ${C.paper2})`, borderRadius: 14, textAlign: 'center', fontFamily: FONT.head, fontSize: s, lineHeight: `${h * 1.12}px`, color: C.ink, ...st }}>{(n + 1) * 10}<span style={{ fontSize: s * 0.52, marginLeft: s * 0.12 }}>ఏళ్లు</span></div>;
   return (
     <div style={{ position: 'relative', width: w, height: h + 46, filter: 'drop-shadow(0 24px 30px rgba(0,0,0,0.7))' }}>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 52, background: C.red, borderRadius: '14px 14px 0 0' }}>{[0.2, 0.8].map((x) => <div key={x} style={{ position: 'absolute', left: `${x * 100}%`, top: -22, width: 16, height: 52, borderRadius: 8, background: '#cfc3b2', border: '2px solid #4a3f36' }} />)}</div>
@@ -517,11 +518,12 @@ const FlapYear: React.FC<{ v: number; s?: number }> = ({ v, s = 220 }) => {
 };
 const shut: Scene = ({ t, d, on }) => {
   const cam = handheld(camPath([{ t: -2, pos: [0.5, 1.55, 4.1], look: [0.75, 1.15, 0], fov: 44 }, { t: d + 1, pos: [0.42, 1.4, 2.75], look: [0.62, 1.1, 0], fov: 44 }], t), t, 0.5);
-  const dec = on('decades', 1.9), L = TREASURY.gateLocks, no = on('nowhere', 0.45);
+  const dec = on('decades', 1.9), sinceDec = 3 * on('decades', 3), L = TREASURY.gateLocks;
   return (
     <AbsoluteFill>
       <Stage3D shadows {...TREASURY_STAGE} q={0.6} cam={cam}>
         <Treasury t={t} corridor={false} lamp={0.16} outerLamp={1.25 - 0.35 * smooth(dec)} shadowFrom="outer" />
+        <LampLight pos={[0.85, 1.3, 1.2]} t={t} intensity={0.5} flame={false} halo={0} />
         {L.map((p, i) => <Padlock key={i} position={p} metal={i === 1 ? 'brass' : 'iron'} seed={i + 2} />)}
       </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(270deg, rgba(10,5,2,0.7) 0%, rgba(10,5,2,0.4) 34%, rgba(10,5,2,0) 52%)' }} />
@@ -529,10 +531,9 @@ const shut: Scene = ({ t, d, on }) => {
         <Rv p={on('often', 0.5, -0.8)} dx={40} dy={0}><Hd s={96} style={light}>లోపలి గదిని</Hd></Rv>
         <Rv p={on('often', 0.5)} dx={40} dy={0}><Hd s={96} c={C.goldHi} style={light}>ఎన్నేళ్లకోసారి చూడాలి?</Hd></Rv>
         <div style={{ marginTop: 34 }}><Stamp p={on('nowhere', 0.3)} s={88} rot={-4}>నిబంధనల్లో లేదు</Stamp></div>
-        <div style={{ marginTop: 40 }}><Tag k="rec" s={42} p={no} label="నిబంధనలు: పత్రాల్లో ఉన్నాయి" /></div>
       </Box>
       <Box x={1130} y={230} style={{ opacity: clamp(on('decades', 0.4)) , transform: `scale(${0.85 + 0.15 * easeOut(on('decades', 0.5))})` }}>
-        <FlapYear v={1985 + 39 * smooth(dec)} />
+        <FlapDecade v={ss(0.5, 0.95, sinceDec) + ss(1.2, 1.65, sinceDec)} />
         <Hd s={96} style={{ ...light, marginTop: 34, whiteSpace: 'nowrap' }}>దశాబ్దాల పాటు <span style={{ color: '#ff8b78' }}>మూసే</span></Hd>
       </Box>
     </AbsoluteFill>
@@ -554,7 +555,7 @@ const open85: Scene = ({ t, d, on }) => {
   return (
     <AbsoluteFill>
       <Stage3D shadows {...TREASURY_STAGE} q={0.6} cam={cam}>
-        <Treasury t={t} gate={ss(0.5, 4.2, t)} lamp={0.15 + 0.95 * ss(0.8, 3.6, t)} outerLamp={0.35} corridor={false} />
+        <Treasury t={t} gate={0.16 + 0.84 * ss(0.3, 4.2, t)} lamp={0.15 + 0.95 * ss(0.8, 3.6, t)} outerLamp={0.35} corridor={false} />
         <Containers />
       </Stage3D>
       <AbsoluteFill style={{ background: 'linear-gradient(0deg, rgba(8,4,2,0.88) 6%, rgba(8,4,2,0.4) 38%, rgba(8,4,2,0) 58%)' }} />
@@ -587,14 +588,13 @@ const nolist: Scene = ({ t, d, T, on }) => {
   );
 };
 const reasons: Scene = ({ t, d, T, on }) => {
-  const clipG = (x: number, y: number, r: number, i: number, big: string, small: string, note: string) => {
-    const p = on('papers', 0.45, i * 0.32 - 0.35);
+  const clipG = (x: number, y: number, r: number, i: number, big: string, small: string) => {
+    const p = clamp((t - 0.1 - i * 0.15) / 0.45);
     return p > 0 && (
-      <div style={{ position: 'absolute', left: x, top: y + (1 - easeOut(p)) * -260, opacity: clamp(p * 2), transform: `rotate(${r + (1 - easeOut(p)) * 14}deg)` }}>
-        <Paper x={0} y={0} w={560} h={350} pad="34px 40px" style={{ borderRadius: 2 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 18, borderBottom: `4px solid ${C.ink}`, paddingBottom: 12 }}><Icon k="news" s={62} /><Ui s={42} w={800} c={C.ink}>{small}</Ui></div>
-          <Hd s={82} c={C.red} style={{ marginTop: 18, lineHeight: 1.3 }}>{big}</Hd>
-          <Ui s={42} c={C.inkSoft} style={{ marginTop: 10 }}>{note}</Ui>
+      <div style={{ position: 'absolute', left: x, top: y + (1 - easeOut(p)) * -200, opacity: clamp(p * 2), transform: `rotate(${r + (1 - easeOut(p)) * 8}deg)` }}>
+        <Paper x={0} y={0} w={572} h={320} pad="34px 36px" style={{ borderRadius: 2 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 18, borderBottom: `4px solid ${C.ink}`, paddingBottom: 12 }}><Icon k="news" s={62} /><Ui s={44} w={800} c={C.ink} style={{ whiteSpace: 'nowrap' }}>{small}</Ui></div>
+          <Hd s={big.length > 11 ? 84 : 98} c={C.red} style={{ marginTop: 34, lineHeight: 1.3, whiteSpace: 'nowrap', textAlign: 'center' }}>{big}</Hd>
         </Paper>
       </div>
     );
@@ -602,11 +602,11 @@ const reasons: Scene = ({ t, d, T, on }) => {
   return (
     <>
       <Ground t={T} tone="teak" lx={0.5} />
-      <Drift u={t / d} k={0.05}>
+      <Drift u={t / d} k={0.02}>
         <Box x={0} y={130} w={W} style={{ textAlign: 'center' }}><Rv p={t / 0.4}><Hd s={120} style={light}>ఎందుకు తెరిచారు?</Hd></Rv></Box>
-        {clipG(74, 400, -3, 0, 'నగల మరమ్మతు', 'ప్రభుత్వ పత్రిక', '1984 అని రాసింది')}
-        {clipG(680, 416, 1.5, 1, 'నగల లెక్క', 'వార్తా సైట్ · 2018', 'జాబితా కనిపించలేదు')}
-        {clipG(1286, 396, 3.5, 2, 'కొత్త నగలు', 'ఒక వ్యాసం', 'తయారీకి బంగారం, వెండి')}
+        {clipG(76, 400, -1.6, 0, 'నగల మరమ్మతు', 'ప్రభుత్వ పత్రిక · 2022')}
+        {clipG(674, 416, 0.8, 1, 'నగల లెక్క', 'వార్తా సైట్ · 2018')}
+        {clipG(1272, 398, 1.8, 2, 'కొత్త నగలు', 'ఒక వ్యాసం')}
         <Box x={0} y={836} w={W} style={{ textAlign: 'center' }}><Tag k="unk" s={48} p={on('diff', 0.4, 0.3)} style={{ transformOrigin: '50% 50%' }} /></Box>
       </Drift>
     </>
@@ -646,7 +646,7 @@ export const META: Record<string, SceneMeta> = {
   blueprint: { src: HC, label: 'నమూనా గీత · అసలు ప్లాన్ కాదు' }, affidavit: { src: HC, label: 'ఊహాచిత్రం' },
   doors: { src: 'ఆధారం: PTI, 2018 ఏప్రిల్ 3 · పురావస్తు శాఖ ప్రకటన, 2025 జూలై 29 · Orissa Review, 2011 జూలై' },
   rules: { src: R('5(1)') }, trays: { src: R('5(1)'), label: 'నమూనా చిత్రం · అసలు నగలు కావు' },
-  holders: { src: R('6(2), 6(3)') }, strict: { src: R('6(1)') },
+  holders: { src: R('6(2), 6(3)') }, strict: { src: R('6(1)'), recon: true },
   locks: { src: 'ఆధారం: నిబంధన 6(1), 1960 · మూడు తాళాలు: ఆలయ పాలనా యంత్రాంగం, OrissaPOST, 2018 జూన్ 5', recon: true },
   check: { src: R('6(4)') }, shut: { src: R('6(4)'), recon: true },
   assembly: { src: ASM }, open85: { src: ASM, recon: true }, nolist: { src: ASM },

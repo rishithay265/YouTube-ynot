@@ -494,7 +494,7 @@ const eighteen: Scene = ({ t, d, on }) => {
 };
 const RAIDS: [string, string][] = [['', 'రక్తబాహు'], ['1340', 'ఇలియాస్ షా'], ['1360', 'ఫిరోజ్ షా తుగ్లక్'], ['1509', 'ఇస్మాయిల్ ఘాజీ'], ['1568', 'కాలాపహాడ్'], ['1592', 'సులేమాన్, ఉస్మాన్'], ['1601', 'మీర్జా ఖుర్రం'], ['1610', 'కేశోదాస్ మారు'], ['1611', 'కల్యాణ్ మల్ల'], ['1617', 'ముకర్రం ఖాన్'], ['1621', 'మీర్జా అహ్మద్ బేగ్'], ['1645', 'మీర్జా మక్కీ']];
 const magazine: Scene = ({ t, d, T, on }) => {
-  const sc = smooth(over(t, 4.6, d + 0.4)) * 640;
+  const sc = smooth(over(t, 4.6, d + 0.2)) * 678;
   return (
     <>
       <Ground t={T} tone="desk" lx={0.7} />
@@ -507,13 +507,13 @@ const magazine: Scene = ({ t, d, T, on }) => {
           <Kicker s={40}>ఒక వ్యాసం</Kicker>
           <Hd s={74} c={C.ink} style={{ lineHeight: 1.25 }}>ఆలయం మీద దాడులు</Hd>
           <Rv p={on('base', 0.5)} hold><div style={{ display: 'flex', alignItems: 'center', gap: 20, marginTop: 6 }}><Icon k="book" s={62} c={C.bel} /><Bd s={46}><Mark p={on('base', 0.7)}>మాదలా పాంజి ఆధారంగా</Mark></Bd></div></Rv>
-          <div style={{ position: 'relative', height: 428, marginTop: 16, overflow: 'hidden', borderTop: `3px solid ${C.line}`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%)' }}>
+          <div style={{ position: 'relative', height: 420, marginTop: 16, overflow: 'hidden', borderTop: `3px solid ${C.line}`, WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 8%, #000 84%, transparent 100%)' }}>
             {Array.from({ length: 6 }, (_, i) => <div key={i} style={{ position: 'absolute', left: 0, right: 0, top: 16 + i * 84, height: 84, opacity: clamp(on('art', 0.4, 0.25 + i * 0.09)) * (1 - on('names', 0.3, -0.5)), borderBottom: `2px solid ${C.line}`, display: 'flex', alignItems: 'center', gap: 60, boxSizing: 'border-box' }}><div style={{ width: 130, height: 30, borderRadius: 6, background: 'rgba(179,38,30,0.4)' }} /><div style={{ width: 300 + ((i * 137) % 260), height: 26, borderRadius: 6, background: 'rgba(42,26,14,0.28)' }} /></div>)}
             <div style={{ transform: `translateY(${16 - sc}px)` }}>
               {RAIDS.map(([y, n], i) => <Rv key={n} p={on('names', 0.4, -0.5 + i * 0.12)} dx={-24} dy={0} hold><div style={{ display: 'flex', alignItems: 'center', height: 84, borderBottom: `2px solid ${C.line}` }}><Hd s={56} c={C.red} style={{ width: 200 }}>{y || '—'}</Hd><Bd s={50}>{n}</Bd></div></Rv>)}
             </div>
           </div>
-          <Rv p={on('names', 0.4, 0.4)}><Bd s={48} c={C.inkSoft} style={{ paddingLeft: 200, opacity: 0.75 }}>… మరికొన్ని</Bd></Rv>
+          <Rv p={on('names', 0.4, 0.4)}><Bd s={48} c={C.inkSoft} style={{ paddingLeft: 200, paddingTop: 8, opacity: 0.75 }}>… మరికొన్ని</Bd></Rv>
         </Paper>
       </div>
     </>

@@ -529,7 +529,7 @@ const magazine: Scene = ({ t, d, T, on }) => {
       <Drift u={t / d}>
         <Box x={110} y={140}><Rv p={(t + 0.1) / 0.4}><div style={{ ...big(150, C.goldHi), lineHeight: 1.1 }}>1984</div></Rv></Box>
         <Box x={560} y={186}><Rv p={on('sfx_paper', 0.45)}><div style={big(68)}>ఒడిశా ప్రభుత్వ పత్రిక <span style={{ color: C.goldHi }}>వేరేగా</span> రాసింది</div></Rv></Box>
-        {arr > 0 && <div style={{ position: 'absolute', left: 130, top: 370, transform: `translateY(${(1 - easeOut(arr)) * 70}px) rotate(-1deg)`, opacity: clamp(arr * 1.5), perspective: 2600, perspectiveOrigin: '50% -20%' }}>
+        {arr > 0 && <div style={{ position: 'absolute', left: 130, top: 370, transform: `translateY(${(1 - easeOut(arr)) * 70}px) rotate(-1deg)`, opacity: clamp(arr * 1.5), perspective: 5200, perspectiveOrigin: '50% 50%' }}>
           {/* an open magazine: left page a picture frame, right page the statement */}
           <div style={{ width: 1660, height: 560, display: 'flex', borderRadius: 10, overflow: 'hidden', boxShadow: '0 34px 70px rgba(0,0,0,0.6)' }}>
             <div style={{ flex: 1, background: `linear-gradient(90deg, ${C.paper} 0%, ${C.paper} 82%, #cdb88e 100%)` }} />
@@ -742,7 +742,7 @@ const evening: Scene = (sp) => {
             <rect x={WX} y={WY} width={WW} height={WH} fill="url(#sky)" />
             <circle cx={sx} cy={sy} r={230} fill="url(#sn)" /><circle cx={sx} cy={sy} r={46} fill={k > 0.5 ? '#ffb05c' : '#fff0c0'} />
             <g fill={mix3([120, 104, 92], [46, 26, 32])}>
-              <path d="M1210 600 V500 C 1212 420, 1226 360, 1250 322 H1290 C 1314 360, 1328 420, 1330 500 V600 Z M1238 324 q 32 -22 64 0 z M1267 306 V276 h6 V306 Z M1330 600 V524 L1356 470 H1398 L1424 524 V600 Z" />
+              <path d="M1210 600 V500 C 1212 420, 1226 360, 1250 322 H1290 C 1314 360, 1328 420, 1330 500 V600 Z M1238 324 q 32 -22 64 0 z M1267 306 V276 h6 V306 Z M1326 600 V540 H1336 V520 H1346 V501 H1357 V483 H1368 V466 H1392 V483 H1403 V501 H1414 V520 H1424 V540 H1434 V600 Z M1374 466 q 6 -20 12 0 z" />
               <path d="M1080 600 V556 H1210 V600 Z M1424 600 V566 H1530 V544 H1610 V572 H1690 V552 H1800 V600 Z" />
             </g>
             <path d={`M1270 276 q 16 ${-6 + 3 * Math.sin(t * 5)} 34 2 l-34 12 z`} fill="#b3261e" />
@@ -875,7 +875,7 @@ const voices: Scene = (sp) => {
         <Ui s={50} w={800} c={C.red}>1985లో అక్కడే ఉన్న వ్యక్తి</Ui>
         <Ui s={42} w={700} c={C.inkSoft}>2018 జూన్‌లో చెప్పిన మాట</Ui>
         <div style={{ height: 4, background: C.line, margin: '14px 0 34px' }} />
-        {nd < 1 && <div style={{ position: 'absolute', left: 50, top: 214, display: 'flex', alignItems: 'center', gap: 34, opacity: clamp((b - 0.45) * 2.4) * (1 - nd), transform: `translateX(${-40 * easeOut(nd)}px)` }}><Room85 t={T} /><Ui s={46} w={800} c={C.ink} style={{ lineHeight: 1.45 }}>లోపలి గది తెరిచినప్పుడు<br />అక్కడే ఉన్నారు</Ui></div>}
+        {nd < 1 && <div style={{ position: 'absolute', left: 50, top: 214, display: 'flex', alignItems: 'center', gap: 34, opacity: clamp((b - 0.45) * 2.4) * (1 - nd), transform: `translateX(${-40 * easeOut(nd)}px)` }}><Room85 t={T} /><Ui s={43} w={800} c={C.ink} style={{ lineHeight: 1.5 }}>లోపలి గది తెరిచినప్పుడు<br />అక్కడే ఉన్నారు</Ui></div>}
         <Rv p={on('nodup', 0.5, 0.1)}><Hd s={72} c={C.ink} style={{ lineHeight: 1.45 }}>తనకు తెలిసినంతలో<br /><Mark p={on('nodup', 0.9, 0.9)}>డూప్లికేట్ చెవులే లేవు</Mark></Hd></Rv>
       </>)}
       <Box x={0} y={832} w={1920} style={{ textAlign: 'center', opacity: 1 - none }}><Chip s={48} p={both}>రెండూ ఆనాటి వార్తల్లో ఉన్నట్టే</Chip></Box>

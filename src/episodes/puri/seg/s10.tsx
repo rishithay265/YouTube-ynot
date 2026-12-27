@@ -525,7 +525,7 @@ const resolved: Scene = ({ t, d, T, on }) => (
 // ════════════════════════════════════════════════════════════════ p96  the list in stone
 const king: Scene = ({ t, d, on }) => (
   <>
-    <Art id="06_gajapati" from={[0.6, 0.62, 1.24]} to={[0.56, 0.6, 1.14]} u={t / d} ease scrim="R" scrimK={0.9} />
+    <Art id="06_gajapati" from={[0.6, 0.62, 1.24]} to={[0.6, 0.6, 1.17]} u={t / d} ease scrim="R" scrimK={0.9} />
     <Box x={1130} y={150} w={740}>
       <Rv p={clamp((t + 0.05) / 0.5)}><Hd s={150} c={C.goldHi} style={{ ...light, lineHeight: 1.22, whiteSpace: 'nowrap' }}>560 ఏళ్ల</Hd><Hd s={104} style={{ ...light, lineHeight: 1.25 }}>క్రితం</Hd></Rv>
       <Rv p={on('who', 0.5)} style={{ marginTop: 34 }}><Bd s={60} c={C.cream} style={light}>కపిలేంద్ర దేవుడు</Bd></Rv>
@@ -544,7 +544,10 @@ const door: Scene = (sp) => {
   return (
     <>
       <Stage3D shadows {...JV_DOOR_STAGE} exposure={1.55} envIntensity={0.5} q={0.62} cam={cam}>
-        <JayaVijayaDoor t={t} light={0.45} worn={0.7} glowRow={k > 0 ? Math.min(20, 8 + Math.floor(k * 5)) : -1} glow={0.55 + 0.45 * Math.abs(Math.sin(k * 5 * Math.PI))} />
+        <JayaVijayaDoor t={t} light={0} worn={0.7} glowRow={k > 0 ? Math.min(20, 8 + Math.floor(k * 5)) : -1} glow={0.55 + 0.45 * Math.abs(Math.sin(k * 5 * Math.PI))} />
+        {/* our own lights: low along the wall, so that the letters stand out and the polished jamb throws no glare into the lens */}
+        <LampLight pos={[-3.0, 2.3, 1.2]} t={t} color="#ffb469" intensity={1.6} castShadow flame={false} halo={0} distance={14} />
+        <pointLight position={[2.9, 3.4, 2.6]} color="#cfd9ea" intensity={8} distance={12} decay={2} />
         <Dust t={t} centre={[-0.4, 1.6, 1.0]} size={[3.0, 2.2, 1.2]} light={[JV_DOOR.leftJamb[0] - 0.6, 2.3, 1.5]} count={150} />
       </Stage3D>
       <Shade g={`linear-gradient(270deg, ${D}0.82) 0%, ${D}0.5) 36%, ${D}0) 60%)`} />

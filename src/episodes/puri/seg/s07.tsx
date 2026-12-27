@@ -439,7 +439,7 @@ const received: Scene = ({ t, d, T, on }) => {
           <svg width={432} height={330}>{Array.from({ length: 8 }, (_, i) => <rect key={i} x={0} y={8 + i * 40} width={i % 4 === 3 ? 250 : 432 - ((i * 37) % 50)} height={12} rx={6} fill="rgba(42,26,14,0.24)" />)}</svg></div>
       </div>}
       <Box x={90} y={180}><Rv p={(t + 0.05) / 0.45}><Hd s={86} style={light}>నివేదిక అందింది</Hd></Rv><Rv p={on('date', 0.5)}><Ui s={52} c={C.goldHi} w={800} style={light}>2024 నవంబరు 23</Ui></Rv></Box>
-      <Box x={90} y={430}><Rv p={Math.min(clamp((t - 0.8) / 0.5), 1 - on('floor', 0.3))}><Ui s={46} c={C.goldHi} w={700} style={light}>చెప్పినది</Ui><Hd s={66} style={light}>ఆలయ ముఖ్య పాలనాధికారి</Hd></Rv></Box>
+      <Box x={90} y={430}><Rv p={Math.min(clamp((t - 0.8) / 0.5), 1 - on('floor', 0.3, -0.35))}><Ui s={46} c={C.goldHi} w={700} style={light}>చెప్పినది</Ui><Hd s={66} style={light}>ఆలయ ముఖ్య పాలనాధికారి</Hd></Rv></Box>
       <Fl T={T}><Quote p={on('floor', 0.6)} x={80} y={440} w={900} s={52} text="నేలకు, గోడకు నష్టం జరిగిన సూచనలు అందులో ఉన్నాయి." hl="నష్టం జరిగిన సూచనలు" mark={on('signs', 0.9)} who="ఆలయ ముఖ్య పాలనాధికారి" tag="rec" from="L" /></Fl>
       {void d}
     </>

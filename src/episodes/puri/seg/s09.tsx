@@ -210,8 +210,8 @@ const test: Scene = (sp) => {
 
 // ---------------------------------------------------------------- p81 yellow, white and red velvet (3D)
 const TRX = [-0.5, 0, 0.5];
-const Gather: React.FC<{ k: number; color: 'yellow' | 'white' | 'red'; seed: number }> = ({ k, color, seed }) => k <= 0 ? null : (   // the cloth is drawn up around the piece and tied
-  <group position={[0, TRAY_Y * 0.6, 0]} scale={[mix(1.55, 1, k), mix(0.04, 0.34, ss(0, 0.18, k)) + 0.66 * ss(0.12, 1, k), mix(1.25, 1, k)]}><VelvetWrap color={color} size={1.05} seed={seed} /></group>
+const Gather: React.FC<{ k: number; color: 'yellow' | 'white' | 'red'; seed: number }> = ({ k, color, seed }) => k <= 0.05 ? null : (   // the cloth is drawn up around the piece and tied
+  <group position={[0, TRAY_Y * 0.6, 0]} scale={[mix(1.55, 1, k), mix(0.2, 1, ss(0.05, 1, k)), mix(1.25, 1, k)]}><VelvetWrap color={color} size={1.05} seed={seed} /></group>
 );
 const velvet: Scene = ({ t, T, on }) => {
   const cam = handheld(camPath([{ t: -1.5, pos: [-0.95, 0.42, 0.72], look: [-0.5, 0.05, 0], fov: 36 }, { t: 3.2, pos: [-0.05, 0.7, 1.24], look: [0.0, 0.06, 0], fov: 36 }, { t: 8, pos: [0.4, 0.56, 1.16], look: [0.1, 0.08, 0], fov: 36 }], t), t, 0.2);
@@ -219,7 +219,7 @@ const velvet: Scene = ({ t, T, on }) => {
   const lab: [string, string, string, string, string][] = [['బంగారం', 'పసుపు', 'yellow', '#C98A17', '#fff'], ['వెండి', 'తెలుపు', 'white', '#F4EFE2', C.ink], ['ఇతర వస్తువులు', 'ఎరుపు', 'red', C.red, '#fff']];
   const tray = (i: number, color: 'yellow' | 'white' | 'red', kids: React.ReactNode) => (
     <group position={[TRX[i], 0, 0]} rotation={[0, [0.1, 0, -0.1][i], 0]}>
-      <VelvetTray color={color}>{g[i] < 0.3 && <group position={[0, TRAY_Y * ss(0, 0.3, g[i]), 0]} scale={[1 - 0.6 * ss(0, 0.3, g[i]), 1 - 0.99 * ss(0, 0.24, g[i]), 1 - 0.6 * ss(0, 0.3, g[i])]}>{kids}</group>}</VelvetTray><Gather k={g[i]} color={color} seed={i + 1} />
+      <VelvetTray color={color}>{g[i] < 0.08 && <group position={[0, TRAY_Y * ss(0, 0.07, g[i]), 0]} scale={[1 - 0.4 * ss(0, 0.08, g[i]), 1 - 0.97 * ss(0, 0.07, g[i]), 1 - 0.4 * ss(0, 0.08, g[i])]}>{kids}</group>}</VelvetTray><Gather k={g[i]} color={color} seed={i + 1} />
     </group>
   );
   return (
@@ -294,7 +294,7 @@ const site: Scene = ({ t, d, T, on }) => {
   const a = on('n147', 0.9), b = on('n118', 0.9), why = on('why', 0.6), U = 5.9;
   const row = (y: number, p: number, label: string, n: number, c: string, lp = p, track = 0) => (
     <Box x={70} y={y} w={1400}><Rv p={lp}><Bd s={48}>{label}</Bd></Rv>
-      {track > 0 && <div style={{ position: 'absolute', left: 0, top: 91, width: 147 * U * easeOut(track), height: 58, boxSizing: 'border-box', border: '4px dashed rgba(42,26,14,0.38)', borderRadius: 6 }} />}
+      {track > 0 && <div style={{ position: 'absolute', left: 0, top: 91, width: 147 * U * easeOut(track), height: 58, boxSizing: 'border-box', border: '4px dashed rgba(42,26,14,0.38)', borderRadius: 6, opacity: 1 - clamp(p * 2.5) }} />}
       {p > 0 && <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 26, height: 96 }}><div style={{ width: n * U * easeOut(p), height: 58, background: c, borderRadius: 6 }} /><Rv p={p} dy={0}><Hd s={82} c={C.ink} style={{ lineHeight: 1.2, marginTop: 10 }}>{n}</Hd></Rv></div>}</Box>
   );
   return (
@@ -509,7 +509,7 @@ const guess: Scene = ({ t, d, T, on }) => {
         {y > 0 && <div style={{ opacity: clamp(on('years', 0.3)) }}><Hd s={78} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>121 ఏళ్ల క్రితం</Hd><Ui s={46} c={C.cream} style={light}>చివరిసారి జరిగిన</Ui></div>}
         <Rv p={bes}><Hd s={124} style={{ ...light, lineHeight: 1.3 }}>రఘునాథ బేష</Hd></Rv>
       </Box>
-      <Paper x={1000} y={500} w={840} h={262} p={who} from="R" rot={0.6} pad="34px 48px"><Hd s={78} c={C.ink} style={{ lineHeight: 1.3 }}>“ఆ నగలు ఉండొచ్చు”</Hd><Rule m={12} /><Ui s={46} c={C.red} w={800}>ఒక సీనియర్ సేవకుడు · 2026 నవంబరు</Ui></Paper>
+      <Paper x={1000} y={500} w={840} h={262} p={who} from="R" rot={0.6} pad="34px 48px"><Hd s={78} c={C.ink} style={{ lineHeight: 1.3 }}>“ఆ నగలు ఉండొచ్చు”</Hd><Rule m={12} /><Ui s={42} c={C.red} w={800} style={{ whiteSpace: 'nowrap' }}>ఒక సీనియర్ సేవకుడు · 2026 నవంబరు</Ui></Paper>
       <Box x={1000} y={806} style={{ display: 'flex', alignItems: 'center', gap: 34 }}><Tag k="bel" p={one} s={50} label="ఒక్కరి అంచనా" /><Stamp p={on('not', 0.3)} s={58} rot={-4}>నిర్ధారణ కాదు</Stamp></Box>
     </>
   );
@@ -610,7 +610,7 @@ const views: Scene = ({ t, d, T, on }) => {
   const card = (left: boolean, p: number, lit: number, text: string, hl: string, m: number) => { const [u, v] = text.split(hl); return (
     <Paper x={left ? 80 : 980} y={330} w={860} h={560} p={p} from={left ? 'L' : 'R'} pad="50px 60px" style={{ transform: `translateX(${(1 - easeOut(p)) * (left ? -90 : 90)}px) translateY(${-14 * lit + 4 * Math.sin(T * 0.9 + (left ? 0 : 2))}px) rotate(${left ? -1 : 1}deg) scale(${lerp(0.96, 1, lit)})`, filter: `brightness(${lerp(0.72, 1, lit)})` }}>
       <div style={{ position: 'absolute', left: 40, top: -6, fontFamily: "'Ramabhadra'", fontSize: 200, lineHeight: 1, color: 'rgba(179,38,30,0.2)' }}>“</div>
-      <div style={{ height: 330, display: 'flex', alignItems: 'center' }}><Bd s={68} w={900} style={{ lineHeight: 1.45 }}>{u}<Mark p={m}>{hl}</Mark>{v}</Bd></div><Rule p={p} m={14} /><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Ui s={42} w={800} c={C.red} style={{ whiteSpace: 'nowrap' }}>{left ? 'ఒక సేవకుడు' : 'మరో సేవకుడు'} · 2026 సెప్టెంబరు</Ui><Tag k="rec" s={34} /></div>
+      <div style={{ height: 305, display: 'flex', alignItems: 'center' }}><Bd s={68} w={900} style={{ lineHeight: 1.45 }}>{u}<Mark p={m}>{hl}</Mark>{v}</Bd></div><Rule p={p} m={14} /><div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><div><Ui s={48} w={800} c={C.red} style={{ lineHeight: 1.25 }}>{left ? 'ఒక సేవకుడు' : 'మరో సేవకుడు'}</Ui><Ui s={42} c={C.inkSoft} style={{ lineHeight: 1.25 }}>2026 సెప్టెంబరు</Ui></div><Tag k="rec" s={34} /></div>
     </Paper>); };
   return (
     <>
