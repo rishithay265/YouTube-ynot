@@ -381,8 +381,8 @@ export const Quote: React.FC<QuoteProps> = ({ p, text, hl, mark = 0, who, date, 
     <Paper x={x} y={y} w={w} p={p} rot={rot} from={from} pad={`${s * 0.9}px ${s * 1.1}px ${s * 0.7}px ${s * 2.3}px`} style={{ borderLeft: `12px solid ${C.red}` }}>
       <div style={{ position: 'absolute', left: s * 0.55, top: s * 0.1, fontFamily: FONT.en, fontWeight: 700, fontSize: s * 4.2, lineHeight: 1, color: C.red, opacity: 0.9 }}>“</div>
       {tag && <div style={{ position: 'absolute', right: s * 0.7, top: -s * 0.42 }}><Tag k={tag} label={tagLabel} s={s * 0.62} p={clamp((p - 0.5) * 2)} /></div>}
-      <Rv p={clamp((p - 0.25) / 0.75)} dy={14}><Bd s={s} w={700} style={{ lineHeight: 1.55 }}>{body}</Bd></Rv>
-      <Rv p={clamp((p - 0.5) / 0.5)} dy={10} style={{ display: 'flex', alignItems: 'baseline', gap: s * 0.36, marginTop: s * 0.5, flexWrap: 'wrap' }}>
+      <Rv hold p={clamp((p - 0.25) / 0.75)} dy={14}><Bd s={s} w={700} style={{ lineHeight: 1.55 }}>{body}</Bd></Rv>
+      <Rv hold p={clamp((p - 0.5) / 0.5)} dy={10} style={{ display: 'flex', alignItems: 'baseline', gap: s * 0.36, marginTop: s * 0.5, flexWrap: 'wrap' }}>
         <div style={{ width: s * 1.1, height: 4, background: C.red, alignSelf: 'center', marginTop: -s * 0.1 }} />
         <div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: s * 0.72, color: C.red, lineHeight: 1.3 }}>{who}</div>
         {date && <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: s * 0.64, color: C.inkSoft, lineHeight: 1.3 }}>· {date}</div>}

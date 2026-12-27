@@ -19,7 +19,7 @@ const composition = await selectComposition({ serveUrl, id, browserExecutable, c
 const t0 = Date.now(); let last = 0;
 await renderMedia({
   composition, serveUrl, codec: 'h264', outputLocation: out, frameRange: [parseInt(f0), parseInt(f1)],
-  muted: true, crf: 15, pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 95, x264Preset: 'medium',
+  muted: true, crf: parseInt(process.env.PURI_CRF || '15'), pixelFormat: 'yuv420p', imageFormat: 'jpeg', jpegQuality: 95, x264Preset: 'medium',
   concurrency: parseInt(conc), browserExecutable, chromiumOptions, timeoutInMilliseconds: 180000,
   onProgress: ({ renderedFrames, encodedFrames }) => { if (renderedFrames - last >= 150) { last = renderedFrames; console.log('frames', renderedFrames, 'encoded', encodedFrames, ((Date.now() - t0) / 1000).toFixed(0) + 's'); } },
 });
