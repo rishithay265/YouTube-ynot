@@ -1,10 +1,16 @@
 [
- {"p": 49, "scene": "todo", "cues": {}},
- {"p": 50, "scene": "todo", "cues": {}},
- {"p": 51, "scene": "todo", "cues": {}},
- {"p": 52, "scene": "todo", "cues": {}},
- {"p": 53, "scene": "todo", "cues": {}},
- {"p": 54, "scene": "todo", "cues": {}},
- {"p": 55, "scene": "todo", "cues": {}},
- {"p": 56, "scene": "todo", "cues": {}}
+ {"p": 49, "scene": "title", "cues": {"snakes": "పాములు"}, "mood": "tense"},
+ {"p": 50, "scene": "waiting", "cues": {"helpline": "స్నేక్ హెల్ప్ లైన్", "eleven": "పదకొండు మంది", "ready": "సిద్ధంగా"}, "mood": "calm"},
+ {"p": 50, "scene": "said", "start": "మమ్మల్ని లోపలి గదిలోకి", "cues": {"notcalled": "పిలవలేదు", "nosnake": "లోపల పాము లేదు", "service": "అవసరం రాలేదు", "four": "నాలుగు రోజుల తర్వాత"}},
+ {"p": 51, "scene": "plan", "cues": {"diff": "తేడా", "date": "జూలై పద్నాలుగున", "catchers": "పాములు పట్టేవాళ్లు", "room": "లోపలి గదిలోకి", "sfx_tick": "వెళ్లలేదు", "stop": "వెళ్లలేదు"}},
+ {"p": 51, "scene": "row", "start": "ఆ రోజు లోపల పాము", "cues": {"none": "పాము కనిపించలేదన్నది", "sfx_stamp": "అధికారుల మాట", "word": "అధికారుల మాట"}},
+ {"p": 52, "scene": "shut", "cues": {"cup": "బీరువాలు", "chest": "పెట్టెలు", "not": "తెరవలేదు", "once": "తరలింపు ఒకేసారి", "today": "ఆ రోజు అది"}, "mood": "tense"},
+ {"p": 52, "scene": "relock", "start": "కొత్త తాళాలు", "cues": {"lock": "తాళాలు వేసి", "seal": "సీలు వేసి", "sfx_stamp_2": "సీలు వేసి", "clock": "ఐదు గంటల", "out": "బయటికి వచ్చింది"}},
+ {"p": 53, "scene": "reopen", "cues": {"date": "జూలై పద్దెనిమిది", "time": "ఉదయం తొమ్మిది", "open": "లోపలి గదిని", "seven": "ఏడు బీరువాలు", "chests": "పెట్టెలు"}, "mood": "reveal"},
+ {"p": 53, "scene": "order", "start": "వాటిలోని నగలను", "cues": {"same": "ఉన్న క్రమంలోనే", "temp": "తాత్కాలిక గదికి", "hours": "ఏడు గంటలు"}},
+ {"p": 54, "scene": "ask", "cues": {"q": "ఏమేం నగలు", "asked": "అడిగితే", "ans": "అధ్యక్షుడి జవాబు"}, "mood": "calm"},
+ {"p": 54, "scene": "home", "start": "మన ఇంట్లోని", "cues": {"home": "మన ఇంట్లోని", "nobody": "ఎవరూ బయటికి", "lord": "స్వామి సంపద", "notright": "సరికాదు"}, "mood": "warm"},
+ {"p": 55, "scene": "tunnel", "cues": {"about": "సొరంగం గురించి", "came": "బయటికి వచ్చాక", "sfx_paper": "లోపలి గదిలో", "q": "లోపలి గదిలో", "secret": "ఏ రహస్య", "none": "కనిపించలేదు"}, "mood": "calm"},
+ {"p": 55, "scene": "request", "start": "రత్న భాండాగారం గురించి", "cues": {"made": "కల్పిత సమాచారం", "dont": "చేయవద్దని", "media": "మీడియాను", "yt": "యూట్యూబర్లను", "ask": "కోరుతున్నాం"}},
+ {"p": 56, "scene": "ours", "cues": {"us": "మాకూ వర్తిస్తుంది", "sfx_paper_2": "అందుకే", "therefore": "అందుకే", "main": "ముఖ్య విషయాలకు", "src": "ఆధారాలను", "desc": "డిస్క్రిప్షన్లో"}, "mood": "warm"}
 ]

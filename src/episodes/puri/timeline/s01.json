@@ -6,85 +6,205 @@
  "e": 114.097,
  "beats": [
   {
-   "scene": "todo",
+   "scene": "open",
    "p": 0,
    "s": 0.0,
    "e": 17.812,
    "last": 17.471,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "time": 4.683,
+    "sfx_swoosh": 6.044,
+    "temple": 7.525,
+    "people": 9.186,
+    "dhoti": 10.227,
+    "bare": 11.447,
+    "front": 12.768,
+    "own": 15.97
+   },
+   "mood": "tense"
   },
   {
-   "scene": "todo",
+   "scene": "teams",
    "p": 1,
    "s": 17.812,
    "e": 25.117,
    "last": 24.656,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "snake": 18.612,
+    "force": 20.974,
+    "torch": 22.255,
+    "cutter": 23.375
+   },
+   "mood": "tense"
   },
   {
-   "scene": "todo",
+   "scene": "locks",
    "p": 2,
    "s": 25.117,
    "e": 33.622,
    "last": 33.222,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "three": 27.118,
+    "admin": 28.439,
+    "two": 30.1,
+    "try": 31.341,
+    "none": 32.121,
+    "sfx_stamp": 32.662
+   },
+   "mood": "tense"
   },
   {
-   "scene": "todo",
+   "scene": "sayings",
    "p": 3,
    "s": 33.622,
    "e": 43.109,
    "last": 42.588,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "snake": 34.623,
+    "bel": 36.184,
+    "under": 37.585,
+    "tunnel": 38.286,
+    "said1": 39.506,
+    "inside": 40.587,
+    "jewel": 41.047,
+    "said2": 42.208
+   },
+   "mood": "calm"
   },
   {
-   "scene": "todo",
+   "scene": "board",
    "p": 4,
    "s": 43.109,
+   "e": 56.058,
+   "last": 55.717,
+   "ch": 0,
+   "cues": {
+    "dates": 45.01,
+    "check": 45.851,
+    "both": 47.071,
+    "sfx_tick": 48.332,
+    "third": 49.473,
+    "count": 50.574,
+    "fourth": 52.075,
+    "none": 54.757
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "where",
+   "p": 4,
+   "s": 56.058,
    "e": 58.219,
    "last": 57.779,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "q": 57.258
+   },
+   "mood": "tense"
   },
   {
-   "scene": "todo",
+   "scene": "sources",
    "p": 5,
    "s": 58.219,
+   "e": 78.813,
+   "last": 78.293,
+   "ch": 0,
+   "cues": {
+    "guess": 59.66,
+    "no": 59.96,
+    "sfx_paper": 61.061,
+    "s1": 61.061,
+    "s2": 62.462,
+    "s3": 63.903,
+    "s4": 65.744,
+    "s5": 67.525,
+    "ours": 68.466,
+    "these": 69.907,
+    "n3": 70.748,
+    "n2": 72.549,
+    "n4": 74.33,
+    "press": 76.391
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "tags",
+   "p": 5,
+   "s": 78.813,
+   "e": 84.617,
+   "last": 84.157,
+   "ch": 0,
+   "cues": {
+    "bel": 79.253,
+    "rec": 80.434,
+    "unk": 81.795,
+    "sep": 83.256
+   }
+  },
+  {
+   "scene": "unseen",
+   "p": 5,
+   "s": 84.617,
    "e": 88.38,
    "last": 87.939,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "doc": 85.137,
+    "sfx_stamp_2": 87.139,
+    "say": 87.139
+   }
   },
   {
-   "scene": "todo",
+   "scene": "model",
    "p": 6,
    "s": 88.38,
    "e": 97.746,
    "last": 97.305,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "news": 91.862,
+    "made": 93.923,
+    "sample": 94.964,
+    "real": 96.265
+   },
+   "mood": "calm"
   },
   {
-   "scene": "todo",
+   "scene": "map",
    "p": 7,
    "s": 97.746,
    "e": 106.712,
    "last": 106.071,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "names": 99.347,
+    "sfx_draw": 100.948,
+    "raj": 100.948,
+    "kon": 102.329,
+    "sri": 103.41,
+    "tir": 104.49,
+    "hyd": 105.511
+   },
+   "mood": "warm"
   },
   {
-   "scene": "todo",
+   "scene": "bridge",
    "p": 8,
    "s": 106.712,
    "e": 114.097,
    "last": 113.677,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "first": 109.554,
+    "what": 110.574,
+    "rule": 111.555,
+    "sfx_paper_2": 112.356
+   },
+   "mood": "calm"
   }
  ]
 }

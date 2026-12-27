@@ -6,85 +6,271 @@
  "e": 241.103,
  "beats": [
   {
-   "scene": "todo",
+   "scene": "temple",
    "p": 9,
    "s": 114.097,
    "e": 125.305,
    "last": 124.704,
    "ch": 1,
-   "cues": {}
+   "cues": {
+    "garbha": 115.498,
+    "jaga": 116.739,
+    "north": 119.3,
+    "small": 121.262,
+    "name": 123.703
+   },
+   "mood": "warm"
   },
   {
-   "scene": "todo",
+   "scene": "cut",
    "p": 10,
    "s": 125.305,
+   "e": 126.986,
+   "last": 126.485,
+   "ch": 1,
+   "cues": {
+    "sfx_swoosh": 125.445,
+    "two": 125.865
+   }
+  },
+  {
+   "scene": "rooms",
+   "p": 10,
+   "s": 126.986,
    "e": 134.331,
    "last": 133.57,
    "ch": 1,
-   "cues": {}
+   "cues": {
+    "outer": 127.986,
+    "inside": 129.547,
+    "inner": 130.508,
+    "gate": 132.91
+   }
   },
   {
-   "scene": "todo",
+   "scene": "blueprint",
    "p": 11,
    "s": 134.331,
+   "e": 143.077,
+   "last": 142.716,
+   "ch": 1,
+   "cues": {
+    "first": 134.471,
+    "when": 137.032,
+    "dims": 138.113,
+    "nodata": 140.255,
+    "asi": 141.495
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "affidavit",
+   "p": 11,
+   "s": 143.077,
    "e": 148.84,
    "last": 148.04,
    "ch": 1,
-   "cues": {}
+   "cues": {
+    "court": 145.298,
+    "sfx_paper": 145.298,
+    "wrote": 147.259
+   }
   },
   {
-   "scene": "todo",
+   "scene": "doors",
    "p": 12,
    "s": 148.84,
    "e": 163.15,
    "last": 162.55,
    "ch": 1,
-   "cues": {}
+   "cues": {
+    "seven": 148.98,
+    "third": 150.301,
+    "heard": 152.343,
+    "y2018": 154.844,
+    "local": 155.985,
+    "news": 157.406,
+    "asi": 158.787,
+    "mag": 160.168,
+    "two": 161.929
+   }
   },
   {
-   "scene": "todo",
+   "scene": "rules",
    "p": 13,
    "s": 163.15,
+   "e": 166.372,
+   "last": 166.452,
+   "ch": 2,
+   "cues": {
+    "year": 163.29,
+    "temple": 164.791
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "trays",
+   "p": 13,
+   "s": 166.372,
    "e": 173.037,
    "last": 172.616,
    "ch": 2,
-   "cues": {}
+   "cues": {
+    "three": 166.512,
+    "never": 168.474,
+    "fest": 169.955,
+    "daily": 171.896
+   },
+   "mood": "warm"
   },
   {
-   "scene": "todo",
+   "scene": "holders",
    "p": 14,
    "s": 173.037,
+   "e": 178.941,
+   "last": 178.4,
+   "ch": 2,
+   "cues": {
+    "daily": 173.177,
+    "fest": 174.458,
+    "keys": 175.058,
+    "sevak": 175.919,
+    "admin": 177.1
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "strict",
+   "p": 14,
+   "s": 178.941,
    "e": 195.092,
    "last": 194.571,
    "ch": 2,
-   "cues": {}
+   "cues": {
+    "strict": 181.142,
+    "inner": 182.523,
+    "two": 185.565,
+    "sfx_stamp": 187.416,
+    "keys": 188.447,
+    "tre": 189.388,
+    "state": 191.169,
+    "order": 192.15,
+    "open": 193.651
+   }
   },
   {
-   "scene": "todo",
+   "scene": "locks",
    "p": 15,
    "s": 195.092,
    "e": 203.457,
    "last": 202.977,
    "ch": 2,
-   "cues": {}
+   "cues": {
+    "two": 195.932,
+    "door": 197.533,
+    "sfx_tick": 199.094,
+    "three": 199.094,
+    "why": 200.095,
+    "none": 202.096
+   },
+   "mood": "tense"
   },
   {
-   "scene": "todo",
+   "scene": "check",
    "p": 16,
    "s": 203.457,
+   "e": 210.402,
+   "last": 209.942,
+   "ch": 2,
+   "cues": {
+    "six": 203.597,
+    "verify": 205.119,
+    "fest": 207.54,
+    "daily": 208.601,
+    "only": 209.481
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "shut",
+   "p": 16,
+   "s": 210.402,
    "e": 218.608,
    "last": 217.907,
    "ch": 2,
-   "cues": {}
+   "cues": {
+    "often": 211.443,
+    "nowhere": 214.105,
+    "decades": 216.186
+   },
+   "mood": "tense"
   },
   {
-   "scene": "todo",
+   "scene": "assembly",
    "p": 17,
    "s": 218.608,
+   "e": 222.971,
+   "last": 222.57,
+   "ch": 2,
+   "cues": {
+    "sfx_paper_3": 220.149,
+    "doc": 220.149,
+    "written": 221.189
+   }
+  },
+  {
+   "scene": "open85",
+   "p": 17,
+   "s": 222.971,
+   "e": 228.975,
+   "last": 228.354,
+   "ch": 2,
+   "cues": {
+    "last": 223.911,
+    "year": 225.212,
+    "date": 227.274
+   },
+   "mood": "reveal"
+  },
+  {
+   "scene": "nolist",
+   "p": 17,
+   "s": 228.975,
+   "e": 234.118,
+   "last": 233.418,
+   "ch": 2,
+   "cues": {
+    "count": 230.055,
+    "list": 231.536,
+    "out": 232.677
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "reasons",
+   "p": 17,
+   "s": 234.118,
+   "e": 237.861,
+   "last": 237.46,
+   "ch": 2,
+   "cues": {
+    "papers": 235.539,
+    "diff": 236.26
+   }
+  },
+  {
+   "scene": "remember",
+   "p": 17,
+   "s": 237.861,
    "e": 241.103,
    "last": 240.482,
    "ch": 2,
-   "cues": {}
+   "cues": {
+    "keep": 238.381,
+    "sfx_draw_2": 239.562,
+    "date": 239.562
+   },
+   "mood": "tense"
   }
  ]
 }
