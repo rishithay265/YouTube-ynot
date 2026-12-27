@@ -95,7 +95,7 @@ const minister: Scene = ({ t, d, T, on }) => {
         </Svg>
       </AbsoluteFill>
       <Box x={110} y={250 - 70 * q}><Rv p={t / 0.5}><Hd s={104 - 24 * q} style={light}>దాగిన గది ఉందా?</Hd></Rv></Box>
-      <Box x={110} y={450}><div style={{ opacity: 1 - q * 1.4 }}><Rv p={on('who', 0.5)}><Ui s={54} c={C.goldHi} w={800} style={light}>రాష్ట్ర న్యాయ శాఖ మంత్రి</Ui><Ui s={46} c={C.cream} w={700} style={light}>2024 సెప్టెంబరు</Ui></Rv></div></Box>
+      <Box x={110} y={450}><div style={{ opacity: 1 - on('may', 0.22, -0.22) }}><Rv p={on('who', 0.5)}><Ui s={54} c={C.goldHi} w={800} style={light}>రాష్ట్ర న్యాయ శాఖ మంత్రి</Ui><Ui s={46} c={C.cream} w={700} style={light}>2024 సెప్టెంబరు</Ui></Rv></div></Box>
       <Quote p={q} x={100} y={370} w={1040} s={58} text="ఉండొచ్చు. తవ్వకుండా చేసే సర్వేకు ఆదేశించాం." hl="తవ్వకుండా చేసే సర్వేకు" mark={on('survey', 1.1)} who="న్యాయ శాఖ మంత్రి" date="2024 సెప్టెంబరు 2" tag="rec" from="L" />
     </>
   );

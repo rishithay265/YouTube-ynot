@@ -558,7 +558,8 @@ const lamp: Scene = (sp) => {
       <Treasury t={t} gate={g} lamp={lit} outerLamp={0.75 * (1 - 0.75 * lit)} corridor={false} stones={1} shadowFrom="inner" />
       <Seven />
     </Stage3D>
-    <Lower p={Math.min(on('lit', 0.5), 1 - on('first', 0.3))} title="మట్టి ప్రమిద వెలిగించారు" y={930} s={62} />
+    {/* gone just before the quote card starts in the same place */}
+    <Lower p={Math.min(on('lit', 0.5), 1 - on('first', 0.3, -0.3))} title="మట్టి ప్రమిద వెలిగించారు" y={930} s={62} />
     <Quote p={on('first', 0.6)} x={90} y={620} w={1130} s={56} text="మొదట కనిపించినవి కొన్ని చిన్న విగ్రహాలు." who="కమిటీ అధ్యక్షుడు" date="టీవీ ఇంటర్వ్యూ · 2024 జూలై" tag="rec" from="L" />
   </>;
 };

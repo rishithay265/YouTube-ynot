@@ -271,20 +271,41 @@ const sayings: Scene = (sp) => {
 };
 
 // ════════════════════════════════════════════════════════════════ p4  the four-question board
+/** The small date line and the colour bar of a board row in its first state, laid out exactly as in QBoard: they fade out when the row changes. */
+const OldNote: React.FC<{ row: number; o: number; children: string }> = ({ row, o, children }) => (
+  <Box x={212} y={298 + row * 150 + Math.max(0, row - 1) * 1.5} w={1100} h={150} style={{ opacity: o }}>
+    <div style={{ position: 'absolute', left: 0, top: row ? 1.5 : 0, width: 12, height: 150, background: C.bel, borderTopLeftRadius: row ? 0 : 20 }} />
+    <div style={{ position: 'absolute', left: 232, top: row ? 1.5 : 0, height: 150, display: 'flex', alignItems: 'center' }}>
+      <div>
+        <div style={{ fontFamily: FONT.head, fontSize: 62 * 0.8, lineHeight: 1.3, whiteSpace: 'nowrap', marginTop: 2, visibility: 'hidden' }}>ప్ర</div>
+        <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: 29, color: 'rgba(255,246,226,0.8)', lineHeight: 1.3, whiteSpace: 'nowrap', marginTop: 15 }}>{children}</div>
+      </div>
+    </div>
+  </Box>
+);
 const board: Scene = (sp) => {
   const { t, d, T, on } = sp; const four = on('fourth', 0.6);
+  const row4 = clamp((four - 0.25) / 0.65);                                         // the fourth row comes in once its cover hides the question
+  const oldNotes = on('both') > 0 ? 1 - on('both', 0.25) : 0, lit3 = four > 0 ? 1 - smooth(on('fourth', 0.3)) : 0;
+  const third = on('third'), oldNote3 = third > 0 ? 1 - on('third', 0.25) : 0, lit12 = third > 0 ? 1 - smooth(on('third', 0.3)) : 0;
+  // the old heading fades out before the new one fades in, in the same place
+  const head = <><span style={{ position: 'absolute', opacity: 1 - clamp(four / 0.35) }}>మూడు మాటలు</span><span style={{ opacity: clamp((four - 0.35) / 0.45) }}>నాలుగు ప్రశ్నలు</span></>;
+  const row3: React.ComponentProps<typeof QBoard>['rows'][number] = { s: 'count', from: 'bel', fromText: 'అంటారు', note: 'జనం అంటున్న మాట', p: on('third', 0.9) };
+  const rows12: React.ComponentProps<typeof QBoard>['rows'] = [
+    { s: 'off', from: 'bel', note: 'భక్తుల నమ్మకం', p: on('both', 0.9) },
+    { s: 'off', from: 'bel', fromText: 'అంటారు', note: 'జనం అంటున్న మాట', p: on('both', 0.9, 0.35) },
+  ];
   const z = 1 + 0.025 * (t / d) + 0.02 * smooth(four);
   return (
     <>
       <Ground t={T} tone="teak" lx={0.3 + 0.3 * (t / d)} ly={0.25} dust={46} />
       <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: '50% 60%' }}>
-        <QBoard t={T} y={176} p={clamp(t / 0.6)} title={four > 0 ? 'నాలుగు ప్రశ్నలు' : 'మూడు మాటలు'}
-          rp={[clamp((t - 0.2) / 0.5), clamp((t - 0.45) / 0.5), clamp((t - 0.7) / 0.5), four]}
+        <QBoard t={T} y={176} p={clamp(t / 0.6)} title={head as unknown as string}
+          rp={[clamp((t - 0.2) / 0.5), clamp((t - 0.45) / 0.5), clamp((t - 0.7) / 0.5), row4]}
           focus={four > 0 ? 3 : on('third') > 0 ? 2 : undefined}
           rows={on('both') > 0 ? [
-            { s: 'off', from: 'bel', note: 'భక్తుల నమ్మకం', p: on('both', 0.9) },
-            { s: 'off', from: 'bel', fromText: 'అంటారు', note: 'జనం అంటున్న మాట', p: on('both', 0.9, 0.35) },
-            on('third') > 0 ? { s: 'count', from: 'bel', fromText: 'అంటారు', note: 'జనం అంటున్న మాట', p: on('third', 0.9) } : { s: 'bel', text: 'అంటారు', note: 'తేదీలు: 1978 · 2026' },
+            ...rows12,
+            on('third') > 0 ? row3 : { s: 'bel', text: 'అంటారు', note: 'తేదీలు: 1978 · 2026' },
             { s: 'none', from: 'open', p: on('none', 0.9) },
           ] : [
             { s: 'bel', note: 'తేదీలు: 2018 · 2024', p: on('dates', 0.8, -0.5) },
@@ -292,8 +313,14 @@ const board: Scene = (sp) => {
             { s: 'bel', text: 'అంటారు', note: 'తేదీలు: 1978 · 2026', p: on('dates', 0.8) },
             { s: 'open' },
           ]} />
+        {oldNotes > 0 && <><OldNote row={0} o={oldNotes}>తేదీలు: 2018 · 2024</OldNote><OldNote row={1} o={oldNotes}>తేదీలు: 2024 · 2025</OldNote></>}
+        {/* the first two rows, still lit, fade to their dim state when the third one takes over */}
+        {lit12 > 0 && <AbsoluteFill style={{ opacity: lit12, clipPath: 'inset(298px 208px 480.5px 208px)' }}><QBoard t={T} y={176} title=" " rows={[...rows12, { s: 'open' }, { s: 'open' }]} /></AbsoluteFill>}
+        {oldNote3 > 0 && <OldNote row={2} o={oldNote3}>తేదీలు: 1978 · 2026</OldNote>}
+        {/* the third row, still lit, fades to its dim state */}
+        {lit3 > 0 && <AbsoluteFill style={{ opacity: lit3, clipPath: 'inset(599px 208px 329px 208px)' }}><QBoard t={T} y={176} title=" " focus={2} rows={[{ s: 'off' }, { s: 'off' }, row3, { s: 'open' }]} /></AbsoluteFill>}
         {/* the question itself stays covered until the key close-up asks it */}
-        {four > 0 && <Box x={432} y={776} w={670} h={96} style={{ opacity: clamp(four * 4), transform: `translateX(${(1 - easeOut(four)) * -40}px)`, boxSizing: 'border-box', borderRadius: 16, background: '#3a2616', border: '3px dashed rgba(231,178,74,0.6)', display: 'flex', alignItems: 'center', paddingLeft: 34 }}><Hd s={58} c={C.goldHi} style={{ marginTop: 12, whiteSpace: 'nowrap' }}>నాలుగో ప్రశ్న</Hd></Box>}
+        {four > 0 && <Box x={432} y={776} w={670} h={96} style={{ opacity: clamp(four * 4), transform: `translateX(${(1 - easeOut(row4)) * -40}px)`, boxSizing: 'border-box', borderRadius: 16, background: '#3a2616', border: '3px dashed rgba(231,178,74,0.6)', display: 'flex', alignItems: 'center', paddingLeft: 34 }}><Hd s={58} c={C.goldHi} style={{ marginTop: 12, whiteSpace: 'nowrap' }}>నాలుగో ప్రశ్న</Hd></Box>}
         <Box x={1130} y={196}><Stamp low p={Math.min(on('dates', 0.3), 1 - four * 1.5)} s={56} rot={-4} c={C.rec}>తేదీలతో సరిచూద్దాం</Stamp></Box>
       </AbsoluteFill>
     </>
@@ -559,8 +586,29 @@ const map: Scene = (sp) => {
 };
 
 // ════════════════════════════════════════════════════════════════ p8  bridge: the rule book and the lock on a desk
+/** The Register drops its three loose pages in one frame, while they are still curled. This lets them sink flat into the left
+ *  page first (u 0..1), so that nothing is seen when they go. Seen from behind, those pages lie in their own shadow: `lift` brings
+ *  them up to the brightness of the page below, on a copy of the material (the right page uses the same one). Its last child is the hinge: the cover half, then the loose pages. */
+const LIFT = 0.62;
+const PagesSettle: React.FC<{ open: number; u: number; lift: number; children: React.ReactNode }> = ({ open, u, lift, children }) => {
+  const g = React.useRef<THREE.Group>(null); const o = ss(0, 1, open);
+  const own = React.useRef<THREE.MeshStandardMaterial | null>(null);
+  React.useLayoutEffect(() => {
+    const hinge = g.current?.children[0]?.children.slice(-1)[0];
+    hinge?.children.slice(1).forEach((leaf) => {
+      const page = leaf.children[0] as THREE.Mesh | undefined; if (!page) return;
+      if (lift > 0 || own.current) {
+        const m = page.material as THREE.MeshStandardMaterial;
+        if (!own.current) { const c = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.emissive.set('#ffc484'); c.emissiveMap = m.map; own.current = c; }
+        own.current.emissiveIntensity = LIFT * lift; page.material = own.current;
+      }
+      page.rotation.z = (o * Math.PI - leaf.rotation.z) * u; page.scale.y = mix(1, -0.05, u); page.position.y = 0.003 * u;
+    });
+  });
+  return <group ref={g}>{children}</group>;
+};
 const bridge: Scene = (sp) => {
-  const { t, d, on } = sp; const tr = at(sp, 'rule', 4.8);
+  const { t, d, on } = sp; const tr = at(sp, 'rule', 4.8); const open = ss(tr - 0.5, tr + 1.7, t);
   const cam = handheld(camPath([
     { t: -1.2, pos: [0.34, 0.27, 0.5], look: [0.05, 0.03, 0.03], fov: 34 },
     { t: tr - 0.6, pos: [0.12, 0.33, 0.6], look: [-0.05, 0.09, 0.02], fov: 42 },
@@ -572,7 +620,7 @@ const bridge: Scene = (sp) => {
         <LampLight pos={[0.34, 0.42, -0.02]} t={t} intensity={0.3} flame={false} halo={0} castShadow />
         <Panel3 size={[4, 2]} mat="plaster" position={[0, 0.8, -0.9]} receiveShadow />
         <Block size={[2.6, 0.05, 1.4]} mat="teak" r={0.006} position={[0, -0.0251, 0]} receiveShadow />
-        <Register position={[-0.12, 0, -0.04]} rotation={[0, 0.12, 0]} open={ss(tr - 0.5, tr + 1.7, t)} />
+        <PagesSettle open={open} u={ss(tr + 0.9, tr + 1.42, t)} lift={ss(tr + 0.6, tr + 1.1, t)}><Register position={[-0.12, 0, -0.04]} rotation={[0, 0.12, 0]} open={open} /></PagesSettle>
         <Padlock hold="body" position={[0.17, 0.0265, 0.11]} rotation={[-Math.PI / 2, 0, -0.35]} />
         <Key at="centre" size="small" position={[0.05, 0.004, 0.2]} rotation={[0, -0.6, Math.PI / 2]} />
         <Key at="centre" size="small" position={[0.085, 0.004, 0.215]} rotation={[0, 0.25, Math.PI / 2]} />

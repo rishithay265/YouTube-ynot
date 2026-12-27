@@ -88,12 +88,14 @@ const title: Scene = ({ t, d, T, on }) => {
 
 // ---------------------------------------------------------------- p50
 const ART_U = 18.2; // the painting moves without a break through both beats of p50
-const waiting: Scene = ({ t, on }) => {
+const waiting: Scene = ({ t, d, on }) => {
+  // u: `said` goes on from 4.9 s into the move, so this beat must end exactly there or the painting hops at the cut
   const e = on('eleven', 1.1);
+  const out = smooth(clamp((t - (d - 0.36)) / 0.32)); // panel and scrim leave, and the dim of `said` arrives, before the hard cut
   return (
     <>
-      <Art id="03_snake_team" from={[0.4, 0.55, 1.06]} to={[0.76, 0.5, 1.33]} u={t / ART_U} scrim="R" scrimK={0.75} />
-      <Box x={1090} y={190} w={770}>
+      <Art id="03_snake_team" from={[0.4, 0.55, 1.06]} to={[0.76, 0.5, 1.33]} u={(t * 4.9) / d / ART_U} scrim="R" scrimK={0.75 * (1 - out)} dim={0.18 * out} />
+      <Box x={1090} y={190} w={770} style={{ opacity: 1 - out }}>
         <Rv p={clamp(t / 0.5)}><Ui s={44} c={C.goldHi} style={light}>2024 జూలై 14</Ui></Rv>
         <Rv p={on('helpline')}><Hd s={92} style={{ ...light, whiteSpace: 'nowrap' }}>స్నేక్ హెల్ప్‌లైన్</Hd></Rv>
         {e > 0 && <div style={{ display: 'flex', alignItems: 'baseline', gap: 26, textShadow: shadow, marginTop: 6 }}><Counter to={11} p={e} s={230} /><Hd s={110} style={light}>మంది</Hd></div>}
@@ -439,7 +441,7 @@ const tunnel: Scene = ({ t, d, T, on }) => {
         <AbsoluteFill style={{ background: `radial-gradient(circle ${560 * fl}px at ${lx}px ${ly}px, rgba(255,190,90,0.16) 0%, rgba(20,10,4,0.28) 45%, rgba(8,4,2,0.9) 100%)` }} />
       </AbsoluteFill>
       <Box x={300} y={870} w={340} style={{ textAlign: 'center', opacity: 1 - none }}><Tag k="bel" s={46} p={on('about', 0.4)} /></Box>
-      <Box x={860} y={270} w={1000} style={{ opacity: 1 - on('q', 0.25) }}>
+      <Box x={860} y={270} w={1000} style={{ opacity: 1 - on('q', 0.25, -0.25) }}>
         <Rv p={on('about', 0.4)}><Hd s={190} c={C.goldHi} style={{ ...light, lineHeight: 1.2 }}>సొరంగం?</Hd></Rv>
         <Rv p={on('came', 0.4)} style={{ marginTop: 34 }}><Chip s={54}>బయటికి వచ్చాక ఆయన చెప్పిన మాట</Chip></Rv>
       </Box>

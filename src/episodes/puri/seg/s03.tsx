@@ -487,7 +487,7 @@ const doors: Scene = (sp) => {
 const search: Scene = (sp) => {
   const { t, d, T, on } = sp;
   const X0 = 170, X1 = 1500, y = 560, yr = (v: number) => lerp(X0, X1, (v - 1984) / (2018 - 1984));
-  const k = smooth((t - at(sp, 'lens')) / 3.4), lx = lerp(X1 + 60, X0 + 40, k), found = clamp((t - at(sp, 'lens')) / 0.5);
+  const k = smooth((t - at(sp, 'lens')) / 3.4), lx = lerp(X1 + 60, X0 + 40, k), found = clamp((t - at(sp, 'lens')) / 0.5), lensO = Math.min(clamp((t - at(sp, 'lens')) / 0.25), clamp((at(sp, 'lens') + 3.4 - t) / 0.3));
   const hz = on('odia', 0.6);
   return (
     <>
@@ -503,13 +503,13 @@ const search: Scene = (sp) => {
           {/* the first print */}
           <g transform={`translate(${yr(2018)} ${y}) scale(${backOut(found)})`}><path d="M0 0 V-170" stroke={C.goldHi} strokeWidth={8} /><path d="M0 -170 H190 L160 -130 L190 -90 H0 Z" fill={C.red} /><circle r={15} fill={C.goldHi} /></g>
           {/* the lens */}
-          {k > 0 && k < 1 && <g><circle cx={lx} cy={y - 60} r={118} fill="rgba(255,236,190,0.13)" stroke={C.goldHi} strokeWidth={13} /><path d={`M${lx + 84} ${y + 24} l86 86`} stroke="#8a5a2c" strokeWidth={30} strokeLinecap="round" /><path d={`M${lx - 78} ${y - 100} q 24 -56 78 -60`} stroke="rgba(255,255,255,0.5)" strokeWidth={8} fill="none" strokeLinecap="round" /></g>}
+          {k > 0 && k < 1 && <g opacity={lensO}><circle cx={lx} cy={y - 60} r={118} fill="rgba(255,236,190,0.13)" stroke={C.goldHi} strokeWidth={13} /><path d={`M${lx + 84} ${y + 24} l86 86`} stroke="#8a5a2c" strokeWidth={30} strokeLinecap="round" /><path d={`M${lx - 78} ${y - 100} q 24 -56 78 -60`} stroke="rgba(255,255,255,0.5)" strokeWidth={8} fill="none" strokeLinecap="round" /></g>}
         </Svg>
         {[1985, 1990, 1995, 2000, 2005, 2010].map((v) => <Box key={v} x={yr(v) - 60} y={y + 34} w={120} style={{ textAlign: 'center' }}><Ui s={40} w={700} c="rgba(255,246,226,0.75)" style={{ opacity: clamp(t * 2 - 0.4) }}>{v}</Ui></Box>)}
-        <Box x={yr(2018) + 14} y={y - 162} w={190}><div style={{ opacity: found, fontFamily: FONT.ui, fontWeight: 800, fontSize: 40, color: '#fff', lineHeight: 1.5 }}>మొదటిది</div></Box>
+        <Box x={yr(2018) + 14} y={y - 162} w={190}><div style={{ opacity: clamp((t - at(sp, 'lens') - 0.25) / 0.25), fontFamily: FONT.ui, fontWeight: 800, fontSize: 40, color: '#fff', lineHeight: 1.5 }}>మొదటిది</div></Box>
         <Box x={yr(2018) - 120} y={y + 34} w={420} style={{ textAlign: 'center' }}><Rv p={found}><Ui s={46} w={800} c={C.goldHi}>2018 మార్చి</Ui></Rv></Box>
         <Box x={620} y={y - 165} w={800} style={{ textAlign: 'center' }}><Rv p={on('none', 0.4)}><div style={big(66, C.goldHi)}>ఎక్కడా కనిపించలేదు</div></Rv></Box>
-        <Paper x={110} y={690} w={1130} p={on('odia', 0.5, 0.2)} pad="26px 40px 16px" from="B"><div style={{ display: 'flex', alignItems: 'center', gap: 28 }}><Icon k="news" s={84} c={C.unk} /><div><Bd s={48} w={700}>ఆనాటి ఒడియా పత్రికలు</Bd><Rv p={on('notsearched', 0.4)}><Bd s={48} w={900} c={C.red}>మేము వెతకలేదు</Bd></Rv></div></div></Paper>
+        <Paper x={110} y={690} w={1130} p={on('odia', 0.5, 0.2)} pad="26px 40px 16px" from="B"><div style={{ display: 'flex', alignItems: 'center', gap: 28 }}><Icon k="news" s={84} c={C.unk} /><div><Bd s={48} w={700}>ఆనాటి ఒడియా పత్రికలు</Bd><Rv p={on('notsearched', 0.4)} hold><Bd s={48} w={900} c={C.red}>మేము వెతకలేదు</Bd></Rv></div></div></Paper>
         <Box x={1290} y={735}><Rv p={on('cant', 0.4, -0.5)}><Stamp low p={on('cant', 0.35, -0.5)} s={58} c={C.unk} rot={-4}>తేల్చి చెప్పలేం</Stamp></Rv></Box>
       </Drift>
     </>

@@ -506,12 +506,12 @@ const guess: Scene = ({ t, d, T, on }) => {
         <ellipse cx={540} cy={680} rx={430} ry={330} fill="url(#gl9)" opacity={0.5 + 0.3 * bes + 0.1 * Math.sin(T * 2)} />
         <path d="M130 880 L540 330 L950 880 z" fill="url(#w9)" stroke="#6b4a2c" strokeWidth={26} strokeLinejoin="round" /><path d="M130 880 L540 330 L950 880 z" fill="rgba(16,9,4,0.45)" stroke="#8d8478" strokeWidth={9} strokeLinejoin="round" />{[610, 700, 790].map((q) => <path key={q} d={`M${540 - (q - 330) * 0.745} ${q} H${540 + (q - 330) * 0.745}`} stroke="rgba(0,0,0,0.4)" strokeWidth={4} />)}<path d="M392 528 H688" stroke="#8d8478" strokeWidth={14} /><path d="M190 894 h90 v34 h-90 z M800 894 h90 v34 h-90 z" fill="#4f3019" />
         <circle cx={540} cy={548} r={24} fill="#2a1a0e" stroke="#8d8478" strokeWidth={8} />
-        {bes > 0 ? <g opacity={bes}><g transform={`translate(540 ${705 + float})`}><NecklaceArt dashed /></g><g fill="none" stroke={C.goldHi} strokeWidth={4} strokeDasharray="10 9"><circle cx={342} cy={800 - float} r={44} /><circle cx={342} cy={800 - float} r={30} /><circle cx={738} cy={800 - float} r={44} /><circle cx={738} cy={800 - float} r={30} /></g></g>
-          : <text x={540} y={830} textAnchor="middle" fontFamily="'Ramabhadra'" fontSize={270} fill={C.goldHi} opacity={on('what', 0.4)}>?</text>}
+        {bes > 0 && <g opacity={bes}><g transform={`translate(540 ${705 + float})`}><NecklaceArt dashed /></g><g fill="none" stroke={C.goldHi} strokeWidth={4} strokeDasharray="10 9"><circle cx={342} cy={800 - float} r={44} /><circle cx={342} cy={800 - float} r={30} /><circle cx={738} cy={800 - float} r={44} /><circle cx={738} cy={800 - float} r={30} /></g></g>}
+        {bes < 1 && <text x={540} y={830} textAnchor="middle" fontFamily="'Ramabhadra'" fontSize={270} fill={C.goldHi} opacity={Math.min(on('what', 0.4), 1 - on('besha', 0.35))}>?</text>}
       </Full>
       <Box x={0} y={140} w={W} style={{ textAlign: 'center', opacity: 1 - smooth(on('years', 0.35, -0.35)) }}><Rv p={clamp((t - 0.1) / 0.4)}><Hd s={150} style={light}>వాటిలో ఏముంది?</Hd></Rv></Box>
       <Box x={1000} y={130} w={860}>
-        {y > 0 && <div style={{ opacity: clamp(on('years', 0.3)) }}><Hd s={78} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>121 ఏళ్ల క్రితం</Hd><Ui s={46} c={C.cream} style={light}>చివరిసారి జరిగిన</Ui></div>}
+        {y > 0 && <div style={{ opacity: clamp(on('years', 0.3)) }}><Hd s={78} c={C.goldHi} style={{ ...light, whiteSpace: 'nowrap', lineHeight: 1.3 }}>121 ఏళ్ల క్రితం</Hd><Ui s={46} c={C.cream} style={{ ...light, position: 'relative', top: 18 }}>చివరిసారి జరిగిన</Ui></div>}
         <Rv p={bes}><Hd s={124} style={{ ...light, lineHeight: 1.3 }}>రఘునాథ బేష</Hd></Rv>
       </Box>
       <Paper x={1000} y={500} w={840} h={262} p={who} from="R" rot={0.6} pad="34px 48px"><Hd s={78} c={C.ink} style={{ lineHeight: 1.3 }}>“ఆ నగలు ఉండొచ్చు”</Hd><Rule m={12} /><Ui s={42} c={C.red} w={800} style={{ whiteSpace: 'nowrap' }}>ఒక సీనియర్ సేవకుడు · 2026 నవంబరు</Ui></Paper>

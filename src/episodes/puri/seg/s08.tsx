@@ -491,7 +491,7 @@ const unweighed: Scene = ({ t, T, on }) => {
         const q = clamp((t - 0.1 - i * 0.07) / 0.4), col = i % 5, row = Math.floor(i / 5);
         return <Box key={i} x={990 + col * 172 + (row === 2 ? 86 : 0)} y={318 + row * 174} style={{ opacity: clamp(q * 2) , transform: `translateY(${(1 - backOut(q)) * -60}px) scale(0.84)`, transformOrigin: '50% 100%' }}><Pouch c={i < 8 ? G : S} sway={7 * Math.sin(T * 2 + i * 1.3)} /></Box>;
       })}
-      <Box x={980} y={878}><Chip p={Math.min(on('noweigh', 0.4), 1 - on('rupee', 0.3))} s={50}>{outp > 0 ? 'తూకం లేదు · జాబితాలో కలపలేదు' : 'తూకం వేయలేకపోయారు'}</Chip></Box>
+      <Box x={980} y={878}><Chip p={Math.min(on('noweigh', 0.4), 1 - on('rupee', 0.22, -0.22))} s={50}>{outp > 0 ? 'తూకం లేదు · జాబితాలో కలపలేదు' : 'తూకం వేయలేకపోయారు'}</Chip></Box>
       <Box x={980} y={878}><Chip p={rp} s={50} bg="rgba(179,38,30,0.95)">ఏ నగకూ రూపాయల్లో విలువ లేదు</Chip></Box>
     </>
   );
