@@ -18,13 +18,18 @@ the Purana, the temple body's own printed books, and the published budget. It en
   line. Source names for the source strip come from FACTS.md.
 
 ## Film rules (non-negotiable)
-1. THE LORD IS NEVER DRAWN. No image, model, silhouette, outline or icon of Sri Venkateswara Swami (Srinivasa), of the sanctum image,
-   of Koluvu Srinivasa Murthy, Bhoga Srinivasa Murthy, Govindaraja Swami, Varaha Swami or Padmavathi Devi: not in 3D, not in a painting, not
-   small in a background. The Lord's presence is shown by light, a lamp, closed golden doors, a garland, an empty canopied seat, the tree,
-   the hills. In the story of the loan He is never shown moving, speaking, writing, counting or worried (we show the palm leaf, the stylus,
-   the tree and the light). Kubera, Brahma and Shiva may appear only inside the classical-style story paintings made for this film.
-2. Every picture of the past is an illustration, and the narrator says so. Story scenes (the wedding, the loan paper, the feast) carry the
-   top-right label "కథ · చిత్రకారుడి ఊహ". Reconstructions of real things (the old hundi, the morning reading, the counting hall, coins)
+1. THE LORD AND PADMAVATHI DEVI ARE SHOWN AS THEMSELVES (the channel owner's decision, 28 Dec 2026; it replaces cautions U33 to U36 of
+   FACTS.md Part 5). Sri Venkateswara Swami (Srinivasa) appears in His traditional, instantly recognisable form: dark complexion, tall
+   jewelled gold crown, the broad white namam with its red centre line, shankha and chakra, heavy flower garlands, yellow silk, gold ornaments.
+   Padmavathi Devi appears as the bride and goddess in Her traditional form (lotus, red and green silk, gold ornaments). Kubera, Brahma
+   (four-faced), Shiva, Govindaraja Swami (reclining on Adisesha) and Akasha Raja appear in the same classical way. They appear in the
+   PAINTINGS made for this film (ids 22 to 30 and 05, 06), in the tradition of classical South Indian devotional painting, and they are the
+   visual stars of the story scenes: give them the best light, the slowest and most loving camera moves, glow, drifting petals, lamp flicker,
+   parallax. What stays fixed is reverence: always serene and dignified, never caricatured, comic, worried, poor or begging; no puppet-like
+   animation of limbs, eyes or lips (the painting is moved by camera, light and layers, not bent); no 3D model of a deity (it would look crude);
+   nothing that pretends to be a photograph or video of the real sanctum.
+2. Every picture of the past is an illustration, and the narrator says so. Story scenes (the Lord, the wedding, the loan paper, the feast)
+   carry the top-right label "కథ · చిత్రకారుడి ఊహ". Reconstructions of real things (the old hundi, the morning reading, the counting hall, coins)
    carry "నమూనా చిత్రం · నిజమైన ఫోటో కాదు". No real footage, no photo-like view of the inside of the temple, and no aerial or drone-like
    move over the temple or its golden tower: cameras stay at eye level or look at objects, dioramas and paintings.
 3. No living person's face or name; no likeness of any real person, past or present. People appear from behind or far away. Offices only
@@ -99,9 +104,16 @@ the Purana, the temple body's own printed books, and the published budget. It en
   src/episodes/tirumala/entries/sNN.entry.tsx (TirumalaSeg: one segment on the film's clock).
 
 ## Paintings (ids are fixed; code may refer to them before the files exist, a missing file must not crash a render)
-01_hills_dawn · 02_temple_front · 03_tree_tank · 04_palm_leaf_desk · 05_kubera · 06_witnesses · 07_wedding_hall · 08_feast_rows · 09_wedding_goods ·
-10_old_hundi_hall · 11_jewel_bundle · 12_collector_desk · 13_inscription_wall · 14_gold_shower · 15_canal_fields · 16_counting_hall ·
-17_morning_reading · 18_golden_doors · 19_keys_tray · 20_town_gopuram · 21_village_temple
+Places and things (made): 01_hills_dawn · 02_temple_front · 03_tree_tank · 04_palm_leaf_desk · 05_kubera · 06_witnesses · 07_wedding_hall · 08_feast_rows ·
+09_wedding_goods · 10_old_hundi_hall · 11_jewel_bundle · 12_collector_desk · 13_inscription_wall · 14_gold_shower · 15_canal_fields · 16_counting_hall ·
+17_morning_reading (the empty seat: the question "ఎవరికి చదువుతారు?") · 18_golden_doors · 19_keys_tray · 20_town_gopuram · 21_village_temple
+The Lord and the story (the film's key images): 22_srinivasa (the Lord in His traditional form, the hills behind) · 23_loan_deed (under the peepal
+tree: Srinivasa writes the paper on a palm leaf, Brahma dictates, Kubera and Shiva beside them) · 24_kubera_bows (Kubera, hands joined, before
+Srinivasa: "ఈ ధనమంతా నీదే స్వామీ") · 25_kalyanam (the wedding of Srinivasa and Padmavathi Devi) · 26_shiva_advice (the divine guests gathered,
+Shiva speaking to Srinivasa) · 27_padmavathi (Padmavathi Devi as the bride) · 28_koluvu (the morning court: the Lord's small silver image on a
+canopied golden throne, a tall lamp, one reader seen from behind with the open account book: the answer "స్వామికే") · 29_govindaraja (Govindaraja
+Swami resting on Adisesha, a brass grain measure by His head) · 30_samavai_gift (a tenth-century noblewoman, seen from behind, offering a small
+silver image of the Lord)
 
 ## 3D sets and props (names are fixed so the plan, the builders and the scene writers agree)
 Sets (three/sets.tsx): HillsDawn · TreeTank · PillaredHall · DeskTop · CanalFields · CountingFloor

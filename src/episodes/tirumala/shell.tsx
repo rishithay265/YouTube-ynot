@@ -2,9 +2,9 @@ import React from 'react';
 import { AbsoluteFill, Audio, getStaticFiles, staticFile, useCurrentFrame } from 'remotion';
 import META_JSON from './timeline/meta.json';
 import PARAS from './timeline/paras.json';
-import { W, FPS, FONT, C, clamp, easeOut, Icon, RECON_LABEL } from './kit';
+import { W, FPS, FONT, C, clamp, easeOut, Icon, RECON_LABEL, STORY_LABEL } from './kit';
 
-// పూరీ రత్న భాండాగారం: the beat player and the film chrome. 1920×1080, 30 fps.
+// తిరుమల: కుబేరుడి అప్పు, దేవస్థానం లెక్కలు: the beat player and the film chrome. 1920×1080, 30 fps.
 // A scene is a pure function of its props (SP): it never calls useCurrentFrame, so the player can hold the scene before
 // it on its last frame under a cross-fade, and a segment entry shows the same frame as the full film at the same second.
 
@@ -15,10 +15,11 @@ export type Beat = { scene: string; p: number; s: number; e: number; last: numbe
  *  on(cue, dur = 0.45, delay = 0): 0 before the cue is spoken, rising to 1 over `dur` seconds from `delay` after it. */
 export type SP = { t: number; d: number; T: number; bt: Beat; on: (k: string, dur?: number, delay?: number) => number };
 export type Scene = React.FC<SP>;
-/** recon: the shot shows the inside of the treasury (the reconstruction label is shown) · chrome: false hides the chapter label ·
+/** story: a scene of the loan story (wedding, loan paper, feast): top-right label "కథ · చిత్రకారుడి ఊహ" · recon: a reconstruction of a
+ *  real thing (old hundi, morning reading, counting hall, coins): top-right label "నమూనా చిత్రం · నిజమైన ఫోటో కాదు"; story wins over recon · chrome: false hides the chapter label ·
  *  nofade: the scene carries on from the one before with a hard cut instead of the cross-fade · src: text of the source strip.
- *  label: rarely needed: other text for the top-right label (for example 'ఊహాచిత్రం'); recon wins when both are set. */
-export type SceneMeta = { recon?: boolean; chrome?: boolean; nofade?: boolean; src?: string; label?: string };
+ *  label: rarely needed: other text for the top-right label ; story and recon win over it. */
+export type SceneMeta = { story?: boolean; recon?: boolean; chrome?: boolean; nofade?: boolean; src?: string; label?: string };
 export type SegModule = { SCENES: Record<string, Scene>; META: Record<string, SceneMeta> };
 export type SegTimeline = { seg: string; p0: number; p1: number; s: number; e: number; beats: Beat[] };
 export type Chapter = { n: number; p: number; title: string; s: number; seg: string };
@@ -103,8 +104,9 @@ export const Player: React.FC<{ parts: Part[]; note?: string }> = ({ parts, note
   const tc = chap ? T - chap.s : 0;                       // seconds into the chapter
   const big = chromeOn ? 1 - clamp((tc - CHAPTER_BIG) / 0.5) : 0;
   const labelIn = chromeOn ? Math.min(clamp((tc - 0.3) / 0.4), clamp(t / 0.3 + (prev && pm.chrome !== false ? 1 : 0))) : 0;
-  const tr = m.recon ? RECON_LABEL : m.label;
-  const prevTr = prev ? (pm.recon ? RECON_LABEL : pm.label) : undefined;
+  const labelOf = (q: SceneMeta) => (q.story ? STORY_LABEL : q.recon ? RECON_LABEL : q.label);
+  const tr = labelOf(m);
+  const prevTr = prev ? labelOf(pm) : undefined;
   const srcOut = nm && nm.src && nm.src === m.src ? 1 : clamp((bt.e - T) / 0.25);
   const srcIn = prev && pm.src === m.src ? 1 : clamp((t - 0.45) / 0.4);
   return (
@@ -119,7 +121,7 @@ export const Player: React.FC<{ parts: Part[]; note?: string }> = ({ parts, note
           <div style={{ fontFamily: FONT.ui, fontWeight: 700, fontSize: 28, color: C.cream, lineHeight: 1.4, whiteSpace: 'nowrap' }}>{chap.title}</div>
         </div>
       )}
-      {/* reconstruction label, top-right */}
+      {/* story or reconstruction label, top-right */}
       {tr && (
         <div style={{ position: 'absolute', right: 56, top: 40, display: 'flex', alignItems: 'center', gap: 10, fontFamily: FONT.ui, fontWeight: 700, fontSize: 25, color: C.cream, background: 'rgba(24,14,8,0.8)',
           borderRadius: 22, padding: '6px 20px 2px 16px', border: '1.5px solid rgba(231,178,74,0.6)', whiteSpace: 'nowrap', opacity: prevTr === tr ? 1 : xf }}>

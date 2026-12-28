@@ -21,7 +21,7 @@ A beats file is a JSON list. One beat:
   start  optional phrase inside paragraph p that the beat starts on (without it the beat starts on the paragraph's first word)
   cues   name -> phrase, listed in spoken order; a phrase may lie anywhere in the words the beat covers (up to the next beat).
          "a|b" tries a, then b.  "phrase @+0.4" shifts the cue 0.4 s later.  A name starting with sfx_stamp, sfx_paper, sfx_tick,
-         sfx_swoosh, sfx_draw or sfx_bell also plays that sound in the mix.
+         sfx_swoosh, sfx_draw, sfx_bell, sfx_coin or sfx_gong also plays that sound in the mix.
   mood   optional: calm | tense | warm | reveal (music bed)
 A beat runs until the next beat starts; a segment's last beat ends where the next segment's first paragraph starts.
 """
@@ -45,7 +45,7 @@ CHAPTERS = [
  (63, 'ప్రతి ఉదయం లెక్క ఎవరికి?'), (69, 'నాలుగు జవాబులు'),
 ]
 MOODS = ('calm', 'tense', 'warm', 'reveal')
-SFX_PREFIX = ('sfx_stamp', 'sfx_paper', 'sfx_tick', 'sfx_swoosh', 'sfx_draw', 'sfx_bell')
+SFX_PREFIX = ('sfx_stamp', 'sfx_paper', 'sfx_tick', 'sfx_swoosh', 'sfx_draw', 'sfx_bell', 'sfx_coin', 'sfx_gong')
 
 norm = lambda w: re.sub(r'[^\u0C00-\u0C7F]', '', w.replace('\u200c', ''))
 
@@ -181,45 +181,55 @@ def scene_warnings(seg, tl):
 
 
 # ---------------------------------------------------------------- captions
-# Number phrases of this script -> digits (checked against FACTS.md). Matched on whole words, longest first; the matched words
-# become one piece that a caption break can never cut. Counts under ten stay in words ("మూడు తాళాలు") unless they are part of a date.
-Y = {1466: 'పద్నాలుగు వందల అరవై ఆరు', 1891: 'పద్దెనిమిది వందల తొంభై ఒకటి', 1893: 'పద్దెనిమిది వందల తొంభై మూడు', 1926: 'పంతొమ్మిది వందల ఇరవై ఆరు',
-     1960: 'పంతొమ్మిది వందల అరవై', 1978: 'పంతొమ్మిది వందల డెబ్బై ఎనిమిది', 1984: 'పంతొమ్మిది వందల ఎనభై నాలుగు', 1985: 'పంతొమ్మిది వందల ఎనభై ఐదు',
-     2018: 'రెండు వేల పద్దెనిమిది', 2019: 'రెండు వేల పంతొమ్మిది', 2023: 'రెండు వేల ఇరవై మూడు', 2024: 'రెండు వేల ఇరవై నాలుగు',
-     2025: 'రెండు వేల ఇరవై ఐదు', 2026: 'రెండు వేల ఇరవై ఆరు'}
-MD = [('జూలై', 14, 'పద్నాలుగు', '|న|ను'), ('జూలై', 18, 'పద్దెనిమిది', ''), ('జూలై', 7, 'ఏడు', '|న'), ('జూలై', 23, 'ఇరవై మూడు', 'న'), ('జూలై', 29, 'ఇరవై తొమ్మిది', 'న'),
-      ('మార్చి', 22, 'ఇరవై రెండు', ''), ('మార్చి', 25, 'ఇరవై ఐదు', ''), ('ఏప్రిల్', 3, 'మూడు', 'న'), ('ఏప్రిల్', 4, 'నాలుగు', '|న|కు'), ('ఏప్రిల్', 12, 'పన్నెండు', 'న'),
-      ('ఏప్రిల్', 20, 'ఇరవై', 'న'), ('ఏప్రిల్', 23, 'ఇరవై మూడు', 'న'), ('మే', 13, 'పదమూడు', 'న'), ('జూన్', 4, 'నాలుగు', 'న'), ('జూన్', 13, 'పదమూడు', 'న'),
-      ('సెప్టెంబరు', 18, 'పద్దెనిమిది', 'న'), ('సెప్టెంబరు', 23, 'ఇరవై మూడు', 'న'), ('నవంబరు', 23, 'ఇరవై మూడు', 'న'), ('డిసెంబరు', 17, 'పదిహేడు', 'న'), ('డిసెంబరు', 18, 'పద్దెనిమిది', 'న')]
+# Number phrases of this script -> digits (each checked against FACTS.md). Matched on whole words, longest first; the matched words
+# become one piece that a caption break can never cut. The style, one rule for the whole film:
+#   years, dates, clock times, weights, percentages and counts of ten and more are digits with Indian grouping (14,00,000 · 4,32,000);
+#   money and crowds told in crores keep the words కోట్లు and లక్షలు, as he says them (5,456 కోట్ల 26 లక్షల రూపాయలు), so a caption reads aloud
+#   exactly like the voice; small counts stay words (మూడు చోట్ల, ఆరు పుస్తకాలు); "వెయ్యి" stays a word where it is the paper's own term
+#   (సహస్రాంతే, వెయ్యి చివర, వెయ్యేళ్లు) and is a digit only in our own arithmetic (paragraph 19).
+Y = {1318: 'పదమూడు వందల పద్దెనిమిది', 1491: 'పద్నాలుగు వందల తొంభై ఒకటి', 1493: 'పద్నాలుగు వందల తొంభై మూడు', 1514: 'పదిహేను వందల పద్నాలుగు', 1517: 'పదిహేను వందల పదిహేడు',
+     1803: 'పద్దెనిమిది వందల మూడు', 1821: 'పద్దెనిమిది వందల ఇరవై ఒకటి', 1831: 'పద్దెనిమిది వందల ముప్పై ఒకటి', 1843: 'పద్దెనిమిది వందల నలభై మూడు', 1881: 'పద్దెనిమిది వందల ఎనభై ఒకటి',
+     1930: 'పంతొమ్మిది వందల ముప్పై', 1953: 'పంతొమ్మిది వందల యాభై మూడు', 1981: 'పంతొమ్మిది వందల ఎనభై ఒకటి', 1987: 'పంతొమ్మిది వందల ఎనభై ఏడు',
+     2014: 'రెండు వేల పద్నాలుగు', 2015: 'రెండు వేల పదిహేను', 2016: 'రెండు వేల పదహారు', 2020: 'రెండు వేల ఇరవై', 2022: 'రెండు వేల ఇరవై రెండు', 2023: 'రెండు వేల ఇరవై మూడు',
+     2024: 'రెండు వేల ఇరవై నాలుగు', 2025: 'రెండు వేల ఇరవై ఐదు', 2026: 'రెండు వేల ఇరవై ఆరు'}
+DATES = [(1491, 'జూన్', 27, 'ఇరవై ఏడు'), (1821, 'జూలై', 25, 'ఇరవై ఐదు'), (2026, 'ఫిబ్రవరి', 28, 'ఇరవై ఎనిమిది'), (2022, 'నవంబరు', 5, 'ఐదు'), (2023, 'ఫిబ్రవరి', 5, 'ఐదు'), (2026, 'డిసెంబరు', 27, 'ఇరవై ఏడు'),
+         (None, 'జనవరి', 31, 'ముప్పై ఒకటి'), (None, 'సెప్టెంబరు', 30, 'ముప్పై')]
+def _date(y, m, d, w, x):                            # "ఐదు" + న -> "ఐదున"
+    return ((Y[y] + ' ' if y else '') + f'{m} {w}{x}', (f'{y}, ' if y else '') + f'{m} {d}{x}')
 DIGITS = (
- [(w + x, f'{n}{x}') for n, w in Y.items() for x in ('', 'లో', 'లోనే', 'కి')] +
- [(f'{m} {w}{x}', f'{m} {n}{x}') for m, n, w, xs in MD for x in xs.split('|')] +
- [(f'{yw} {m} {w}{x}', f'{y} {m} {n}{x}') for y, yw in Y.items() for m, n, w, xs in MD for x in xs.split('|')] + [
- ('సెప్టెంబరు ఇరవై ఒకటి ఇరవై రెండు తేదీల్లో', 'సెప్టెంబరు 21, 22 తేదీల్లో'), ('పంతొమ్మిది వందల అరవైల్లో', '1960ల్లో'),
- ('ఒంటి గంట ఇరవై ఎనిమిది నిమిషాలు', '1:28'), ('ఒంటి గంట ఇరవై ఎనిమిది నిమిషాలకు', '1:28కి'), ('రెండు గంటల ఇరవై ఐదు నిమిషాలకు', '2:25కు'),
- ('ఐదు గంటల ఇరవై నిమిషాల', '5:20'), ('తొమ్మిది గంటల యాభై ఒక్క నిమిషాలకు', '9:51కి'), ('ఒంటి గంట తర్వాత', '1 గంట తర్వాత'),
- ('ముప్పై మూడేళ్లు', '33 ఏళ్లు'), ('ముప్పై తొమ్మిదేళ్ల', '39 ఏళ్ల'), ('నలభై ఎనిమిదేళ్ల', '48 ఏళ్ల'), ('నలభై ఏళ్లకు', '40 ఏళ్లకు'), ('ఐదు వందల అరవై ఏళ్ల', '560 ఏళ్ల'),
- ('నూట ఇరవై ఒక్క సంవత్సరాల', '121 సంవత్సరాల'), ('పది రోజుల', '10 రోజుల'), ('డెబ్బై రెండు రోజులు', '72 రోజులు'), ('ఇరవై ఒక్క రోజులు', '21 రోజులు'), ('తొంభై ఐదు పని దినాలు', '95 పని దినాలు'),
- ('పది మందికి', '10 మందికి'), ('పది మంది', '10 మంది'), ('పదకొండు మంది', '11 మంది'), ('పదహారు మంది', '16 మంది'), ('పదిహేడు మంది', '17 మంది'),
- ('మూడు వందల ఇరవై నాలుగు పేజీల', '324 పేజీల'), ('నలభై ఐదు పేజీల', '45 పేజీల'), ('ఇరవై రెండు లక్షల రూపాయలకు', '22 లక్షల రూపాయలకు'),
- ('పన్నెండు శాసనాలు', '12 శాసనాలు'), ('పదహారు ఏనుగుల', '16 ఏనుగుల'), ('పదహారు బండ్లు', '16 బండ్లు'), ('పద్దెనిమిది సార్లు', '18 సార్లు'), ('పది దాడుల్లో', '10 దాడుల్లో'), ('వెయ్యి బంగారు నాణేలు', '1,000 బంగారు నాణేలు'),
- ('ఐదు వందల ఇరవై రాళ్లను', '520 రాళ్లను'), ('పదిహేను దూలాల', '15 దూలాల'),
- ('ఎనిమిది వందల ముప్పై ఏడు వస్తువుల', '837 వస్తువుల'), ('ఆరు వందల రెండు వస్తువులను', '602 వస్తువులను'), ('నాలుగు వందల ముప్పై మూడు', '433'), ('నాలుగు వందల యాభై నాలుగు', '454'),
- ('పన్నెండు వేల ఎనిమిది వందల ముప్పై ఎనిమిది భరీలు', '12,838 భరీలు'), ('పదకొండున్నర గ్రాములకు', '11.5 గ్రాములకు'), ('నూట యాభై కిలోలు', '150 కిలోలు'), ('నూట ఇరవై ఎనిమిది కిలోలు', '128 కిలోలు'), ('పది గ్రాములుగా', '10 గ్రాములుగా'),
- ('రెండు వందల తొంభై మూడు', '293'), ('ఇరవై రెండు వేల నూట యాభై మూడు భరీలు', '22,153 భరీలు'), ('నాలుగు వేల మూడు వందల అరవై నాలుగు భరీలే', '4,364 భరీలే'), ('పద్నాలుగు వస్తువులను', '14 వస్తువులను'),
- ('డెబ్బై ఎనిమిది లెక్క', '1978 లెక్క'), ('డెబ్బై ఎనిమిది జాబితాలో', '1978 జాబితాలో'), ('డెబ్బై ఎనిమిది జాబితాలోని', '1978 జాబితాలోని'), ('డెబ్బై ఎనిమిది జాబితాలోనూ', '1978 జాబితాలోనూ'),
- ('ఇరవై ఆరు నగలు', '26 నగలు'), ('నూట నలభై ఏడు నగలు', '147 నగలు'), ('నూట పద్దెనిమిది', '118'), ('పద్నాలుగు కిలోలు', '14 కిలోలు'), ('డెబ్బై నుంచి డెబ్బై ఐదు శాతం', '70 నుంచి 75 శాతం'),
- ('జీ పీ ఆర్', 'జీపీఆర్'), ('ఎన్ జీ ఆర్ ఐ', 'ఎన్\u200cజీఆర్\u200cఐ'), ('ఐ ఐ టీ గాంధీనగర్', 'ఐఐటీ గాంధీనగర్')])
+ [(w + x, f'{n}{x}') for n, w in Y.items() for x in ('', 'లో')] + [_date(*d, x) for d in DATES for x in ('', 'న')] + [
+ ('రెండు వేల ఇరవై ఆరు ఇరవై ఏడు ఆర్థిక', '2026-27 ఆర్థిక'), ('రెండు వేల ఇరవై ఆరు మే', '2026 మే'), ('రెండు వేల పద్నాలుగు డిసెంబరులో', '2014 డిసెంబరులో'),
+ ('నాలుగు నుంచి నాలుగుంపావు వరకు', '4:00 నుంచి 4:15 వరకు'), ('తొమ్మిది వందల అరవై ఆరో సంవత్సరంలో', '966వ సంవత్సరంలో'),
+ ('పదిహేనో శతాబ్దం', '15వ శతాబ్దం'), ('పదహారో శతాబ్దపు', '16వ శతాబ్దపు'), ('పద్దెనిమిదో శతాబ్దం', '18వ శతాబ్దం'), ('పదకొండో అధ్యాయంలో', '11వ అధ్యాయంలో'),
+ ('ఐదు వందల ముప్పై ఐదు ఏళ్ల', '535 ఏళ్ల'), ('రెండు వందల ఏళ్ల', '200 ఏళ్ల'), ('నూట నలభై ఐదేళ్లుగా', '145 ఏళ్లుగా'), ('తొంభై ఏళ్ల', '90 ఏళ్ల'), ('పన్నెండేళ్ల', '12 ఏళ్ల'),
+ # the loan, the Kali Yuga
+ ('పద్నాలుగు లక్షల', '14,00,000'), ('పద్నాలుగు లక్షలు', '14,00,000'), ('కోటి పద్నాలుగు లక్షల', '1,14,00,000'), ('కోటి పద్నాలుగు లక్షలు', '1,14,00,000'),
+ ('నాలుగు లక్షల ముప్పై రెండు వేల సంవత్సరాలు', '4,32,000 సంవత్సరాలు'), ('వెయ్యి సంవత్సరాలకు', '1,000 సంవత్సరాలకు'), ('నాలుగు వందల ముప్పై రెండు రెట్లు', '432 రెట్లు'), ('వంద రామ నాణేలకు', '100 రామ నాణేలకు'),
+ # coins and weights
+ ('పదిహేను గ్రాముల', '15 గ్రాముల'), ('మూడు పాయింట్ నాలుగు గ్రాములు', '3.4 గ్రాములు'), ('నాలుగు వేల ఏడు వందల అరవై కిలోలు', '4,760 కిలోలు'), ('ఇరవై ఒక్క వేల కిలోలు', '21,000 కిలోలు'),
+ ('పన్నెండు వందల పదమూడు బంగారు నాణేలు', '1,213 బంగారు నాణేలు'), ('పది వేల రెండు వందల యాభై ఎనిమిది కిలోలు', '10,258 కిలోలు'),
+ # inscriptions
+ ('ఇరవై మూడు వజ్రాలు', '23 వజ్రాలు'), ('పదహారు పెద్ద ముత్యాలు', '16 పెద్ద ముత్యాలు'), ('ముప్పై వేల', '30,000'), ('పదిహేను వందల పణాల', '1,500 పణాల'), ('నూట ఎనభై పణాల', '180 పణాల'), ('పన్నెండు శాతం', '12 శాతం'),
+ # money
+ ('పద్నాలుగు వందల యాభై కోట్ల రూపాయలు', '1,450 కోట్ల రూపాయలు'), ('ఐదు వేల నాలుగు వందల యాభై ఆరు కోట్ల ఇరవై ఆరు లక్షల రూపాయలు', '5,456 కోట్ల 26 లక్షల రూపాయలు'),
+ ('పద్దెనిమిది వందల ఎనభై కోట్లు', '1,880 కోట్లు'), ('పన్నెండు వందల ఐదు కోట్లు', '1,205 కోట్లు'), ('ఆరు వందల యాభై కోట్లు', '650 కోట్లు'), ('మూడు వందల పది కోట్లు', '310 కోట్లు'), ('నూట డెబ్బై ఐదు కోట్లు', '175 కోట్లు'),
+ ('పద్దెనిమిది వందల యాభై తొమ్మిది కోట్ల డెబ్బై ఐదు లక్షలు', '1,859 కోట్ల 75 లక్షలు'), ('తొమ్మిది వందల డెబ్బై నాలుగున్నర కోట్లు', '974.5 కోట్లు'), ('ఏడు వందల కోట్లు', '700 కోట్లు'),
+ ('రెండు వందల ఒక్క కోటి', '201 కోట్లు'), ('నూట యాభై ఐదు కోట్లు', '155 కోట్లు'), ('పదిహేను వేల తొమ్మిది వందల ముప్పై ఎనిమిది కోట్ల రూపాయలు', '15,938 కోట్ల రూపాయలు'),
+ ('నాలుగు కోట్ల డెబ్బై ఆరు లక్షల రూపాయలు', '4 కోట్ల 76 లక్షల రూపాయలు'),
+ # the counting hall, one day
+ ('పదమూడు పద్నాలుగు హుండీలు', '13-14 హుండీలు'), ('ఆరు వందల మంది', '600 మంది'), ('పది సంచుల్లో', '10 సంచుల్లో'), ('ఎనభై శాతం', '80 శాతం'),
+ ('రెండు కోట్ల యాభై ఐదు లక్షల మంది', '2 కోట్ల 55 లక్షల మంది'), ('తొంభై రెండు వేల మందికి', '92,000 మందికి'), ('ఇరవై ఒక్క వేల మందికి', '21,000 మందికి')])
 # names and set phrases a caption break must not cut (the last word may carry any ending)
-NAMES = ['జగన్నాథ స్వామి', 'జగన్నాథ ఆలయ', 'పూరీ జగన్నాథ ఆలయ', 'బలభద్ర స్వామి', 'సుభద్రా దేవి', 'కపిలేంద్ర దేవుడ', 'గజపతి కపిలేంద్ర దేవుడ', 'గజపతి మహారాజు', 'రామచంద్ర దేవుడు', 'మొదటి రామచంద్ర', 'రత్న భాండాగార', 'రత్న భండార్',
- 'బాహర భండార్', 'భితర భండార్', 'భండార్ మేకాప్', 'మాదలా పాంజి', 'జయ విజయ ద్వారం', 'సునా బేష', 'రఘునాథ బేష', 'న్యాయ శాఖ మంత్రి', 'న్యాయ శాఖ మంత్రే', 'పురావస్తు శాఖ', 'ముఖ్య పాలనాధికారి', 'కమిటీ అధ్యక్షుడ', 'ఒడిశా హైకోర్టు',
- 'ఒడిశా ప్రభుత్వ పత్రిక', 'స్నేక్ హెల్ప్ లైన్ సభ్యులు', 'కృష్ణా నది', 'జాతీయ భూభౌతిక పరిశోధన సంస్థ', 'సమాచార హక్కు చట్టం', 'విపత్తు సహాయక దళం', 'పాములు పట్టే', 'లేజర్ స్కాన్', 'రాడార్ సర్వే', 'తాళం చెవ', 'తాళం చెవుల',
- 'లోపలి గది', 'బయటి గది', 'న్యాయ విచారణ', 'విశ్రాంత హైకోర్టు న్యాయమూర్తి', 'విశ్రాంత సుప్రీంకోర్టు న్యాయమూర్తి', 'స్ట్రాంగ్ రూము', 'స్టెయిన్లెస్ స్టీల్ దూలా', 'డూప్లికేట్ తాళం', 'డూప్లికేట్ చెవు', 'మట్టి ప్రమిద', 'వార్తా సైట్', 'ఆజ్ఞా మాల', 'రాష్ట్ర ప్రభుత్వ', 'పూరీ జిల్లా ఎస్పీ', 'ప్రమాణ పత్ర', 'దక్షిణ దేశ']
+NAMES = ['వేంకటేశ్వర స్వామి', 'పద్మావతీ దేవి', 'పద్మావతీ అమ్మవారి', 'గోవిందరాజ స్వామి', 'భోగ శ్రీనివాస మూర్తి', 'కొలువు శ్రీనివాస మూర్తి', 'శ్రీనివాస మూర్తి', 'శ్రీనివాస మంగాపురం', 'శ్రీనివాస కల్యాణం', 'వరాహ స్వామి', 'ఆకాశ రాజు', 'అగస్త్య మహర్షి',
+ 'తిరుమల తిరుపతి దేవస్థానాలు', 'వేంకటాచల మాహాత్మ్యం', 'తిరువేంగడ మాహాత్మ్యం', 'వరాహ పురాణ', 'స్కాంద పురాణ', 'భవిష్యోత్తర పురాణ', 'స్వామి పుష్కరిణి', 'ధనద తీర్థం', 'కుబేర తీర్థం', 'పాండవ తీర్థం', 'అశ్వత్థ రాజం', 'యావత్ కలియుగం',
+ 'రావి చెట్టు', 'రావి చెట్ల', 'అప్పు పత్రం', 'రామ ముద్ర', 'రామ టంకా', 'రామ నాణేల', 'మంగళ సూత్రం', 'విలంబి నామ సంవత్సరం', 'వైశాఖ శుద్ధ సప్తమి', 'చతుర్ముఖ బ్రహ్మ', 'బ్రిటిష్ మ్యూజియం', 'తిరుమల మ్యూజియం', 'ఈస్ట్ ఇండియా కంపెనీ', 'ఉత్తర ఆర్కాటు జిల్లా మాన్యువల్',
+ 'ఆర్కాటు నవాబు', 'వెబ్ సైట్', 'వెబ్ సైటు', 'వెబ్ పేజీ', 'వార్తా సైట్', 'చరిత్ర గ్రంథ', 'వడ్డికాసుల వాడె', 'హనుమంత ముద్ర', 'హాథీరాంజీ మఠం', 'ఆర్థిక సంవత్సర', 'సమాచార హక్కు చట్టం', 'శ్వేత పత్రం', 'బడ్జెట్ పుస్తకం', 'తోమాల సేవ', 'నిత్యైశ్వర్యో భవ', 'ఆణివార ఆస్థానం', 'తాళం చెవు',
+ 'జీయరు స్వాము', 'జీయరు గారి', 'చక్రవర్తి నీరో', 'గోవిందా గోవింద', 'స్వచ్ఛంద సేవకులు', 'ఆదాయ వ్యయాల', 'మే నెలలో', 'అప్పులు అడ్వాన్సులు', 'తెలుగు కవి', 'ఇంగ్లీషు అనువాదం', 'ఇంగ్లీషు కథనం', 'నిర్వహణ నిబంధనల పుస్తకం', 'రాతి శాసనా', 'బంగారం డిపాజిట్', 'లెక్క చదవ', 'నాణేల పరీక్షకుడు']
 # number words, to find the phrases left in words (and to keep a small count next to its noun)
-NUMW = re.compile('^(ఒక్క$|ఒక్కరి$|రెండ|మూడ|నాలుగ|ఐద|ఆరు|ఆరేళ్ల|ఏడు|ఎనిమిద|తొమ్మిద|పది|పదక|పదహ|పన్నె|పద్నా|పద్దె|పంతొ|ఇరవై|ముప్పై|నలభై|యాభై|అరవై|డెబ్బై|ఎనభై|తొంభై|వంద|నూట|వేల$|వెయ్యి|లక్ష|కోట్ల|ఒంటి$)')
-LEANR = ('ఆ', 'ఈ', 'ఏ', 'ఒక', 'ఇంకో', 'మరో', 'కొన్ని', 'కొద్ది', 'చిన్న', 'పాత', 'కొత్త', 'ప్రతి', 'చాలా', 'అసలు', 'సుమారు')   # these lean on the word after them
+NUMW = re.compile('^(ఒక్క$|ఒక్కరి$|రెండ|మూడ|మూడి|నాలుగ|ఐద|ఆరు|ఆరేళ్ల|ఏడు$|ఎనిమిద|తొమ్మిద|పది|పదక|పదహ|పదమూ|పన్నె|పద్నా|పద్దె|పంతొ|ఇరవై|ముప్పై|నలభై|యాభై|అరవై|డెబ్బై|ఎనభై|తొంభై|వంద|నూట|నూటి|వేల$|వెయ్యి|వెయ్యే|లక్ష|కోటి$|కోట్ల|ఒంటి$)')
+LEANR = ('ఆ', 'ఈ', 'ఏ', 'ఒక', 'ఇంకో', 'మరో', 'కొన్ని', 'కొద్ది', 'చిన్న', 'పాత', 'కొత్త', 'ప్రతి', 'చాలా', 'సుమారు', 'దాదాపు', 'ప్రత్యేక', 'పూర్తి', 'ఇతర', 'అతి', 'పెద్ద', 'మామూలు', 'బంగారు', 'వెండి', 'అన్న', 'ఉన్న')   # these lean on the word after them
 ANEW = ('కానీ', 'కాబట్టి', 'అందుకే', 'అంటే', 'లేదా')                                                  # good words to open a caption
-TAIL = ('అని', 'అన్న', 'అనే', 'అన్నది', 'లేదు', 'లేదని', 'కాదు', 'మాత్రం', 'మాత్రమే', 'కూడా', 'వరకు', 'పైగా', 'తర్వాత', 'ముందు', 'నుంచి', 'మీద', 'దగ్గర', 'గురించి', 'ప్రకారం', 'పక్కన', 'ఉంది', 'ఉన్నాయి',
+TAIL = ('అని', 'అన్న', 'అనే', 'మాట', 'మాటా', 'అన్నది', 'లేదు', 'లేదని', 'కాదు', 'మాత్రం', 'మాత్రమే', 'కూడా', 'వరకు', 'పైగా', 'తర్వాత', 'ముందు', 'నుంచి', 'మీద', 'దగ్గర', 'గురించి', 'ప్రకారం', 'పక్కన', 'ఉంది', 'ఉన్నాయి',
         'చెప్పారు', 'అన్నారు', 'వల్ల', 'వల్లే', 'కోసం', 'కింద', 'లోపల', 'బయట', 'ఉన్న', 'గుండా', 'ఎదుట', 'లేవు', 'ఉన్నారు', 'లో', 'చేత', 'వైపు', 'నాటికి')  # these lean on the word before them
 
 
@@ -241,7 +251,7 @@ def caption_pieces(al):
             w = ws[i]; num = bool(NUMW.match(w['n']))
             if num and w['n'] not in ('మూడోదాని', 'రెండూ'): left.setdefault(' '.join(x['w'] for x in ws[i:i + 2]), []).append(p)
             toks.append(dict(text=w['w'], s=w['s'], e=w['e'], n=[w['n']], num=num)); i += 1
-        for j, t in enumerate(toks): t['glue'] = (t['num'] or t['text'] in LEANR) and t['text'][-1] not in ',.?'         # no break after this piece
+        for j, t in enumerate(toks): t['glue'] = (t['num'] or t['text'] in LEANR or t['text'][-1].isdigit()) and t['text'][-1] not in ',.?'         # no break after this piece
         flat = [(n, j) for j, t in enumerate(toks) for n in t['n']]
         for nm in names:
             for a in range(len(flat) - len(nm) + 1):
@@ -289,16 +299,19 @@ def captions(al, path, maxc=66):
         if cur: sents.append(cur)
         joined = []                                           # a one-word sentence would only flash: join it to its neighbour
         for s in sents:
-            if joined and ln(joined[-1]) + ln(s) + 1 <= 50 and (ln(s) < 16 or ln(joined[-1]) < 16) and s[0]['s'] - joined[-1][-1]['e'] < 1.0: joined[-1] = joined[-1] + s
+            fresh = s[0]['text'][0].isdigit() and len(s) == 1 and 'కోట్ల' in s[0]['text']       # an amount said on its own belongs to the budget head before it
+            if joined and (len(s) == 1 and s[0]['n'][0] not in ('అడిగారు', 'లేదు') or fresh) and ln(joined[-1]) + ln(s) + 1 <= maxc and s[0]['s'] - joined[-1][-1]['e'] < 1.0: joined[-1] = joined[-1] + s
+            elif joined and ln(joined[-1]) + ln(s) + 1 <= 50 and (ln(s) < 16 or ln(joined[-1]) < 16) and s[0]['s'] - joined[-1][-1]['e'] < 1.0: joined[-1] = joined[-1] + s
             else: joined.append(s)
         for s in joined: caps += [(LEAD + c[0]['s'], LEAD + c[-1]['e'], c) for c in split(s)]
 
     def lines(ts):                                            # two balanced lines when it does not fit one
         full = ' '.join(t['text'] for t in ts)
-        if len(full) <= 42 or len(ts) < 2: return full
+        if len(full) <= 36 or len(ts) < 2: return full
         def cost(j):
             a = ts[j - 1]
-            return abs(ln(ts[:j]) - ln(ts[j:])) + (40 if a['glue'] else 0) - (8 if a['text'][-1] in ',.?' else 0) + (10 if ts[j]['n'][0] in TAIL else 0)
+            wide = max(0, max(ln(ts[:j]), ln(ts[j:])) - 34)      # a line stays within about 34 characters
+            return abs(ln(ts[:j]) - ln(ts[j:])) + 6 * wide + (40 if a['glue'] else 0) - (24 if a['text'][-1] in '.?' else 9 if a['text'][-1] == ',' else 0) + (14 if ts[j]['n'][0] in TAIL else 0)
         j = min(range(1, len(ts)), key=cost)
         return ' '.join(t['text'] for t in ts[:j]) + '\n' + ' '.join(t['text'] for t in ts[j:])
 
@@ -311,6 +324,8 @@ def captions(al, path, maxc=66):
         buf.append(f'{n + 1}\n{ts_(a - 0.05)} --> {ts_(end)}\n{lines(c)}\n')
     write_atomic(path, '\n'.join(buf))
     rep = [f'number phrases shown as digits: {len(used)}'] + [f'  {a}  ->  {b}   (p {", ".join(map(str, sorted(set(ps))))})' for (a, b), ps in used.items()]
+    seen = {d for _, d in used}; idle = [f'{ph} -> {d}' for ph, d in DIGITS if d not in seen and not re.fullmatch(r'\d{4}(లో)?|.*\d(న)?', d)]
+    if idle: rep += [f'WARNING: {len(idle)} phrases of the DIGITS table never matched: ' + ' · '.join(idle)]
     rep += [f'number words left in words (counts under ten, "a second", and the like): {len(left)}', '  ' + ' · '.join(f'{k} (p{ps[0]})' for k, ps in left.items())]
     return len(caps), '\n'.join(rep)
 
@@ -320,7 +335,7 @@ def mix(al, meta, tls):
     """voice + an original drone-and-bell bed + the effects the beats ask for -> public/tirumala/mix.wav. Returns (LUFS, true peak, seconds)."""
     import numpy as np
     from scipy.signal import butter, sosfilt
-    rng = np.random.default_rng(14); N = int(round(meta['total'] * SR)); F = np.float32
+    rng = np.random.default_rng(23); N = int(round(meta['total'] * SR)); F = np.float32
 
     def load(path):
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
@@ -354,8 +369,22 @@ def mix(al, meta, tls):
     def thump(f0, d=0.9):                                      # the low pulse of the tense beats: felt more than heard
         t = tt(d); return nrm(np.sin(2 * np.pi * (f0 * t + 9 * (1 - np.exp(-t * 26)) / 26)) * np.exp(-t * 6.5)) * np.minimum(1, t / 0.012)
 
-    # moods per beat: (tanpura, low pad, warm pad, pulse)
-    LV = {'calm': (.70, .50, .12, 0), 'tense': (.28, .90, 0, .8), 'warm': (.68, .35, .75, 0), 'reveal': (.45, .65, .55, .25)}
+    def coins(d=1.9):                                          # a few gold coins settling: small bright discs, each touching down two or three times
+        r = np.random.default_rng(7); o = np.zeros(int(d * SR))
+        for c in range(5):
+            f0 = r.uniform(2300, 3400); at = 0.02 + c * 0.13 + r.uniform(0, 0.06); gap = r.uniform(0.10, 0.17); amp = r.uniform(0.6, 1.0)
+            while at < d - 0.6 and amp > 0.12:                 # the bounces come closer together and softer
+                t = tt(0.55); x = sum(q * np.sin(2 * np.pi * f0 * k * t + k) * np.exp(-t * dk) for k, q, dk in ((1, 1, 13), (1.52, .55, 17), (2.31, .35, 26), (2.9, .16, 38)))
+                x[:48] *= np.linspace(0, 1, 48); a = int(at * SR); o[a:a + len(x)] += amp * x * np.minimum(1, (0.55 - t) / 0.1); at += gap; gap *= 0.62; amp *= 0.5
+        return nrm(lp(o, 7500))
+    def gong(f0, d=9.0):                                       # one soft temple gong: a felt mallet, the upper ring blooms after the stroke, the uneven pairs shimmer
+        t = tt(d); o = np.zeros_like(t)
+        for r, amp, dec, up in ((1, 1, .42, .012), (1.48, .55, .55, .05), (2.02, .5, .65, .10), (2.74, .34, .9, .16), (3.63, .2, 1.2, .22), (4.6, .1, 1.7, .25)):
+            for det, q in ((-0.35, 1), (0.4, 0.4)): o += q * amp * np.sin(2 * np.pi * (f0 * r + det) * t + r) * np.exp(-t * dec) * (1 - np.exp(-t / up))
+        return nrm(o) * np.minimum(1, (d - t) / 1.5)
+
+    # moods per beat: (tanpura, low pad, warm pad, pulse); the pulse belongs to "tense" alone, the warm colour to "warm" and "reveal"
+    LV = {'calm': (.72, .42, .12, 0), 'tense': (.34, .80, 0, .6), 'warm': (.68, .32, .80, 0), 'reveal': (.56, .50, .75, 0)}
     beats = [b for s in sorted(tls) for b in tls[s]['beats']]
     CR = 100; M = N // (SR // CR) + 2; lv = np.tile(np.array(LV['calm'], F), (M, 1))
     for b in beats: lv[int(b['s'] * CR):int(b['e'] * CR)] = LV[b.get('mood') or 'calm']
@@ -364,7 +393,7 @@ def mix(al, meta, tls):
     ctl = np.arange(M) * (SR // CR)
     gain = lambda at, c: float(np.interp(at * CR, np.arange(M), lv[:, c]))
 
-    SA = 130.81                                                # Sa = C, a tone below the earlier film
+    SA = 116.54                                                # Sa = B flat, a tone below the Puri film (C)
     music = np.zeros((N, 2), F)
     st = {'Pa': pluck(SA * 0.75), 'Sa1': pluck(SA), 'Sa2': pluck(SA * 1.003), 'Sa': pluck(SA / 2)}
     f = 0.0; cyc = 5.6
@@ -380,12 +409,12 @@ def mix(al, meta, tls):
             wm = sum(s(2 * r * (1 + 0.0012 * (ch * 2 - 1)), q + ph) for q, r in enumerate((1, 1.25, 1.5, 2))) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.07 * t + ph)) * 0.07 * L[2]
             music[a:a + n, ch] += (low + wm).astype(F)
     th = thump(SA / 2.667); t0 = 0.0
-    while t0 < meta['total']:                                  # a slow double pulse, only where a beat is tense or reveals something
+    while t0 < meta['total']:                                  # a slow double pulse, only where a beat is tense
         g = gain(t0, 3)
         if g > 0.03: put(music, t0, th, 0.42 * g); put(music, t0 + 0.34, th, 0.22 * g)
         t0 += 1.9
     # a short phrase of two or three struck notes in the breath before some paragraphs, so that the bed is not a plain drone
-    PH = {'calm': ((1.5, 1.25, 1), (1, 1.125, 1.25), (2, 1.6667, 1.5)), 'warm': ((1.25, 1.5, 2), (1.6667, 1.5, 1.25), (1.5, 1.6667, 2)), 'reveal': ((1, 1.5, 2), (1.5, 2)), 'tense': ((1.0667, 1),)}
+    PH = {'calm': ((1.25, 1.125, 1), (1.5, 1.6667, 1.5), (1, 1.25, 1.5)), 'warm': ((1.5, 1.6667, 2), (1.25, 1.5, 1.6667), (2, 1.6667, 1.5)), 'reveal': ((1, 1.5, 2), (1.25, 2)), 'tense': ((1.125, 1),)}
     mood_at = lambda x: next((b.get('mood') or 'calm' for b in beats if b['s'] <= x < b['e']), 'calm')
     notes = {}; lastp = -20.0
     for p in range(1, len(al.paras)):
@@ -405,7 +434,8 @@ def mix(al, meta, tls):
         m = sorted(glob.glob(os.path.join(ROOT, 'library', 'sfx', name + '-*.mp3')))
         if not m: raise BuildError(f'library/sfx has no {name}-*.mp3')
         return nrm(load(m[0]))
-    SND = {'sfx_stamp': (lib('stamp'), .30, .1), 'sfx_paper': (lib('paper_land'), .25, -.2), 'sfx_tick': (lib('counter_tick'), .22, .2), 'sfx_swoosh': (lib('swoosh'), .16, 0), 'sfx_draw': (lib('select_draw'), .18, .15), 'sfx_bell': (bh, .14, 0)}
+    SND = {'sfx_stamp': (lib('stamp'), .30, .1), 'sfx_paper': (lib('paper_land'), .25, -.2), 'sfx_tick': (lib('counter_tick'), .22, .2), 'sfx_swoosh': (lib('swoosh'), .16, 0), 'sfx_draw': (lib('select_draw'), .18, .15), 'sfx_bell': (bh, .14, 0),
+           'sfx_coin': (coins(), .22, .2), 'sfx_gong': (gong(SA), .34, -.1)}
     for b in beats:
         for name, at in b['cues'].items():
             if not name.startswith('sfx_'): continue
@@ -416,13 +446,13 @@ def mix(al, meta, tls):
     v = load(VOICE); voice = np.zeros((N, 2), F); o = int(LEAD * SR); n = min(len(v), N - o); voice[o:o + n] = v[:n, None]
     os.makedirs(os.path.dirname(MIXOUT), exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='mix_', dir=os.path.join(ROOT, 'out', 'tirumala')) as tmp:
-        pv, pm, pf, pre, out = (os.path.join(tmp, x) for x in ('voice.wav', 'music.wav', 'fx.wav', 'pre.wav', 'mix.wav'))
+        pv, pm, pf, pre, bed, out = (os.path.join(tmp, x) for x in ('voice.wav', 'music.wav', 'fx.wav', 'pre.wav', 'bed.wav', 'mix.wav'))
         write(pv, voice); write(pm, music); write(pf, fx); del voice, music, fx
         vg = -16.0 - loud(pv)[0]; mg = -31.0 - loud(pm)[0]
-        # voice to -16 LUFS, the bed about 15 LU under it and ducked a little more while he speaks
-        graph = (f'[0:a]highpass=f=70,volume={vg:.2f}dB,asplit=2[v][key];[1:a]volume={mg:.2f}dB[mus];[mus][key]sidechaincompress=threshold=0.02:ratio=2.5:attack=80:release=700:makeup=1[duck];'
+        # voice to -16 LUFS; the bed about 15 LU under it, thinned where the consonants live (2.4 kHz) and ducked a little more while he speaks
+        graph = (f'[0:a]highpass=f=70,volume={vg:.2f}dB,asplit=2[v][key];[1:a]equalizer=f=2400:t=o:w=1.6:g=-5,volume={mg:.2f}dB[mus];[mus][key]sidechaincompress=threshold=0.02:ratio=2.5:attack=80:release=700:makeup=1,asplit=2[duck][bed];'
                  f'[2:a]volume=-9dB[fx];[v][duck][fx]amix=inputs=3:normalize=0[m]')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pv, '-i', pm, '-i', pf, '-filter_complex', graph, '-map', '[m]', '-c:a', 'pcm_f32le', pre], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pv, '-i', pm, '-i', pf, '-filter_complex', graph, '-map', '[m]', '-c:a', 'pcm_f32le', pre, '-map', '[bed]', '-c:a', 'pcm_f32le', bed], check=True)
         # final pass: one gain for the whole film to -14 LUFS and a 4x oversampled limiter under -1.5 dB true peak (no pumping)
         g = -14.0 - loud(pre)[0]
         for _ in range(3):
@@ -430,6 +460,15 @@ def mix(al, meta, tls):
             I, tp = loud(out)
             if abs(I + 14) <= 0.15: break
             g += -14.0 - I
+        def short(path, at):                                  # loudest short-term (3 s) loudness in the ten seconds from `at`
+            o = subprocess.run(['ffmpeg', '-nostats', '-ss', f'{at:.2f}', '-t', '10', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            return max([float(x) for x in re.findall(r' S:\s*(-?[\d.]+)', o)][30:] or [-99.0]) + g
+        print('bed against voice (short-term LUFS at final level, ten seconds of speech each):')
+        for md in MOODS:                                       # one place per mood that the film uses, three places at least
+            ats = [b['s'] + 4 for b in beats if (b.get('mood') or 'calm') == md and b['e'] - b['s'] > 14]
+            for at in ([ats[int(k * (len(ats) - 1))] for k in (.1, .5, .9)] if md == 'calm' and ats else ats[len(ats) // 2:][:1]) if len(ats) != 1 else ats:
+                sb, sv = short(bed, at), short(pv, at) + vg; print(f'  {fmt(at):>8s}  {md:<7s} bed {sb:6.1f}   voice {sv:6.1f}   bed is {sv - sb:.1f} LU under')
+        at = meta['voiceEnd'] - 1; print(f'  {fmt(at):>8s}  end card (no voice) bed {short(bed, at):6.1f}')
         dur = os.path.getsize(out) / (SR * 4); os.replace(out, MIXOUT); os.chmod(MIXOUT, 0o644)
     return I, tp, dur, count
 

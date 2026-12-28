@@ -3,7 +3,7 @@ import { Composition, registerRoot } from 'remotion';
 import { TirumalaFilm, TIRUMALA_LEN } from './episodes/tirumala/film';
 import { KitDemo, KIT_DEMO_LEN } from './episodes/tirumala/kit';
 
-// Fast entry for the Tirumala Ratna Bhandar film alone:
+// Fast entry for the Tirumala Kubera-loan film alone:
 //   research/tirumala/stills.sh src/tirumala.entry.tsx TirumalaFilm <outDir> <t1,t2,...> [scale]
 // TirumalaKitDemo shows every component of the 2D kit, one page every 6 seconds (pages listed in KIT.md).
 registerRoot(() => (
