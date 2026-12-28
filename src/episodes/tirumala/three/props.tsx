@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
-  Stage3D, LampLight, DayLight, Glow, Dust, ContactShadow, Panel, Floor, Copies,
+  Stage3D, LampLight, DayLight, Glow, Dust, Panel, Floor, Copies,
   boxGeo, camPath, clamp01, handheld, mat, mix, rng, ss, TILE,
   type Copy, type MatName, type MatOpt, type V3,
 } from './base';
@@ -314,11 +314,11 @@ const tone = (c: V3, k: number): V3 => [Math.min(255, c[0] * k), Math.min(255, c
 const cloth = (hex: string, kind: 'coarse' | 'plain' | 'silk' = 'plain'): THREE.Material => {
   const c = rgbOf(hex), T = kind === 'coarse' ? 24 : 32;
   return relief(`cloth|${hex}|${kind}`, {
-    N: 384, wrap: true, side: THREE.DoubleSide, rough: kind === 'silk' ? 0.46 : 0.94, k: kind === 'coarse' ? 0.75 : kind === 'plain' ? 0.38 : 0.12, mottle: kind === 'coarse' ? 0.4 : 0.2, low: tone(c, kind === 'silk' ? 0.8 : 0.52), mid: c, high: tone(c, kind === 'silk' ? 1.18 : 1.14),
+    N: 384, wrap: true, side: THREE.DoubleSide, rough: kind === 'silk' ? 0.46 : 0.94, k: kind === 'coarse' ? 0.75 : kind === 'plain' ? 0.38 : 0.12, mottle: kind === 'coarse' ? 0.13 : 0.08, low: tone(c, kind === 'silk' ? 0.8 : 0.52), mid: c, high: tone(c, kind === 'silk' ? 1.18 : 1.14),
     h: (x, y) => {
       const a = x * T, b = y * T, i = Math.floor(a), j = Math.floor(b), fa = a - i, fb = b - j, over = (i + j) % 2 === 0;
       const ta = Math.sin(Math.PI * fa) * (0.75 + 0.5 * hash(i, 1)), tb2 = Math.sin(Math.PI * fb) * (0.75 + 0.5 * hash(j, 2));
-      return 0.12 + 0.62 * (over ? Math.pow(ta, 0.7) * (0.55 + 0.45 * Math.sin(Math.PI * fb)) : Math.pow(tb2, 0.7) * (0.55 + 0.45 * Math.sin(Math.PI * fa))) + 0.14 * (vnoise(x, y, 9, 8) - 0.5);
+      return 0.12 + 0.62 * (over ? Math.pow(ta, 0.7) * (0.55 + 0.45 * Math.sin(Math.PI * fb)) : Math.pow(tb2, 0.7) * (0.55 + 0.45 * Math.sin(Math.PI * fa))) + 0.04 * (vnoise(x, y, 9, 8) - 0.5);
     },
   });
 };
@@ -512,6 +512,7 @@ export const PalmLeafDeed: React.FC<PalmLeafDeedProps> = ({ write = 1, lines = 5
   const s = clamp01(stylus), e = ss(0, 1, s), hop = Math.sin(Math.PI * e) * 0.045, a: V3 = [-0.09, 0.0045, 0.058], b: V3 = [d.end[0] + 0.004, 0.0036, d.end[1] + 0.001];
   return (
     <group {...rest}>
+      <mesh geometry={once('leafshade', () => new THREE.PlaneGeometry(0.5, 0.09).rotateX(-Math.PI / 2))} material={plain('leafshade', () => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasMap('leafshade', 512, 96, (g, W, H) => { const d = g.createImageData(W, H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = Math.min(i, W - 1 - i) / W * 0.5, z = Math.min(j, H - 1 - j) / H * 0.09, k = (j * W + i) * 4; d.data[k] = 8; d.data[k + 1] = 4; d.data[k + 2] = 2; d.data[k + 3] = 190 * ss(0.006, 0.05, x) * ss(0.004, 0.026, z); } g.putImageData(d, 0, 0); }, false) }))} position={[0, 0.0004, 0.004]} />
       <Me g={geo} m={m} />
       <group position={[mix(a[0], b[0], e), mix(a[1], b[1], e) + hop, mix(a[2], b[2], e)]} rotation={[0, mix(-0.07, -0.62, e), mix(0, 0.012, e) + 0.25 * Math.sin(Math.PI * e)]}><Me g={stylusGeo()} m={pm('iron', { rough: 0.72 })} /></group>
       {cord && <Me g={once('deedcord', () => cordGeo([[HOLE_X + 0.002, 0.0002, 0.001], [HOLE_X, 0.0052, -0.001], [HOLE_X - 0.006, 0.0058, -0.014], [HOLE_X - 0.012, 0.0034, -0.027], [HOLE_X - 0.028, 0.0011, -0.043], [HOLE_X - 0.062, 0.0011, -0.05], [HOLE_X - 0.078, 0.0011, -0.068], [HOLE_X - 0.055, 0.0011, -0.083], [HOLE_X - 0.02, 0.0011, -0.076], [HOLE_X + 0.012, 0.0011, -0.09]], 0.0011, 110))} m={cordMat()} />}
@@ -520,7 +521,7 @@ export const PalmLeafDeed: React.FC<PalmLeafDeedProps> = ({ write = 1, lines = 5
 };
 
 /** Palm-leaf manuscript between two boards. open 0 = tied, 1 = the cord lies loose and the top board leans beside it. Origin = bottom centre, 47 cm long, 3 cm high. */
-export const PalmBundle: React.FC<GroupProps & { open?: number; /** number of leaves, 6..24 */ leaves?: number; seed?: number }> = ({ open = 0, leaves = 15, seed = 1, ...rest }) => {
+export const PalmBundle: React.FC<GroupProps & { open?: number; /** 0..1: the top leaf slides toward +Z and settles on the leaning board (needs open = 1) */ slip?: number; /** number of leaves, 6..24 */ leaves?: number; seed?: number }> = ({ open = 0, slip = 0, leaves = 15, seed = 1, ...rest }) => {
   const n = Math.max(3, Math.min(24, Math.round(leaves))), bh = 0.0085, bw = 0.058, pitch = 0.00125, top = bh + n * pitch + 0.0012, H = top + bh;
   const loose = ss(0, 0.5, open), slide = ss(0.35, 1, open), stack = useMemo(() => { const r = rng(seed * 37); return Array.from({ length: n }, (_, i): Inst => ({ p: [(r() - 0.5) * 0.006, bh + i * pitch, (r() - 0.5) * 0.0026], r: [0, (r() - 0.5) * 0.012, 0], c: [0.8 + r() * 0.25, 0.78 + r() * 0.25, 0.74 + r() * 0.25] })); }, [n, seed]);
   const skinMat = plain(`leafold|${seed}`, () => { const c = still(`leafold|${seed}`, 2048, 228, (g) => { g.drawImage(leafSkin(seed + 40, 2048, 228), 0, 0); const d = deedText(5, seed + 3); g.scale(2048 / LPX, 2048 / LPX); g.lineCap = g.lineJoin = 'round'; for (const q of d.pens) { g.strokeStyle = 'rgba(255,243,205,0.3)'; g.lineWidth = q.w; trace(g, q, 1e9, 1.6, 2); g.strokeStyle = 'rgba(34,18,9,0.92)'; trace(g, q, 1e9); } }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.65, vertexColors: true }); });
@@ -538,7 +539,7 @@ export const PalmBundle: React.FC<GroupProps & { open?: number; /** number of le
   return (
     <group {...rest}>
       <Me g={board(4)} m={pm('teak', { tint: '#a08368' })} />
-      <Many g={once(`leafflat|${seed}`, () => leafStrip(0.03, seed, 40, 0.25))} m={skinMat} items={stack} />
+      <Many g={once(`leafflat|${seed}`, () => leafStrip(0.03, seed, 40, 0.25))} m={skinMat} items={slip > 0 ? stack.map((q, i) => { if (i < n - 1) return q; const f = ss(0, 1, slip), tip = ss(0.35, 0.95, slip); return { ...q, p: [q.p[0] + 0.03 * f, mix(q.p[1], 0.0212, tip) + 0.007 * Math.sin(Math.PI * f), mix(q.p[2], 0.063, f)], r: [0.42 * tip, 0.07 * f, 0] }; }) : stack} />
       <group position={[mix(0, 0.022, slide), mix(top, 0.0118, ss(0.35, 1, slide)) + 0.03 * Math.sin(Math.PI * ss(0, 0.9, slide)), mix(0, 0.056, ss(0.1, 0.9, slide))]} rotation={[lean * ss(0.45, 1, slide), 0.06 * slide, 0]}><Me g={board(9)} m={pm('teak', { tint: '#a08368' })} /></group>
       <Me g={c0} m={cordMat()} /><Me g={c1} m={cordMat()} />
     </group>
@@ -546,14 +547,15 @@ export const PalmBundle: React.FC<GroupProps & { open?: number; /** number of le
 };
 
 // ── 2. coins ─────────────────────────────────────────────────────────────────────────────────────────────────────────
-export type CoinKind = 'tanka' | 'varaha' | 'roman' | 'modern';
+export type CoinKind = 'tanka' | 'varaha' | 'roman' | 'modern' | 'blank';
 /** Radius and thickness of each kind, metres. */
-export const COINS: Record<CoinKind, { r: number; h: number }> = { tanka: { r: 0.015, h: 0.0032 }, varaha: { r: 0.006, h: 0.0027 }, roman: { r: 0.0095, h: 0.0015 }, modern: { r: 0.0125, h: 0.0019 } };
+export const COINS: Record<CoinKind, { r: number; h: number }> = { tanka: { r: 0.015, h: 0.0032 }, varaha: { r: 0.006, h: 0.0027 }, roman: { r: 0.0095, h: 0.0015 }, modern: { r: 0.0125, h: 0.0019 }, blank: { r: 0.015, h: 0.0032 } };
 type Face = CoinKind | 'steel';
 const dots = (g: Ctx, c: number, R: number, n: number, r: number) => { for (let i = 0; i < n; i++) { const a = (i / n) * 6.2832; g.beginPath(); g.arc(c + Math.cos(a) * R, c + Math.sin(a) * R, r, 0, 7); g.fill(); } };
 const petals = (g: Ctx, c: number, r0: number, r1: number, w: number, n: number, fill = true) => { for (let i = 0; i < n; i++) { g.save(); g.translate(c, c); g.rotate((i / n) * 6.2832); g.beginPath(); g.moveTo(r0, 0); g.quadraticCurveTo((r0 + r1) / 2, w, r1, 0); g.quadraticCurveTo((r0 + r1) / 2, -w, r0, 0); if (fill) g.fill(); else g.stroke(); g.restore(); } };
 /** plain geometric devices only: rings of dots, petals, bosses, bars */
 const FACE: Record<Face, (g: Ctx, N: number) => void> = {
+  blank: (g, N) => { const c = N / 2, r = rng(77); g.fillStyle = '#8a8a8a'; g.beginPath(); g.arc(c, c, N * 0.44, 0, 7); g.fill(); for (let i = 0; i < 46; i++) { const a = r() * 6.2832, d = Math.sqrt(r()) * N * 0.38, q = N * (0.05 + r() * 0.07), x = c + Math.cos(a) * d, y = c + Math.sin(a) * d, h = g.createRadialGradient(x, y, 0, x, y, q); h.addColorStop(0, r() < 0.5 ? 'rgba(150,150,150,0.5)' : 'rgba(112,112,112,0.5)'); h.addColorStop(1, 'rgba(138,138,138,0)'); g.fillStyle = h; g.fillRect(x - q, y - q, q * 2, q * 2); } },
   tanka: (g, N) => { const c = N / 2; g.fillStyle = '#6c6c6c'; g.beginPath(); g.arc(c, c, N * 0.43, 0, 7); g.fill(); g.fillStyle = g.strokeStyle = '#e8e8e8'; dots(g, c, N * 0.385, 38, N * 0.0135); g.lineWidth = N * 0.011; g.beginPath(); g.arc(c, c, N * 0.34, 0, 7); g.stroke(); petals(g, c, N * 0.13, N * 0.3, N * 0.075, 8); g.fillStyle = '#6c6c6c'; petals(g, c, N * 0.165, N * 0.262, N * 0.032, 8); g.fillStyle = '#e8e8e8'; dots(g, c, N * 0.295, 0, 1); for (let i = 0; i < 8; i++) { const a = (i + 0.5) * 0.7854; g.beginPath(); g.arc(c + Math.cos(a) * N * 0.268, c + Math.sin(a) * N * 0.268, N * 0.016, 0, 7); g.fill(); } g.beginPath(); g.arc(c, c, N * 0.07, 0, 7); g.fill(); g.beginPath(); g.arc(c, c, N * 0.105, 0, 7); g.stroke(); },
   varaha: (g, N) => { const c = N / 2; g.fillStyle = '#707070'; g.beginPath(); g.arc(c, c, N * 0.4, 0, 7); g.fill(); g.fillStyle = g.strokeStyle = '#f0f0f0'; dots(g, c, N * 0.33, 14, N * 0.026); g.lineWidth = N * 0.035; for (const s of [-1, 0, 1]) { g.beginPath(); g.moveTo(c - N * 0.17, c + s * N * 0.1); g.quadraticCurveTo(c, c + s * N * 0.1 - N * 0.03, c + N * 0.17, c + s * N * 0.1); g.stroke(); } dots(g, c, N * 0.215, 4, N * 0.022); },
   roman: (g, N) => { const c = N / 2; g.fillStyle = '#747474'; g.beginPath(); g.arc(c, c, N * 0.45, 0, 7); g.fill(); g.fillStyle = '#d8d8d8'; dots(g, c, N * 0.42, 60, N * 0.008); const h = g.createRadialGradient(c - N * 0.03, c - N * 0.05, N * 0.02, c, c, N * 0.27); h.addColorStop(0, '#ffffff'); h.addColorStop(0.75, '#d0d0d0'); h.addColorStop(1, '#a0a0a0'); g.fillStyle = h; g.beginPath(); g.ellipse(c, c, N * 0.17, N * 0.245, 0, 0, 7); g.fill(); g.strokeStyle = '#d0d0d0'; g.lineWidth = N * 0.013; for (let i = 0; i < 34; i++) { const a = (i / 34) * 6.2832 + 0.05; if (Math.abs(Math.cos(a)) < 0.28) continue; const R = N * 0.345; g.beginPath(); g.moveTo(c + Math.cos(a) * (R - N * 0.024), c + Math.sin(a) * (R - N * 0.024)); g.lineTo(c + Math.cos(a + (i % 3) * 0.02) * (R + N * 0.024), c + Math.sin(a + (i % 3) * 0.02) * (R + N * 0.024)); g.stroke(); } },
@@ -578,7 +580,7 @@ const coinGeo = (f: Face, fine: boolean) => once(`coin|${f}|${fine}`, () => {
   return shade(g, () => 1);
 });
 export type GoldCoinProps = GroupProps & {
-  /** 'tanka' 3 cm thick gold, 'varaha' 1.2 cm thick gold, 'roman' 1.9 cm thin gold, 'modern' 2.5 cm */ kind?: CoinKind;
+  /** 'tanka' 3 cm thick gold, 'varaha' 1.2 cm thick gold, 'roman' 1.9 cm thin gold, 'modern' 2.5 cm, 'blank' an unstruck gold disc, 3 cm */ kind?: CoinKind;
   /** modern only: 'brass' (default) or 'steel' */ metal?: 'brass' | 'steel';
   /** turn about its own upright axis, degrees */ spin?: number;
   /** degrees: 0 = lying flat, 90 = standing on its edge with the face toward +Z */ tilt?: number;
@@ -595,8 +597,8 @@ const heap = (kind: CoinKind, max: number, spread: number, seed: number): Copy[]
   const { r: R, h: T } = COINS[kind], r = rng(seed * 71 + 9), C = R / 3, N = Math.min(420, Math.ceil((spread * 4.4 + R * 8) / C)), map = new Float32Array(N * N), out: Copy[] = [];
   const at = (x: number, z: number) => map[Math.min(N - 1, Math.max(0, Math.floor(z / C + N / 2))) * N + Math.min(N - 1, Math.max(0, Math.floor(x / C + N / 2)))];
   for (let i = 0; i < max; i++) {
-    const grow = 0.35 + 0.65 * Math.sqrt(i / Math.max(60, max)); let x = 0, z = 0, best = 1e9;
-    for (let k = 0; k < 3; k++) { const a = r() * 6.2832, d = spread * grow * Math.sqrt(-Math.log(1 - r() * 0.97)) * 0.62, xx = Math.cos(a) * d, zz = Math.sin(a) * d, h = at(xx, zz) + d * 0.42; if (h < best) { best = h; x = xx; z = zz; } }
+    const grow = 0.62 + 0.38 * Math.sqrt(i / Math.max(60, max)); let x = 0, z = 0, best = 1e9;
+    for (let k = 0; k < 5; k++) { const a = r() * 6.2832, d = spread * grow * Math.sqrt(-Math.log(1 - r() * 0.97)) * 0.62, xx = Math.cos(a) * d, zz = Math.sin(a) * d, h = at(xx, zz) + d * 0.42; if (h < best) { best = h; x = xx; z = zz; } }
     const q = R * 0.72, h0 = at(x, z), a = at(x + q, z), b = at(x - q, z), c = at(x, z + q), d = at(x, z - q), lim = (v: number) => Math.max(-0.7, Math.min(0.7, v)), j = h0 > T * 0.8 ? 0.26 : 0;
     const rz = lim(Math.atan2(a - b, 2 * q)) + (r() - 0.5) * j, rx = lim(-Math.atan2(c - d, 2 * q)) + (r() - 0.5) * j;
     const y = Math.max(h0 * 0.6 + 0.1 * (a + b + c + d), h0 * 0.8) + T / 2 + 0.0002;
@@ -797,11 +799,11 @@ const sackGeo = (tie: number, seed: number, s = 1, lumps = 1, nu = 132, nv = 64)
     const sag = -0.004 * Math.max(0, Math.sin(a * 3 + p2)) * up * (1 - tie);
     return [c * k * mix(sx, 1, up) * s, Math.max(0, y + sag + (v > 0.95 ? 0.006 * Math.sin(a * 5 + p1) : 0)) * s, d * k * mix(sz, 1, up) * s];
   }, { closed: true, uv: [Math.max(1, Math.round(14 * s)), 10 * s], ao: (u, v) => {
-    const a = u * 6.2832, f = Math.pow(Math.abs(Math.sin(a * 7.5 + p1 + 0.7 * Math.sin(a * 3 + v * 5) + Math.sin(a) * 1.3)), 0.75), up = ss(0.42, 0.74, v), k = mix(1, mix(0.45, 1.05, f), up * (0.35 + 0.65 * tie)) * mix(0.55, 1, ss(0, 0.22, v));
+    const a = u * 6.2832, f = Math.pow(Math.abs(Math.sin(a * 7.5 + p1 + 0.7 * Math.sin(a * 3 + v * 5) + Math.sin(a) * 1.3)), 0.75), up = ss(0.42, 0.74, v), k = mix(1, mix(0.45, 1.05, f), up * (0.35 + 0.65 * tie)) * mix(0.55, 1, ss(0, 0.22, v)) * (0.9 + 0.12 * wob(Math.cos(a) * 1.6, v * 4.5, Math.sin(a) * 1.6, seed)); // broad stains, never repeating
     return [k, k * mix(0.97, 1, v), k * mix(0.92, 1, v)];
   } });
 };
-const LAC: Relief = { N: 320, wrap: false, blur: 1, k: 0.55, low: [92, 10, 8], mid: [158, 24, 16], high: [206, 62, 42], rough: 0.36, env: 1.3, mottle: 0.16 };
+const LAC: Relief = { N: 320, wrap: false, blur: 1, k: 0.55, low: [58, 6, 6], mid: [116, 14, 11], high: [164, 40, 28], rough: 0.36, env: 1.3, mottle: 0.16 };
 /** two plain devices: 1 = an eight-pointed star in a ring of dots, 2 = a lozenge in a square with four bars */
 const lacFace = (d: 1 | 2) => relief(`lac|${d}`, { ...LAC, draw: (g, N) => {
   const c = N / 2; g.fillStyle = '#a8a8a8'; g.fillRect(0, 0, N, N); g.fillStyle = '#4c4c4c'; g.beginPath(); if (d === 1) g.arc(c, c, N * 0.36, 0, 7); else g.rect(c - N * 0.27, c - N * 0.27, N * 0.54, N * 0.54); g.fill();
@@ -822,7 +824,7 @@ export const LacPress: React.FC<GroupProps & { p?: number; r?: number; device?: 
   const grow = ss(0, 0.3, p), done = p >= 0.49, y = p < 0.5 ? mix(0.09, 0, ss(0.28, 0.5, p)) : p < 0.62 ? 0 : 0.34 * Math.pow((p - 0.62) / 0.38, 1.8);
   return (
     <group {...rest}><group scale={r}>
-      {done ? <Me g={pressedLac(device)} m={lacFace(device)} /> : <Me g={once(`lacdrop|${device}`, () => shade(warp(new THREE.SphereGeometry(0.8, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), (v) => { const a = Math.atan2(v.z, v.x); const w = 1 + 0.07 * Math.sin(a * 3 + device * 3.3); v.x *= w; v.z *= w; v.y *= 0.6; }, 80), () => 1))} m={plain('softlac', () => new THREE.MeshStandardMaterial({ color: '#9a1810', roughness: 0.16, envMapIntensity: 1.6, vertexColors: true }))} scale={[mix(0.2, 1, grow), mix(0.3, 1, grow), mix(0.2, 1, grow)]} />}
+      {done ? <Me g={pressedLac(device)} m={lacFace(device)} /> : <Me g={once(`lacdrop|${device}`, () => shade(warp(new THREE.SphereGeometry(0.8, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), (v) => { const a = Math.atan2(v.z, v.x); const w = 1 + 0.07 * Math.sin(a * 3 + device * 3.3); v.x *= w; v.z *= w; v.y *= 0.6; }, 80), () => 1))} m={plain('softlac', () => new THREE.MeshStandardMaterial({ color: '#6e0f0a', roughness: 0.16, envMapIntensity: 1.6, vertexColors: true }))} scale={[mix(0.2, 1, grow), mix(0.3, 1, grow), mix(0.2, 1, grow)]} />}
       {stamp && p > 0.2 && p < 0.985 && <group position={[0, 0.17 + y / r, 0]}><Me g={build(`stamp|${device}`, () => [{ g: lt([[0, 0], [0.68, 0], [0.7, 0.06], [0.7, 0.3], [0.62, 0.36], [0.34, 0.5], [0.26, 0.9], [0.3, 1.5], [0.42, 2.1], [0.46, 2.5], [0.36, 2.85], [0, 2.95]], 'brass', { seg: 36, k: 0.05 }) }])} m={pm('brass', { rough: 0.7 })} /></group>}
     </group></group>
   );
@@ -838,7 +840,7 @@ export const MoneyBag: React.FC<MoneyBagProps> = ({ tie = 1, seal1 = 0, seal2 = 
   const g = ss(0, 0.55, tie), wrap = clamp01((tie - 0.5) / 0.35), ends = ss(0.82, 1, tie), sk = useGeo(() => sackGeo(g, seed), [g, seed]), cl = cloth('#b99a68', 'coarse');
   const cord = useGeo(() => { const T = 4.6, n = 60, pts: V3[] = []; for (let i = 0; i <= n; i++) { const q = (i / n) * Math.max(0.02, wrap), a = 1.35 - q * T * 6.2832; pts.push([Math.cos(a) * 0.0262, 0.1635 + q * 0.015 + 0.0012 * Math.sin(a), Math.sin(a) * 0.0262]); } return cordGeo(pts, 0.0024, 170); }, [wrap]);
   const tail = useGeo(() => { // from the knot down over the shoulder of the bag, the two ends laid together
-    const e = Math.max(0.03, ends), full = (s: number): V3[] => [[0.003 * s, 0.171, 0.028], [0.009 * s, 0.17, 0.038], [0.014 * s, 0.16, 0.053], [0.011 * s, 0.145, 0.084], [0.004 * s, 0.121, 0.113], [0.004 * s, 0.098, 0.1262], [0.012 * s, 0.072, 0.1335], [0.02 * s + 0.004, 0.05, 0.133]];
+    const e = Math.max(0.03, ends), full = (s: number): V3[] => [[0.003 * s, 0.171, 0.028], [0.008 * s, 0.163, 0.0315], [0.011 * s, 0.153, 0.039], [0.0115 * s, 0.144, 0.066], [0.008 * s, 0.135, 0.0905], [0.004 * s, 0.119, 0.1125], [0.004 * s, 0.098, 0.1262], [0.012 * s, 0.072, 0.1335], [0.02 * s + 0.004, 0.05, 0.133]];
     const cut = (P: V3[]) => { const c = new THREE.CatmullRomCurve3(P.map((p) => new THREE.Vector3(...p)), false, 'centripetal'); return Array.from({ length: 12 }, (_, i): V3 => { const v = c.getPointAt((i / 11) * e); return [v.x, v.y, v.z]; }); };
     return bake([{ g: cordGeo(cut(full(1)), 0.0023, 50) }, { g: cordGeo(cut(full(-1)), 0.0023, 50) }]);
   }, [ends]);
@@ -848,8 +850,9 @@ export const MoneyBag: React.FC<MoneyBagProps> = ({ tie = 1, seal1 = 0, seal2 = 
       <Me g={sk} m={cl} />
       {g < 0.75 && <CoinPile count={150} max={150} kind="varaha" spread={0.05} position={[0, mix(0.128, 0.09, g), 0]} scale={[1.5 * (1 - 0.5 * g), 1.3 * (1 - 0.5 * g), 1.5 * (1 - 0.5 * g)]} />}
       {wrap > 0 && <Me g={cord} m={jute} />}
-      {ends > 0 && <><Me g={tail} m={jute} /><Me g={once('bagknot', () => bake([{ g: cordGeo([[-0.012, 0.004, 0.001], [-0.004, 0.009, 0.006], [0.008, 0.004, 0.008], [0.01, -0.006, 0.004], [-0.002, -0.008, 0.008], [-0.01, 0.001, 0.009], [0.002, 0.007, 0.011], [0.012, -0.002, 0.004]], 0.0026, 90) }]))} m={jute} position={[0, 0.1695, 0.0265]} scale={mix(0.5, 1, ends)} /></>}
-      <LacPress p={seal1} r={0.021} device={1} stamp={stamps} position={[0, 0.1655, 0.0325]} rotation={[1.05, 0, 0]} />
+      {ends > 0 && <><Me g={tail} m={jute} /><Me g={once('bagknot', () => bake([{ g: cordGeo([[-0.012, 0.004, 0.001], [-0.004, 0.009, 0.006], [0.008, 0.004, 0.008], [0.01, -0.006, 0.004], [-0.002, -0.008, 0.008], [-0.01, 0.001, 0.009], [0.002, 0.007, 0.011], [0.012, -0.002, 0.004]], 0.0026, 90) }]))} m={jute} position={[0, 0.1695, 0.0265]} scale={mix(0.5, 1, ends) * (1 - 0.3 * ss(0, 0.25, seal1))} /></>}
+      <LacPress p={seal1} r={0.021} device={1} stamp={stamps} position={[0, 0.168, 0.0365]} rotation={[1.05, 0, 0]} />
+      {seal1 > 0 && <Me g={once('lacback', () => shade(new THREE.SphereGeometry(1, 28, 18), () => 0.8))} m={plain('softlac2', () => new THREE.MeshStandardMaterial({ color: '#6e0f0a', roughness: 0.3, vertexColors: true }))} position={[0, 0.1675, 0.0335]} rotation={[1.05, 0, 0]} scale={[0.0165 * ss(0, 0.3, seal1), 0.0052 * ss(0, 0.3, seal1), 0.0165 * ss(0, 0.3, seal1)]} />}
       <LacPress p={seal2} r={0.0165} device={2} stamp={stamps} position={[0.001, 0.106, 0.1225]} rotation={[1.17, 0.18, 0]} />
     </group></group>
   );
@@ -874,13 +877,13 @@ const marigold = (big = 1) => once(`marigold|${big}`, () => {
   return bake(out);
 });
 /** A loose marigold head, about 3 cm across. color 'orange' | 'yellow' | 'red'. Origin = bottom centre. */
-export const Marigold: React.FC<GroupProps & { color?: 'orange' | 'yellow' | 'red' }> = ({ color = 'orange', ...rest }) => <group {...rest}><Me g={marigold()} m={paint({ orange: '#ee7a10', yellow: '#f2b51c', red: '#a51a18' }[color], 0.75, 0, THREE.DoubleSide)} /></group>;
+export const Marigold: React.FC<GroupProps & { color?: 'orange' | 'yellow' | 'red' }> = ({ color = 'orange', ...rest }) => <group {...rest}><Me g={marigold()} m={paint({ orange: '#d65a06', yellow: '#dd9608', red: '#a51a18' }[color], 0.75, 0, THREE.DoubleSide)} /></group>;
 /** Broad round brass tray with a raised rim. r = radius in metres (0.27). Origin = bottom centre; lay things at y = 0.008. */
 export const BrassTray: React.FC<GroupProps & { r?: number }> = ({ r = 0.27, ...rest }) => (
   <group {...rest}><Me g={once(`thali|${r}`, () => { const g = new THREE.LatheGeometry(([[0, 0], [r * 0.9, 0], [r * 0.95, 0.004], [r * 0.985, 0.026], [r * 1.005, 0.03], [r * 1.012, 0.034], [r, 0.037], [r * 0.985, 0.034], [r * 0.972, 0.029], [r * 0.935, 0.0085], [r * 0.9, 0.006], [r * 0.7, 0.0062], [0, 0.0055]] as [number, number][]).map(([a, b]) => new THREE.Vector2(Math.max(a, 1e-6), b)), 120), p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 0.2, p.getZ(i) / 0.2 + p.getY(i) * 5); return shade(toCreasedNormals(flat(g), 0.5), (q) => { const R = Math.hypot(q.x, q.z) / r; return (1 - 0.4 * Math.exp(-(((R - 0.8) / 0.006) ** 2)) - 0.4 * Math.exp(-(((R - 0.77) / 0.004) ** 2))) * (R > 0.97 ? 1.2 : 1); }); })} m={beaten('tray', [202, 150, 70], 0.16, 0.36)} /></group>
 );
 /** Folded silk with a gold-thread border, w x d metres, about 2.4 cm thick. Origin = bottom centre. */
-export const FoldedSilk: React.FC<GroupProps & { w?: number; d?: number; h?: number; color?: string; seed?: number }> = ({ w = 0.34, d = 0.3, h = 0.022, color = '#8f1626', seed = 1, ...rest }) => {
+export const FoldedSilk: React.FC<GroupProps & { w?: number; d?: number; h?: number; color?: string; seed?: number }> = ({ w = 0.34, d = 0.3, h = 0.022, color = '#6e1019', seed = 1, ...rest }) => {
   const zari = plain('zari', () => relief('zari0', { N: 256, metal: 0.85, rough: 0.42, env: 1.5, k: 0.5, low: [120, 74, 20], mid: [214, 158, 62], high: [250, 206, 116], h: (x, y) => 0.5 + 0.25 * Math.sin(x * 32 * 6.2832) * Math.sin(y * 32 * 6.2832) + 0.2 * Math.sign(Math.sin((x + Math.abs((y * 4) % 1 - 0.5) * 0.25) * 8 * 6.2832)) }));
   const fold = (i: number, n: number, border: boolean) => once(`silk|${w}|${d}|${h}|${seed}|${i}|${border}`, () => {
     const hh = h / n, r = rng(seed * 19 + i), a = r() * 6, W = w * (1 - i * 0.012) / 2, D = d * (1 - i * 0.02) / 2;
@@ -903,20 +906,22 @@ export type KeyBunchProps = GroupProps & {
 };
 /** A 20 cm iron ring with old keys, on folded silk on a brass tray. Origin = bottom centre of the tray (54 cm across). */
 export const KeyBunch: React.FC<KeyBunchProps> = ({ lift = 0, sway = 0, keys = 14, tray = true, seed = 1, ...rest }) => {
-  const L = clamp01(lift), rise = ss(0.0, 1, L), stand = ss(0, 0.5, L), hang = ss(0.12, 0.72, L), R = 0.1, RR = 0.0046, base = tray ? 0.031 : 0.003, n = Math.max(3, Math.min(15, Math.round(keys)));
+  const L = clamp01(lift), rise = ss(0.0, 1, L), stand = ss(0, 0.42, L), hang = ss(0.1, 0.62, L), R = 0.1, RR = 0.0046, base = tray ? 0.031 : 0.003, n = Math.max(3, Math.min(15, Math.round(keys)));
   const poses = useMemo(() => {
     const r = rng(seed * 43 + 5), sizes = [1.3, 0.92, 1.12, 0.8, 1.2, 0.95, 0.74, 1.05, 0.86, 1.25, 0.78, 1, 0.9, 1.1, 0.72];
     return Array.from({ length: n }, (_, i) => { const u = (i + 0.5) / n; return { s: sizes[i % 15], style: (i * 3 + (i > 7 ? 1 : 0)) % 4, brass: i === 3 || i === 9, th0: -Math.PI / 2 + (u - 0.5) * 5.1, th1: -Math.PI / 2 + (u - 0.5) * 0.92, dev: (r() - 0.5) * 0.9 + (i % 5 === 2 ? Math.PI * 0.9 : 0), roll: (i % 2 ? 1 : -1) * (1.08 + r() * 0.12), fan: (u - 0.5) * 0.5 + (r() - 0.5) * 0.08, ph: r(), back: (r() - 0.5) * 0.12 }; });
   }, [n, seed]);
-  const swing = sway * DEG, C = new THREE.Vector3(0, mix(base + RR, 0.375, rise), mix(-0.035, -0.02, rise)), top = 1.2;
+  const swing = sway * DEG, C = new THREE.Vector3(0, Math.max(mix(base + RR, 0.375, rise), base + RR + R * Math.sin((stand * Math.PI) / 2)), mix(-0.035, -0.02, rise)), top = 1.2;
   // the whole bunch swings about a point on the cord above it
   const Qs = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), swing), piv = new THREE.Vector3(0, top, C.z);
   const Qr = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2 * (1 - stand), 0.28 * Math.sin(L * 2.2) * (1 - hang * 0.4), 0)); // ring in its XY plane
   const place = (v: THREE.Vector3) => (L > 0 ? v.sub(piv).applyQuaternion(Qs).add(piv) : v);
   const items = poses.map((k, i) => {
     const th = mix(k.th0, k.th1, hang), on = new THREE.Vector3(Math.cos(th) * R, Math.sin(th) * R, 0).applyQuaternion(Qr).add(C);
-    const a = k.th0 + k.dev, flatDir = new THREE.Vector3(Math.cos(a), -0.05 - 0.02 * (i % 3), -Math.sin(a)).normalize(), lag = sway * DEG * 0.5 * Math.cos(k.ph * 2) + 0.25 * Math.sin(Math.PI * hang) * Math.sin(k.ph * 7);
-    const down = new THREE.Vector3(Math.sin(k.fan + lag), -Math.cos(k.fan + lag), k.back).normalize(), dir = flatDir.clone().lerp(down, hang).normalize();
+    // a key hangs as far as the cloth below lets it: the steeper, the higher its eye
+    const drop = Math.min(1, Math.max(0.05 + 0.02 * (i % 3), (on.y - base - 0.004) / (0.128 * k.s))), out = Math.sqrt(1 - drop * drop), free = ss(0.8, 1, drop);
+    const a = k.th0 + k.dev, flatDir = new THREE.Vector3(Math.cos(a) * out, -drop, -Math.sin(a) * out).normalize(), lag = sway * DEG * 0.5 * Math.cos(k.ph * 2) + 0.25 * Math.sin(Math.PI * hang) * Math.sin(k.ph * 7);
+    const down = new THREE.Vector3(Math.sin(k.fan + lag), -Math.cos(k.fan + lag), k.back).normalize(), dir = flatDir.clone().lerp(down, Math.max(free, ss(0.5, 0.7, L))).normalize();
     // key's -Y goes along dir; its bow plane (YZ) stands upright, rolled nearly flat while it lies
     const y = dir.clone().negate(), ref = Math.abs(y.y) > 0.96 ? new THREE.Vector3(1, 0, 0).applyQuaternion(Qr) : new THREE.Vector3(0, 1, 0).cross(y).normalize(), x0 = ref.sub(y.clone().multiplyScalar(ref.dot(y))).normalize(), hx = new THREE.Vector3(1, 0, 0).sub(y.clone().multiplyScalar(y.x)).normalize();
     const x = x0.lerp(hx, ss(0.4, 0.95, hang)).normalize(), z = x.clone().cross(y), q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), k.roll * (1 - hang) + (k.ph - 0.5) * 0.9 * hang));
@@ -945,19 +950,25 @@ const sheets = new Map<string, Sheet>();
 const sheet = (look: PageLook, seed: number): Sheet => {
   const key = `${look}|${seed}`; let s = sheets.get(key); if (s) return s;
   const r = rng(seed * 419 + 11), pens: Pen[] = [], ink = look === 'ledger' ? 'rgba(30,26,52,0.9)' : 'rgba(34,32,34,0.86)', red = 'rgba(138,28,20,0.88)';
-  const tick = (x: number, y: number, h: number, n: number, c: string) => { for (let i = 0; i < n; i++) { const a = x + i * h * 0.72, k = Math.floor(r() * 5), p: number[] = []; if (k === 0) p.push(a + h * 0.2, y, a + h * 0.14, y + h); else if (k === 1) arcPts(a + h * 0.25, y + h * 0.5, h * 0.2, h * 0.46, -2.2, 2.4, p); else if (k === 2) { p.push(a, y + h * 0.1, a + h * 0.46, y + h * 0.1, a + h * 0.12, y + h); } else if (k === 3) { arcPts(a + h * 0.24, y + h * 0.28, h * 0.2, h * 0.26, 0.4, 6.0, p); p.push(a + h * 0.4, y + h); } else { p.push(a + h * 0.08, y, a, y + h * 0.6, a + h * 0.46, y + h * 0.6); } pens.push({ p, s: 0, l: 0, w: h * 0.115, c }); } };
+  /** stands where an amount would stand: made-up marks (ripple, dash over a dot, cup with a dot, two short dashes, flat zigzag). None is a digit of any script. */
+  const tick = (x: number, y: number, h: number, n: number, c: string) => { for (let i = 0; i < n; i++) {
+    const a = x + i * h * 0.78, m = y + h * (0.5 + (r() - 0.5) * 0.1), k = Math.floor(r() * 5), put = (p: number[], w = 0.105) => pens.push({ p, s: 0, l: 0, w: h * w, c }), wave = (y0: number, amp: number, turns: number) => { const p: number[] = []; for (let e = 0; e <= 14; e++) p.push(a + (h * 0.56 * e) / 14, y0 + Math.sin((e / 14) * 6.2832 * turns) * h * amp); return p; };
+    if (k === 0) put(wave(m, 0.1, 1)); else if (k === 1) { put([a, m, a + h * 0.54, m - h * 0.03]); put([a + h * 0.26, m + h * 0.26, a + h * 0.29, m + h * 0.27], 0.17); }
+    else if (k === 2) { const p: number[] = []; for (let e = 0; e <= 10; e++) p.push(a + (h * 0.56 * e) / 10, m + Math.sin((e / 10) * Math.PI) * h * 0.2); put(p); put([a + h * 0.27, m - h * 0.16, a + h * 0.3, m - h * 0.15], 0.17); }
+    else if (k === 3) { put([a, m - h * 0.13, a + h * 0.36, m - h * 0.15]); put([a + h * 0.18, m + h * 0.13, a + h * 0.56, m + h * 0.12]); } else put(wave(m + h * 0.05, 0.075, 2));
+  } };
   if (look === 'ledger') {
     lineOf(pens, r, 330, 690, 58, 30, 3.6, undefined, ink, 0.12);
     for (let i = 0; i < 26; i++) { const y = 152 + i * 47, head = i % 9 === 0; tick(62, y + 6, 22, 1 + Math.floor(r() * 2), ink); lineOf(pens, r, head ? 210 : 144, head ? 460 : 330 + r() * 210, y, head ? 28 : 24, head ? 3.5 : 2.9, undefined, head ? red : ink, 0.12); if (!head) { if (r() > 0.18) tick(622, y + 5, 24, 2 + Math.floor(r() * 4), ink); if (r() > 0.4) tick(812, y + 5, 24, 3 + Math.floor(r() * 3), i % 5 === 3 ? red : ink); } }
   } else if (look === 'print') {
     lineOf(pens, r, 330, 700, 150, 30, 4.2, undefined, ink);
     for (let i = 0; i < 27; i++) { const y = 236 + i * 38; if (i % 9 === 8) continue; lineOf(pens, r, i % 9 === 0 ? 190 : 140, i % 9 === 7 ? 520 : 890, y, 18, 2.7, undefined, ink); }
-  } else { for (let i = 0; i < 3; i++) lineOf(pens, r, 120, i === 2 ? 560 : 900, 200 + i * 34, 15, 2.3, undefined, ink); for (let i = 0; i < 20; i++) { const y = 366 + i * 44; lineOf(pens, r, 136, 280 + r() * 240, y, 15, 2.3, undefined, ink); tick(640, y, 17, 4, ink); tick(790, y, 17, 4, ink); } }
+  } else { for (let i = 0; i < 3; i++) lineOf(pens, r, 120, i === 2 ? 560 : 900, 200 + i * 34, 17, 3.2, undefined, ink); for (let i = 0; i < 20; i++) { const y = 366 + i * 44; lineOf(pens, r, 136, 280 + r() * 240, y, 18, 3.4, undefined, ink); tick(640, y, 20, 4, ink); tick(790, y, 20, 4, ink); } }
   s = { pens, total: measure(pens, 14) }; sheets.set(key, s); return s;
 };
 const paper = (look: PageLook, seed: number) => still(`paper|${look}|${seed}`, PW, PH, (g) => {
   const r = rng(seed * 71 + 3), old = look !== 'report';
-  g.fillStyle = look === 'ledger' ? '#e2d2a8' : old ? '#e9dcbc' : '#f1efe8'; g.fillRect(0, 0, PW, PH);
+  g.fillStyle = look === 'ledger' ? '#e2d2a8' : old ? '#e9dcbc' : '#cfccc1'; g.fillRect(0, 0, PW, PH);
   if (old) { blotch(g, PW, PH, r, 40, [60, 320], (a) => `rgba(156,112,56,${a})`, [0.02, 0.1]); for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(110,74,34,${r() * 0.16})`; g.fillRect(r() * PW, r() * PH, 1 + r() * 3, 1); } const e = g.createRadialGradient(PW / 2, PH / 2, PH * 0.38, PW / 2, PH / 2, PH * 0.72); e.addColorStop(0, 'rgba(120,76,30,0)'); e.addColorStop(1, 'rgba(120,76,30,0.4)'); g.fillStyle = e; g.fillRect(0, 0, PW, PH); }
   if (look === 'ledger') { g.lineWidth = 1.8; g.strokeStyle = 'rgba(66,92,136,0.42)'; for (let y = 134; y < PH - 50; y += 47) { g.beginPath(); g.moveTo(36, y + 47); g.lineTo(PW - 36, y + 47); g.stroke(); } g.strokeStyle = 'rgba(166,44,34,0.6)'; g.lineWidth = 2.6; for (const x of [122, 128, 600, 784, 960]) { g.beginPath(); g.moveTo(x, 118); g.lineTo(x, PH - 40); g.stroke(); } g.beginPath(); g.moveTo(36, 118); g.lineTo(PW - 36, 118); g.moveTo(36, 124); g.lineTo(PW - 36, 124); g.stroke(); }
   if (look === 'report') { g.fillStyle = '#31506b'; g.fillRect(120, 108, 520, 30); g.fillStyle = 'rgba(49,80,107,0.35)'; g.fillRect(120, 150, 300, 14); g.fillStyle = 'rgba(49,80,107,0.16)'; g.fillRect(120, 312, 790, 40); for (let i = 0; i < 20; i += 2) { g.fillStyle = 'rgba(49,80,107,0.055)'; g.fillRect(120, 356 + i * 44, 790, 44); } g.strokeStyle = 'rgba(49,80,107,0.4)'; g.lineWidth = 2; for (const y of [312, 352, 1238]) { g.beginPath(); g.moveTo(120, y); g.lineTo(910, y); g.stroke(); } for (const x of [600, 755]) { g.beginPath(); g.moveTo(x, 312); g.lineTo(x, 1238); g.stroke(); } }
@@ -968,17 +979,17 @@ const drawPage = (g: Ctx, look: PageLook, seed: number, write: number, gutter: '
   for (const q of s.pens) { if (q.s >= head) break; g.strokeStyle = q.c ?? '#222'; g.lineWidth = q.w; trace(g, q, head - q.s); }
   const x0 = gutter === 'l' ? 0 : PW, x1 = gutter === 'l' ? 150 : PW - 150, gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, 'rgba(40,22,8,0.62)'); gr.addColorStop(0.3, 'rgba(40,22,8,0.22)'); gr.addColorStop(1, 'rgba(40,22,8,0)'); g.fillStyle = gr; g.fillRect(0, 0, PW, PH);
 };
-const pageStill = (look: PageLook, seed: number, gutter: 'l' | 'r') => plain(`pg|${look}|${seed}|${gutter}`, () => { const c = still(`pgc|${look}|${seed}|${gutter}`, PW, PH, (g) => drawPage(g, look, seed, 1, gutter)), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: look === 'report' ? 0.7 : 0.92, vertexColors: true }); });
+const pageStill = (look: PageLook, seed: number, gutter: 'l' | 'r', blank = false) => plain(`pg|${look}|${seed}|${gutter}|${blank}`, () => { const c = still(`pgc|${look}|${seed}|${gutter}|${blank}`, PW, PH, (g) => drawPage(g, look, seed, blank ? 0 : 1, gutter)), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: look === 'report' ? 0.7 : 0.92, vertexColors: true }); });
 const edges = (look: PageLook) => plain(`edges|${look}`, () => new THREE.MeshStandardMaterial({ map: canvasMap(`edges|${look}`, 256, 256, (g, W, H) => { const r = rng(5), old = look !== 'report'; g.fillStyle = old ? '#d9c79b' : '#e6e3da'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 1.7) { g.fillStyle = r() < 0.55 ? `rgba(${old ? '84,58,26' : '90,90,96'},${0.1 + r() * (old ? 0.4 : 0.26)})` : `rgba(255,250,232,${r() * 0.5})`; g.fillRect(0, y, W, 0.6 + r()); } if (old) blotch(g, W, H, r, 12, [20, 80], (a) => `rgba(120,78,30,${a})`, [0.04, 0.16]); }), roughness: 0.92, vertexColors: true }));
 
 type BindingProps = {
   w: number; d: number; h: number; /** board thickness */ ct: number; /** square: board overhang */ sq: number;
   open: number; /** share of the pages that goes over with the cover */ lf: number; turn: number; write: number;
-  look: PageLook; seed: number; board: THREE.Material; spine: THREE.Material; corners?: THREE.Material; round: number; spiral?: boolean; ribbon?: number; bands?: number; boardUV: number;
+  look: PageLook; seed: number; board: THREE.Material; spine: THREE.Material; corners?: THREE.Material; round: number; spiral?: boolean; ribbon?: number; bands?: number; boardUV: number; blank?: boolean;
   front?: React.ReactNode; spineFace?: React.ReactNode;
 };
 /** Closed book lying on its back: spine edge at x = 0, pages toward +X, head toward -Z, y = 0..h. Opens to the left about the spine. */
-const Binding: React.FC<BindingProps> = ({ w, d, h, ct, sq, open, lf, turn, write, look, seed, board, spine, corners, round, spiral, ribbon = 0, bands = 0, boardUV, front, spineFace }) => {
+const Binding: React.FC<BindingProps> = ({ w, d, h, ct, sq, open, lf, turn, write, look, seed, board, spine, corners, round, spiral, ribbon = 0, bands = 0, boardUV, front, spineFace, blank }) => {
   const o = clamp01(open), e = ss(0, 1, o), blk = h - 2 * ct, hR = blk * (1 - lf), hL = blk * lf, pw = w - sq, pd = d - 2 * sq, yR = ct + hR, yL = ct + hL, flat01 = ss(0.35, 1, o), x0 = spiral ? 0.008 : 0.002;
   const page = useCanvas(PW, PH, (g) => drawPage(g, look, seed + Math.ceil(turn - 1e-6) * 2, write, 'l'), [look, seed, Math.ceil(turn - 1e-6), write]);
   const pm1 = useMemo(() => new THREE.MeshStandardMaterial({ map: page, roughness: look === 'report' ? 0.7 : 0.92, vertexColors: true }), [page, look]);
@@ -1014,19 +1025,19 @@ const Binding: React.FC<BindingProps> = ({ w, d, h, ct, sq, open, lf, turn, writ
       {strip && corners && <><Me g={strip} m={corners} position={[w * 0.1, ct / 2, 0]} /><Me g={cornerGeo} m={corners} /></>}
       <Me g={block(hR, 'r')} m={edges(look)} position={[pw / 2, ct + hR / 2 - 0.0002, 0]} />
       <Me g={right} m={pm1} position={[0, yR, 0]} noCast />
-      {o > 0.02 && <Me g={left} m={pageStill(look, seed + 1 + k * 2, 'r')} position={[0, yL, 0]} scale={o > 0.985 ? 1 : 0.0001} noCast />}
+      {o > 0.02 && <Me g={left} m={pageStill(look, seed + 1 + k * 2, 'r', blank)} position={[0, yL, 0]} scale={o > 0.985 ? 1 : 0.0001} noCast />}
       {!spiral && <Me g={spineGeo} m={spine} />}
       {o < 0.4 && spineFace}
       <group position={[0, h / 2, 0]} rotation={[0, 0, Math.PI * e]}><group position={[0, -h / 2, 0]}>
         <Me g={cover('f')} m={board} position={[w / 2 + 0.002, h - ct / 2, 0]} />
         {strip && corners && <><Me g={strip} m={corners} position={[w * 0.1, h - ct / 2, 0]} /><Me g={cornerGeo} m={corners} position={[0, h - ct, 0]} /></>}
         <Me g={block(hL, 'l')} m={edges(look)} position={[pw / 2, h - ct - hL / 2, 0]} />
-        {o <= 0.985 && o > 0.02 && <group position={[0, h - ct - hL, 0]} rotation={[Math.PI, 0, 0]}><Me g={once(`under|${w}|${d}`, () => { const g = grid(2, 2, (u, v) => [u * pw, 0.0004, (v - 0.5) * pd]); const uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, 1 - uv.getX(i), uv.getY(i)); return g; })} m={pageStill(look, seed + 1, 'r')} noCast /></group>}
+        {o <= 0.985 && o > 0.02 && <group position={[0, h - ct - hL, 0]} rotation={[Math.PI, 0, 0]}><Me g={once(`under|${w}|${d}`, () => { const g = grid(2, 2, (u, v) => [u * pw, 0.0004, (v - 0.5) * pd]); const uv = g.attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setXY(i, 1 - uv.getX(i), uv.getY(i)); return g; })} m={pageStill(look, seed + 1, 'r', blank)} noCast /></group>}
         {front}
       </group></group>
-      {rising > 0 && <><Me g={up} m={pageStill(look, seed + k * 2, 'l')} /><Me g={dn} m={pageStill(look, seed + 3 + k * 2, 'r')} noCast /></>}
+      {rising > 0 && <><Me g={up} m={pageStill(look, seed + k * 2, 'l', blank)} /><Me g={dn} m={pageStill(look, seed + 3 + k * 2, 'r', blank)} noCast /></>}
       {spiral && <Copies geometry={once(`coil|${h}`, () => shade(ring(h * 0.5 + 0.0045, 0.0009, 'steel', { seg: 30, rs: 7, k: 2 }), () => 1))} material={pm('steel')} castShadow items={Array.from({ length: ringN * 2 }, (_, i): Copy => ({ p: [0, h / 2, ((Math.floor(i / 2) + 0.5) / ringN - 0.5) * d * 0.94 + (i % 2 ? 0.0011 : -0.0011)] }))} />}
-      {ribbon > 0 && <Me g={once(`ribbon|${w}|${d}|${h}`, () => { const P: V3[] = [[0.004, 0.0012, -pd / 2], [w * 0.2, 0.0066, -pd * 0.2], [w * 0.3, 0.0056, pd * 0.12], [w * 0.34, 0.003, pd * 0.42], [w * 0.345, 0.0012, pd / 2 + 0.004], [w * 0.35, -hR * 0.6, pd / 2 + 0.016], [w * 0.37, -yR + 0.003, pd / 2 + 0.032], [w * 0.43, -yR + 0.0014, pd / 2 + 0.062]], c = new THREE.CatmullRomCurve3(P.map((q) => new THREE.Vector3(...q)), false, 'centripetal'); return grid(5, 80, (u, v) => { const q = c.getPointAt(v), a = u - 0.5; return [q.x + a * 0.011, q.y + 0.0012 + 0.0008 * Math.sin(v * 30) * a, q.z + a * 0.003]; }, { uv: [0.4, 9], ao: (u) => 0.8 + 0.5 * Math.min(u, 1 - u) }); })} m={cloth('#b0181c', 'silk')} position={[0, yR, 0]} scale={[ribbon, 1, 1]} />}
+      {ribbon > 0 && <Me g={once(`ribbon|${w}|${d}|${h}`, () => { const P: V3[] = [[0.004, 0.0012, -pd / 2], [w * 0.2, 0.0066, -pd * 0.2], [w * 0.3, 0.0056, pd * 0.12], [w * 0.34, 0.003, pd * 0.42], [w * 0.345, 0.0012, pd / 2 + 0.004], [w * 0.35, -hR * 0.6, pd / 2 + 0.016], [w * 0.37, -yR + 0.003, pd / 2 + 0.032], [w * 0.43, -yR + 0.0014, pd / 2 + 0.062]], c = new THREE.CatmullRomCurve3(P.map((q) => new THREE.Vector3(...q)), false, 'centripetal'); return grid(5, 80, (u, v) => { const q = c.getPointAt(v), a = u - 0.5, x = q.x + a * 0.011, dp = Math.min(0.011, Math.min(hR, hL) * 0.7 + 0.002), page0 = -dp * Math.exp(-x / (w * 0.045)) + Math.min(0.007, hR * 0.3) * Math.exp(-(((x / w - 0.24) / 0.2) ** 2)) + 0.0004, on = 1 - ss(pd / 2 - 0.004, pd / 2 + 0.006, q.z); return [x, mix(q.y, page0, on) + 0.0011 + 0.0006 * (1 + Math.sin(v * 21)), q.z + a * 0.003]; }, { uv: [0.4, 9], ao: (u) => 0.8 + 0.5 * Math.min(u, 1 - u) }); })} m={cloth('#8a1216', 'silk')} position={[0, yR, 0]} scale={[ribbon, 1, 1]} />}
     </group>
   );
 };
@@ -1034,6 +1045,7 @@ export type LedgerProps = GroupProps & {
   /** 0..1: the cover (with a third of the pages) swings over to the left */ open?: number;
   /** pages turned so far: 0..n, fractions = a page in the air. Needs open = 1 */ turn?: number;
   /** 0..1: rows of ink appear on the right-hand page, top to bottom */ write?: number;
+  /** every page except the right-hand one stays ruled but empty (with write = 0: a wholly blank spread) */ blank?: boolean;
   /** show the red silk bookmark on the right-hand page */ ribbon?: boolean;
   /** 'old' = thick cloth and leather account book, 'modern' = printed report */ kind?: 'old' | 'modern';
   /** modern only: 'spiral' wire or 'glued' back */ back?: 'spiral' | 'glued';
@@ -1042,12 +1054,12 @@ export type LedgerProps = GroupProps & {
 /** Size when closed: width (X), depth (Z), height. */
 export const LEDGER = { old: [0.27, 0.38, 0.062] as V3, modern: [0.21, 0.297, 0.013] as V3 };
 /** Account book. Origin = bottom centre of the CLOSED book; open, it reaches from x = -1.5 w to +0.5 w, spine at x = -w / 2. */
-export const Ledger: React.FC<LedgerProps> = ({ open = 0, turn = 0, write = 0, ribbon = false, kind = 'old', back = 'spiral', color, seed = 1, ...rest }) => {
+export const Ledger: React.FC<LedgerProps> = ({ open = 0, turn = 0, write = 0, blank = false, ribbon = false, kind = 'old', back = 'spiral', color, seed = 1, ...rest }) => {
   const [w, d, h] = LEDGER[kind], old = kind === 'old';
   return (
     <group {...rest}><group position={[-w / 2, 0, 0]}>
-      {old ? <Binding w={w} d={d} h={h} ct={0.0036} sq={0.006} open={open} lf={0.36} turn={turn} write={write} look="ledger" seed={seed} board={cloth(color ?? '#7a1f1a', 'plain')} spine={leather()} corners={leather()} round={0.012} bands={4} ribbon={ribbon ? ss(0.98, 1, open) : 0} boardUV={0.07} />
-        : <Binding w={w} d={d} h={h} ct={0.0009} sq={0.001} open={open} lf={0.3} turn={turn} write={write} look="report" seed={seed} board={card(color ?? '#e9e6dc')} spine={card(color ?? '#e9e6dc')} round={0.0008} spiral={back === 'spiral'} ribbon={0} boardUV={0.2}
+      {old ? <Binding w={w} d={d} h={h} ct={0.0036} sq={0.006} open={open} lf={0.36} turn={turn} write={write} blank={blank} look="ledger" seed={seed} board={cloth(color ?? '#7a1f1a', 'plain')} spine={leather()} corners={leather()} round={0.012} bands={4} ribbon={ribbon ? ss(0.98, 1, open) : 0} boardUV={0.07} />
+        : <Binding w={w} d={d} h={h} ct={0.0009} sq={0.001} open={open} lf={0.3} turn={turn} write={write} blank={blank} look="report" seed={seed} board={card(color ?? '#cbc7ba')} spine={card(color ?? '#cbc7ba')} round={0.0008} spiral={back === 'spiral'} ribbon={0} boardUV={0.2}
           front={<Me g={once('repband', () => bake([{ g: shade(flat(new THREE.PlaneGeometry(0.21 - 0.03, 0.05)), () => 1), p: [0.112, h + 0.0004, -0.04], r: [-Math.PI / 2, 0, 0] }, { g: shade(flat(new THREE.PlaneGeometry(0.11, 0.004)), () => 1), p: [0.077, h + 0.0004, 0.004], r: [-Math.PI / 2, 0, 0] }]))} m={paint('#2f5a49', 0.6)} noCast />} />}
     </group></group>
   );
@@ -1065,8 +1077,8 @@ export type BookVolumeProps = GroupProps & {
 /** Width (X), height (Z when lying) of a volume, and its labels: front label centre and size; spine label centre measured from the foot, and size. */
 export const BOOK = { w: 0.15, h: 0.225, frontLabel: { x: 0.008, z: -0.035, w: 0.092, d: 0.062 }, spineLabel: { up: 0.158, h: 0.05 } };
 /** A plain cloth-bound printed book. Origin = bottom centre, lying or standing. */
-export const BookVolume: React.FC<BookVolumeProps> = ({ color = '#6b1f24', thickness = 0.034, label = true, open = 0, stand = 0, turn = 0, seed = 1, ...rest }) => {
-  const { w, h: H, frontLabel: F, spineLabel: S } = BOOK, T = thickness, s = clamp01(stand), e = ss(0, 1, s), cl = cloth(color, 'plain'), lab = plain('booklabel', () => new THREE.MeshStandardMaterial({ map: canvasMap('booklabel', 384, 256, (g, W, Q) => { const r = rng(3); g.fillStyle = '#eadfc0'; g.fillRect(0, 0, W, Q); blotch(g, W, Q, r, 18, [20, 120], (a) => `rgba(140,96,44,${a})`, [0.03, 0.13]); g.strokeStyle = 'rgba(110,40,26,0.8)'; g.lineWidth = 4; g.strokeRect(16, 16, W - 32, Q - 32); g.lineWidth = 1.6; g.strokeRect(25, 25, W - 50, Q - 50); }, false), roughness: 0.85, vertexColors: true }));
+export const BookVolume: React.FC<BookVolumeProps> = ({ color = '#4c1a1b', thickness = 0.034, label = true, open = 0, stand = 0, turn = 0, seed = 1, ...rest }) => {
+  const { w, h: H, frontLabel: F, spineLabel: S } = BOOK, T = thickness, s = clamp01(stand), e = ss(0, 1, s), cl = cloth(color, 'plain'), lab = plain('booklabel', () => new THREE.MeshStandardMaterial({ map: canvasMap('booklabel', 384, 256, (g, W, Q) => { const r = rng(3); g.fillStyle = '#eadfc0'; g.fillRect(0, 0, W, Q); blotch(g, W, Q, r, 18, [20, 120], (a) => `rgba(140,96,44,${a})`, [0.03, 0.13]); g.strokeStyle = 'rgba(110,40,26,0.8)'; g.lineWidth = 4; g.strokeRect(16, 16, W - 32, Q - 32); g.lineWidth = 1.6; g.strokeRect(25, 25, W - 50, Q - 50); }, false), roughness: 0.85, vertexColors: true, side: THREE.DoubleSide }));
   // lying -> standing: first onto its tail (x turn), then the spine comes round to the front
   const Q = useMemo(() => new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (Math.PI / 2) * e).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), (Math.PI / 2) * e)), [e]);
   const low = Math.min(...[-1, 1].flatMap((a) => [-1, 1].flatMap((b) => [0, 1].map((c) => new THREE.Vector3(a * w / 2, c * T, b * H / 2).applyQuaternion(Q).y)))), mid = new THREE.Vector3(0, T / 2, 0).applyQuaternion(Q);
@@ -1085,7 +1097,7 @@ export type BookRowProps = GroupProps & {
   /** 0..1 for each of the six books, left to right: it slides 13 cm out of the row toward +Z */ pull?: number[];
   /** cloth colours, left to right */ colors?: string[]; label?: boolean; /** draw the shelf (default true) */ shelf?: boolean;
 };
-const SIX = [['#6b1f24', 0.04, 1], ['#23483a', 0.032, 0.97], ['#8a5a1c', 0.046, 1.03], ['#26375a', 0.03, 0.94], ['#7d3216', 0.037, 1.01], ['#4a2744', 0.05, 0.98]] as [string, number, number][];
+const SIX = [['#4c1a1b', 0.04, 1], ['#1f352a', 0.032, 0.97], ['#64441c', 0.046, 1.03], ['#242e44', 0.03, 0.94], ['#5a2c17', 0.037, 1.01], ['#382238', 0.05, 0.98]] as [string, number, number][];
 /** x of the middle of each book in BookRow, metres; shelf board top is y = 0, spines at z = 0 */
 export const BOOK_ROW_X = (() => { const total = SIX.reduce((s, b) => s + b[1] * b[2] + 0.004, 0); let x = -total / 2; return SIX.map(([, t, s]) => { const m = x + (t * s + 0.004) / 2; x += t * s + 0.004; return m; }); })();
 /** Six cloth-bound volumes on a teak shelf 62 cm wide. Origin = top of the shelf board, middle, in the plane of the spines. */
@@ -1149,13 +1161,13 @@ export const WeddingGoods: React.FC<WeddingGoodsProps> = ({ n = 8, glow = 0, spr
   const camphor = useMemo(() => { const r = rng(21); return Array.from({ length: 64 }, (_, i): Inst => { const a = r() * 6.28, q = Math.sqrt(r()) * 0.055 * (1 - i / 90); return { p: [Math.cos(a) * q, 0.0055 + 0.034 * (i / 64) * (1 - q / 0.08), Math.sin(a) * q], r: [r() * 3, r() * 3, r() * 3], s: 0.7 + r() * 0.6 }; }); }, []);
   return (
     <group {...rest}>
-      {spread && <Me g={once('spread', () => grid(120, 72, (u, v) => { const x = (u - 0.5) * 2.1, z = (v - 0.5) * 1.3, e = Math.min(u, 1 - u, v, 1 - v); return [x + 0.01 * Math.sin(v * 17), 0.003 + 0.0035 * (1 + wob(x * 5, 2, z * 7, 2)) * ss(0, 0.05, e) + 0.004 * Math.max(0, Math.sin(x * 9 + z * 3)) ** 6, z + 0.012 * Math.sin(u * 13)]; }, { uv: [26, 16], ao: (u, v) => { const e = Math.min(u * 2.1, (1 - u) * 2.1, v * 1.3, (1 - v) * 1.3); return e < 0.012 ? 0.7 : e > 0.045 && e < 0.09 ? [1.45, 3.1, 0.9] : e > 0.105 && e < 0.115 ? [1.45, 3.1, 0.9] : 1; } }))} m={cloth('#8c2018', 'plain')} noCast />}
+      {spread && <Me g={once('spread', () => grid(120, 72, (u, v) => { const x = (u - 0.5) * 2.1, z = (v - 0.5) * 1.3, e = Math.min(u, 1 - u, v, 1 - v); return [x + 0.01 * Math.sin(v * 17), 0.003 + 0.0017 * (1 + wob(x * 5, 2, z * 7, 2)) * ss(0, 0.05, e) + 0.0015 * Math.max(0, Math.sin(x * 9 + z * 3)) ** 6, z + 0.012 * Math.sin(u * 13)]; }, { uv: [26, 16], ao: (u, v) => { const e = Math.min(u * 2.1, (1 - u) * 2.1, v * 1.3, (1 - v) * 1.3); return e < 0.012 ? 0.7 : e > 0.045 && e < 0.09 ? [1.45, 3.1, 0.9] : e > 0.105 && e < 0.115 ? [1.45, 3.1, 0.9] : 1; } }))} m={cloth('#6f1712', 'plain')} noCast />}
       <Item n={n} i={0} at={[-0.72, 0.006, -0.26]}><RiceSack seed={1} position={[0, 0, 0]} /><RiceSack seed={2} position={[0.34, 0, -0.14]} rotation={[0, 1, 0]} /><RiceSack open seed={3} position={[0.3, 0, 0.24]} scale={0.86} /></Item>
       <Item n={n} i={1} at={[0.1, 0.006, -0.27]}><Basket fill="#dc9426" seed={1} /><Basket fill="#5f6d24" seed={2} position={[0.33, 0, 0.07]} r={0.15} /><Basket fill="#3a2a22" seed={3} position={[0.2, 0, -0.27]} r={0.15} /></Item>
       <Item n={n} i={2} at={[0.79, 0.006, -0.22]} turn={-0.25}><Many g={once('jagblock', () => { const g = warp(bx(0.13, 0.075, 0.095, 'teak', 0.012, { k: 2, wear: 0.3 }), (v) => { v.addScaledVector(v.clone().normalize(), 0.0028 * wob(v.x * 60, v.y * 60, v.z * 60, 3)); }, 50); return scaleUV(g, 2.2, 0.8); })} m={jaggery()} items={[[-0.07, 0, 0.05, 0.05], [0.07, 0, 0.05, -0.06], [-0.07, 0, -0.06, 0.02], [0.075, 0, -0.055, 0.1], [0, 1, 0.045, 1.5], [-0.06, 1, -0.055, 0.05], [0.07, 1, -0.05, -0.1], [0.01, 2, -0.02, 0.4]].map(([x, l, z, a], i): Inst => ({ p: [x, 0.037 + l * 0.074, z], r: [0, a, 0], c: [0.85 + (i % 3) * 0.12, 0.85 + (i % 3) * 0.12, 0.85 + (i % 3) * 0.12] }))} /></Item>
       <Item n={n} i={3} at={[0.63, 0.006, 0.12]}><GheePot /><GheePot position={[0.22, 0, 0.05]} rotation={[0, 1, 0]} scale={0.9} /><GheePot position={[0.12, 0, 0.2]} rotation={[0, 2, 0]} scale={0.72} /></Item>
       <Item n={n} i={4} at={[-0.66, 0.006, 0.36]} turn={0.18}>{['#a3141e', '#e0a11c', '#8a1230', '#e8b52c'].map((c, k) => <Bolt key={k} color={c} seed={k + 3} position={[0.006 * (k % 2 ? 1 : -1), k * 0.037, 0.004 * (k % 3)]} rotation={[0, 0.03 * (k % 2 ? 1 : -1), 0]} />)}</Item>
-      <Item n={n} i={5} at={[-0.08, 0.006, 0.2]}><BrassTray r={0.14} />{Array.from({ length: 11 }, (_, i) => <Me key={i} g={betel()} m={plain('betelm', () => new THREE.MeshStandardMaterial({ color: '#2f6a22', roughness: 0.42, side: THREE.DoubleSide, vertexColors: true }))} position={[-0.03 + Math.sin(i * 0.42 - 2.1) * 0.035, 0.006 + i * 0.0021, -0.01 + Math.cos(i * 0.42 - 2.1) * 0.03]} rotation={[0.05, i * 0.42 - 2.1, 0.03 * (i % 3)]} />)}<group position={[0.062, 0.006, 0.02]}><Many g={once('areca', () => shade(flat(new THREE.SphereGeometry(1, 14, 10).scale(1, 0.86, 1)), (p) => 0.8 + 0.25 * Math.sin(p.x * 9 + p.y * 14)))} m={paint('#a5703c', 0.7)} items={areca} /></group></Item>
+      <Item n={n} i={5} at={[-0.08, 0.006, 0.2]}><BrassTray r={0.14} />{Array.from({ length: 10 }, (_, i) => <Me key={i} g={betel()} m={plain('betelm', () => new THREE.MeshStandardMaterial({ color: '#2f6a22', roughness: 0.42, side: THREE.DoubleSide, vertexColors: true }))} position={[i < 5 ? -0.05 + i * 0.024 : -0.068 + (i - 5) * 0.023, 0.009 + (i < 5 ? 0 : 0.006) + (i % 5) * 0.0012, (i < 5 ? -0.085 : -0.035) + 0.004 * ((i * 3) % 4)]} rotation={[0.05, -0.18 + 0.07 * ((i * 5) % 6), 0.17]} />)}<group position={[0.088, 0.006, 0.03]}><Many g={once('areca', () => shade(flat(new THREE.SphereGeometry(1, 14, 10).scale(1, 0.86, 1)), (p) => 0.8 + 0.25 * Math.sin(p.x * 9 + p.y * 14)))} m={paint('#a5703c', 0.7)} items={areca} /></group></Item>
       <Item n={n} i={6} at={[0.27, 0.006, 0.31]}><BrassTray r={0.085} /><group position={[0, 0.006, 0]}><Many g={once('camph', () => bake([{ g: bx(0.0145, 0.008, 0.0145, 'plaster', 0.0022, { wear: 0.1 }) }]))} m={plain('camphm', () => new THREE.MeshStandardMaterial({ color: '#f4f6f4', roughness: 0.35, vertexColors: true }))} items={camphor} /></group></Item>
       <Item n={n} i={7} at={[0.09, 0.006, 0.47]}><MangalaPlate glow={glow} /></Item>
     </group>
@@ -1164,11 +1176,11 @@ export const WeddingGoods: React.FC<WeddingGoodsProps> = ({ n = 8, glow = 0, spr
 /** Turmeric-rubbed plate, 26 cm, with rice grains and a mangala sutra: a yellow thread with two small gold discs. glow 0..1. Origin = bottom centre. */
 export const MangalaPlate: React.FC<GroupProps & { glow?: number }> = ({ glow = 0, ...rest }) => (
   <group {...rest}><BrassTray r={0.13} />
-    <Me g={once('turm', () => grid(64, 16, (u, v) => { const a = -u * 6.2832, R = Math.max(1e-4, v) * 0.112 * (1 + 0.025 * Math.sin(a * 5) + 0.015 * Math.sin(a * 11)); return [Math.cos(a) * R, 0.0068 + 0.0009 * wob(Math.cos(a) * v * 9, 1, Math.sin(a) * v * 9) * (1 - v), Math.sin(a) * R]; }, { closed: true, uv: [5, 2], ao: (u, v) => 0.86 + 0.16 * wob(Math.cos(u * 6.28) * v * 6, 4, Math.sin(u * 6.28) * v * 6) }))} m={paint('#dd9a14', 0.9)} noCast />
-    <Me g={once('sutra', () => bake([0, 1, 2].map((k): Part => ({ g: cordGeo(Array.from({ length: 22 }, (_, i): V3 => { const a = -2.2 + (i / 21) * 4.4 + Math.PI / 2 * -1, w = 0.0016 * (k - 1); return [Math.cos(a) * (0.066 + w) * (1 + 0.05 * Math.sin(i * 1.3)), 0.0098 + 0.0007 * k, Math.sin(a) * (0.052 + w) - 0.012 + (i === 0 || i === 21 ? 0.004 : 0)]; }), 0.0012, 120) }))))} m={paint('#f0b51a', 0.8)} />
-    <Me g={once('sutraends', () => bake([-1, 1].map((s): Part => ({ g: cordGeo([[s * 0.0385, 0.0102, 0.0305], [s * 0.028, 0.0102, 0.042], [s * 0.012, 0.0112, 0.049], [s * 0.001, 0.0122, 0.051]], 0.0018, 40) }))))} m={paint('#f0b51a', 0.8)} />
-    {[-1, 1].map((s) => <group key={s} position={[s * 0.0118, 0.0098, 0.0565]} rotation={[-0.06, s * 0.12, s * 0.05]}><Me g={build('tali', () => [{ g: lt([[0, 0], [0.0098, 0], [0.0108, 0.0008], [0.0106, 0.002], [0.0092, 0.0023], [0.0082, 0.0017], [0.006, 0.0021], [0.003, 0.0042], [0, 0.0048]], 'gold', { seg: 40, k: 2 }) }, ...Array.from({ length: 16 }, (_, i): Part => ({ g: dome(0.0008, 'gold', { seg: 6 }), p: [Math.cos(i * 0.3927) * 0.0072, 0.0019, Math.sin(i * 0.3927) * 0.0072], r: [-Math.PI / 2, 0, 0] })), { g: ring(0.0026, 0.0008, 'gold', { seg: 16, rs: 7 }), p: [0, 0.002, -0.0118], r: [Math.PI / 2, 0, 0] }])} m={pm('gold', { rough: 0.8 })} /></group>)}
-    {glow > 0 && <><Glow pos={[0, 0.02, 0.05]} size={0.34} color="#ffb84a" opacity={0.4 * glow} /><Glow pos={[0.012, 0.018, 0.056]} size={0.05} color="#fff0c4" opacity={0.6 * glow} /></>}
+    <Me g={once('turm', () => grid(64, 16, (u, v) => { const a = -u * 6.2832, R = Math.max(1e-4, v) * 0.112 * (1 + 0.025 * Math.sin(a * 5) + 0.015 * Math.sin(a * 11)); return [Math.cos(a) * R, 0.0076 + 0.0005 * wob(Math.cos(a) * v * 9, 1, Math.sin(a) * v * 9) * (1 - v), Math.sin(a) * R]; }, { closed: true, uv: [5, 2], ao: (u, v) => 0.86 + 0.16 * wob(Math.cos(u * 6.28) * v * 6, 4, Math.sin(u * 6.28) * v * 6) }))} m={paint('#dd9a14', 0.9)} noCast />
+    <Me g={once('sutra', () => bake([0, 1, 2].map((k): Part => ({ g: cordGeo(Array.from({ length: 22 }, (_, i): V3 => { const a = -2.2 + (i / 21) * 4.4 + Math.PI / 2 * -1, w = 0.0016 * (k - 1); return [Math.cos(a) * (0.066 + w) * (1 + 0.05 * Math.sin(i * 1.3)), 0.0101 + 0.0007 * k, Math.sin(a) * (0.052 + w) - 0.012 + (i === 0 || i === 21 ? 0.004 : 0)]; }), 0.0012, 120) }))))} m={paint('#f0b51a', 0.8)} />
+    <Me g={once('sutraends', () => bake([-1, 1].map((s): Part => ({ g: cordGeo([[s * 0.0545, 0.0106, 0.021], [s * 0.048, 0.0104, 0.0315], [s * 0.032, 0.0106, 0.041], [s * 0.0125, 0.0118, 0.0452]], 0.0018, 40) }))))} m={paint('#f0b51a', 0.8)} />
+    {[-1, 1].map((s) => <group key={s} position={[s * 0.0118, 0.0098, 0.0565]} rotation={[-0.06, s * 0.12, s * 0.05]}><Me g={build('tali', () => [{ g: lt([[0, 0], [0.0098, 0], [0.0108, 0.0008], [0.0106, 0.002], [0.0092, 0.0023], [0.0082, 0.0017], [0.006, 0.0021], [0.003, 0.0042], [0, 0.0048]], 'gold', { seg: 40, k: 2 }) }, ...Array.from({ length: 16 }, (_, i): Part => ({ g: dome(0.0008, 'gold', { seg: 6 }), p: [Math.cos(i * 0.3927) * 0.0072, 0.0019, Math.sin(i * 0.3927) * 0.0072], r: [-Math.PI / 2, 0, 0] })), { g: ring(0.0026, 0.0008, 'gold', { seg: 16, rs: 7 }), p: [0, 0.002, -0.0118], r: [Math.PI / 2, 0, 0] }])} m={plain('taligold', () => new THREE.MeshStandardMaterial({ color: '#e8b04a', metalness: 0.62, roughness: 0.34, envMapIntensity: 1.6, vertexColors: true }))} /></group>)}
+    {glow > 0 && <><Glow pos={[0, 0.02, 0.05]} size={0.34} color="#ffb84a" opacity={0.4 * glow} depthTest={false} /><Glow pos={[0.012, 0.018, 0.056]} size={0.05} color="#fff0c4" opacity={0.4 * glow} depthTest={false} /></>}
   </group>
 );
 
@@ -1178,14 +1190,14 @@ const leafTex = () => plain('banana', () => { const t = canvasMap('banana', 512,
   for (const s of [-1, 1]) for (let i = -30; i < 130; i++) { const x = i * 5 + r() * 2; g.strokeStyle = r() < 0.5 ? `rgba(20,54,10,${0.1 + r() * 0.2})` : `rgba(190,226,120,${0.06 + r() * 0.16})`; g.lineWidth = 0.7 + r(); g.beginPath(); g.moveTo(x, H / 2); g.quadraticCurveTo(x + 26, H / 2 + s * H * 0.28, x + 38, H / 2 + s * H * 0.52); g.stroke(); }
   g.fillStyle = '#b9cf7e'; g.fillRect(0, H / 2 - 4, W, 8); g.fillStyle = 'rgba(60,90,30,0.5)'; g.fillRect(0, H / 2 + 4, W, 2);
   blotch(g, W, H, r, 16, [16, 90], (a) => `rgba(190,170,60,${a})`, [0.03, 0.14]);
-}, false); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.4, side: THREE.DoubleSide, vertexColors: true }); });
+}, false); return new THREE.MeshStandardMaterial({ map: t, color: '#e6cfa0', roughness: 0.5, envMapIntensity: 0.7, side: THREE.DoubleSide, vertexColors: true }); });
 /** banana-leaf plate 52 x 27 cm, long side along X */
 const plateLeaf = (lod: number) => once(`pleaf|${lod}`, () => flat(grid(lod ? 8 : 40, lod ? 4 : 16, (u, v) => { const x = (u - 0.5) * 0.52, z = (v - 0.5) * 0.27 * (1 - 0.3 * Math.pow(u, 5)) * (1 + 0.012 * Math.sin(u * 31)), q = Math.abs(v - 0.5) * 2; return [x, 0.004 + 0.012 * q * q + 0.0035 * Math.sin(u * 17 + (v > 0.5 ? 2 : 0)) * q + 0.006 * Math.pow(Math.abs(u - 0.5) * 2, 4) - 0.002 * Math.exp(-((q / 0.06) ** 2)), z]; }, { ao: (u, v) => mix(0.72, 1.05, ss(0, 0.1, Math.min(u, 1 - u, v, 1 - v))) })));
-const FOOD: Record<string, V3> = { rice: [0.93, 0.9, 0.8], dal: [0.86, 0.5, 0.08], green: [0.24, 0.36, 0.08], brown: [0.4, 0.17, 0.05], red: [0.62, 0.09, 0.03], gold: [0.8, 0.44, 0.1], cream: [0.9, 0.84, 0.66] };
+const FOOD: Record<string, V3> = { rice: [0.8, 0.75, 0.62], dal: [0.62, 0.3, 0.05], green: [0.24, 0.36, 0.08], brown: [0.4, 0.17, 0.05], red: [0.62, 0.09, 0.03], gold: [0.8, 0.44, 0.1], cream: [0.72, 0.62, 0.42] };
 const helping = (lod: number) => once(`food|${lod}`, () => {
   const heapG = (R: number, H: number, c: V3, sd: number, bumpy: number, sx = 1): G => { const nu = lod ? 9 : 26, nv = lod ? 3 : 8; return grid(nu, nv, (u, v) => { const a = -u * 6.2832, q = Math.max(1e-4, v), k = 1 + 0.07 * Math.sin(a * 3 + sd) + 0.04 * Math.sin(a * 7 + sd), b = lod ? 0 : bumpy * (hash(Math.floor(u * nu) % nu, Math.floor(v * nv), sd) - 0.4) * (1 - v * v); return [Math.cos(a) * q * R * k * sx, Math.max(0, H * Math.pow(1 - q * q, 0.8) + b), Math.sin(a) * q * R * k]; }, { closed: true, ao: (u, v) => { const n = lod ? 1 : 0.86 + 0.26 * hash(Math.floor(u * nu) % nu, Math.floor(v * nv), sd + 2), e = mix(1, 0.7, ss(0.75, 1, v)) * n; return [c[0] * e, c[1] * e, c[2] * e]; } }); };
-  const out: Part[] = [{ g: heapG(0.07, 0.042, FOOD.rice, 1, 0.006, 1.15), p: [0.0, 0.006, 0.025] }, { g: heapG(0.036, 0.007, FOOD.dal, 2, 0.001), p: [0.012, 0.043, 0.03], r: [0.12, 0, 0] }, { g: heapG(0.031, 0.02, FOOD.green, 3, 0.007), p: [-0.15, 0.008, -0.05] }, { g: heapG(0.031, 0.019, FOOD.brown, 4, 0.007), p: [-0.075, 0.008, -0.068] }, { g: heapG(0.018, 0.012, FOOD.red, 5, 0.003), p: [-0.195, 0.009, 0.015] }, { g: heapG(0.028, 0.02, FOOD.cream, 6, 0.003), p: [0.0, 0.008, -0.072] }];
-  if (!lod) { for (const [x, z] of [[0.1, -0.055], [0.15, -0.045]]) { const t = flat(new THREE.TorusGeometry(0.0175, 0.0095, 9, 20)).rotateX(Math.PI / 2); out.push({ g: t, p: [x, 0.016, z], c: FOOD.gold }); } } else out.push({ g: heapG(0.028, 0.02, FOOD.gold, 7, 0), p: [0.125, 0.008, -0.05] });
+  const out: Part[] = [{ g: heapG(0.07, 0.042, FOOD.rice, 1, 0.006, 1.15), p: [-0.035, 0.006, 0.022] }, { g: heapG(0.036, 0.013, FOOD.dal, 2, 0.002, 0.85), p: [0.075, 0.008, 0.005] }, { g: heapG(0.031, 0.02, FOOD.green, 3, 0.007), p: [-0.15, 0.008, -0.05] }, { g: heapG(0.031, 0.019, FOOD.brown, 4, 0.007), p: [-0.075, 0.008, -0.068] }, { g: heapG(0.018, 0.012, FOOD.red, 5, 0.003), p: [-0.195, 0.009, 0.015] }, { g: heapG(0.028, 0.02, FOOD.cream, 6, 0.003), p: [0.0, 0.008, -0.072] }];
+  if (!lod) { out.push({ g: flat(new THREE.TorusGeometry(0.0175, 0.0098, 10, 22)).rotateX(Math.PI / 2), p: [0.088, 0.016, -0.062], c: [0.62, 0.32, 0.08] }, { g: warp(new THREE.SphereGeometry(0.0225, 20, 14), (v) => { v.multiplyScalar(1 + 0.045 * wob(v.x * 260, v.y * 260, v.z * 260, 4)); }, 60), p: [0.152, 0.026, -0.05], c: [0.84, 0.5, 0.1] }); } else out.push({ g: heapG(0.028, 0.02, FOOD.gold, 7, 0), p: [0.125, 0.008, -0.05] });
   const ban = flat(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.12, 0.02, 0.075], [0.155, 0.024, 0.06], [0.185, 0.022, 0.03], [0.198, 0.017, 0.0]].map((p) => new THREE.Vector3(...(p as V3)))), lod ? 4 : 12, 0.013, lod ? 5 : 8)); out.push({ g: ban, c: [0.86, 0.6, 0.08] });
   return bake(out);
 });
@@ -1193,19 +1205,20 @@ export type LeafPlatesProps = GroupProps & {
   /** number of straight rows (they run away along -Z), default 6 */ rows?: number;
   /** length of the rows in metres, default 40 */ length?: number;
   /** 0..1: from near to far, first the leaves are laid, then the food is served a little behind */ fill?: number;
+  /** false: clean, empty leaves only (default true) */ food?: boolean;
   /** metres between plates in a row, and between rows (a wider lane is left between each pair of rows) */ step?: number; lane?: number;
 };
 /** x of every row for a given count, metres */
 export const leafRowX = (rows: number, lane = 0.95): number[] => { const xs = Array.from({ length: rows }, (_, i) => Math.floor(i / 2) * (lane * 2.05) + (i % 2) * lane * 0.62); const m = (xs[0] + xs[rows - 1]) / 2; return xs.map((x) => x - m); };
 /** Rows of banana-leaf plates. Origin = floor at the near end, middle of the rows; plates run to z = -length. */
-export const LeafPlates: React.FC<LeafPlatesProps> = ({ rows = 6, length = 40, fill = 1, step = 0.72, lane = 0.95, ...rest }) => {
+export const LeafPlates: React.FC<LeafPlatesProps> = ({ rows = 6, length = 40, fill = 1, food = true, step = 0.72, lane = 0.95, ...rest }) => {
   const xs = leafRowX(rows, lane), per = Math.floor(length / step), near: Inst[] = [], far: Inst[] = [], nearF: Inst[] = [], farF: Inst[] = [];
   const front = clamp01(fill) * (length * 1.12 + 3); // metres reached by the leaves; food follows 2.5 m behind
   for (let j = 0; j < per; j++) for (let i = 0; i < rows; i++) {
     const r = rng(j * 131 + i * 17 + 5), z = -(j + 0.5) * step, d = -z, a = front - d - r() * 0.9, b = a - 2.2 - r() * 0.8; if (a <= 0) continue;
     const e = easeOut(a / 1.1), f = easeOut(b / 0.9), t = (i % 2 ? Math.PI / 2 : -Math.PI / 2) + (r() - 0.5) * 0.09, x = xs[i] + (r() - 0.5) * 0.035, c = 0.86 + r() * 0.26, L = d < 7;
     (L ? near : far).push({ p: [x, 0.002 + (1 - e) * 0.16, z], r: [(1 - e) * 0.35, t, 0], s: mix(0.6, 1, e), c: [c, c, c * 0.95] });
-    if (b > 0) (L ? nearF : farF).push({ p: [x, 0.003, z], r: [0, t, 0], s: [mix(0.5, 1, f), Math.max(0.02, f), mix(0.5, 1, f)] });
+    if (food && b > 0) (L ? nearF : farF).push({ p: [x, 0.003, z], r: [0, t, 0], s: [mix(0.5, 1, f), Math.max(0.02, f), mix(0.5, 1, f)] });
   }
   const nN = Math.ceil(7 / step + 1) * rows, nF = per * rows, fm = paint('#ffffff', 0.72);
   return (
@@ -1236,14 +1249,14 @@ export type JewelBundleProps = GroupProps & {
 };
 /** Turmeric-yellow cloth with bangles, a chain and ear ornaments. Origin = bottom centre. Open 44 cm square; closed 13 cm wide, 13 high. */
 export const JewelBundle: React.FC<JewelBundleProps> = ({ open = 0, seed = 1, ...rest }) => {
-  const c = 1 - clamp01(open), k = ss(0, 0.8, c), knot = ss(0.72, 1, c), g = useGeo(() => wrapGeo(k, seed), [k, seed]), q = mix(1, 0.4, ss(0.1, 0.75, k)), cl = cloth('#d9951a', 'plain');
+  const c = 1 - clamp01(open), k = ss(0, 0.8, c), knot = ss(0.72, 1, c), g = useGeo(() => wrapGeo(k, seed), [k, seed]), q = mix(1, 0.34, ss(0.1, 0.6, k)), cl = cloth('#d9951a', 'plain');
   return (
     <group {...rest}>
       <Me g={g} m={cl} />
-      {k < 0.93 && <group position={[0, 0.008 + 0.012 * k, 0]} scale={q}>
-        <Necklace position={[-0.035, 0, 0.01]} width={0.15} length={0.17} strands={2} rotation={[0, 0.25, 0]} />
+      {k < 0.66 && <group position={[0, 0.008 + 0.012 * k + 0.028 * Math.sin(Math.PI * ss(0, 1, clamp01(k * 1.25 - 0.13))), 0]} scale={q}>
+        <Necklace position={[-0.066, 0.001, 0.0]} width={0.15} length={0.17} strands={2} rotation={[0, 0.25, 0]} />
         <Bangle position={[0.085, 0.001, -0.055]} /><Bangle position={[0.098, 0.0085, -0.04]} rotation={[0.24, 0.4, 0.1]} /><Bangle position={[0.075, 0.001, 0.035]} rotation={[0, 1, 0]} />
-        <EarOrnament position={[0.012, 0, 0.105]} rotation={[0, 0.2, 0]} scale={0.8} /><EarOrnament position={[0.058, 0, 0.108]} rotation={[0, -0.4, 0]} scale={0.8} />
+        <EarOrnament position={[0.075, 0.001, 0.098]} rotation={[0, 0.2, 0]} scale={0.8} /><EarOrnament position={[0.118, 0.001, 0.09]} rotation={[0, -0.4, 0]} scale={0.8} />
       </group>}
       {knot > 0 && <group position={[0, 0.0905, 0]} scale={[mix(1.5, 1, knot), mix(0.6, 1, knot), mix(1.5, 1, knot)]}>
         <Me g={once('jknot', () => { const c1 = new THREE.CatmullRomCurve3(([[-0.05, 0.022, 0.012], [-0.03, 0.014, 0.014], [-0.012, 0.006, 0.012], [0.004, 0.002, 0.016], [0.016, 0.0, 0.004], [0.01, -0.002, -0.012], [-0.008, -0.002, -0.013], [-0.016, 0.002, 0.002], [-0.004, 0.008, 0.018], [0.014, 0.013, 0.02], [0.034, 0.012, 0.022], [0.054, 0.004, 0.026]] as V3[]).map((p) => new THREE.Vector3(...p)), false, 'centripetal');
@@ -1312,7 +1325,7 @@ const DeedClose: Shot = ({ t }) => {
 };
 const BundleShot: Shot = ({ t }) => {
   const cam = handheld(camPath([{ t: -1, pos: [-0.34, 0.2, 0.42], look: [0, 0.01, 0.01], fov: 34 }, { t: 9, pos: [0.22, 0.28, 0.42], look: [0, 0.01, 0.03] }], t), t, 0.1);
-  return <Stage3D cam={cam} shadows exposure={1.15} q={0.85}><LampLight pos={[-0.36, 0.36, 0.14]} t={t} castShadow intensity={0.24} flame={false} /><Table /><PalmBundle open={clamp01((t - 1) / 5)} /></Stage3D>;
+  return <Stage3D cam={cam} shadows exposure={1.15} q={0.85}><LampLight pos={[-0.36, 0.36, 0.14]} t={t} castShadow intensity={0.24} flame={false} /><Table /><PalmBundle open={clamp01((t - 0.8) / 4)} slip={clamp01((t - 5) / 2)} /></Stage3D>;
 };
 const CoinKinds: Shot = ({ t }) => {
   const cam = handheld(camPath([{ t: -1, pos: [-0.05, 0.06, 0.15], look: [-0.028, 0.008, 0], fov: 32 }, { t: 9, pos: [0.045, 0.075, 0.145], look: [0.022, 0.008, 0] }], t), t, 0.05), a = 78, sw = (k: number) => 24 * Math.sin(t * 0.9 + k);
@@ -1394,6 +1407,14 @@ const RowsShot: Shot = ({ t }) => {
   const cam = handheld(camPath([{ t: -1, pos: [-0.5, 0.75, 1.3], look: [0, 0.1, -2.6], fov: 42 }, { t: 9, pos: [0.35, 1.45, 0.4], look: [0, 0.1, -5.5] }], t), t, 0.4);
   return <Stage3D cam={cam} shadows exposure={0.85} q={0.85} env="day" bg="#e7b98a" fog={['#e7b98a', 10, 46]} vignette={0.35}><DayLight azimuth={-128} elevation={24} intensity={0.95} sky={0.7} color="#ffd7a0" castShadow target={[0, 0, -3]} area={6} /><Floor size={[60, 90]} mat="stoneFloor" position={[0, 0, -30]} receiveShadow /><LeafPlates rows={6} length={42} fill={clamp01((t - 0.2) / 6.5)} /></Stage3D>;
 };
+const EmptyRowsShot: Shot = ({ t }) => {
+  const cam = handheld(camPath([{ t: -1, pos: [-0.55, 0.42, 0.9], look: [-0.2, 0.02, -1.6], fov: 40 }, { t: 9, pos: [0.25, 0.5, -0.5], look: [0.05, 0.02, -3.4] }], t), t, 0.3);
+  return <Stage3D cam={cam} shadows exposure={0.85} q={0.85} env="day" bg="#e7c79c" fog={['#e7c79c', 8, 40]} vignette={0.35}><DayLight azimuth={-128} elevation={22} intensity={0.95} sky={0.7} color="#ffdca8" castShadow target={[0, 0, -2]} area={4} /><Floor size={[60, 90]} mat="stoneFloor" position={[0, 0, -30]} receiveShadow /><LeafPlates food={false} rows={4} length={36} fill={1} /></Stage3D>;
+};
+const BlankLedger: Shot = ({ t }) => {
+  const cam = handheld(camPath([{ t: -1, pos: [-0.3, 0.4, 0.6], look: [-0.1, 0.02, 0], fov: 38 }, { t: 9, pos: [-0.02, 0.46, 0.46], look: [-0.12, 0.02, 0] }], t), t, 0.15);
+  return <Stage3D cam={cam} shadows exposure={1.05} q={0.85}><LampLight pos={[-0.5, 0.75, 0.2]} t={t} castShadow intensity={0.5} flame={false} color="#ffe8cc" /><Table w={2.6} /><Ledger open={clamp01((t - 0.5) / 2.4)} blank ribbon /></Stage3D>;
+};
 const JewelShot: Shot = ({ t }) => {
   const cam = handheld(camPath([{ t: -1, pos: [-0.24, 0.3, 0.42], look: [0, 0.02, 0], fov: 34 }, { t: 9, pos: [0.16, 0.2, 0.36], look: [0, 0.05, 0] }], t), t, 0.1);
   return <Stage3D cam={cam} shadows exposure={1.2} q={0.9} envRot={t * 5}><LampLight pos={[-0.4, 0.44, 0.24]} t={t} castShadow intensity={0.32} flame={false} /><Table /><JewelBundle open={1 - clamp01((t - 1.6) / 4.2)} /></Stage3D>;
@@ -1407,5 +1428,5 @@ const BarsShot: Shot = ({ t }) => {
 export const GALLERY_PROPS: Record<string, Shot> = {
   'deed-write': DeedWrite, 'deed-close': DeedClose, 'palm-bundle': BundleShot, 'coin-kinds': CoinKinds, 'coins-pour': CoinsPour, 'coins-modern': CoinsModern,
   'old-hundi': HundiShot, 'hundi-close': HundiClose, gong: GongShot, 'money-bag-seals': BagShot, 'key-bunch': KeyShot, ledger: LedgerShot, report: ReportShot,
-  'book-row': RowShot, 'book-volume': VolumeShot, 'wedding-goods': GoodsShot, 'leaf-rows': RowsShot, 'jewel-bundle': JewelShot, 'gold-bars': BarsShot,
+  'book-row': RowShot, 'book-volume': VolumeShot, 'wedding-goods': GoodsShot, 'leaf-rows': RowsShot, 'leaf-empty': EmptyRowsShot, 'ledger-blank': BlankLedger, 'jewel-bundle': JewelShot, 'gold-bars': BarsShot,
 };

@@ -223,7 +223,7 @@ of a chapter, when it reaches about x 730, y 110, so keep the top left calm on c
 - Something should always be moving a little (camera, light, dust), and nothing should bounce for no reason. Quiet paragraphs (p10, p27, p49, p63 to p68, p75, p77) get one picture and a slow move.
 
 ### Never on screen
-The Lord as a figure · a real person's face or name · the temple board's logo, seal or a real book cover · a rupee value, a balance or an interest total for the loan · one weight figure without the other and without `own` ·
+The Lord or any deity as a 3D model or a 2D code drawing. The Lord, Padmavathi Devi, Brahma, Shiva and Kubera ARE shown as themselves, in the paintings (22 to 30 first). · a real person's face or name · the temple board's logo, seal or a real book cover · a rupee value, a balance or an interest total for the loan · one weight figure without the other and without `own` ·
 opening and closing balance amounts and the "loans and advances" amounts (p55) · "not true", "fake", "proved". Gifts in the hundi are కానుకలు. The full list with reasons is in BRIEF.md.
 
 ## 2D kit (owner: kit) `import { … } from '../kit'`
@@ -242,7 +242,7 @@ See everything moving: `research/tirumala/stills.sh src/tirumala.entry.tsx Tirum
 
 ### Backgrounds
 **Art**: a painting (`public/tirumala/art/<id>.jpg`) filling the frame with a camera move. Ids (TypeScript completes them): `01_hills_dawn 02_temple_front 03_tree_tank 04_palm_leaf_desk 05_kubera 06_witnesses 07_wedding_hall 08_feast_rows 09_wedding_goods 10_old_hundi_hall
-11_jewel_bundle 12_collector_desk 13_inscription_wall 14_gold_shower 15_canal_fields 16_counting_hall 17_morning_reading 18_golden_doors 19_keys_tray 20_town_gopuram 21_village_temple`.
+11_jewel_bundle 12_collector_desk 13_inscription_wall 14_gold_shower 15_canal_fields 16_counting_hall 17_morning_reading 18_golden_doors 19_keys_tray 20_town_gopuram 21_village_temple 22_srinivasa 23_loan_deed 24_kubera_bows 25_kalyanam 26_shiva_advice 27_padmavathi 28_koluvu 29_govindaraja 30_samavai_gift`. What each shows, its calm space and its faces: the table of the thirty paintings below.
 `id` · `from`, `to`: `[fx, fy, zoom]`, fx and fy 0..1 = the point of the painting placed at the frame's centre, zoom 1 = whole picture (keep at or under about 1.35; it softens above) · `u` 0..1 along the move · `ease` slow start and end ·
 `dim` 0..1 darkens all (0.4 to 0.6 under cards) · `scrim` `'L' | 'R' | 'T' | 'B'` dark gradient on the side where your text goes · `scrimK` 0..1 (0.8) · `vig` 0..1 vignette (0.3) · `o` 0..1 opacity.
 At zoom 1 nothing can pan (the picture never leaves the edges): start at 1.05 or more to see sideways movement. A missing file shows a dark ground with its name, never a crash. `hasArt(id)` tells you.
@@ -282,8 +282,10 @@ Long values get smaller by themselves; check them at scale 1. The ink appears be
 ```
 **NotHere**: that calm mark alone: `p s (34) rot`, children = other words. Use it instead of a red stamp or a cross. **WriteIn**: one line that writes itself: `p s c`, children = text (one line).
 
-**BookTable**: the six books side by side with a table under them. **Books are the columns, topics are the rows** (where SEGMENTS says "row 1981", light column 0). `books` (default `BOOKS`: 1981, 1995 Telugu prose, 2015, 2023, 2024, 2025; index 0..5) · `rows` `{ h, cells, p? }[]`, `h` = వడ్డీ, గడువు or హుండీ, one cell per book ·
+**BookTable**: the six books side by side with a table under them. **Books are the columns, topics are the rows** (SEGMENTS says "column 1981": that is index 0). `books` (default `BOOKS`: 1981, 1995 Telugu prose, 2015, 2023, 2024, 2025; index 0..5) · `rows` `{ h, cells, p? }[]`, `h` = వడ్డీ, గడువు or హుండీ, one cell per book ·
 a cell is a string or `{ t, k?, p? }`: `t` text (`\n` breaks; two lines of about 11 letters fit) · `k` `'yes'` green tick, `'no'` quiet grey, `'hi'` maroon, `'plain'` · `p` 0..1 it arrives. Leave a cell `''` until the narrator has spoken it.
+**The only source for the cells is "The six-book table: every cell" in SEGMENTS.md (end of S03).** Copy from it word for word; never fill a cell it calls empty. Show the foot-note whenever an empty cell is on screen at the end of a shot. The demo page (kit demo 6) holds exactly those cells.
+`hlRow` lit topic row (index in `rows`), `hlRowP` 0..1 its light arrives, the other rows dim · `foot` the foot-note under the table, `footP` 0..1.
 `p` · `bp` one progress per book · `hl` lit column, `hlP` 0..1 the light arrives, `hlFrom` the column it slides from · `dim` (0.5) · `x, y, w` (default centred, 1780) · `rowH` (104). Height 337 + 104 per row: three rows is the most.
 `BOOKS[2]` (2015, "ఆధునిక రచన") is the festivals or the Padmavathi book as your paragraph needs: check the source code B15P or B15U in SEGMENTS.
 ```tsx
@@ -399,3 +401,286 @@ All digits are equally wide (about 0.56 x the font size). `≠`, arrows and othe
 - `KaliScale`'s lower third stays empty until `xp`.
 - Tag colours alone do not separate the four tags for a colour-blind viewer: the icon and the words do, so never use a tag without its words.
 
+
+## Paintings (owner: art) `public/tirumala/art/<id>.jpg`, 2560 x 1428
+
+All thirty ids are usable; no image is out of the film. Positions are fractions (x from the left, y from the top), ready for `Cam`. "Light" = dark text, "dark" = light text; "medium" = put the text on a Paper, Panel or Chip.
+**The Lord and Padmavathi Devi are shown as themselves in 22 to 30.** Keep Their faces clear of text, chips, captions and stamps, never crop a face at the frame edge, and never flip these pictures (discus on our left, conch on our right).
+
+| id | shows | calm space | brightness there | faces | take care |
+|---|---|---|---|---|---|
+| 01_hills_dawn | the hills at dawn | top and left (sky) | light | none | small gateway tower at (.83, .23) |
+| 02_temple_front | temple front at dusk, devotees from behind | top right (sky) | medium to dark | none | |
+| 03_tree_tank | peepal tree and temple tank | right (sky, water) | light | none | |
+| 04_palm_leaf_desk | palm leaves on a desk | right (wood) | medium to dark | none | no tight zoom on the leaf marks |
+| 05_kubera | Kubera seated, hands joined, gold pots | left half | medium (gold to red) | Kubera (.77, .31) | |
+| 06_witnesses | Brahma and Shiva at the peepal tree | left | light | Brahma (.75, .26), Shiva (.93, .27) | Shiva is near the right edge; no tight zoom on Brahma's hands |
+| 07_wedding_hall | wedding hall, no people | left | medium to light gold | none | |
+| 08_feast_rows | rows of people at the feast | top | light | none | faces are blank: no zoom on people |
+| 09_wedding_goods | wedding goods on red cloth | right | medium to dark red | none | |
+| 10_old_hundi_hall | old hundi hall | left | dark | none | vessel at (.75, .80) |
+| 11_jewel_bundle | jewels tied in cloth, women from behind | left | medium | none | bundle at (.52, .41) |
+| 12_collector_desk | tent, desk and map with two rivers | left and centre | light | none | no extreme zoom on the middle of the map |
+| 13_inscription_wall | inscribed wall | left | light gold | none | the marks are not real writing: no tight zoom, do not present as a real inscription |
+| 14_gold_shower | hands and falling gold | left | dark | none | no zoom on the far right edge |
+| 15_canal_fields | canal and fields | top (sky) | light | none | |
+| 16_counting_hall | counting hall | left | very light | none | |
+| 17_morning_reading | reading before an empty seat | left | very dark | none | for the koluvu use 28, which shows the Lord |
+| 18_golden_doors | closed golden doors | left | dark | none | |
+| 19_keys_tray | keys on a tray | left | medium to dark | none | |
+| 20_town_gopuram | town and gateway tower | top and left (sky) | light | none | |
+| 21_village_temple | village temple | top and left (sky) | light | none | |
+| 22_srinivasa | **the Lord standing, four arms, under a golden arch, hills behind** | left 45% (sky above y .6) | light (lower left is dark forest) | Lord (.705, .26) | hero picture; safe to zoom to the face |
+| 23_loan_deed | **the Lord writes the loan deed; Brahma, Shiva, Kubera** | none | medium, busy: text only on a Panel or Chip at the bottom, top edge at y 800 px or lower | Lord (.50, .35), Brahma (.22, .41), Shiva (.695, .22), Kubera (.81, .36) | leaf and stylus at (.53, .70); no extreme zoom on Brahma's hands or the leaf |
+| 24_kubera_bows | **Kubera bows, the Lord blesses him**, wedding far behind | small, top left (x under .2, y under .3) | light gold | Lord (.745, .25), Kubera (.315, .46) | no zoom on the far crowd at (.12, .42) |
+| 25_kalyanam | **the wedding: the Lord and Padmavathi Devi, king Akasha Raja pours the water, Brahma at the fire** | none | medium, busy: text only on a Chip at the bottom, y 860 px or lower | Lord (.43, .39), Devi (.61, .40), king (.545, .20), Brahma (.19, .52) | joined hands and water at (.51, .60); no extreme zoom on Devi's lap (retouched) |
+| 26_shiva_advice | **Shiva advises the Lord on the hill path**, Brahma, elephants | top centre sky, small | light | Lord (.605, .27), Shiva (.415, .25), Brahma (.26, .34) | |
+| 27_padmavathi | **Padmavathi Devi on the lotus, four arms** | right 30% | very light | Devi (.348, .285) | |
+| 28_koluvu | **the silver Lord on the throne, priest reads the accounts** | left 40% | very dark | Lord (.778, .31) | lamp flame at (.862, .46) |
+| 29_govindaraja | **the Lord Govindaraja reclining on Adisesha, His head on His own hand; a brass grain measure stands beside Him** | upper right (x .67 to .88, y .1 to .45) | very dark | Lord (.285, .465) | the measure is at (.16, .63), retouched so that it stands clear of His head and arm: never call it a pillow; no zoom above 1.5 there; gold coins at (.45, .96) |
+| 30_samavai_gift | **a woman (from behind) holds the silver image of the Lord** | right 30% | very dark | silver Lord (.51, .267) | wall marks are only dents, no zoom on the wall |
+
+Touch-ups are in `research/tirumala/art/make_jpgs.py`; run it with an id to remake a film copy. Never edit a JPG by hand.
+
+---
+
+# 3D props (owner: props) `import { … } from '../three/props'`
+Metres. Every component is a pure function of its props: animate the 0..1 props yourself (`ss(from, to, t)`, `clamp01`). Unless said otherwise each also takes `position`, `rotation` (RADIANS) and `scale`, has its **origin at the bottom centre**, faces **+Z** and casts shadows. `sway`, `tilt`, `spin`, `lean` are DEGREES. `seed` (integer) changes the look, not the size. No prop shows a deity, a person or readable writing. No prop contains a light: bring your own.
+See them move (8 s each, `G-<name>`): `deed-write deed-close palm-bundle coin-kinds coins-pour coins-modern old-hundi hundi-close gong money-bag-seals key-bunch ledger ledger-blank report book-row book-volume wedding-goods leaf-rows leaf-empty jewel-bundle gold-bars`. The gallery shots at the end of props.tsx are good to copy (camera and lights).
+Also re-exported from the Puri props, documented in `research/puri/build-notes/KIT.md`, "3D props": `Diya DIYA_FLAME Flame Balance Weight WeightSet PaperStack SealedEnvelope Slip Register LacSeal VelvetTray TRAY_Y VelvetWrap ClothBundle Necklace Bangle Armlet EarOrnament SilverStack WoodChest IronChest`.
+
+**`ringDown(since, amp = 1, hz = 0.8, fade = 1.6)`**: a dying swing, `since` = seconds after the push (0 before it). Multiply into any `sway`: `sway={ringDown(t - 2, 3)}`.
+
+## Palm leaf
+### `PalmLeafDeed` - origin = centre of the leaf, lying on the table; read from +Z. Size `LEAF` = { l 0.45, w 0.05, t 0.0009 }
+| prop | range (default) | meaning |
+|---|---|---|
+| `write` | 0..1 (1) | how much is written; 0 = blank leaf. Fresh cuts are pale, then darken |
+| `lines` | 1..6 (5) | rows of invented letters |
+| `stylus` | 0..1 (0) | 0 = lying on the table in front of the leaf, 1 = point at the end of the last line |
+| `curl` | 0..1 (0.25) | ends lift; 1 = about 3 cm |
+| `seal` `cord` | bool (false, true) | small lac seal; cord through the hole |
+
+`deedEnd(lines, seed)` = point after the last letter, `deedHead(write, lines, seed)` = where the writing is now: both [x, y, z] in the deed's own metres, for the camera target. Pass the SAME `lines` and `seed` as the deed.
+```tsx
+<PalmLeafDeed write={ss(1, 5, t)} stylus={ss(5.2, 6.6, t)} position={[0, y, 0]} />
+```
+### `PalmBundle` - 47 cm long, about 3 cm high
+`open` 0..1 (0): to 0.5 the cord loosens, from 0.35 the top board slides toward +Z and leans on the stack. `slip` 0..1 (0): the top leaf slides out toward +Z and settles on that board; use it only once `open` = 1 (shot p8-A). `leaves` 3..24 (15).
+```tsx
+<PalmBundle open={clamp01((t - 0.8) / 4)} slip={clamp01((t - 5) / 2)} />   // <PalmBundle /> = tied shut
+```
+
+## Coins
+`kind`: `'tanka'` (thick gold), `'varaha'` (tiny gold), `'roman'` (thin old gold), `'modern'` (brass or steel), `'blank'` (an unstruck gold disc, faint hammer marks only: p38-A). Radius and thickness: `COINS[kind].r / .h` (tanka and blank 0.015 / 0.0032, varaha 0.006 / 0.0027, roman 0.0095 / 0.0015, modern 0.0125 / 0.0019). Faces carry geometric devices only.
+- `GoldCoin` `kind` (tanka), `metal` `'brass'|'steel'` (modern only), `spin`, `tilt` (0 flat, 90 on edge with the face to +Z). It rests on the origin at any tilt. `<GoldCoin kind="varaha" tilt={74} spin={t * 20} />`
+- `CoinPile` `count` (200; animate it, fractions are fine), `max` (KEEP CONSTANT in a shot), `kind`, `spread` radius in m (default fits `max`). `<CoinPile max={400} count={mix(0, 400, ss(1, 6, t))} />`
+- `CoinStack` `n` (12; a fraction lets the last coin come down), `max` (constant), `lean` toward +X, `kind`. `<CoinStack max={14} n={ss(1, 4, t) * 14} />`
+- `CoinPour` `u` 0..1 (REQUIRED), `count` (220, constant), `from` ([0.1, 0.4, 0]), `to` ([0, 0, 0]), `kind`, `spread`, `fall` = share of `u` one coin spends in the air (0.14; use 0.45 / pour length in s). Do not stop `u` half way: coins would hang in the air. At `u` = 1 all lie still. `<CoinPour u={clamp01((t - 1) / 4)} fall={0.11} />`
+
+## Hundi, gong, seals
+- `OldHundi` big brass vessel in a cloth funnel on a hoop. Origin = FLOOR under it. `hook` = height of the beam's underside (2.7), `sway` (-3..3), `drop` 0..1 (a tied offering falls in; invisible at 0 and 1), `glint` 0..1. Sizes in `HUNDI`: rim 0.4 high, `height` 0.66, `hoop` 1.42 high, `hoopR` 0.25, `foot` 0.5. `<OldHundi hook={2.7} drop={clamp01((t - 2) / 1.1)} sway={ringDown(t - 3, 1.5)} />`
+- `Mudupu` the small yellow tied offering alone, 8 cm, origin = its middle.
+- `Gong` 1.18 m high, 0.72 wide, disc 42 cm. `swing` 0..1: draws back to 0.18, HITS at 0.26, dies away by 1 (make 0..1 last 4 to 6 s), `flash` 0..1 (1) glint at the hit. `<Gong swing={clamp01((t - 1) / 5)} />`
+- `LacPress` a seal being made; lies in the XZ plane facing +Y. `p` 0..1 (0..0.3 lac drop grows, 0.3..0.5 stamp comes down, 0.6..1 lifts away), `r` m (0.024), `device` 1 | 2, `stamp` (true). `<LacPress p={ss(1, 4, t)} device={2} />`
+- `MoneyBag` 26 cm wide, 23 high. `tie` 0..1 (1): gathered at 0.55, cord round at 0.85, knotted at 1. `seal1`, `seal2` 0..1 (0), press as in LacPress: 1 = star in a ring of dots on the knot, 2 = lozenge in a square on the cord ends. `stamps` (true), `size` (1). Start the seals after `tie` = 1.
+```tsx
+<MoneyBag tie={ss(0, 2.5, t)} seal1={clamp01((t - 2.6) / 2)} seal2={clamp01((t - 4.8) / 2)} />
+```
+
+## Keys, tray, flowers, silk
+- `KeyBunch` about 14 old keys on a ring, on a silk-lined brass tray 54 cm across. `lift` 0..1 (0; ring ends hanging 36 cm up), `sway`, `keys` 12..15 (14), `tray` (true; false = no tray, silk or flowers). For a bunch already hanging (p67-B): `<KeyBunch lift={1} tray={false} sway={ringDown(t, 5)} rotation={[0, t * 0.4, 0]} />`
+- `BrassTray` `r` (0.27): things lie at y 0.008. `FoldedSilk` `w` 0.34, `d` 0.3, `h` 0.022, `color`. `Marigold` 3 cm, `color` `'orange'|'yellow'|'red'`.
+
+## Books
+### `Ledger` - origin = bottom centre of the CLOSED book, spine at x = -w/2. It opens to the left, as far as x = -1.5 w
+`LEDGER.old` [0.27, 0.38, 0.062], `LEDGER.modern` [0.21, 0.297, 0.013] = X, Z, height.
+| prop | range (default) | meaning |
+|---|---|---|
+| `kind` | `'old' 'modern'` (old) | cloth and leather account book; printed A4 report |
+| `open` | 0..1 (0) | cover and front pages turn over |
+| `turn` | 0..n (0) | pages turned after that; needs `open` = 1 |
+| `write` | 0..1 (0) | entries appear on the right-hand page |
+| `blank` | bool (false) | other pages ruled but empty. With `write={0}` the whole spread is empty (p52) |
+| `ribbon` | bool | old only |
+| `back` | `'spiral' 'glued'` | modern only |
+| `color` | hex | cover |
+```tsx
+<Ledger open={ss(0.5, 2.5, t)} write={ss(3, 7, t)} />   <Ledger kind="modern" back="spiral" open={1} turn={ss(2, 4, t) * 3} />
+```
+### `BookVolume` 15 x 22.5 cm
+`color`, `thickness` (0.034), `label` (true; EMPTY paper labels on front and spine), `stand` 0..1 (0 lying, 1 upright with the spine toward +Z), `open` 0..1, `turn`. Label places for your own flat text: `BOOK` = { w, h, frontLabel { x .008, z -.035, w .092, d .062 }, spineLabel { up .158, h .05 } }.
+### `BookRow` six volumes on a 62 cm shelf
+`pull` = six numbers 0..1 (each book slides 13 cm toward +Z), `colors`, `label`, `shelf` (true). Origin = top of the shelf board in the plane of the spines; `BOOK_ROW_X[i]` = middle of book i. `<BookRow pull={[0, 0, 0, ss(2, 3.5, t), 0, 0]} />`
+
+## Wedding goods and food
+- `WeddingGoods` 2 x 1.2 m on a red cloth, origin = floor middle, seen from +Z. `n` 0..8 brings the groups in order, a fraction lands the newest: 1 rice sacks, 2 pulse baskets, 3 jaggery, 4 ghee pots, 5 folded cloth, 6 betel and areca, 7 camphor, 8 turmeric plate with the mangala sutra. `glow` 0..1 warm light on that plate, `spread` (true) the red cloth. `<WeddingGoods n={ss(0.5, 6, t) * 8} glow={ss(6, 7.5, t)} />`
+- Alone: `RiceSack` `open` (46 cm), `Basket` `r` 0.17, `fill` hex, `seed` odd = lentils / even = round pulses, `GheePot` `full` (20 cm), `MangalaPlate` `glow` (26 cm).
+- `LeafPlates` rows of banana leaves on a floor. Origin = floor at the NEAR end, running to z = -`length`. `rows` (6), `length` (40), `fill` 0..1 (near to far, leaf first, food behind it), `food` (true; false = clean empty leaves, p9), `step` 0.72 along a row, `lane` 0.95 between rows. `leafRowX(rows, lane)` = x of each row. Keep the camera 0.8 m or more above the floor. `<LeafPlates rows={6} length={40} fill={ss(0.5, 6, t)} />`
+- `JewelBundle` yellow cloth with necklace, bangles, ear ornaments. `open` 1 = lying open (44 cm square), 0 = knotted (DEFAULT; 13 cm wide, 13 high). Closing takes about 4 s. `<JewelBundle open={1 - clamp01((t - 1.5) / 4)} />`; for p49-B just `<JewelBundle position={[x, y(t), z]} />`.
+
+## Gold bars
+`GoldBars` `n` (12; a fraction lets the last bar settle), `max` (constant), `perLayer` (3 = square crosswise layers; any other number = straight layers, each one bar shorter, so 4 tops out at 10 bars), `sheen` 0..1 passing gleam. One bar `GBAR` = [0.25, 0.037, 0.08] (length X, height, width Z). `<GoldBars max={12} n={ss(0.5, 5, t) * 12} sheen={ss(5.5, 7.5, t)} />`
+
+## Cost (one still at scale 1 through `stills.sh`, start-up included)
+wedding-goods 9.0 to 9.6 s (heaviest), money-bag-seals 8.7, old-hundi 7.7 to 8.1, deed-write 5.4 to 6.1, jewel-bundle 5.5 to 5.8, gold-bars 5.7, leaf-rows 4.2 to 5.0. The rest were timed at half scale only (3 to 6 s). Time per consecutive video frame was NOT measured; other agents were rendering at the same time.
+
+## Known limits
+- Cloth weave is coarse in extreme close-up: stay 25 cm or more from MoneyBag and JewelBundle.
+- Stylus rings look slightly faceted in macro. A small shadow speck can show on the table by the left end of the deed under a low lamp.
+- The mangala sutra discs are close in colour to the turmeric: put a label or `glow` on them if the shot depends on seeing them.
+- Food on LeafPlates is simple shapes: good from standing height, not for a close shot of one leaf.
+- Jewels are hidden once the cloth has closed over them (`open` below about 0.6): never look straight down into a half-closed bundle.
+
+# 3D sets (owner: sets) `import { … } from '../three/sets'`
+Six whole places. A set brings its own lights, sky or room, fog and camera range: put ONE set in ONE `Stage3D`, spread its stage preset, add your props at the anchors, and do not add a sun, a floor or `fog`. Metres, y up, angles in radians. Everything is a pure function of the props; `t` = seconds (moves water, leaves, flames, dust), all other movement is yours (0..1 props). No set shows a deity, an idol, a carved figure or a person; the temple seat is EMPTY.
+Each set has a constant with anchors (`[x, y, z]`) and ready cameras (`.cams`, each `{ pos, look, fov }`: a key `{ t, ...cam }` for `camPath`, or straight into `handheld` / `cam=`).
+See them (`G-<name>`, 8 s each): `hills-dawn hills-night hills-tower tree-tank-wide tree-tank-day tree-tank-under tree-tank-close tree-night hall-walk hall-seat hall-out hall-lines desk-company desk-modern desk-lamp desk-top canal-flow canal-grow canal-village counting-floor counting-low counting-near`. Their code at the end of `sets.tsx` shows a working call for each.
+
+| set | component | anchors | stage preset |
+|---|---|---|---|
+| hills before and at sunrise | `HillsDawn` | `HILLS` | `HILLS_STAGE` |
+| stepped tank and peepal tree | `TreeTank` | `TREE_TANK` | `treeTankStage(time)` (a function) |
+| pillared temple hall | `PillaredHall`, `EmptySeat` | `PILLARED_HALL` | `HALL_STAGE` |
+| desk | `DeskTop` | `DESK` | `DESK_STAGE` |
+| canal and fields | `CanalFields` | `CANAL`, `canalZ(x)` | `CANAL_STAGE` |
+| coin-counting hall | `CountingFloor` | `COUNTING` | `COUNTING_STAGE` |
+
+## `HillsDawn` - seven ridges, mist, a tiny lit gateway tower on the last ridge. The camera stands at the origin and looks along -Z
+| prop | range (default) | meaning |
+|---|---|---|
+| `t` | s | mist drifts, leaves and birds move |
+| `sun` | 0..1 (0.6) | 0 before sunrise, 1 sun clear of the ridge |
+| `mist` | 0..1 (0.7) | mist in the valleys |
+| `night` | 0..1 (0) | four in the morning: deep blue, stars. Fade 1 to 0 while `sun` rises |
+| `lamps` | 0..1 (0) | seven tiny lamps in the valleys |
+| `branch` | bool (true) | peepal branch near the lens, upper left |
+
+`HILLS`: `eye` [0, 1.7, 0], `tower` [-205, 175, -1420], `sun` [150, 150, -1420]; `cams` `wide start end tower` (tower = long lens, fov 14).
+```tsx
+<Stage3D {...HILLS_STAGE} cam={camPath([{ t: 0, ...HILLS.cams.start }, { t: 8, ...HILLS.cams.end }], t)}><HillsDawn t={t} night={1 - ss(0, 5, t)} lamps={1} sun={ss(2, 8, t)} /></Stage3D>
+```
+Stay within about 6 m of the origin: the ridges are made to be seen from there. Never fly to the tower.
+
+## `TreeTank` - square stepped tank with a small open pavilion in the water; the peepal on a stone platform on the WEST (-X) bank, a lamp niche in the platform
+| prop | range (default) | meaning |
+|---|---|---|
+| `t` | s | ripples, leaves, flame |
+| `time` | `'dawn' 'day' 'night'` (dawn) | give the SAME value to `treeTankStage()`. Fixed within a shot |
+| `glow` | 0..1 (0) | warm light picks out tree and platform, the rest falls dark |
+| `wind` | 0..1 (0.45) | leaf movement |
+| `niche` | 0..1 (1) | lamp in the niche |
+| `mirror` | bool (true) | real reflections; false is cheaper, use it when no water is in frame |
+
+`TREE_TANK`: `platformTop` [-15.1, 1.054, 0.82] (deed, clear of the roots; a lamp at z 0.5), `platformLeft` [-15.3, 1.05, 1.9], `platformRight` [-15.3, 1.05, -1.2], `bank` [-12.2, 0, 1] (paving), `nicheFlame` [-14.48, 0.56, 0], `trunk` [-17.5, 2.6, 0], `crown` [-17.5, 9.5, 0], `pavilion` [0, 1.2, 0], `waterY` -1.25; `cams` `wide wideEnd under close`. Props on the platform should face +X: `rotation={[0, Math.PI / 2, 0]}`.
+```tsx
+<Stage3D shadows {...treeTankStage('night')} cam={TREE_TANK.cams.close}>
+  <TreeTank t={t} time="night" glow={0.6} /><PalmLeafDeed position={TREE_TANK.platformTop} rotation={[0, Math.PI / 2, 0]} />
+</Stage3D>
+```
+
+## `PillaredHall` - two rows of carved granite pillars (x = -1.9 and 1.9), open to daylight at +Z (z = 8), stone platform with the empty canopied seat at -Z
+| prop | range (default) | meaning |
+|---|---|---|
+| `t` | s | flames, dust |
+| `lamps` | 0..1 (1) | oil lamps on the pillars and by the seat |
+| `day` | 0..1 (0.6) | daylight from the open end |
+| `haze` | 0..1 (0.5) | light hanging in the air |
+| `seat` | bool (true) | the canopied empty seat |
+| `hook` | bool (true) | iron hook on the beam. FALSE when `OldHundi` is there, it draws its own |
+| `carry` | [x, y, z] (none) | flame of a lamp carried through the hall |
+| `carryK`, `carryFlame` | 0..1.5 (1), bool (true) | its strength; draw its flame |
+| `rim` | 0..1 (0) | cold light from behind left: dark outline of a hundi |
+| `shadow` | `'day' 'lamp' 'carry' 'none'` (day) | the ONE light that casts shadows. Fixed within a shot |
+| `mirror` | bool (true) | reflections in the worn floor; false saves about a third |
+
+`PILLARED_HALL`: `hook` [0, 3.08, 0] (underside of the beam), `hundi` [0, 0, 0] (floor below it), `gongLeft` [-1.05, 0, -0.35], `gongRight` [1.05, 0, -0.35], `seat` [0, 1.01, -6.45] (cushion), `dais` [0, 0.46, -5.3] (free front edge of the platform), `reader` [0, 0, -3.55] (low desk; the reader faces -Z), `readerLamp` [0.62, 0, -3.7], `inscription` [-4.37, 1.55, -1.3] (wall of worn lines, faces +X; broken chisel dents that form no letters. Keep the camera 1.5 m or more away and moving), `step` [3.62, 0.42, -1.3] (low stone step: garland, silk, one lamp), `pillarsX`, `pillarsZ`, `openZ`; `cams` `entrance walkEnd hook seat outward wall step`.
+```tsx
+<Stage3D shadows {...HALL_STAGE} cam={PILLARED_HALL.cams.hook}>
+  <PillaredHall t={t} hook={false} lamps={0.8} rim={0.6} />
+  <OldHundi hook={PILLARED_HALL.hook[1]} position={PILLARED_HALL.hundi} />
+</Stage3D>
+// a lamp walks along the wall of lines
+<PillaredHall t={t} lamps={0.15} day={0} shadow="carry" carry={[-3.1, 1.4, mix(1.6, -2.6, p)]} />
+```
+`EmptySeat` (`position`, `rotation`, `scale`) is the seat alone, origin = floor under its middle.
+
+## `DeskTop` - teak desk 1.9 x 0.95 m with a leather inlay 1.36 x 0.68, brass edge. The TOP is y = 0. Window at -X, you sit at +Z
+| prop | range (default) | meaning |
+|---|---|---|
+| `t` | s | dust in the beam, flame |
+| `era` | `'company' 'modern'` (company) | company: red leather, inkstand, quill, sealing wax, brass seal, folded report. modern: green leather, steel pen, file, stamp and pad, paperweight |
+| `lamp` | 0..1 (0) | warm oil lamp at the back left |
+| `day` | 0..1 (1) | window light. `lamp={1} day={0}` = one flame in the dark |
+| `things` | bool (true) | the objects above; most sit at \|x\| > 0.5. Turn off for wide props |
+| `lampBody`, `lampAt` | bool (true), [x, y, z] | false = light only, put your own `Diya` there |
+| `shadow` | `'day' 'lamp'` (day) | which light casts shadows. Use `'lamp'` with `day={0}`. Fixed within a shot |
+| `beam` | 0..1 (0.6) | visible light beam |
+
+`DESK`: `centre` [0, 0.001, 0.06], `left` [-0.4, 0.001, 0.08], `right` [0.4, 0.001, 0.08], `back` [0, 0, -0.34], `lamp` [-0.58, 0, -0.27], `size` [1.9, 0.95], `leather` [1.36, 0.68]; `cams` `top above threeQuarter low front`.
+```tsx
+<Stage3D shadows {...DESK_STAGE} cam={DESK.cams.above}><DeskTop t={t} era="modern" /><Ledger kind="modern" open={ss(1, 3, t)} position={DESK.centre} /></Stage3D>
+```
+
+## `CanalFields` - daylight, about 60 m of dry plots with low earth banks, a tank bund at the left (-X), five thatched huts under palms behind right
+| prop | range (default) | meaning |
+|---|---|---|
+| `t` | s | water runs, palms and paddy sway |
+| `dig` | 0..1 (1) | the new channel is cut from x = -15 toward +X, earth thrown up on both sides, dust at the front. The short old stone-lined piece (x -24 to -15) is always there |
+| `flow` | 0..1 (1) | water runs down the channel (front reaches the end at 0.75) and darkens the plots in order |
+| `grow` | 0..1 (0) | plots turn wet, then green, one after another. Works without `flow`, but looks wrong without water in the channel |
+| `wind` | 0..1 (0.5) | |
+
+Keep `dig` well ahead of `flow` (water stops at the digging front, plots do not wait for it). Order for one shot: `dig` 0 to 1, `flow` from 0.6 s later, `grow` last.
+`CANAL`: `head` (sluice, water level) [-23.6, -0.3, z], `newCut` [-15, 0, z], `firstPlot` [-11.2, 0, z], `village` [17, 0, -23], `bund` [-28, 3.2, 0]; `front(flow)` = the water's front edge now, `digFront(dig)` = where the earth is being cut, both `[x, y, z]`: aim the camera at them. `canalZ(x)` = z of the channel's middle at x (it bends). Ground y = 0, water y = -0.3. `cams` `low lowEnd high highEnd village`.
+```tsx
+const f = mix(0.12, 0.74, p), q = CANAL.front(f);
+<Stage3D shadows {...CANAL_STAGE} cam={{ pos: [q[0] - 7, 1.65, canalZ(q[0] - 7) + 0.9], look: [q[0] + 2.5, -0.5, canalZ(q[0] + 2.5)], fov: 42 }}><CanalFields t={t} dig={1} flow={f} /></Stage3D>
+```
+
+## `CountingFloor` - clean modern hall: white cotton sheets in rows on polished tiles, on each a steel tray, coin stacks and bundles of blank slips; columns, beams, hanging lamps, lattice windows and sacks at the back, tall sunny windows at -X
+| prop | range (default) | meaning |
+|---|---|---|
+| `t` | s | dust only |
+| `rows` | 1..4 (4) | rows of four sheets, going back from the camera. Constant in a shot |
+| `fill` | 0..1 (1) | trays fill (one metal per tray: gold-coloured, steel, copper-coloured) and 32 stacks of ten grow beside each |
+| `slips` | bool (true) | bundles of blank paper slips |
+| `pile` | bool (true) | a large unsorted heap of plain coins on a yellow cloth in the foreground; false leaves that floor free |
+| `beams` | 0..1 (0.6) | sunbeams under the windows at -X |
+| `mirror` | bool (true) | reflections in the floor |
+
+`COUNTING`: `tray(row, col)` = middle of a tray, on its bottom, `stacks(row, col)` = middle of its coin stacks (row 0 nearest, col 0..3 from the left), `rows` 4, `cols` 4, `pile` [0.55, 0, 4.62] (middle of the large heap, about 0.2 m high), `sacks` [0, 0.4, -6.4]; `cams` `high highEnd low lowEnd near`. Coins are plain discs without any mark.
+```tsx
+<Stage3D shadows {...COUNTING_STAGE} cam={handheld(COUNTING.cams.near, t, 0.3)}><CountingFloor t={t} rows={3} fill={ss(0.5, 6, t)} /></Stage3D>
+```
+
+## Cost (one still at scale 1 through `stills.sh`, start-up included, machine partly busy)
+Hall 12.6 s and tree tank 12.0 s (heaviest), canal 6 to 8, desk 4.2, hills 2.8. Counting floor was timed at half scale only: 4.3 to 5. Drawing alone, consecutive draws at scale 1: canal 0.9 to 1.5 s a frame, counting floor 0.85, desk 0.4; not measured for the hall, tank and hills. Each set uses one shadow light; `mirror` adds a second, smaller drawing pass.
+
+## Known limits
+- `canal-flow` (camera low behind the water's front) is the weakest view, also after the clods, grass and thin water edge were added. Use it under 3 s, moving, with `flow` at 0.5 or less; for the rest use `cams.high` / `highEnd` (`canal-grow`).
+- The canal set has ONE channel. A "second old channel that clears" is not built: plan with one.
+- Far trees are leaf clumps with simple trunks: background only, keep 25 m away. Huts are good from 12 m, not closer. The tank bund and sluice were never looked at close.
+- Counting coins at half scale show a moire on the stacks; judge them at scale 1. Stay 60 cm or more from the stacks. White cloth in shade reads light grey.
+- Desk: window bars throw strong dark lines over the leather. For a calm top view use `day={0.6}` with `lamp={0.5}`, or lay your prop between the bars (see `x-desk-two`, `x-desk-bag`).
+- Pillar lamps are bright spots near the lens: at the hall entrance keep `lamps` at 1 or less and `day` at 0.8 or less.
+- Sets with props were rendered together: see the next section.
+- Do not change `time`, `era`, `shadow`, `rows` or `mirror` inside a shot: materials and maps are rebuilt.
+
+## Sets and props together (`three/combos.tsx`, gallery `G-x-…`; each was rendered and looked at)
+Copy camera, lights and positions from the code there. Metres, `[x, y, z]`.
+| gallery | shot | positions that work |
+|---|---|---|
+| `x-hundi-dark` | p46-A | `OldHundi hook={PILLARED_HALL.hook[1]} position={PILLARED_HALL.hundi}`, hall `hook={false} lamps={0.12} day={0} rim={1} shadow="none"` |
+| `x-hundi-full` | p48-A | the same, with `Gong` at `gongLeft` (turned 0.3) and `gongRight` (turned -0.3), `lamps={0.8} day={0.7}` |
+| `x-reading` | p65-B | a low desk 0.95 x 0.3 x 0.5 built at `reader`; on its top (y 0.323) open Ledger at x + 0.02, Diya at x + 0.4, z - 0.12 |
+| `x-desk-four` | p4-D | WeddingGoods `scale={0.2}` [-0.6, 0.002, 0.03] · deed [-0.12, 0.002, 0.13] · OldHundi in a group `scale={0.3}` [0.16, 0, -0.27], `hook={1.62}` · Ledger `scale={0.8}` [0.56, 0.002, 0.09] · Diya [0.8, 0.002, -0.16]; `things={false}`. Its bag runs out of the top of the frame |
+| `x-desk-two` | p56-B | Ledger `scale={0.8}` [-0.22, 0.002, 0.08], deed [0.33, 0.002, 0.1] |
+| `x-desk-deed` | p0-A, p14 | deed [0.2, 0.002, 0.1], `lampAt={[0.44, 0, -0.1]} day={0} lamp={1} shadow="lamp"` |
+| `x-desk-bag` | p47 | MoneyBag [-0.2, 0.002, 0.03], closed Ledger [0.36, 0.002, -0.02] |
+| `x-desk-budget` | p52-B | blank Ledger [0.12, 0.002, 0.06], `era="modern"` |
+| `x-tree-deed` | deed on the platform | deed at `TREE_TANK.platformTop`, `rotation={[0, Math.PI / 2, 0]}`; Diya [-15.3, 1.054, 0.5]. Look down on it from 0.8 m or more above: from low it is only an edge |
+| `x-tree-rise` | p0-F | camera from the trunk up into the crown |
+| `x-coin-blank` | p38-A | `GoldCoin kind="blank" tilt={72}` with a tanka beside it |
+| `x-hall-keys` | p67 (spare; the plan uses the painting) | KeyBunch at `step`, needs its own small light |
+| `x-canal-dry` | p44-B, second half | one channel, camera above a dry stretch further along; `flow` 0.3 to 0.44 |

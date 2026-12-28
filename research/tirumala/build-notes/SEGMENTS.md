@@ -12,6 +12,9 @@ your beats file; the first shot of a paragraph needs none). Kinds: **3D**, **ART
   Newspaper figures, press releases, laws and websites fit none of the four honestly: they wear [-] and the source strip carries the weight. Never force [TXT] on them.
 - Top-right label: **STORY** = "కథ · చిత్రకారుడి ఊహ" · **RECON** = "నమూనా చిత్రం · నిజమైన ఫోటో కాదు". Simple rule: anything from the loan or wedding story
   is STORY; every other painting or 3D view (a real place, vessel, coin, hall, even today's) is RECON; pure graphics have none.
+  So 22 to 27 and 29 are always STORY; 28_koluvu and 30_samavai_gift are always RECON.
+- **The Lord and Padmavathi Devi are shown as themselves** (BRIEF, rule 1). In every shot with a deity: serene and dignified, the best light, the slowest move; the
+  painting is moved only by camera, light, glow, drifting petals and layered parallax, never limbs, eyes or lips; text sits in the calm space, never over the Lord's face or figure. 23 and 25 have no calm space: there text goes only on a Chip or Panel at the bottom of the frame, clear of every face and hand.
 - `src:XYZ` = a source strip; the exact Telugu text is in the table below. A source is per scene: when it changes, start a new scene.
 - "Leaves" = how the shot ends. Default is the player's cross-fade.
 
@@ -107,15 +110,15 @@ One cream-and-palm-leaf document, always the same proportions, always tilted und
 | సాక్షులు | చతుర్ముఖ బ్రహ్మ · త్రినేత్రుడైన శివుడు · అశ్వత్థ రాజం (రావి చెట్టు) |
 | when | state |
 |---|---|
-| p0 | hook form: only the four fields he speaks (borrower, lender `కుబేరుడు`, amount `14,00,000 బంగారు నాణేలు`, witnesses) write themselves in; కాలం and గడువు stay as empty dotted rows. This is a promise: they fill in p14 |
+| p0 | hook form, on the left, over p0-A to p0-D: only the fields he speaks (borrower, lender `కుబేరుడు`, amount `14,00,000 బంగారు నాణేలు`) write themselves in, and the witnesses follow as the three seals of p0-E; కాలం and గడువు stay as empty dotted rows. This is a promise: they fill in p14 |
 | p3 | only the foot of the paper: three empty lines హుండీ / వడ్డీ రేటు / కలియుగం ముగిసే వరకు, each getting `లేదు` as spoken, then gone |
-| p14 | **the hero**: all six fields fill, one per phrase |
+| p14 | **the hero**: all six fields fill, one per phrase: the first beside the 3D leaf (p14-A), four at full size (p14-B), the witnesses at its foot over 23_loan_deed (p14-C) |
 | p18 | the full paper slides up and shows three empty lines under it: `వడ్డీ రేటు`, `హుండీ`, `కలియుగం ముగిసే వరకు`; each is stamped softly `ఈ పత్రంలో లేదు` |
 | p34 | the full paper, small, with a loose slip beside it (not on it): `పాలకుల మాట` → `ఈ పత్రంలో లేదు` |
 | p71 | paper with the three empty lines, as p18, behind answer 2 |
 The word సంవత్సరాలు never appears inside the గడువు field as the paper's own word (translators added it, p18).
 The 3D twin of the paper is the prop PalmLeafDeed. Its marks are abstract strokes; readable words are always a 2D card or label beside it.
-**No hand and no self-moving stylus ever writes on it.** The stylus lies at rest beside the leaf; a small warm point of light travels and the strokes appear behind it.
+**In 3D no hand and no self-moving stylus ever writes on it**: the Lord writing is shown in the painting 23_loan_deed, which is not animated. The stylus lies at rest beside the leaf; a small warm point of light travels and the strokes appear behind it.
 
 ## 1.3 The year ribbon
 Used at the top (y about 136) unless noted; the marker always travels from the last year shown, so the film feels like one long line.
@@ -138,14 +141,16 @@ Years that are **not** on the ribbon (1318, 1493, 1517, 1831, 1930, 2015, 2016, 
 | S10 | the board's gold on teak, ending in dawn | grows from lamp to sunrise | calm, warm from p74 |
 
 ## 1.5 Where the film breathes, where it reveals
-**Quiet shots** (one picture, slow move, at most one line of text, no sfx): p10 · p27 · p45 last half · p49 · **p63 to p68** · p75 last half · p77.
-**Reveals**: the tree as third witness (p0) · whose ears the accounts are for, asked (p3), answered with one word (p64 “స్వామికే.”) · Kubera's answer (p11) · the money goes back (p15) ·
+**Quiet shots** (one picture, slow move, at most one line of text, no sfx): p10-B · p27 · p45 last half · p49 · **p63 to p68** · p75 last half · p77.
+**Reveals**: the Lord Himself, 2.5 s into the film (p0-B) · the tree as third witness (p0) · whose ears the accounts are for, asked (p3, p63), answered with one word and His picture (p64-B “స్వామికే.”, 28_koluvu, held to the end of p65-A) · Kubera's answer (p11) · the Lord writes the paper (p13) · the money goes back (p15) · the wedding (p17) ·
 three empty lines (p18) · 1 against 432 (p19) · six books on one table (p26) · the two rivers (p33) · the two weights (p39) · the first-century coin (p40) · borrower and investor (p45) ·
 two gongs (p48) · 1831 against 2022 (p50) · both sides meet (p55) · Lacchanna (p67) · the four answers (p70 to p73).
 
 ## 1.6 Motifs that return
-- **The peepal tree**: p0 (night, lamp-lit trunk, 3D) → p10 (dawn, 3D) → p14 (looking up into leaves, 3D) → p26 (painting, one trunk, many branches) → p29 (today, daylight, 3D) → p76 (painting, evening calm). One heart-shaped leaf falls in p0, p14 and p76, and nowhere else.
-- **The lamp**: p3 → p20 → p42 → p65 → p68 → p75. Always one flame. It is never blown out on screen.
+- **The Lord** (22_srinivasa): p0 (slow push toward Him) → p27 (very slow descent from crown to face) → p68 (sideways drift) → p74 (rise from garlands to face) → p77 (pull back as the sun comes). Five times and no more; the film opens and closes on Him.
+- **The seat**: 17_morning_reading, empty, asks (p63, p64) → 28_koluvu answers (p64, p65) → 28_koluvu again, listening (p68).
+- **The peepal tree**: p0 (night, lamp-lit trunk, 3D) → p10 (dawn, 3D) → p13 (the Lord writes under it, painting) → p14 (looking up into leaves, 3D) → p26 (painting, one trunk, many branches) → p29 (today, daylight, 3D) → p76 (painting, evening calm). One heart-shaped leaf falls in p0, p14 and p76, and nowhere else.
+- **The lamp**: p3 → p20 → p41 → p65 → p68 → p75. Always one flame. It is never blown out on screen.
 - **The closed golden doors** (18_golden_doors): p3 (the question) → p65 (the solitude) → p75 (your bond with Him). They never open.
 - **The coin that turns**: p1 → p36 → p38 → p40.
 
@@ -161,12 +166,15 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 ## S01 · p0 to p5 · Hook
 
 **p0** · 0:00.0
-- **p0-A** 0:00.0 · 11.0 s · 3D · from the first word · DeskTop in near darkness, PalmLeafDeed lit by one Diya. Slow dolly in and down along the leaf; lines of strokes appear behind a travelling point of light. From the first second the hook form of the loan paper stands on the right (x 1060..1820) and fills: «అప్పు తీసుకున్నవారు» → శ్రీనివాసుడు, «అప్పు ఇచ్చినవాడు» → కుబేరుడు, «మొత్తం, పద్నాలుగు» → `14,00,000 బంగారు నాణేలు` (the number counts up in 1 s, large). [TXT] STORY src:PUR
-- **p0-B** 0:11.0 · 4.5 s · ART · from «సాక్షులు ముగ్గురు» · 06_witnesses. Start on the empty middle, whip-soft pan to Brahma on «ఒకరు బ్రహ్మదేవుడు», then to Shiva on «ఒకరు పరమశివుడు». Three round witness seals at the bottom: `బ్రహ్మదేవుడు`, `పరమశివుడు`, and a third with `?`. If the painting contains the tree, keep it out of frame: it is the punchline. [TXT] STORY src:PUR
-- **p0-C** 0:15.4 · 3.4 s · 3D · from «మూడో సాక్షి» · TreeTank at night, lamp at the foot of the trunk. Hard cut (`nofade`), camera already rising up the trunk; on «ఒక రావి చెట్టు» leaves fill the frame and one leaf falls. Large: “మూడో సాక్షి ఒక చెట్టు”; the third seal fills with a leaf. [TXT] STORY src:PUR
+- **p0-A** 0:00.0 · 2.4 s · 3D · from the first word · DeskTop in near darkness, PalmLeafDeed lit by one Diya on the right half; slow dolly in and down along the leaf; lines of strokes appear behind a travelling point of light. From the first second the hook form of the loan paper stands on the **left** (x 100..860, nothing above y 210) and it stays there, `nofade`, through p0-D while the pictures change on the right. [TXT] STORY src:PUR
+- **p0-B** 0:02.4 · 2.6 s · ART · from «అప్పు తీసుకున్నవారు» · **The Lord Himself, 2.5 seconds into the film.** 22_srinivasa, framed so that He stands clear of the card, lamp glow rising on Him, a slow steady push toward Him. On «శ్రీనివాసుడు» the first field writes itself: శ్రీనివాసుడు. [TXT] STORY src:PUR
+- **p0-C** 0:05.0 · 2.5 s · ART · from «అప్పు ఇచ్చినవాడు» · 05_kubera, a slow push from the pots of gold up to his joined hands. Field two on «కుబేరుడు»: కుబేరుడు. [TXT] STORY src:PUR
+- **p0-D** 0:07.5 · 3.5 s · 3D · from «మొత్తం, పద్నాలుగు» · Back to the DeskTop of p0-A, closer: the point of light finishes a line on the PalmLeafDeed. Field three: `14,00,000 బంగారు నాణేలు` (the number counts up in 1 s, large). [TXT] STORY src:PUR
+- **p0-E** 0:11.0 · 4.5 s · ART · from «సాక్షులు ముగ్గురు» · 06_witnesses. The card has gone; start on the calm ochre ground at the left, then a soft pan to Brahma on «ఒకరు బ్రహ్మదేవుడు», then to Shiva on «ఒకరు పరమశివుడు». Three round witness seals at the bottom left: `బ్రహ్మదేవుడు`, `పరమశివుడు`, and a third with `?`. The painting contains the tree: keep it out of frame, or dark and soft while the pan crosses it. It is the punchline. [TXT] STORY src:PUR
+- **p0-F** 0:15.4 · 3.4 s · 3D · from «మూడో సాక్షి» · TreeTank at night, lamp at the foot of the trunk. Hard cut (`nofade`), camera already rising up the trunk; on «ఒక రావి చెట్టు» leaves fill the frame and one leaf falls. Large: “మూడో సాక్షి ఒక చెట్టు”; the third seal fills with a leaf. [TXT] STORY src:PUR
 
 **p1** · 0:18.9
-- **p1-A** 0:18.9 · 4.2 s · ART · from the first word · 07_wedding_hall, slow push toward the lamps and flowers (no figure of the Lord or the Goddess anywhere). Line: `పెళ్లి కోసం చేసిన అప్పు`. [BEL] STORY
+- **p1-A** 0:18.9 · 4.2 s · ART · from the first word · 27_padmavathi: Padmavathi Devi as the bride. A slow, loving push toward Her, soft lamp flicker, a few drifting petals. Line, in the calm space of the painting: `పెళ్లి కోసం చేసిన అప్పు`. [BEL] STORY
 - **p1-B** 0:23.1 · 10.6 s · 3D · from «మనం హుండీలో» · OldHundi in the dark, three-quarter view, a slow CoinPour falling into it; the camera drifts round with the coins. `కానుకలతో వడ్డీ` on «వడ్డీ కడుతున్నారని»; `కలియుగం ముగిసే వరకు` on «కలియుగం ముగిసే»; on «అందుకే ఆయన» one GoldCoin turns in the foreground and the name writes on, very large: `వడ్డికాసులవాడు`. [BEL] RECON
 
 **p2** · 0:33.7
@@ -190,10 +198,11 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p5-B** 1:47.0 · 11.1 s · 3D · from «ఒక తెలుగు వార్తా» · DeskTop: three CoinPiles of the **same size**, one light moving from heap to heap. Labels: `14,00,000 రామ ముద్ర నాణేలు` on «పద్నాలుగు లక్షల»; `1 కోటి గడ్యాల బంగారం` on «కోటి గడ్యాల»; `1,14,00,000 బంగారు నాణేలు` on «కోటి పద్నాలుగు». Kicker each: `ఒక వార్తా సైట్`. [BEL] RECON src: the strip changes with the heap (TV9, JUST, HMTV): three scenes, `nofade`, one continuous camera
 - **p5-C** 1:58.1 · 10.1 s · MG · from «దేవస్థానం వెబ్ సైట్» · A plain browser card (no logo): “పెళ్లి ఖర్చుల కోసం స్వామి కుబేరుడి దగ్గర పెద్ద అప్పు తీసుకున్నారు”, marker over `పెద్ద అప్పు`. On «మొత్తం ఎంతో» two rows appear empty: `మొత్తం`, `వడ్డీ` → `అక్కడ లేదు`. [-] src:WEB
 
-**3D seconds in S01: 53.0 of 55 allowed** (p0-A 11.0 · p0-C 3.4 · p1-B 10.6 · p3-C 7.3 · p4-D 9.6 · p5-B 11.1)
+**3D seconds in S01: 47.9 of 55 allowed** (p0-A 2.4 · p0-D 3.5 · p0-F 3.4 · p1-B 10.6 · p3-C 7.3 · p4-D 9.6 · p5-B 11.1)
 
 **Watch out**
-- The first 15 seconds are the film's shop window: the paper is visible at 0:00.0, not after a fade from black. Tree last, not before 0:15.
+- **Reverence** (BRIEF, rule 1): the Lord and Padmavathi Devi are shown in p0 and p1, serene and dignified; no text or card over Him or Her, nothing bent or animated in the painting.
+- The first 15 seconds are the film's shop window: the paper is visible at 0:00.0, not after a fade from black; the Lord by 0:02.5. Tree last, not before 0:15.
 - The website sentence is quoted without amount or interest: do not decorate it with a number (A2).
 - The three amounts are in different units (coins, gadyalu): the heaps must not be drawn to scale against each other.
 - p1 is belief: [BEL], and no arrow diagram "hundi → Kubera" as if it were a fact.
@@ -215,48 +224,54 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p8-A** 2:44.7 · 9.4 s · 3D · from the first word · PalmBundle on DeskTop: cord loosens, one leaf slides out toward us and catches the light; dolly with it. `భవిష్యోత్తర పురాణ భాగం` on «భవిష్యోత్తర పురాణ», `అధ్యాయం 11` on «పదకొండో అధ్యాయంలో», `ముద్రించింది: దేవస్థానం` on «దేవస్థానమే ముద్రించింది». Compact board: place 1 = `పత్రం దొరికింది`. [TXT] STORY src:PUR
 
 **p9** · 2:54.1
-- **p9-A** 2:54.1 · 9.9 s · 3D · from the first word · LeafPlates: long rows of **empty** green leaf plates in morning light, water still being sprinkled; low camera glides along the row. `అతిథులకు ఆకలి` on «ఆకలి వేసింది». On «తన దగ్గర ధనం» the camera only slows; one line: `ధనం లేదని స్వామి అన్నారు`. Tender, not poor. [TXT] STORY src:PUR
-- **p9-B** 3:04.0 · 7.7 s · ART · from «అప్పుడు పరమశివుడు» · 06_witnesses, the opposite move from p0: starts close beside Shiva and pulls back. Two quotes, one after the other: “మొదలుపెట్టిన పెళ్లిని పూర్తి చేయాల్సిందే.” on «మొదలుపెట్టిన పెళ్లిని», then larger “ధనం లేకపోతే అప్పు చేయాలి.” on «ధనం లేకపోతే» [TXT] STORY src:PUR
+- **p9-A** 2:54.1 · 7.4 s · 3D · from the first word · LeafPlates: long rows of **empty** green leaf plates in morning light, water still being sprinkled; low camera glides along the row. `అతిథులకు ఆకలి` on «ఆకలి వేసింది». [TXT] STORY src:PUR
+- **p9-B** 3:01.4 · 10.2 s · ART · from «తన దగ్గర ధనం» · 26_shiva_advice, one unbroken move: it begins on Srinivasa among the divine guests, serene, in the best light, one line `ధనం లేదని స్వామి అన్నారు`; on «అప్పుడు పరమశివుడు» the camera travels slowly across to Shiva. Two quotes, one after the other, in the calm space: “మొదలుపెట్టిన పెళ్లిని పూర్తి చేయాల్సిందే.” on «మొదలుపెట్టిన పెళ్లిని», then larger “ధనం లేకపోతే అప్పు చేయాలి.” on «ధనం లేకపోతే». Tender, not poor. [TXT] STORY src:PUR
 
 **p10** · 3:11.6
-- **p10-A** 3:11.6 · 8.2 s · 3D · from the first word · **Quiet.** TreeTank at dawn, mist on the water, nobody. Dolly along the steps toward the tree on the west bank. One small line on «పడమర వైపు»: `స్వామి పుష్కరిణికి పడమర · రావి చెట్టు దగ్గర`. [TXT] STORY src:PUR
+- **p10-A** 3:11.6 · 3.9 s · ART · from the first word · 24_kubera_bows, first framing: the whole picture, both figures small in it, a slow sideways drift that leaves the crowd behind. No text: He has called Kubera aside, and we follow. [TXT] STORY src:PUR
+- **p10-B** 3:15.6 · 4.2 s · 3D · from «స్వామి పుష్కరిణికి» · **Quiet.** TreeTank at dawn, mist on the water, nobody. Dolly along the steps toward the tree on the west bank. One small line on «పడమర వైపు»: `స్వామి పుష్కరిణికి పడమర · రావి చెట్టు దగ్గర`. [TXT] STORY src:PUR
 
 **p11** · 3:19.8
-- **p11-A** 3:19.8 · 7.6 s · ART · from the first word · 05_kubera, very slow push toward his joined or open hands. Quote large on «ఈ ధనమంతా»: “ఈ ధనమంతా నీదే స్వామీ.” Then “నేను నీ ధనాన్ని కాపాడుతున్నవాడిని మాత్రమే.” on «నేను నీ ధనాన్ని». [TXT] STORY src:PUR
+- **p11-A** 3:19.8 · 7.6 s · ART · from the first word · 24_kubera_bows, second framing: starts close on Kubera's joined hands and widens slowly until the Lord he is speaking to stands whole in the frame, gold light growing on Him. Quote large on «ఈ ధనమంతా»: “ఈ ధనమంతా నీదే స్వామీ.” Then “నేను నీ ధనాన్ని కాపాడుతున్నవాడిని మాత్రమే.” on «నేను నీ ధనాన్ని». Kicker `కుబేరుడి మాట`, so that nobody reads the words as the Lord's. [TXT] STORY src:PUR
 - **p11-B** 3:27.4 · 3.3 s · MG · from «అప్పు ఇచ్చేవాడే» · Text on warm dark with a few gold motes: `అప్పు ఇచ్చేవాడి మొదటి మాట:` / “ఇది నీ సొమ్మే”. Three seconds, then out. [TXT] src:PUR
 
 **p12** · 3:30.7
-- **p12-A** 3:30.7 · 7.7 s · 3D · from the first word · DeskTop: a **blank** PalmLeafDeed is lit from the side, the iron stylus lying beside it. Camera settles from high to low. Quote on «యుగ ధర్మం»: “నువ్వు పత్రం రాసి ఇస్తే ధనం ఇస్తాను.” Kicker on «ఇది కలియుగం»: `యుగ ధర్మం ప్రకారం`. [TXT] STORY src:PUR
+- **p12-A** 3:30.7 · 3.5 s · ART · from the first word · 05_kubera, second use: a slow pull back from his face to the whole seated figure, his gaze toward the light at the left. “ఇది కలియుగం.” on «ఇది కలియుగం», in the empty left half. [TXT] STORY src:PUR
+- **p12-B** 3:34.1 · 4.3 s · 3D · from «యుగ ధర్మం» · DeskTop: a **blank** PalmLeafDeed is lit from the side, the iron stylus lying beside it. Camera settles from high to low. Kicker `యుగ ధర్మం ప్రకారం`; quote on «నువ్వు పత్రం»: “నువ్వు పత్రం రాసి ఇస్తే ధనం ఇస్తాను.” [TXT] STORY src:PUR
 
 **p13** · 3:38.4
-- **p13-A** 3:38.4 · 8.9 s · 3D · from the first word · Same table, closer: strokes appear behind the point of light while leaf shadows of the peepal move over the desk; the stylus never moves. `మాటలు చెప్పింది: బ్రహ్మదేవుడు` on «బ్రహ్మదేవుడు మాటలు», `స్వయంగా రాసినవారు: శ్రీనివాసుడు` on «శ్రీనివాసుడు స్వయంగా». [TXT] STORY src:PUR
+- **p13-A** 3:38.4 · 8.9 s · ART · from the first word · **The centre of the story.** 23_loan_deed: under the peepal tree the Lord writes and Brahma dictates. Open on the whole painting, leaf shadows moving over it; on «బ్రహ్మదేవుడు మాటలు» ease in to Brahma: `మాటలు చెప్పింది: బ్రహ్మదేవుడు`; on «శ్రీనివాసుడు స్వయంగా» glide to Srinivasa and the palm leaf and stay there: `స్వయంగా రాసినవారు: శ్రీనివాసుడు`. Both lines on a Chip at the bottom, top edge at y 860 px or lower, clear of the leaf and His hands. The slowest, warmest move of the segment; only the camera and the light move, never His hand. [TXT] STORY src:PUR
 - **p13-B** 3:47.3 · 10.1 s · MG · from «బ్రహ్మ రాశాడని» · Compare: left `2025 పుస్తకం · ఇంగ్లీషు కథనం` → `బ్రహ్మ రాశాడు`; right `శ్లోకం` on «శ్లోకం ప్రకారం» → `బ్రహ్మ చెప్పాడు · స్వామి రాశారు` (marker). Equal cards; the right one simply gets the light. [TXT] src:B25
 
 **p14** · 3:57.4
-- **p14-A** 3:57.4 · 21.2 s · MG · from the first word · **The hero of the film: the loan paper**, full height (about y 130..950), on dark teak with moving leaf shadows. Title `అప్పు పత్రం`. Fields fill on «అప్పు తీసుకున్నవారు», «ఇచ్చినవాడు ధనేశ్వరుడు», «కాలం, కలియుగం» then «విలంబి నామ» then «వైశాఖ శుద్ధ», «మొత్తం, రామ» (`14,00,000` twice the size of anything else), «గడువు, పెళ్లి». The camera leans toward each line as it is written and never cuts. [TXT] src:PUR
-- **p14-B** 4:18.6 · 3.8 s · MG · from «సాక్షులు, చతుర్ముఖ» · Same paper (`nofade`), its foot: three seals press in: `చతుర్ముఖ బ్రహ్మ`, `త్రినేత్రుడైన శివుడు` on «త్రినేత్రుడైన శివుడు»; the third place glows, empty. [TXT] src:PUR
-- **p14-C** 4:22.4 · 4.2 s · 3D · from «మూడో సాక్షి» · TreeTank, looking straight up the trunk into sunlit leaves, slow turn; one leaf falls to the lens. `అశ్వత్థ రాజం` on «అశ్వత్థ రాజం», `రావి చెట్లకు రాజు` on «రావి చెట్లకు». [TXT] STORY src:PUR
+- **p14-A** 3:57.4 · 4.2 s · 3D · from the first word · The leaf He was writing on, now as an object: DeskTop, PalmLeafDeed close on the left, strokes appearing behind the point of light; the stylus never moves. The loan paper slides up on the right, title `అప్పు పత్రం`, all six fields empty; on «అప్పు తీసుకున్నవారు» the first one fills. [TXT] STORY src:PUR
+- **p14-B** 4:01.6 · 17.0 s · MG · from «ఇచ్చినవాడు ధనేశ్వరుడు» · **The hero of the film: the loan paper**, grown to full height (about y 130..950), on dark teak with moving leaf shadows. The first field is already filled. Fields fill on «ఇచ్చినవాడు ధనేశ్వరుడు», «కాలం, కలియుగం» then «విలంబి నామ» then «వైశాఖ శుద్ధ», «మొత్తం, రామ» (`14,00,000` twice the size of anything else), «గడువు, పెళ్లి». The camera leans toward each line as it is written and never cuts. [TXT] src:PUR
+- **p14-C** 4:18.6 · 3.8 s · ART · from «సాక్షులు, చతుర్ముఖ» · 23_loan_deed, second use: a slow lateral move from Brahma to Shiva. The foot of the same paper stays, compact, as a Panel along the bottom (top edge at y 800 px or lower, over the laps and the stone seat, clear of all faces, hands and the leaf): its sixth field fills and three seals press in: `చతుర్ముఖ బ్రహ్మ`, `త్రినేత్రుడైన శివుడు` on «త్రినేత్రుడైన శివుడు»; the third place glows, empty. [TXT] STORY src:PUR
+- **p14-D** 4:22.4 · 4.2 s · 3D · from «మూడో సాక్షి» · TreeTank, looking straight up the trunk into sunlit leaves, slow turn; one leaf falls to the lens. `అశ్వత్థ రాజం` on «అశ్వత్థ రాజం», `రావి చెట్లకు రాజు` on «రావి చెట్లకు». [TXT] STORY src:PUR
 
 **p15** · 4:26.6
-- **p15-A** 4:26.6 · 8.2 s · 3D · from the first word · Two brass plates on DeskTop. CoinPour fills the near one; on «ఉండనే లేదు» the flow stops; on «మళ్లీ కుబేరుడి» the whole CoinPile slides over to the far plate. No hands. Lines: `ఆ ధనం ఎంతసేపు ఉంది?` → “ఉండనే లేదు.” [TXT] STORY src:PUR
-- **p15-B** 4:34.8 · 12.9 s · 3D · from «పెళ్లి ఖర్చు» · WeddingGoods, one long slide; each thing lands in place with its word: బియ్యం, పప్పులు, బెల్లం, నెయ్యి, బట్టలు, తాంబూలం, కర్పూరం, మంగళ సూత్రం (cues «కుబేరుడు బియ్యం», «బెల్లం, నెయ్యి», «తాంబూలం, కర్పూరం», «మంగళ సూత్రం»). Quote first: “పెళ్లి ఖర్చు నువ్వే చూడు”. End on «అప్పు ఇచ్చినవాడే»: `అప్పు ఇచ్చినవాడే సామాను కొన్నాడు`. The most joyful shot of the film. [TXT] STORY src:PUR
+- **p15-A** 4:26.6 · 4.7 s · 3D · from the first word · One brass plate on DeskTop. CoinPour fills it into a CoinPile; on «ఉండనే లేదు» the flow stops and the last coin settles. No hands. Lines: `ఆ ధనం ఎంతసేపు ఉంది?` → “ఉండనే లేదు.” [TXT] STORY src:PUR
+- **p15-B** 4:31.3 · 3.5 s · ART · from «స్వామి ఆ ధనాన్ని» · 24_kubera_bows, third framing: close on the Lord, then a slow slide down and across to Kubera's hands, gold motes drifting the same way; the motes are light, not coins being counted. `మళ్లీ కుబేరుడి చేతికే` on «మళ్లీ కుబేరుడి». [TXT] STORY src:PUR
+- **p15-C** 4:34.8 · 12.9 s · 3D · from «పెళ్లి ఖర్చు» · WeddingGoods, one long slide; each thing lands in place with its word: బియ్యం, పప్పులు, బెల్లం, నెయ్యి, బట్టలు, తాంబూలం, కర్పూరం, మంగళ సూత్రం (cues «కుబేరుడు బియ్యం», «బెల్లం, నెయ్యి», «తాంబూలం, కర్పూరం», «మంగళ సూత్రం»). Quote first: “పెళ్లి ఖర్చు నువ్వే చూడు”. End on «అప్పు ఇచ్చినవాడే»: `అప్పు ఇచ్చినవాడే సామాను కొన్నాడు`. The most joyful shot of the film. [TXT] STORY src:PUR
 
 **p16** · 4:47.8
 - **p16-A** 4:47.8 · 9.8 s · MG · from the first word · A small drawn hill in storybook style with three waters, each a steaming pot: `స్వామి పుష్కరిణి · అన్నం`, `పాపనాశనం · పప్పు`, `ఆకాశగంగ · పాయసం` (cues «అన్నం వండింది», «పప్పు పాపనాశనంలో», «పాయసం ఆకాశగంగలో»). Not a map: no distances, no north. [TXT] STORY src:B23
 - **p16-B** 4:57.6 · 4.2 s · ART · from «అతిథులు పాండవ» · 08_feast_rows, long sideways truck along the rows until they vanish in haze: `పాండవ తీర్థం నుంచి శ్రీశైలం వరకు`. [TXT] STORY src:B24
 
 **p17** · 5:01.8
-- **p17-A** 5:01.8 · 7.3 s · MG · from the first word · Four day-tiles: `సప్తమి` (small leaf icon, `పత్రం`), అష్టమి, నవమి, `దశమి · శుక్రవారం` (garland icon, `పెళ్లి`). A light steps across; `3 రోజులు` on «మూడు రోజులకు». [CALC] src:PURW
-- **p17-B** 5:09.1 · 6.3 s · ART · from «ఆ పెళ్లిలో» · 07_wedding_hall, this time a slow pull back with gold motes falling. `ఆకాశ రాజు ఇచ్చినవి: కోట్ల కొద్దీ నిష్కాలు` on «కోట్ల కొద్దీ». [TXT] STORY src:PURW
+- **p17-A** 5:01.8 · 7.3 s · MG · from the first word · Four day-tiles: `సప్తమి` (small leaf icon, `పత్రం`), అష్టమి, నవమి, `దశమి · శుక్రవారం` (garland icon, `పెళ్లి`). Behind the tiles, dim and soft, 07_wedding_hall: the pavilion ready and waiting, a slow pull back that leads into the next shot. A light steps across; `3 రోజులు` on «మూడు రోజులకు». [CALC] STORY src:PURW
+- **p17-B** 5:09.1 · 6.3 s · ART · from «ఆ పెళ్లిలో» · 25_kalyanam: the wedding of Srinivasa and Padmavathi Devi. **The grandest shot of the segment.** The frame opens on lamps and garlands, then one slow rising push brings the two of Them to the centre; petals and gold motes fall in layers, lamps flicker. `ఆకాశ రాజు ఇచ్చినవి: కోట్ల కొద్దీ నిష్కాలు` on «కోట్ల కొద్దీ», on a Chip at the bottom (y 860 px or lower, over the floor and the seat's foot), never across Them or the joined hands. [TXT] STORY src:PURW
 
-**3D seconds in S02: 69.5 of 70 allowed** (p8-A 9.4 · p9-A 9.9 · p10-A 8.2 · p12-A 7.7 · p13-A 8.9 · p14-C 4.2 · p15-A 8.2 · p15-B 12.9)
+**3D seconds in S02: 51.3 of 70 allowed** (p8-A 9.4 · p9-A 7.4 · p10-B 4.2 · p12-B 4.3 · p14-A 4.2 · p14-D 4.2 · p15-A 4.7 · p15-C 12.9)
 
 **Watch out**
-- The Lord is never drawn, never a silhouette, never a hand, and never shown writing, giving or receiving (U33, U34). Light, leaf, tree, coins only.
+- **Reverence** (BRIEF, rule 1): the Lord and Padmavathi Devi are shown as themselves, in the paintings 23 to 26 only (this replaces U33 and U34). Always serene and dignified, never comic, worried, poor or begging; no 3D figure of a deity; no moving limbs, eyes or lips; no text over Him or Her.
+- The Lord **writes**, Brahma **dictates**: if a crop of 23_loan_deed could be read the other way round, change the crop.
+- 24_kubera_bows is used three times here (p10, p11, p15): whole and drifting, widening from the hands, sliding from the Lord to the hands. Kubera bows to the Lord; it must never look as if the Lord asks him for something.
 - U6: "Brahma wrote" appears once, in p13, as the 2025 book's English narration, next to the verse. Never as a headline.
 - p7: [NF], and our limits are on screen as large as the finding. Never `అప్పు లేదు` for the Varaha and Skanda portions (T4).
 - p6: the narrator says "many"; give no number of Purana portions (S5: sources disagree, eleven or twelve).
-- p9: the empty leaves mean the meal has not started; no beggary, no empty purse. p15: coins sliding is generosity, not a trick.
+- p9: the empty leaves mean the meal has not started; no beggary, no empty purse. p15: giving the money back is generosity, not a trick.
 - p16 comes from temple books of 2023 and 2024, not from the verse: use those strips, not PUR. p17 wedding day and gift: PURW.
 - p17: do not write "14 lakh against crores" as a comparison; the narrator does not make it.
 - Sanskrit: only సహస్రాంతే (S03), అశ్వత్థ రాజం here. No Devanagari line on any card.
@@ -282,42 +297,41 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p21-A** 6:17.2 · 12.6 s · 3D · from the first word · DeskTop from above at 40 degrees: six plain cloth-bound BookVolumes are set down one by one, starting on «దేవస్థానం ముద్రించిన», the sixth on «పక్కపక్కన పెట్టి». Labels: `1981 · ఇంగ్లీషు · ఆలయ చరిత్ర`, `తెలుగు వచనం`, `2015 · ఇంగ్లీషు`, `2023 · ఇంగ్లీషు`, `2024 · ఇంగ్లీషు`, `2025 · ఇంగ్లీషు`. On «మాకు తెలియదు»: `మొదట ఎవరు చేర్చారు? మాకు తెలియదు`. Compact board: 2 pulses. [NF] RECON src:SIX
 
 **p22** · 6:29.7
-- **p22-A** 6:29.7 · 3.9 s · MG · from the first word · The empty comparison table: rows = six books, columns `హుండీ` · `వడ్డీ` · `గడువు`. Three rows glow: `సంస్కృత పత్రానికి దగ్గరగా`. [-] src:SIX
-- **p22-B** 6:33.7 · 7.2 s · MG · from «పంతొమ్మిది వందల ఎనభై» · An open book: left page Sanskrit as strokes, right page its English as strokes, a thread between them. `పక్కనే ఇంగ్లీషు అనువాదం`. It shrinks into row 1981: గడువు `వెయ్యేళ్లు`. [TXT] src:H81
-- **p22-C** 6:40.9 · 7.9 s · MG · from «ఒక తెలుగు వచన» · Quote “వెయ్యి సంవత్సరముల లోపున తిరిగి ఇస్తాను”, then into row తెలుగు వచనం: గడువు `వెయ్యేళ్ల లోపున`. On «ఈ రెండు పత్రాల్లో» both rows, హుండీ: `లేదు`. [TXT] src:TEL
-- **p22-D** 6:48.8 · 9.6 s · MG · from «రెండు వేల ఇరవై ఐదు» · Book 2025 → row: వడ్డీ `ఉంది · రేటు లేదు` on «వడ్డీ ఉంది», గడువు `వెయ్యేళ్లు`. On «మూడింటిలోనూ గడువు» the three గడువు cells pulse together. [TXT] src:B25
+- **p22-A** 6:29.7 · 3.9 s · MG · from the first word · The empty comparison table: columns = six books, rows `హుండీ` · `వడ్డీ` · `గడువు`. Three columns glow (1981, 1995 తెలుగు వచనం, 2025): `సంస్కృత పత్రానికి దగ్గరగా`. [-] src:SIX
+- **p22-B** 6:33.7 · 7.2 s · MG · from «పంతొమ్మిది వందల ఎనభై» · An open book: left page Sanskrit as strokes, right page its English as strokes, a thread between them. `పక్కనే ఇంగ్లీషు అనువాదం`. It shrinks into column 1981: గడువు `వెయ్యేళ్లు`. [TXT] src:H81
+- **p22-C** 6:40.9 · 7.9 s · MG · from «ఒక తెలుగు వచన» · Quote “వెయ్యి సంవత్సరముల లోపున తిరిగి ఇస్తాను”, then into column 1995 (తెలుగు వచనం): గడువు `వెయ్యేళ్ల లోపున`. On «ఈ రెండు పత్రాల్లో» both columns (1981, 1995), row హుండీ: `లేదు`. [TXT] src:TEL
+- **p22-D** 6:48.8 · 9.6 s · MG · from «రెండు వేల ఇరవై ఐదు» · Book 2025 → its column: వడ్డీ `ఉంది · రేటు లేదు` on «వడ్డీ ఉంది», గడువు `వెయ్యేళ్లు`. On «మూడింటిలోనూ గడువు» the three గడువు cells pulse together. [TXT] src:B25
 
 **p23** · 6:58.4
 - **p23-A** 6:58.4 · 9.5 s · MG · from the first word · `హుండీ మాట ఎక్కడ?` then the 2023 volume comes forward on Ground desk: `2023 · ఇంగ్లీషు`, notes `తెలుగు రచనకు అనువాదం` on «తెలుగు రచనకు», `పురాణ శ్లోకం కాదు` on «పురాణ శ్లోకం». [TXT] src:B23
-- **p23-B** 7:07.9 · 4.2 s · MG · from «ఇందులో కుబేరుడు» · `చక్రవడ్డీ` large; coins as a drawn spiral that grows ring by ring (no numbers on it). Into the table: వడ్డీ `చక్రవడ్డీ`. [TXT] src:B23
+- **p23-B** 7:07.9 · 4.2 s · MG · from «ఇందులో కుబేరుడు» · `చక్రవడ్డీ` large; coins as a drawn spiral that grows ring by ring (no numbers on it). Into column 2023, row వడ్డీ: `చక్రవడ్డీ`. [TXT] src:B23
 - **p23-C** 7:12.2 · 6.5 s · ART · from «భవిష్యత్తులో నా భక్తులు» · 10_old_hundi_hall, push toward the vessel's mouth. Quote “భవిష్యత్తులో నా భక్తులు నా హుండీలో ధనం వేస్తారు, దానితో అప్పు తీరుస్తాను”, kicker `2023 పుస్తకంలోని రూపం`. [TXT] RECON src:B23
 
 **p24** · 7:18.6
-- **p24-A** 7:18.6 · 11.4 s · MG · from the first word · `వడ్డీ రేటు ఎక్కడ?`; the 2024 volume; on «నెలకు వంద» a 10 x 10 tray of drawn coins, one more slides out: `నెలకు 100 నాణేలకు 1`. On «భక్తుల ముడుపుల» a small yellow cloth knot: `భక్తుల ముడుపుల నుంచి`. On «గడువు మాత్రం»: `గడువు: ఇందులో లేదు`. Then all into row 2024. [TXT] src:B24
+- **p24-A** 7:18.6 · 11.4 s · MG · from the first word · `వడ్డీ రేటు ఎక్కడ?`; the 2024 volume; on «నెలకు వంద» a 10 x 10 tray of drawn coins, one more slides out: `నెలకు 100 నాణేలకు 1`. On «భక్తుల ముడుపుల» a small yellow cloth knot: `భక్తుల ముడుపుల నుంచి`. On «గడువు మాత్రం»: `గడువు: ఇందులో లేదు`. Then all into column 2024. [TXT] src:B24
 
 **p25** · 7:30.1
 - **p25-A** 7:30.1 · 10.3 s · MG · from the first word · `కలియుగాంతం` in large faint letters, the best-known words of the story; on «రెండు వేల పదిహేను» the 2015 volume with `పద్మావతీ అమ్మవారి ఆలయం గురించి · ఆధునిక రచన`. [TXT] src:B15P
-- **p25-B** 7:40.3 · 4.3 s · MG · from «కలియుగం ముగిసే వరకు» · A long line of small lamps to the horizon, camera running along it: `వడ్డీ మాత్రమే`; at the far end, on «యుగం చివర», one large lamp: `అసలు`. Into row 2015. [TXT] src:B15P
+- **p25-B** 7:40.3 · 4.3 s · MG · from «కలియుగం ముగిసే వరకు» · A long line of small lamps to the horizon, camera running along it: `వడ్డీ మాత్రమే`; at the far end, on «యుగం చివర», one large lamp: `అసలు`. Into column 2015. [TXT] src:B15P
 
 **p26** · 7:44.7
-- **p26-A** 7:44.7 · 14.0 s · MG · from the first word · **The six-book table complete**, full frame. Column వడ్డీ lights three cells: «చక్రవడ్డీ» 2023, «నెలకు నూటికి» 2024, «రేటే లేదు» 2025; then column గడువు: «వెయ్యేళ్లు», «కలియుగాంతం», «గడువే లేదు». Three colours, one per kind, same in both columns. [TXT] src:SIX
+- **p26-A** 7:44.7 · 14.0 s · MG · from the first word · **The six-book table complete**, full frame, with the foot-note. Row వడ్డీ lights (`hlRow`), three cells in turn: «చక్రవడ్డీ» 2023, «నెలకు నూటికి» 2024, «రేటే లేదు» 2025; then row గడువు: «వెయ్యేళ్లు», «కలియుగాంతం», «గడువే లేదు». Three colours, one per kind, same in both rows. [TXT] src:SIX
 - **p26-B** 7:58.7 · 2.5 s · MG · from «ఇది తప్పు పట్టడానికి» · Table dims; compact board comes forward and closes place 2. `తప్పు పట్టడానికి కాదు`. [-]
 - **p26-C** 8:01.1 · 7.7 s · ART · from «ఒక కథను తరతరాలు» · 03_tree_tank: start on the single trunk, rise and widen into the branches. “మూల శ్లోకం ఒకటి.” on «మూల శ్లోకం», “తిరిగి చెప్పిన రూపాలు అనేకం.” on «రూపాలు అనేకం». [-] STORY
 
 **p27** · 8:08.8
-- **p27-A** 8:08.8 · 12.8 s · ART · from the first word · **Quiet.** 04_palm_leaf_desk, straight slow push to the lamp. Only: “ఇదంతా భగవంతుడి లీల.” on «ఇదంతా భగవంతుడి», kicker `2023 పుస్తకం`; it fades before «మేమూ దీన్ని» and the picture stays alone. [TXT] STORY src:B23
+- **p27-A** 8:08.8 · 5.0 s · ART · from the first word · **Quiet.** 04_palm_leaf_desk, straight slow push to the lamp. No text. [TXT] STORY src:B23
+- **p27-B** 8:13.9 · 7.8 s · ART · from «ఇదంతా భగవంతుడి» · **Quiet.** 22_srinivasa, second use: the lamp's light becomes the light on Him; a very slow descent from the crown to His face, almost nothing else moves. Only: “ఇదంతా భగవంతుడి లీల.” with the kicker `2023 పుస్తకం`, in the calm space; it fades before «మేమూ దీన్ని» and the Lord stays alone in the picture. [TXT] STORY src:B23
 
 **3D seconds in S03: 24.8 of 30 allowed** (p18-E 8.1 · p20-C 4.1 · p21-A 12.6)
 
 **The six-book table: every cell** (nothing else may go in it)
-| book | హుండీ | వడ్డీ | గడువు |
-|---|---|---|---|
-| 1981 | లేదు | (empty) | వెయ్యేళ్లు |
-| తెలుగు వచనం | లేదు | (empty) | వెయ్యేళ్ల లోపున |
-| 2015 | (empty) | యుగం ముగిసే వరకు వడ్డీ మాత్రమే | కలియుగాంతం |
-| 2023 | ఉంది | చక్రవడ్డీ | వెయ్యేళ్లు |
-| 2024 | భక్తుల ముడుపులు | నెలకు 100కి 1 | లేదు |
-| 2025 | (empty) | ఉంది · రేటు లేదు | వెయ్యేళ్లు |
+Laid out as on screen: books are columns (component index 0 to 5), topics are rows (index 0 to 2).
+| | 0 · 1981 | 1 · 1995 (తెలుగు వచనం) | 2 · 2015 | 3 · 2023 | 4 · 2024 | 5 · 2025 |
+|---|---|---|---|---|---|---|
+| 0 · హుండీ | లేదు | లేదు | (empty) | ఉంది | భక్తుల ముడుపులు | (empty) |
+| 1 · వడ్డీ | (empty) | (empty) | యుగం ముగిసే వరకు వడ్డీ మాత్రమే | చక్రవడ్డీ | నెలకు 100కి 1 | ఉంది · రేటు లేదు |
+| 2 · గడువు | వెయ్యేళ్లు | వెయ్యేళ్ల లోపున | కలియుగాంతం | వెయ్యేళ్లు | లేదు | వెయ్యేళ్లు |
 "(empty)" cells stay blank with the foot-note `ఖాళీ గడి: ఈ వీడియోలో చెప్పని విషయం`. Neither the narration nor FACTS.md says what stands there, so neither "ఉంది" nor "లేదు" may be written. (2023, గడువు: FACTS C12.)
 
 **Watch out**
@@ -336,12 +350,12 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p28-C** 8:29.9 · 10.0 s · MG · from «పెళ్లి తర్వాత స్వామి» · Route sheet: a leaf-roofed ashram drawn in line grows at the second pin; six small moons fill one by one on «ఆరు నెలలు»: `6 నెలలు`. On «ఆ చోటే»: `శ్రీనివాస మంగాపురం`. [-] src:WEB
 
 **p29** · 8:40.0
-- **p29-A** 8:40.0 · 13.1 s · 3D · from the first word · TreeTank **today**: full daylight, a few pilgrims far off, from behind; slow quarter orbit the way pilgrims walk («ప్రదక్షిణ చేస్తారు»). `స్వామి పుష్కరిణి దగ్గర రావి చెట్టు`; on «ఇప్పుడున్నది ఆ»: `తర్వాతి తరం చెట్టు అని చెబుతారు`. [BEL] RECON src:TV9
+- **p29-A** 8:40.0 · 13.1 s · 3D · from the first word · TreeTank **today**: full daylight, nobody in the picture: the empty tank and the tree, leaves moving in the wind, light on the water, the lamp in its niche; slow quarter orbit the way pilgrims walk («ప్రదక్షిణ చేస్తారు»). `స్వామి పుష్కరిణి దగ్గర రావి చెట్టు`; on «ఇప్పుడున్నది ఆ»: `తర్వాతి తరం చెట్టు అని చెబుతారు`. [BEL] RECON src:TV9
 - **p29-B** 8:53.0 · 13.5 s · MG · from «పుష్కరిణికి ఉత్తరం» · Simple plan of the tank with a north mark; a stream lights on the north side: `ధనద తీర్థం`; on «కుబేర తీర్థం» the name turns over: `కుబేర తీర్థం`; `కుబేరుడు కట్టించాడని చెబుతారు` on «కుబేరుడు కట్టించాడని». Do not mark the tree on this plan. [BEL] src:B25
 
 **p30** · 9:06.5
 - **p30-A** 9:06.5 · 10.6 s · ART · from the first word · 20_town_gopuram, tilt up from the street at eye level. `గోవిందరాజ స్వామి ఆలయం · తిరుపతి`. On «రెండు వేల ఇరవై ఆరు»: `2026 మే · దేవస్థానం ప్రకటన`. [-] RECON src:PRESS26
-- **p30-B** 9:17.1 · 12.6 s · 3D · from «వేంకటేశ్వర స్వామికి అన్నగా» · A lamp-lit CoinPile on a brass plate; a slow CoinPour thins and stops on «కొలిచి అలసి»; the last coin settles; light goes down like dusk. `కుబేరుడి ధనానికి సంరక్షకుడు` on «సంరక్షకుడిగా ఉన్నారు»; `భక్తుల నమ్మకం` kicker. [BEL] STORY src:PRESS26
+- **p30-B** 9:17.1 · 12.6 s · ART · from «వేంకటేశ్వర స్వామికి అన్నగా» · 29_govindaraja: Govindaraja Swami resting on Adisesha. One long lateral move, from the coils of Adisesha along the reclining Lord to His face, with the light going down like dusk and the lamps growing; the brass grain measure, standing beside Him, comes into frame on «కొలిచి అలసి». `కుబేరుడి ధనానికి సంరక్షకుడు` on «సంరక్షకుడిగా ఉన్నారు»; `భక్తుల నమ్మకం` kicker; both clear of His figure. [BEL] STORY src:PRESS26
 
 **p31** · 9:29.8
 - **p31-A** 9:29.8 · 3.3 s · MG · from the first word · Ribbon 2026→1491 over dark stone. `రాతపూర్వకంగా ఎప్పటి నుంచి?` [-]
@@ -365,10 +379,11 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p35-B** 10:55.7 · 16.8 s · MG · from «పద్దెనిమిదో శతాబ్దం» · Three labelled plates and a slow stream of drawn coins: `తిరుపతి ఆదాయం` → `ఆర్కాటు నవాబు అప్పు` → `ఈస్ట్ ఇండియా కంపెనీ`; `18వ శతాబ్దం మధ్య కాలం`. On «మేము అర్థం చేసుకున్నంతలో»: `మేము అర్థం చేసుకున్నంతలో` as a kicker over the stream. [TXT] src:HT2-54
 - **p35-C** 11:12.5 · 2.5 s · MG · from «కుబేరుడి కథకూ» · The palm-leaf paper and the grey-blue paper stand far apart, light between them, no thread: `ఈ రెండింటికీ సంబంధం లేదు`. [-]
 
-**3D seconds in S04: 34.5 of 35 allowed** (p29-A 13.1 · p30-B 12.6 · p31-C 8.8)
+**3D seconds in S04: 21.9 of 35 allowed** (p29-A 13.1 · p31-C 8.8)
 
 **Watch out**
-- p30: Govindaraja Swami is never drawn. No vessel used as a pillow (R6, private guide). It is told as devotees' belief: [BEL].
+- **Reverence** (BRIEF, rule 1): p30 shows Govindaraja Swami as Himself in 29_govindaraja, resting, serene, never comically tired; no text over Him.
+- p30: the grain measure stands beside Him, apart from His head, which rests on His own hand; no caption calls it His pillow (R6, private guide). It is told as devotees' belief: [BEL].
 - p29: "said to be a later-generation tree" is on screen; never "the same tree" (R7). The plan does not say where the present tree stands.
 - p28: give no founding dates (S24, S25). The paintings are generic: the place name is a caption of the sentence, and RECON stays on.
 - p31: 1491 proves a reading, not the loan story. Do not put the loan paper in the same frame as 1491.
@@ -390,7 +405,7 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p37-C** 12:04.3 · 4.0 s · MG · from «పదహారో శతాబ్దపు» · A slim old palm-leaf book joins the first shelf: `16వ శతాబ్దపు తెలుగు కవి · చమత్కారం`. A smile, no mockery. [TXT] src:KAVI
 
 **p38** · 12:08.2
-- **p38-A** 12:08.2 · 12.3 s · 3D · from the first word · A blank gold disc under a hard small light: `నిష్కం అంటే?`; on «ఒకే బరువు లేదు»: `ఒకే బరువు లేదు`; on «ఋగ్వేదంలో అది» the light moves to a gold neck ornament on dark cloth (Necklace, Puri props): `ఋగ్వేదంలో: మెడలో వేసుకునే బంగారు ఆభరణం`. [TXT] RECON src:NISH
+- **p38-A** 12:08.2 · 12.3 s · 3D · from the first word · A blank gold disc (`GoldCoin kind="blank"`) under a hard small light: `నిష్కం అంటే?`; on «ఒకే బరువు లేదు»: `ఒకే బరువు లేదు`; on «ఋగ్వేదంలో అది» the light moves to a gold neck ornament on dark cloth (Necklace, Puri props): `ఋగ్వేదంలో: మెడలో వేసుకునే బంగారు ఆభరణం`. [TXT] RECON src:NISH
 - **p38-B** 12:20.5 · 11.0 s · MG · from «సీతారాముల బొమ్మ» · Dark ground, a tray lined with red cloth and flowers; date `1318` on «పదమూడు వందల»: `ఒక నాణేల పరీక్షకుడు`; quote “వీటిని కరిగించకూడదు, పూజించాలి” on «వీటిని కరిగించకూడదు». [TXT] src:PHERU
 - **p38-C** 12:31.6 · 8.0 s · 3D · from «బ్రిటిష్ మ్యూజియంలో» · GoldCoin tanka, close; turns from one side to the other exactly on «మరో వైపు». `రామ టంకా · దాదాపు 15 గ్రాములు`; `ఒక వైపు: సీతారాములు`; `మరో వైపు: హనుమంతుడు`. The relief is worn and simple. [-] RECON src:BM
 
@@ -419,8 +434,8 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p41-A** 13:31.8 · 9.8 s · 3D · from the first word · PillaredHall, dark; a lamp's light walks along carved pillars to a wall of worn abstract lines, dolly at eye level. `రాతి శాసనాలు`; on «ఆలయం ఏం చేసేది»: “భక్తులు ఇచ్చిన ధనాన్ని ఆలయం ఏం చేసేది?” (these words exactly: a shorter form sounds like an accusation) [-] RECON
 
 **p42** · 13:41.6
-- **p42-A** 13:41.6 · 5.2 s · ART · from the first word · 13_inscription_wall, this time start tight and pull back. `సామవై` large on «ఆమె పేరు సామవై»; kicker `పేరు తెలిసిన తొలి దాతల్లో ఒకరు`. [TXT] RECON src:TI1
-- **p42-B** 13:46.8 · 6.5 s · 3D · from «ఆమె స్వామికి» · PillaredHall: one lamp, a garland and a folded white silk on a stone step; silver light, nothing else. `ఒక వెండి విగ్రహం సమర్పించారు`; on «ఈనాటికీ పూజలందుకుంటున్న»: `ఈనాటికీ పూజలు`. The image itself is **not** shown. [TXT] RECON src:TI1
+- **p42-A** 13:41.6 · 5.2 s · ART · from the first word · 13_inscription_wall, this time start on the lamp, the flowers and the blank stones beside them (about x .60, y .68, zoom 1.3) and pull back to the whole picture; never closer than the whole width on the carved lines. `సామవై` large on «ఆమె పేరు సామవై»; kicker `పేరు తెలిసిన తొలి దాతల్లో ఒకరు`. [TXT] RECON src:TI1
+- **p42-B** 13:46.8 · 6.5 s · ART · from «ఆమె స్వామికి» · 30_samavai_gift: the noblewoman, seen from behind, offers the small silver image of the Lord. A slow push past her shoulder toward the silver, lamp light catching it. `ఒక వెండి విగ్రహం సమర్పించారు`; on «ఈనాటికీ పూజలందుకుంటున్న»: `ఈనాటికీ పూజలు`. Text beside the image, never on it. [TXT] RECON src:TI1
 - **p42-C** 13:53.4 · 5.2 s · MG · from «చరిత్రకారుల లెక్కన» · Ribbon 2026→966, long travel, the longest of the film: `సుమారు 966`. [-] src:TI966
 - **p42-D** 13:58.6 · 6.4 s · MG · from «ఆ మూర్తి కిరీటంలో» · An account page: 23 small drawn diamonds, then 16 pearls, drop into rows as counted: `23 వజ్రాలు`, `16 పెద్ద ముత్యాలు`. No crown, no head. [TXT] src:TI1
 - **p42-E** 14:05.0 · 6.0 s · MG · from «పూజ ఖర్చు కోసం» · A strip of field, sun and moon passing over it again and again: “సూర్యచంద్రులు ఉన్నంత కాలం” on «సూర్యచంద్రులు ఉన్నంత». [TXT] src:TI1
@@ -432,17 +447,17 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 
 **p44** · 14:28.3
 - **p44-A** 14:28.3 · 10.2 s · MG · from the first word · The 1930 report as a plain volume; page as strokes; “కొద్ది సందర్భాల్లో మాత్రమే వడ్డీకి ఇచ్చారు” on «కొద్ది సందర్భాల్లో»: a thin stream of coins; the thick stream waits. [TXT] src:RI30
-- **p44-B** 14:38.5 · 9.9 s · 3D · from «సాధారణంగా ఆలయ» · **CanalFields**: dry furrows; water runs in («కొత్త కాలువలు»), a second old channel clears («పాతవి బాగు»), paddies turn green row by row on «అలా పెరిగిన». Camera low, following the water's front edge. `ఆలయ గ్రామాల్లో పెట్టుబడి`, `కొత్త కాలువలు`, `స్వామికి నైవేద్యాలు`. [TXT] RECON src:RI30
+- **p44-B** 14:38.5 · 9.9 s · 3D · from «సాధారణంగా ఆలయ» · **CanalFields**: one channel. Under 3 s low behind the water's front as it runs in («కొత్త కాలువలు», `flow` 0.5 at most); on «పాతవి బాగు» cut to a dry stretch further along the SAME canal, seen from above, where the water arrives (`G-x-canal-dry`); on «అలా పెరిగిన» the high camera (`CANAL.cams.high` to `highEnd`) while the paddies turn green plot by plot. `ఆలయ గ్రామాల్లో పెట్టుబడి`, `కొత్త కాలువలు`, `స్వామికి నైవేద్యాలు`. [TXT] RECON src:RI30
 - **p44-C** 14:48.4 · 9.6 s · MG · from «దేవస్థానం చరిత్రకారుడు ఒక» · The sum in seeds and coins: `1,500 పణాలు పెట్టుబడి` → `180 పణాలు అదనపు దిగుబడి` → `12 శాతం`, one step per phrase («పదిహేను వందల», «నూట ఎనభై», «పన్నెండు శాతం»). Kicker `చరిత్రకారుడి ఉదాహరణ`. [TXT] src:HT2-54
 
 **p45** · 14:58.0
 - **p45-A** 14:58.0 · 2.5 s · MG · from the first word · Left half only: the palm-leaf paper, `కథలో: అప్పు తీసుకున్నవారు`. [-]
 - **p45-B** 15:00.5 · 6.1 s · ART · from «రాతి శాసనాల్లో ఆయన» · **Quiet from here.** 15_canal_fields opens over the whole frame: `రాతి శాసనాల్లో: పెట్టుబడి పెట్టిన ఆలయం`; “ఊళ్లకు నీళ్లు ఇచ్చింది.” on «ఊళ్లకు నీళ్లు»; then small `ఈ పోలిక మాది`. Slow rise to the horizon. [-] RECON src:RI30
 
-**3D seconds in S06: 31.3 of 35 allowed** (p41-A 9.8 · p42-B 6.5 · p43-C 5.0 · p44-B 9.9)
+**3D seconds in S06: 24.7 of 35 allowed** (p41-A 9.8 · p43-C 5.0 · p44-B 9.9)
 
 **Watch out**
-- p42: Bhoga Srinivasa Murthy is never shown, not as an outline, not under cloth, not as an empty idol shape. The silk is flat and folded.
+- **Reverence** (BRIEF, rule 1): p42-B shows the silver image of the Lord in 30_samavai_gift, as an illustration (RECON label, always). No text over it, no 3D model of it, and nothing that pretends to be a photograph of the real image. Samavai is seen from behind.
 - p42: 966 is the historians' reckoning: always `సుమారు`. The stone gives only a king's regnal year (H6).
 - p43: no portrait of the king (from behind or absent); no golden tower, no flying view (U38). Do not convert varahas to kilos or rupees.
 - p43: 7 visits is one epigraphist's count (S12). p44: "only in a few cases lent on interest" must not become "never".
@@ -545,13 +560,13 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 ## S09 · p59 to p68 · The counting, and the reading
 
 **p59** · 20:13.0
-- **p59-A** 20:13.0 · 11.9 s · 3D · from the first word · CountingFloor in soft daylight: white cotton, low heaps of coins and notes-sized blank slips, trays; people far away, from behind. Slow dolly at floor height. `పరకామణి` large on «పరకామణి అంటారు»; `2020 · రోజుకు 13, 14 హుండీలు` on «పదమూడు పద్నాలుగు». [-] RECON src:PK20
+- **p59-A** 20:13.0 · 11.9 s · 3D · from the first word · CountingFloor in soft daylight: white cotton, low heaps of coins and notes-sized blank slips, trays, sacks; nobody in the picture: the light from the windows moves slowly over cloth and coins (`beams`). Slow dolly at floor height, the large heap in front. `పరకామణి` large on «పరకామణి అంటారు»; `2020 · రోజుకు 13, 14 హుండీలు` on «పదమూడు పద్నాలుగు». [-] RECON src:PK20
 - **p59-B** 20:24.9 · 3.8 s · ART · from «దాదాపు ఆరు వందల» · 16_counting_hall, eye level, slow pull back to show the rows: `దాదాపు 600 మంది · వంతుల వారీగా`. [-] RECON src:PK20
 - **p59-C** 20:28.7 · 12.7 s · MG · from «రెండు వేల ఇరవై మూడు» · A cut-away drawing: `2023 ఫిబ్రవరి 5 · కొత్త భవనం`; a wrapped vessel goes down `సన్నని లిఫ్టు` on «సన్నని లిఫ్టులో», into `ప్రత్యేక లారీ` on «ప్రత్యేక లారీలో», and drives off frame. Kicker `అప్పటి ప్రకటన ప్రకారం`. [-] src:PK23
 
 **p60** · 20:41.4
 - **p60-A** 20:41.4 · 5.7 s · ART · from the first word · 16_counting_hall, second move: low and sideways along the seated rows. `దేవస్థానం సిబ్బంది · బ్యాంకు సిబ్బంది · స్వచ్ఛంద సేవకులు`. [-] RECON src:PKS
-- **p60-B** 20:47.1 · 5.9 s · 3D · from «సేవకులు జీతం» · CountingFloor, still and near: sorted coin stacks grow by themselves on the white cloth, a shadow of a seated row beyond. `జీతం లేదు · స్వామి సేవ` on «స్వామి సేవగా». [-] RECON src:PKS
+- **p60-B** 20:47.1 · 5.9 s · 3D · from «సేవకులు జీతం» · CountingFloor, still and near: sorted coin stacks grow by themselves on the white cloth. Nobody in the picture, no shadow of anyone. `జీతం లేదు · స్వామి సేవ` on «స్వామి సేవగా». [-] RECON src:PKS
 - **p60-C** 20:53.0 · 3.4 s · MG · from «బంగారాన్ని, విలువైన» · A loupe slides over a drawn ornament: `నిపుణుల పరీక్ష`. [-] src:PKS
 
 **p61** · 20:56.5
@@ -562,14 +577,16 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p62-B** 21:10.2 · 18.9 s · ART · from «ఇప్పుడు ఒక్క రోజు» · 02_temple_front, street level, sideways this time; the light passes from dawn to lamp-lit night during the shot. `ఒక్క రోజు: 2026 డిసెంబరు 27` on «డిసెంబరు ఇరవై ఏడు»; then three lines stay: `దర్శనం: 92,000 మందికి పైగా`, `తలనీలాలు: 21,000 మందికి పైగా` on «ఇరవై ఒక్క వేల», `హుండీ కానుకలు: ₹4.76 కోట్లు` on «హుండీ కానుకలు నాలుగు». Night falls on the last one. [-] RECON src:DAY
 
 **p63** · 21:29.2
-- **p63-A** 21:29.2 · 5.9 s · 3D · from the first word · **The film goes quiet here and stays quiet to p68.** HillsDawn, 4 in the morning blue, one lamp far below; the move is almost nothing. No text until «ఎవరికి చదువుతారు», then one small line: “ఎవరికి చదువుతారు?” [-] RECON
+- **p63-A** 21:29.1 · 4.5 s · 3D · from the first word · **The film goes quiet here and stays quiet to p68.** HillsDawn, 4 in the morning blue, one lamp far below; the move is almost nothing. No text. [-] RECON
+- **p63-B** 21:33.7 · 1.4 s · ART · from «ఎవరికి చదువుతారు» · 17_morning_reading: the canopied seat, empty; a lamp; a reader from behind. Slow cross-fade in; the push of p64-A begins here (`nofade` into it, one continuous camera). One small line at the left: “ఎవరికి చదువుతారు?” [-] RECON
 
 **p64** · 21:35.1
-- **p64-A** 21:35.1 · 12.4 s · ART · from the first word · 17_morning_reading: an empty canopied seat, a lamp, a reader from behind. One unbroken push of about 6 percent over the whole paragraph. `తోమాల సేవ తర్వాత · కొలువు` on «ఆలయంలో కొలువు», fades; `నిన్నటి ఆదాయ వ్యయాల లెక్క` on «నిన్నటి ఆదాయ», fades; then on «స్వామికే» the one word, gold, in the light above the seat: “స్వామికే.” Hold through the pause. [TXT] RECON src:B15U
+- **p64-A** 21:35.1 · 11.4 s · ART · from the first word · 17_morning_reading, the same unbroken push (about 6 percent over p63-B and p64-A together). The seat stays empty: the question is still open. `తోమాల సేవ తర్వాత · కొలువు` on «ఆలయంలో కొలువు», fades; `నిన్నటి ఆదాయ వ్యయాల లెక్క` on «నిన్నటి ఆదాయ», fades. [TXT] RECON src:B15U
+- **p64-B** 21:46.5 · 1.0 s · ART · from «స్వామికే» · **The answer, and the quietest shot in the film.** 28_koluvu: the Lord's small silver image on the golden throne, the tall lamp, one reader from behind. A soft cross-fade from the empty seat, throne over seat if the two framings allow it; then almost still (2 percent over the whole hold, only the flame and its glow live). One word, gold, in the dark calm space: “స్వామికే.” The picture holds, unbroken, through p65-A: 8.6 s in all. [TXT] RECON src:B15U
 
 **p65** · 21:47.5
-- **p65-A** 21:47.5 · 7.6 s · 3D · from the first word · PillaredHall: a low desk, an open Ledger, one Diya. Pages lie still, the flame moves. `ఆదాయ వ్యయాలను పర్యవేక్షించేవారు ఆయనే` on «పర్యవేక్షించేవారు ఆయనే», kicker `దేవస్థానం పుస్తకం`. [TXT] RECON src:B15U
-- **p65-B** 21:55.1 · 5.3 s · 3D · from «లెక్క చదివాక» · Same place, closer to the flame (one continuous move): “నిత్యైశ్వర్యో భవ” on «నిత్యైశ్వర్యో భవ», in soft gold, the only text. [TXT] RECON src:B15U
+- **p65-A** 21:47.5 · 7.6 s · ART · from the first word · 28_koluvu, the same hold (`nofade`, the same camera path running on: one shot, two beats). “స్వామికే.” fades after about 2 s and the Lord is alone with the lamp and the reader; then one small line, `ఆదాయ వ్యయాలను పర్యవేక్షించేవారు ఆయనే` on «పర్యవేక్షించేవారు ఆయనే», kicker `దేవస్థానం పుస్తకం`. [TXT] RECON src:B15U
+- **p65-B** 21:55.1 · 5.3 s · 3D · from «లెక్క చదివాక» · PillaredHall: a low desk, an open Ledger, one Diya; the reading is over. Pages lie still, the flame moves, the camera eases toward it: “నిత్యైశ్వర్యో భవ” on «నిత్యైశ్వర్యో భవ», in soft gold, the only text. [TXT] RECON src:B15U
 - **p65-C** 22:00.4 · 5.4 s · ART · from «ఇదంతా ఏకాంతంలో» · 18_golden_doors, closed; opposite move from p3 (a slow pull back). `“ఏకాంతంలో” · 2015 పుస్తకం`. [TXT] RECON src:B15U
 - **p65-D** 22:05.7 · 7.3 s · MG · from «దేవస్థానం కాలపట్టిక» · Dark blue ground, a thin gold quarter-circle drawn once: `తెల్లవారుజామున 4:00 నుంచి 4:15 వరకు`; `కొన్ని రోజుల్లో` stays with it. [-] src:WEB
 
@@ -585,17 +602,19 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p67-C** 23:02.7 · 5.3 s · ART · from «దాన్ని జీయరు» · 19_keys_tray, second move: from the lamp straight down to the keys at rest. `ఆ తర్వాత స్వామి పాదాల దగ్గర` on «ఆ తర్వాత స్వామి». No feet, no figure: flowers and light. [-] RECON src:ANI
 
 **p68** · 23:08.0
-- **p68-A** 23:08.0 · 5.0 s · ART · from the first word · 17_morning_reading, the other way: slow pull back from the flame until the empty seat is whole. Two lines, one after the other, same place: “కథలో స్వామి అప్పు పత్రం రాసి ఇచ్చారు.” then “ఆలయంలో ప్రతి ఉదయం లెక్క వింటున్నారు.” on «ఆలయంలో ప్రతి». Hold to black-blue. [-] RECON
+- **p68-A** 23:08.0 · 2.3 s · ART · from the first word · 22_srinivasa, third use: the Lord of the story, a slow sideways drift in warm light. “కథలో స్వామి అప్పు పత్రం రాసి ఇచ్చారు.” in the calm space. [-] STORY
+- **p68-B** 23:10.4 · 2.6 s · ART · from «ఆలయంలో ప్రతి» · 28_koluvu, second use, the other way: a slow pull back from the flame until throne, lamp and reader are whole. “ఆలయంలో ప్రతి ఉదయం లెక్క వింటున్నారు.” in the same place on the screen as the line before. Long cross-fade between the two; hold to black-blue. [-] RECON
 
-**3D seconds in S09: 48.6 of 50 allowed** (p59-A 11.9 · p60-B 5.9 · p63-A 5.9 · p65-A 7.6 · p65-B 5.3 · p66-C 8.4 · p67-B 3.7)
+**3D seconds in S09: 39.7 of 50 allowed** (p59-A 11.9 · p60-B 5.9 · p63-A 4.5 · p65-B 5.3 · p66-C 8.4 · p67-B 3.7)
 
 **Watch out**
 - p63 to p68: no sfx, no counters, no shake, no board, at most one line of text at a time, cross-fades only, type smaller and lighter than elsewhere. If in doubt, take something away.
-- **Koluvu Srinivasa Murthy is never drawn** (U33, U35). The seat is empty. The reader is seen from behind and there is nobody else in the picture.
+- **Reverence** (BRIEF, rule 1): the seat is empty while the question is open (17_morning_reading, p63-B and p64-A); on «స్వామికే» the Lord is there (28_koluvu, p64-B and p65-A, again p68-B). Do not show Him earlier in this segment. RECON label always; no text over Him; nothing that pretends to be a photograph of the sanctum.
+- One reader, seen from behind, and the Lord: nobody else in the picture.
 - The two books disagree: 1953 says in the presence of all, 2015 says in solitude (S13). The pictures must not settle it: no crowd, and no caption that says which is right. Each word stands with its book's year.
 - p64: do not name who reads (no "priest" or "officer" caption). p65: `కొన్ని రోజుల్లో` is never dropped from the clock.
 - p65 is the festivals book of 2015 (B15U), not the 2015 book of p25.
-- p66: Govindaraja Swami is not drawn. 1493 is `సుమారు` and is not on the ribbon.
+- p66: the picture is the stone, not Govindaraja Swami (29_govindaraja belongs to p30). 1493 is `సుమారు` and is not on the ribbon.
 - p59 to p61: only the normal, reverent work. Nothing on theft, cameras, guards, searches or safety (U2). Do not date the 2020 figures as today's. No machine-gun counting montage.
 - p60: do not add age, gender or religion conditions of the volunteers.
 - p61: the heap shows the share of the coins; do not colour 8 of the 10 sacks.
@@ -623,7 +642,7 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p73-C** 24:00.8 · 3.3 s · MG · from «ఆ శ్లోకాలు ఏ కాలం» · **The four answers together**, full board, 2.5 s of stillness: this is the frame people will screenshot. Foot line: `శ్లోకాల కాలం: తెలియదు`. [-]
 
 **p74** · 24:04.1
-- **p74-A** 24:04.1 · 4.7 s · ART · from the first word · 05_kubera, this time a slow pull back from his hands to the whole picture. “ఈ ధనమంతా నీదే స్వామీ” on «ఈ ధనమంతా». [TXT] STORY src:PUR
+- **p74-A** 24:04.1 · 4.7 s · ART · from the first word · 22_srinivasa, fourth use: a slow rise from the garlands to His face, light warming. “ఈ ధనమంతా నీదే స్వామీ” on «ఈ ధనమంతా», kicker `కుబేరుడి మాట`: the words are said to Him, not by Him. [TXT] STORY src:PUR
 - **p74-B** 24:08.8 · 12.1 s · MG · from «రెండు వేల పదిహేను» · The 2015 volume, then four lamps, each with a simple line drawing: `యాత్రికుల క్షేమం` on «యాత్రికుల క్షేమం», `ఆరోగ్యం` on «వారి ఆరోగ్యం», `విద్య` on «విద్య కోసం», `అన్నం` on «అన్నం పెట్టడం». [TXT] src:B15P
 - **p74-C** 24:20.9 · 4.7 s · ART · from «ఖర్చు చేస్తాను అని» · 08_feast_rows, slow rise from one full leaf to the long rows, the answer to the empty leaves of p9. On «ఇది ఆ పుస్తకం»: `ఇది ఆ పుస్తకం చెప్పిన రూపం · పురాణ శ్లోకం కాదు`. [TXT] STORY src:B15P
 
@@ -635,15 +654,16 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 - **p76-A** 24:44.9 · 10.1 s · ART · from the first word · 03_tree_tank, second use: evening, sinking slowly from the leaves to the water; one leaf falls. Three small lines: `కొత్త బడ్జెట్ వచ్చాక మారితే చెబుతాం`, `ఆధారాల జాబితా వీడియో కింద` on «ఆధారాల జాబితా», `తప్పు కనిపిస్తే చెప్పండి. సరిచేస్తాం.` on «ఎక్కడైనా తప్పు». Foot, small: `దృశ్యాలు ఊహా చిత్రాలు · కంప్యూటర్ సహాయంతో తయారు చేసినవి`. [-] RECON
 
 **p77** · 24:55.0
-- **p77-A** 24:55.0 · 11.1 s · 3D · from the first word · HillsDawn, the same view as p3 and p63, and now the sun comes: ridge after ridge turns from blue to green to gold, slow rise at eye level. “గోవిందా గోవింద” on «గోవిందా గోవింద», gold, once. Then `TheGodmanFiles`, small. Holds through the 7 s end card with room at the right for end-screen tiles. [-] RECON
+- **p77-A** 24:55.0 · 11.1 s · ART · from the first word · 22_srinivasa, fifth and last use: **the film closes on Him.** Start close, in the blue before dawn (the light of p3 and p63); then the sun comes, blue turns to gold on Him and on the hills behind, a slow pull back until the Lord stands whole before His hills, petals drifting. “గోవిందా గోవింద” on «గోవిందా గోవింద», gold, once, in the calm space. Then `TheGodmanFiles`, small. Holds through the 7 s end card; end-screen tiles go in the calm space, never over Him. [-] STORY
 
-**3D seconds in S10: 17.2 of 20 allowed** (p73-B 6.2 · p77-A 11.1)
+**3D seconds in S10: 6.2 of 20 allowed** (p73-B 6.2)
 
 **Watch out**
+- **Reverence** (BRIEF, rule 1): the Lord is shown in p74 and p77 (22_srinivasa): serene, the best light of the segment, no text and no end-screen tile over Him.
 - U46: the film does not rule on the story. The four answers are about where it is written.
 - p72: "ఆ పేరుతో" is never dropped; `మేము చూడలేదు` for the full book and the audited accounts has the same size as the finding.
 - p73: `మాకు తెలియదు`, `మాకు దొరకలేదు`: about us. No empty box, no "missing" poster; never mention a place where people say it is kept (U17).
-- p74: “…ఖర్చు చేస్తాను” is the 2015 book's retelling (B15P). The Lord is not shown saying it. The four words are not the budget: no amounts, no bars.
+- p74: “…ఖర్చు చేస్తాను” is the 2015 book's retelling (B15P). The quote on p74-A is Kubera's (keep its kicker); during the book's words the picture is the book and four lamps, not the Lord speaking. The four words are not the budget: no amounts, no bars.
 - p75: no rupee figure anywhere, not even a crossed-out one (U16). No hand putting money in a hundi with a price on it.
 - p76: no upload day, no "subscribe" graphic over the tree. p77: the namam is the sign-off, never a punchline or a sound effect (U43).
 - Final chord: nothing after `గోవిందా గోవింద` except the channel name.
@@ -652,50 +672,60 @@ Sound cues (names and limits in KIT.md): sfx_paper for cards, sfx_coin for a pou
 
 # 3. Where everything is used
 
-## 3.1 Paintings (21; at most three shots each, a different camera move each time)
+## 3.1 Paintings (30; at most three shots each, a different camera move each time; 22_srinivasa five)
 | painting | shots and moves |
 |---|---|
 | 01_hills_dawn | p6 rise from valley · p20 sideways drift |
 | 02_temple_front | p57 slow push · p62 sideways, dawn to night · p72 gentle rise, evening |
 | 03_tree_tank | p26 trunk up into branches · p76 leaves down to water |
-| 04_palm_leaf_desk | p4 lateral slide · p27 straight push to the lamp |
-| 05_kubera | p11 push in · p74 pull back |
-| 06_witnesses | p0 pan Brahma to Shiva · p9 pull back from Shiva |
-| 07_wedding_hall | p1 push in · p17 pull back with gold motes |
+| 04_palm_leaf_desk | p4 lateral slide · p27 straight push to the lamp (first half) |
+| 05_kubera | p0 push up to the joined hands · p12 pull back from his face |
+| 06_witnesses | p0 pan Brahma to Shiva |
+| 07_wedding_hall | p17 dim, behind the day-tiles, pull back |
 | 08_feast_rows | p16 long sideways truck · p74 rise from one leaf |
 | 09_wedding_goods | p7 truck along the goods |
 | 10_old_hundi_hall | p4 pull back · p23 push to the vessel · p46 sideways between pillars |
 | 11_jewel_bundle | p49 long slow push |
 | 12_collector_desk | p32 over the shoulder |
-| 13_inscription_wall | p31 raking light left to right · p42 tight, pulling back · p66 near dark, light right to left |
+| 13_inscription_wall | p31 raking light left to right · p42 from lamp and flowers, pulling back to the whole · p66 near dark, light right to left |
 | 14_gold_shower | p43 falling with the gold |
 | 15_canal_fields | p45 slow rise to the horizon |
 | 16_counting_hall | p59 pull back · p60 low, along the rows |
-| 17_morning_reading | p64 push · p68 pull back |
+| 17_morning_reading | p63 and p64 one unbroken push (the empty seat: the question) |
 | 18_golden_doors | p3 push · p65 pull back · p75 drift up the doors |
 | 19_keys_tray | p67 lateral drift · p67 lamp down to the keys |
 | 20_town_gopuram | p30 tilt up |
 | 21_village_temple | p28 walk in |
-Before you use a painting, look at it. If something the plan asks for is not in it (a tree, a third figure), change the crop, not the claim. If any painting
-shows a figure that could be read as the Lord or the Goddess, do not use it and tell the coordinator. S05 has no painting on purpose: it is the metal chapter.
+| 22_srinivasa | p0 push toward Him · p27 very slow descent from crown to face · p68 sideways drift · p74 rise from garlands to face · p77 pull back, dawn to gold |
+| 23_loan_deed | p13 whole, then Brahma, then the Lord writing · p14 lateral, Brahma to Shiva |
+| 24_kubera_bows | p10 whole, sideways drift · p11 widening from Kubera's hands · p15 from the Lord across to Kubera's hands |
+| 25_kalyanam | p17 rising push, petals and gold motes |
+| 26_shiva_advice | p9 from Srinivasa across to Shiva |
+| 27_padmavathi | p1 slow push |
+| 28_koluvu | p64 and p65 one hold, almost still · p68 pull back from the flame |
+| 29_govindaraja | p30 lateral, from Adisesha's coils to the Lord's face |
+| 30_samavai_gift | p42 push past her shoulder |
+Before you use a painting, look at it. If something the plan asks for is not in it (a tree, a third figure), change the crop, not the claim. The camera
+moves for 22 to 30 were planned before the paintings were finished: keep the idea, fit the framing to the picture. If a painting shows the Lord or the Goddess in a way that is not serene, dignified and correct
+(a wrong namam, a wrong number of hands, a broken face), do not use it and tell the coordinator. S05 has no painting on purpose: it is the metal chapter.
 
 ## 3.2 3D sets
 | set | shots |
 |---|---|
-| HillsDawn | p3 before first light · p63 deep blue, almost still · p77 sunrise |
+| HillsDawn | p3 before first light · p63 deep blue, almost still |
 | TreeTank | p0 night, trunk · p10 dawn, along the tank · p14 looking up · p29 today, daylight orbit |
-| DeskTop | p0 · p4 · p5 · p8 · p12 · p13 · p15 · p18 · p21 · p47 · p52 · p56 · p73 |
-| PillaredHall | p41 walk to the wall · p42 lamp, garland, silk · p46 rim light · p48 full light · p65 low desk and lamp |
-| CanalFields | p44 |
-| CountingFloor | p59 dolly · p60 still, near |
+| DeskTop | p0 · p4 · p5 · p8 · p12 · p14 · p15 · p18 · p21 · p47 · p52 · p56 · p73 |
+| PillaredHall | p41 walk to the wall · p46 rim light · p48 full light · p65 low desk and lamp |
+| CanalFields | p44: low under 3 s · dry stretch from above · high for the greening |
+| CountingFloor | p59 dolly · p60 still, near (no people in either) |
 
 ## 3.3 3D props
 | prop | shots |
 |---|---|
-| PalmLeafDeed | p0 · p4 · p12 (blank) · p13 · p18 macro · p56 · p73 out of focus |
+| PalmLeafDeed | p0 · p4 · p12 (blank) · p14 · p18 macro · p56 · p73 out of focus |
 | GoldCoin | p1 varaha · p36 varaha · p38 blank disc, then tanka · p39 tanka · p40 roman |
-| CoinPile | p5 three equal heaps · p15 · p30 · p40 |
-| CoinPour | p1 · p15 · p30 · p40 · p43 |
+| CoinPile | p5 three equal heaps · p15 · p40 |
+| CoinPour | p1 · p15 · p40 · p43 |
 | OldHundi | p1 · p4 (back of the table) · p46 silhouette · p48 full · p49 (its mouth only) |
 | MoneyBag | p47 only: its two seals belong to 1803 |
 | KeyBunch | p67 |
@@ -706,9 +736,9 @@ shows a figure that could be read as the Lord or the Goddess, do not use it and 
 | JewelBundle | p49 |
 | GoldBars | p58 |
 | BookVolume | p21 (six) |
-| from the Puri props | Diya (p0, p4, p20, p42, p65, p66) · Balance (p39) · Necklace (p38) |
+| from the Puri props | Diya (p0, p4, p20, p65, p66) · Balance (p39) · Necklace (p38) |
 If a prop cannot do what the plan asks (its KIT.md section decides), keep the camera idea and the text, and simplify the action.
-The film uses about 6 min 43 s of 3D; there is no spare in S02 and S04, so do not lengthen a 3D shot there.
+The film uses about 5 min 41 s of 3D. The seconds freed by the paintings are render time saved: do not lengthen or add 3D shots to fill them.
 
 ---
 

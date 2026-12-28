@@ -160,7 +160,8 @@ export const SafeGuide: React.FC = () => (
 // ---------------------------------------------------------------- backgrounds
 export const ART_IDS = ['01_hills_dawn', '02_temple_front', '03_tree_tank', '04_palm_leaf_desk', '05_kubera', '06_witnesses', '07_wedding_hall', '08_feast_rows', '09_wedding_goods',
   '10_old_hundi_hall', '11_jewel_bundle', '12_collector_desk', '13_inscription_wall', '14_gold_shower', '15_canal_fields', '16_counting_hall', '17_morning_reading', '18_golden_doors',
-  '19_keys_tray', '20_town_gopuram', '21_village_temple'] as const;
+  '19_keys_tray', '20_town_gopuram', '21_village_temple', '22_srinivasa', '23_loan_deed', '24_kubera_bows', '25_kalyanam', '26_shiva_advice', '27_padmavathi',
+  '28_koluvu', '29_govindaraja', '30_samavai_gift'] as const;
 export type ArtId = (typeof ART_IDS)[number];
 /** A camera position on a painting: [fx, fy, zoom]. (fx, fy) in 0..1 is the point of the painting placed at the centre of the
  *  frame; zoom 1 shows the whole painting, 2 shows half its width. The picture never leaves the frame edges. */
@@ -881,17 +882,21 @@ export type BookCell = { t: string; k?: 'yes' | 'no' | 'hi' | 'plain'; p?: numbe
 export type BookRow = { h: string; cells: (BookCell | string)[]; p?: number };
 type BookTableProps = { /** the volumes, left to right (default BOOKS) */ books?: BookInfo[]; /** 0..1 per volume (default: all follow p, staggered) */ bp?: number[]; rows?: BookRow[]; /** 0..1: books and table arrive */ p?: number;
   /** column (book) that is lit */ hl?: number; /** column the light comes from */ hlFrom?: number; /** 0..1: the light arrives, or slides from hlFrom to hl */ hlP?: number; /** 0..1 how far the other columns dim (0.5) */ dim?: number;
-  /** top-left corner and width (default centred, 1780); height = 337 + rows x rowH */ x?: number; y?: number; w?: number; /** height of a row (104) */ rowH?: number };
+  /** top-left corner and width (default centred, 1780); height = 337 + rows x rowH */ x?: number; y?: number; w?: number; /** height of a row (104) */ rowH?: number;
+  /** one topic row that is lit (0 = the first), the others dim */ hlRow?: number; /** 0..1 that light */ hlRowP?: number; /** small line under the table (what an empty cell means) */ foot?: string; footP?: number };
 /** Books side by side, and under each its cells in a table. Cells arrive one by one, each with its own p. */
-export const BookTable: React.FC<BookTableProps> = ({ books = BOOKS, bp, rows = [], p = 1, hl, hlFrom, hlP = 1, dim = 0.5, x, y, w = 1780, rowH = 104 }) => {
+export const BookTable: React.FC<BookTableProps> = ({ books = BOOKS, bp, rows = [], p = 1, hl, hlFrom, hlP = 1, dim = 0.5, x, y, w = 1780, rowH = 104, hlRow, hlRowP = 1, foot, footP = 1 }) => {
   if (p <= 0) return null;
-  const n = books.length, hw = rows.length ? 210 : 0; const cw = (w - hw) / n; const bw = Math.min(222, cw * 0.84), bh = bw * 1.32; const tTop = bh + 44; const h = tTop + rows.length * rowH; const bx = x ?? (W - w) / 2, by = y ?? 535 - h / 2;
+  const rk = hlRow === undefined ? 0 : easeOut(clamp(hlRowP)), rowFade = (i: number) => (i === hlRow ? 1 : 1 - 0.55 * rk);
+  const n = books.length, hw = rows.length ? 210 : 0; const cw = (w - hw) / n; const bw = Math.min(222, cw * 0.84), bh = bw * 1.32; const tTop = bh + 44; const h = tTop + rows.length * rowH; const bx = x ?? (W - w) / 2, by = y ?? 535 - (h + (foot ? 58 : 0)) / 2;
   const hk = hl === undefined ? 0 : hlFrom === undefined ? easeOut(hlP) : 1; const pos = hl === undefined ? 0 : hlFrom === undefined ? hl : lerp(hlFrom, hl, smooth(hlP));
   const near = (i: number) => (hl === undefined ? 1 : clamp(1 - Math.abs(i - pos))); const fade = (i: number) => 1 - dim * hk * (1 - near(i)); const e = easeOut(clamp(p * 1.5 - 0.4));
   return (
     <div style={{ position: 'absolute', left: bx, top: by, width: w, height: h, opacity: clamp(p * 1.6) }}>
       {rows.length > 0 && <div style={{ position: 'absolute', left: 0, top: tTop, width: w, height: rows.length * rowH, borderRadius: 14, background: `linear-gradient(175deg, ${C.paper}, ${C.paper2})`, boxShadow: '0 24px 50px rgba(0,0,0,0.5)', transform: `translateY(${(1 - e) * 60}px)`, opacity: e }} />}
       {hl !== undefined && hk > 0 && <div style={{ position: 'absolute', left: hw + pos * cw + 3, top: -14, width: cw - 6, height: h + 22, borderRadius: 18, background: `linear-gradient(180deg, rgba(255,217,138,${0.22 * hk}), rgba(226,166,28,${0.3 * hk}))`, boxShadow: `0 0 0 4px rgba(255,217,138,${0.95 * hk}), 0 0 46px rgba(255,205,100,${0.45 * hk})` }} />}
+      {rk > 0 && hlRow !== undefined && <div style={{ position: 'absolute', left: 6, top: tTop + hlRow * rowH + 5, width: w - 12, height: rowH - 10, borderRadius: 12, background: `rgba(226,166,28,${0.2 * rk})`, boxShadow: `inset 0 0 0 4px rgba(200,140,20,${0.8 * rk})` }} />}
+      {foot && footP > 0 && <div style={{ position: 'absolute', left: 28, top: h + 14, opacity: clamp(footP), fontFamily: FONT.ui, fontWeight: 700, fontSize: 30, lineHeight: 1.4, color: C.cream, whiteSpace: 'nowrap', textShadow: shadow }}>{foot}</div>}
       {books.map((b, i) => {
         const q = bp ? bp[i] ?? 1 : clamp(p * 2.2 - i * 0.22); const nr = hl === undefined ? 0 : near(i) * hk; if (q <= 0) return null;
         return (
@@ -905,15 +910,15 @@ export const BookTable: React.FC<BookTableProps> = ({ books = BOOKS, bp, rows = 
         return (
           <React.Fragment key={ri}>
             {ri > 0 && <div style={{ position: 'absolute', left: 20, top: ty - 1, width: (w - 40) * easeOut(q), height: 2, background: 'rgba(42,26,14,0.2)' }} />}
-            <div style={{ position: 'absolute', left: 28, top: ty, width: hw - 30, height: rowH, display: 'flex', alignItems: 'center', fontFamily: FONT.head, fontSize: 40, lineHeight: 1.4, color: C.maroon, opacity: clamp(q * 1.6), transform: `translateX(${(1 - easeOut(q)) * -24}px)`, whiteSpace: 'nowrap', paddingTop: 8, boxSizing: 'border-box' }}>{r.h}</div>
+            <div style={{ position: 'absolute', left: 28, top: ty, width: hw - 30, height: rowH, display: 'flex', alignItems: 'center', fontFamily: FONT.head, fontSize: 40, lineHeight: 1.4, color: C.maroon, opacity: clamp(q * 1.6) * rowFade(ri), transform: `translateX(${(1 - easeOut(q)) * -24}px)`, whiteSpace: 'nowrap', paddingTop: 8, boxSizing: 'border-box' }}>{r.h}</div>
             {r.cells.map((cell, i) => {
               const ce: BookCell = typeof cell === 'string' ? { t: cell } : cell; const k = ce.k ?? 'plain'; const cq = ce.p ?? 1; if (cq <= 0 || !ce.t) return null;
               const col = k === 'yes' ? C.rec : k === 'hi' ? C.maroon : k === 'no' ? 'rgba(42,26,14,0.6)' : C.ink;
               return (
-                <div key={i} style={{ position: 'absolute', left: hw + i * cw + 6, top: ty + 5, width: cw - 12, height: rowH - 10, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(cq * 1.8) * lerp(0.62, 1, clamp((fade(i) - 0.5) * 2)), transform: `scale(${0.82 + 0.18 * backOut(cq)})` }}>
+                <div key={i} style={{ position: 'absolute', left: hw + i * cw + 6, top: ty + 5, width: cw - 12, height: rowH - 10, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(cq * 1.8) * rowFade(ri) * lerp(0.62, 1, clamp((fade(i) - 0.5) * 2)), transform: `scale(${0.82 + 0.18 * backOut(cq)})` }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: k === 'hi' ? '8px 14px 2px' : '6px 4px 0', borderRadius: 10, background: k === 'hi' ? 'rgba(122,31,53,0.11)' : undefined }}>
                     {k === 'yes' && <span style={{ marginTop: -6 }}><Icon k="ok" s={28} c={col} /></span>}
-                    <div style={{ fontFamily: FONT.ui, fontWeight: k === 'no' ? 700 : 800, fontSize: 31, lineHeight: 1.24, color: col, textAlign: 'center', whiteSpace: 'pre' }}>{ce.t}</div>
+                    <div style={{ fontFamily: FONT.ui, fontWeight: k === 'no' ? 700 : 800, fontSize: 31 * Math.min(1, 13.4 / Math.max(...ce.t.split('\n').map((q) => q.length))), lineHeight: 1.24, color: col, textAlign: 'center', whiteSpace: 'pre' }}>{ce.t}</div>
                   </div>
                 </div>
               );
@@ -1291,10 +1296,11 @@ const DEMO: DemoPage[] = [
   { name: 'LoanPaper compact · Quote', r: (t, T, at) => <><Art id="04_palm_leaf_desk" dim={0.35} from={[0.5, 0.5, 1.05]} to={[0.46, 0.5, 1.15]} u={t / PAGE} />
     <LoanPaper compact p={at(0.1, 0.6)} fp={{ who: 1, lender: 1, date: 1, sum: 1, term: at(1, 1), wit: at(2, 1) }} hl={t < 2.4 ? 'term' : undefined} extra={at(3.2, 0.7)} np={[at(4), at(4.3), at(4.6)]} />
     <Quote p={at(0.3, 0.7)} x={90} y={300} w={1140} text="ఈ ధనమంతా నీదే స్వామీ. నేను నీ ధనాన్ని కాపాడుతున్నవాడిని మాత్రమే." hl="ఈ ధనమంతా నీదే స్వామీ." mark={at(1.5, 0.9)} who="కుబేరుడి మాట" date="దేవస్థానం పుస్తకం, 2023" tag="rec" /></> },
-  { name: 'BookTable', r: (t, T, at) => <><Ground t={T} tone="teak" /><BookTable p={at(0.1, 1)} hl={t > 3.9 ? 2 : t > 2.6 ? 3 : undefined} hlFrom={t > 3.9 ? 3 : undefined} hlP={t > 3.9 ? at(3.9, 0.7) : at(2.6, 0.5)} rows={[
-    { h: 'వడ్డీ', cells: [{ t: 'రేటు లేదు', k: 'no', p: at(1.2) }, { t: 'రేటు లేదు', k: 'no', p: at(1.35) }, { t: 'చివరి వరకు\nవడ్డీ మాత్రమే', p: at(1.5) }, { t: 'చక్రవడ్డీ', k: 'hi', p: at(1.65) }, { t: 'నెలకు\nనూటికి ఒకటి', k: 'hi', p: at(1.8) }, { t: 'రేటు లేదు', k: 'no', p: at(1.95) }] },
-    { h: 'గడువు', cells: [{ t: 'వెయ్యేళ్లు', p: at(2) }, { t: 'వెయ్యేళ్లు', p: at(2.1) }, { t: 'కలియుగాంతం', k: 'hi', p: at(2.2) }, { t: 'వెయ్యేళ్లు', p: at(2.3) }, { t: 'గడువు లేదు', k: 'no', p: at(2.4) }, { t: 'వెయ్యేళ్లు', p: at(2.5) }] },
-    { h: 'హుండీ', cells: [{ t: 'లేదు', k: 'no', p: at(2.8) }, { t: 'లేదు', k: 'no', p: at(2.9) }, { t: '' }, { t: 'ఉంది', k: 'yes', p: at(3.1) }, { t: 'ముడుపులు', k: 'yes', p: at(3.2) }, { t: 'లేదు', k: 'no', p: at(3.3) }] }]} /></> },
+  // the cells are exactly those of "The six-book table" in SEGMENTS.md, S03: nothing else may be written in it, and what is empty there stays empty
+  { name: 'BookTable', r: (t, T, at) => <><Ground t={T} tone="teak" /><BookTable p={at(0.1, 1)} hl={t > 4.6 ? 2 : t > 3.4 ? 3 : undefined} hlFrom={t > 4.6 ? 3 : undefined} hlP={t > 4.6 ? at(4.6, 0.7) : at(3.4, 0.5)} foot="ఖాళీ గడి: ఈ వీడియోలో చెప్పని విషయం" footP={at(2.8, 0.6)} rows={[
+    { h: 'హుండీ', cells: [{ t: 'లేదు', k: 'no', p: at(1.2) }, { t: 'లేదు', k: 'no', p: at(1.3) }, '', { t: 'ఉంది', k: 'yes', p: at(1.4) }, { t: 'భక్తుల\nముడుపులు', k: 'yes', p: at(1.5) }, ''] },
+    { h: 'వడ్డీ', cells: ['', '', { t: 'యుగం ముగిసే వరకు\nవడ్డీ మాత్రమే', p: at(1.7) }, { t: 'చక్రవడ్డీ', k: 'hi', p: at(1.8) }, { t: 'నెలకు\n100కి 1', k: 'hi', p: at(1.9) }, { t: 'ఉంది ·\nరేటు లేదు', p: at(2) }] },
+    { h: 'గడువు', cells: [{ t: 'వెయ్యేళ్లు', p: at(2.1) }, { t: 'వెయ్యేళ్ల\nలోపున', p: at(2.2) }, { t: 'కలియుగాంతం', k: 'hi', p: at(2.3) }, { t: 'వెయ్యేళ్లు', p: at(2.4) }, { t: 'లేదు', k: 'no', p: at(2.5) }, { t: 'వెయ్యేళ్లు', p: at(2.6) }] }]} /></> },
   { name: 'BookCard', r: (_t, T, at) => <><Ground t={T} tone="hill" /><BookCard p={at(0.2, 0.7)} op={at(0.9, 0.8)} b={BOOKS[3]} c={CLOTH[3]} kicker="అప్పు కథను ఎలా చూడాలి" text="ఇదంతా భగవంతుడి లీల. సమాజంలో మనుషులు ఎలా నడుచుకుంటారో చూపించడానికి." hl="ఇదంతా భగవంతుడి లీల." mark={at(2.4, 0.9)} foot="2023 పుస్తకంలోని మాట, మా తెలుగులో" tag="rec" /></> },
   { name: 'BudgetBars: in', r: (_t, T, at) => <><Ground t={T} tone="teak" /><BudgetBars p={at(0.1, 0.6)} sub="2026-27" items={[{ label: 'హుండీ, ఇతర మూలధన రాబడులు', crore: 1880, p: at(0.7, 1.1) }, { label: 'బ్యాంకు డిపాజిట్ల మీద వడ్డీ', crore: 1205, p: at(1.6, 1) }, { label: 'ప్రసాదాలు', crore: 650, p: at(2.4, 0.9) }, { label: 'దర్శనం టికెట్లు', crore: 310, p: at(3.1, 0.8) }, { label: 'తలనీలాలు', crore: 175, p: at(3.7, 0.8) }]} /></> },
   { name: 'BudgetBars: out, one lit', r: (t, T, at) => <><Ground t={T} tone="teak" /><BudgetBars mode="out" p={at(0.1, 0.6)} sub="2026-27" hl={t > 3 ? 0 : undefined} items={[{ label: 'సిబ్బందికి చెల్లింపులు', crore: 1859.75, p: at(0.7, 1.1) }, { label: 'సామగ్రి', crore: 974.5, p: at(1.4, 1) }, { label: 'మూలనిధి, ఇతర పెట్టుబడులు', crore: 700, p: at(2, 0.9) }]} /></> },

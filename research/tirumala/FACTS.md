@@ -473,6 +473,7 @@ Tell these as belief. Never argue with a devotee's faith; only say which page sa
 
 These are our cautions, drawn from TTD's bans and past complaints. No written rule on paintings was found.
 
+- NOTE (28 Dec 2026, channel owner's decision): U33 to U36 below were this file's own cautions, not a temple rule. They are replaced for this film by rule 1 of research/tirumala/build-notes/BRIEF.md: the Lord and Padmavathi Devi are shown as themselves in classical-style paintings made for the film, always serene and dignified, moved only by camera and light, labelled as story. What still holds from them: nothing that pretends to be a photo or video of the real sanctum; no worried, comic or begging depiction; the Koluvu picture shows one reader and nobody else.
 - U33. Do not show the main deity (moolavirat) in any realistic, photographic or AI-made image. Show the closed Bangaru Vakili, lamp light, the namam, or the feet in line art.
 - U34. Never show the Lord moving, speaking, signing on camera, counting coins or looking worried. For the paper, show a palm leaf, a stylus, the tree and light.
 - U35. The Koluvu "takes place in complete solitude". Use a still painting with an empty throne, a lamp and a reader seen from behind.
