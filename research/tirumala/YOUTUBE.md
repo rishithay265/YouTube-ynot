@@ -9,11 +9,11 @@ Tirumala Kubera Appu: 14 Lakh Gold Coins, Appu Patram lo Hundi Unda? TTD Budget,
 ## Alternative titles
 
 ```
-Kubera Appu Ekkada Rasi Undi? Tirumala Appu Patram, 14 Lakh Nanelu, Hundi, TTD Budget | Telugu
+Tirumala Kubera Appu Ekkada Rasi Undi? Appu Patram, 14 Lakh Nanelu, Hundi, TTD Budget, Roju Lekka
 ```
 
 ```
-Tirumala Kubera Appu Patram lo Vaddi Rate Unda? 14 Lakh Nanelu, Hundi, TTD Budget lo Emundi | Telugu
+Tirumala Kubera Appu Patram lo Vaddi Rate Unda? 14 Lakh Nanelu, Hundi, TTD Budget, Lekka Evariki?
 ```
 
 ## Description
@@ -23,7 +23,7 @@ Tirumala Kubera Appu Patram lo Vaddi Rate Unda? 14 Lakh Nanelu, Hundi, TTD Budge
 
 ఆ మాటలు దేవస్థానం ముద్రించిన వేరే పుస్తకాల్లో ఉన్నాయి. హుండీ, చక్రవడ్డీ 2023 పుస్తకంలో. నెలకు నూటికి ఒకటి 2024 పుస్తకంలో. కలియుగాంతం 2015 పుస్తకంలో. ఇదంతా భగవంతుడి లీల అని 2023 పుస్తకమే చెబుతుంది. మేమూ అలాగే చెబుతున్నాం.
 
-2026-27 దేవస్థానం బడ్జెట్‌లో పత్రికల్లో వచ్చిన పద్దుల్లో ఏదీ కుబేరుడి అప్పు పేరుతో లేదు. ఇది కథ మీద తీర్పు కాదు. ప్రతి ఉదయం తోమాల సేవ తర్వాత జరిగే కొలువులో ముందు రోజు లెక్కను స్వామికే చదివి వినిపిస్తారు. 1803 నాటి నివేదికలోనూ ఈ ఆచారం ఉంది.
+2026-27 దేవస్థానం బడ్జెట్‌లో పత్రికల్లో వచ్చిన పద్దుల్లో ఏదీ కుబేరుడి అప్పు పేరుతో లేదు. ఇది కథ మీద తీర్పు కాదు. ప్రతి ఉదయం తోమాల సేవ తర్వాత జరిగే కొలువులో ముందు రోజు లెక్కను స్వామికే చదివి వినిపిస్తారు. లెక్కలు స్వామి సన్నిధిలో చదువుతారని 1803 నాటి నివేదికలోనూ ఉంది.
 
 స్వామి, పద్మావతీ అమ్మవారు, పెళ్లి, అప్పు పత్రం, పాత హుండీ, ఉదయం లెక్క చదవడం: ఈ దృశ్యాలన్నీ ఈ వీడియో కోసం కంప్యూటర్‌తో తయారు చేసిన ఊహా చిత్రాలు. ఫోటోలు కావు.
 
@@ -49,7 +49,7 @@ Tirumala Kubera Appu Patram lo Vaddi Rate Unda? 14 Lakh Nanelu, Hundi, TTD Budge
 23:12 నాలుగు జవాబులు
 
 In English
-Where is Lord Venkateswara's loan from Kubera written? The loan paper is in the Bhavishyottara Purana part of the Venkatachala Mahatmyam, chapter 11. It names no interest rate and no hundi. Those appear in other books printed by the temple body (TTD). No published head of its 2026-27 budget names the loan. The sacred scenes are illustrations, not photographs.
+Where is Lord Venkateswara's loan from Kubera written? The loan paper is in the Bhavishyottara Purana part of the Venkatachala Mahatmyam, chapter 11. It has no interest rate, no hundi and no "until the end of Kali Yuga". Those appear in other books printed by the temple body (TTD). No published head of its 2026-27 budget names the loan. The sacred scenes are computer-made illustrations, not photographs.
 
 ఆధారాలు (Sources)
 1. Venkatachala Mahatmyam, TTD Sanskrit-Hindi, 1991 (the loan paper, ch. 11):
@@ -89,7 +89,7 @@ https://www.sakshipost.com/rti-activist-seeks-details-of-lord-venkateswara-s-loa
 18. TTD, Parakamani Seva (volunteers who count):
 https://www.tirumala.org/ParakamaniSeva.aspx
 
-బడ్జెట్ పద్దులు, 2014 దరఖాస్తు వార్త పత్రికల్లో చదివినవి. పూర్తి బడ్జెట్ పుస్తకం, ఆడిట్ అయిన లెక్కలు మేము చూడలేదు. 1803 నివేదికలను దేవస్థానం చరిత్ర గ్రంథంలో, అన్నమయ్య సంకీర్తనను ఒక వెబ్ పేజీలో చదివాం. వరాహ, స్కాంద భాగాల్లో పదాలు వెతికాం; ప్రతి శ్లోకం చదవలేదు. తప్పు కనిపిస్తే కామెంట్‌లో చెప్పండి, సరిచేస్తాం.
+బడ్జెట్ పద్దులను, 2014 దరఖాస్తు వార్తను పత్రికల్లో చదివాం. పూర్తి బడ్జెట్ పుస్తకం, ఆడిట్ అయిన లెక్కలు మేము చూడలేదు. 1803 నివేదికలను దేవస్థానం చరిత్ర గ్రంథంలో, అన్నమయ్య సంకీర్తనను ఒక వెబ్ పేజీలో చదివాం. వరాహ, స్కాంద భాగాల్లో అప్పు మాట మాకు కనిపించలేదు; ప్రతి శ్లోకం చదవలేదు. తప్పు కనిపిస్తే కామెంట్‌లో చెప్పండి, సరిచేస్తాం.
 
 ఈ వీడియోలోని చిత్రాలు, గళం AI సాధనాలతో తయారయ్యాయి. సంగీతం, గ్రాఫిక్స్ మేమే కోడ్‌తో తయారుచేశాం.
 
