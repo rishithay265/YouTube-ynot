@@ -684,3 +684,12 @@ Copy camera, lights and positions from the code there. Metres, `[x, y, z]`.
 | `x-coin-blank` | p38-A | `GoldCoin kind="blank" tilt={72}` with a tanka beside it |
 | `x-hall-keys` | p67 (spare; the plan uses the painting) | KeyBunch at `step`, needs its own small light |
 | `x-canal-dry` | p44-B, second half | one channel, camera above a dry stretch further along; `flow` 0.3 to 0.44 |
+
+## Shared fixes after scene writing
+No export, prop meaning or default changed. Files: `shell.tsx`, `kit.tsx`, `three/sets.tsx`, `three/props.tsx`.
+- **Opening fade** (`shell.tsx`): the film fades in over 0.3 s (was 0.8). The fade-out is as before.
+- **Heading face, La below the line** (ర్లు, ళ్ల, ల్లో, ట్లు, శ్లో): Ramabhadra's own glyph for ్ల is cut off flat in the font file. It was not CSS clipping. `kit.tsx` now loads a Telugu subset of Ramabhadra in which that one glyph is taken from Noto Serif Telugu Black, scaled to fit. It is embedded as base64 in `headLaFix()`, the LAST, very long line of `kit.tsx` (about 73,000 characters): do not print it. The foot now reaches 0.43 em below the baseline: leave that much room under a heading. All `FONT.head` text gets it without changes.
+- **Deep conjuncts in the body face** (త్మ్య reaches 0.73 em below the baseline): `Chip` padding (about 2 px taller at size 36), `Lower` without `sub`, `YearRibbon` note and the compact `PlacesBoard` line have more room at the bottom. The text of the source strip sits about 2 px higher and is no longer clipped at the bottom. The `PlacesBoard` title sits 8 px higher.
+- **Pillared hall**: a dark plane stands behind the end wall, so its joints no longer show sky when `day` > 0. A scene does not need its own backing there.
+- **`glow` on `GoldCoin`, `CoinPile`, `CoinPour`** (0..1, default 0 = exactly as before): keeps gold bright and warm in weak light. About 0.7 in a dark hall, 0.75 in the counting hall. Keep it constant within a shot (it works in steps of 0.05, each its own material). `CoinStack` does not have it. Gallery: `G-coins-glow-hall`, `G-coins-glow-counting` (left without, right with).
+  Example: `<CoinPour u={u} count={420} glow={0.7} />`

@@ -6,12 +6,14 @@ import TL from '../timeline/s01.json';
 import { Art, Bd, Box, C, Chip, Counter, FONT, Ground, H, Hd, Legend, LoanPaper, Mark, NotHere, OldSheet, Paper, PlacesBoard, RECON_LABEL, Rv, Tag, Ui, W, backOut, clamp, easeOut, inr, lerp, seeded, shadow, smooth, type ArtId, type Cam } from '../kit';
 import { Glow, Stage3D, camPath, clamp01, flicker, handheld, mix, ss, type Cam as Cam3 } from '../three/base';
 import { DESK_STAGE, DeskTop, HALL_STAGE, HILLS_STAGE, HillsDawn, PILLARED_HALL, PillaredHall, TreeTank, treeTankStage } from '../three/sets';
-import { CoinPile, CoinPour, Diya, GoldCoin, Ledger, OldHundi, PalmLeafDeed, WeddingGoods, deedHead } from '../three/props';
+import { BookRow, CoinPile, CoinPour, Diya, GoldCoin, Ledger, OldHundi, PalmLeafDeed, WeddingGoods, deedHead } from '../three/props';
 
 // Segment 01, paragraphs 0..5: the hook. The loan paper, the Lord, Kubera, three witnesses, the tree; one question, three places.
 type V3 = [number, number, number];
 const DEG = Math.PI / 180;
 const NIGHT = 'rgba(20,10,4,';
+/** 1, falling to 0 in the last 0.3 s of a beat: words and seals leave before the cross-fade, so that none of them lies over the Lord or Devi in the next shot. */
+const tail = (d: number, t: number) => clamp((d - t - 0.03) / 0.3);
 
 /** Where a point of a 3D shot lands on the 1920 x 1080 frame, so that 2D labels can follow it. */
 const project = (cam: Cam3, p: V3): [number, number] => {
@@ -96,29 +98,32 @@ const DeedShot: React.FC<{ t: number; cam: Cam3; write: number }> = ({ t, cam, w
     </group>
   </Stage3D>;
 };
-const paperOpen: Scene = ({ t, T }) => <>
+const paperOpen: Scene = ({ t, d, T }) => <>
   <DeedShot t={T} write={0.12 + 0.2 * Math.max(0, t)} cam={handheld(camPath([{ t: -1.2, pos: [0.0, 0.66, 0.64], look: [0.04, 0, 0.06], fov: 36 }, { t: 3.2, pos: [0.08, 0.44, 0.56], look: [0.062, 0, 0.075], fov: 36 }], t), T, 0.3)} />
+  {/* the desk goes dark first, so the Lord's first appearance rises out of the dark and no leaf or lamp crosses Him */}
+  <AbsoluteFill style={{ background: '#140a04', opacity: 1 - smooth(clamp((d - t - 0.03) / 0.26)) }} />
   <HookPaper T={T} />
 </>;
 const theLord: Scene = ({ t, d, T, on }) => <>
   <Lit id="22_srinivasa" from={[0.54, 0.47, 1.04]} to={[0.557, 0.42, 1.13]} u={(t + 0.35) / (d + 0.7)} T={T} vig={0.2}
-    pool={{ x: 0.705, y: 0.42, r: 0.24, a: 0.62 }} halo={{ x: 0.705, y: 0.2, r: 0.2, a: 0.9 * clamp(t / 1.2) }}
+    pool={{ x: 0.705, y: 0.42, r: 0.26, a: 0.26 }} halo={{ x: 0.705, y: 0.2, r: 0.2, a: 0.9 * clamp(t / 1.2) }}
     flames={[{ x: 0.457, y: 0.712, r: 0.05 }, { x: 0.486, y: 0.716, r: 0.05 }, { x: 0.517, y: 0.712, r: 0.05 }, { x: 0.886, y: 0.712, r: 0.05 }, { x: 0.916, y: 0.716, r: 0.05 }, { x: 0.946, y: 0.712, r: 0.05 }]} />
   <Shade />
   <Motes T={T} n={18} o={0.7} /><Petals T={T} n={13} seed={12} clear={[0.48, 0.9]} />
   <HookPaper T={T} who={on('who', 0.8)} />
 </>;
 const kubera: Scene = ({ t, d, T, on }) => <>
-  <Lit id="05_kubera" from={[0.612, 0.72, 1.32]} to={[0.585, 0.42, 1.2]} u={(t + 0.2) / (d + 0.5)} ease T={T} pool={{ x: 0.77, y: 0.5, r: 0.3, a: 0.5 }}
+  <Lit id="05_kubera" from={[0.6, 0.62, 1.08]} to={[0.585, 0.42, 1.2]} u={(t + 0.2) / (d + 0.5)} ease T={T} pool={{ x: 0.77, y: 0.5, r: 0.3, a: 0.5 }}
     flames={[{ x: 0.585, y: 0.72, r: 0.07, a: 0.35 }, { x: 0.887, y: 0.8, r: 0.07, a: 0.4 }, { x: 0.55, y: 0.77, r: 0.07, a: 0.3 }]} />
   <Shade k={0.85} /><Motes T={T} n={22} seed={9} o={0.8} />
   <HookPaper T={T} who={1} lender={on('lender', 0.7)} />
 </>;
-const amount: Scene = ({ t, T, on }) => <>
+const amount: Scene = ({ t, d, T, on }) => <>
   <DeedShot t={T} write={0.55 + 0.1 * t} cam={handheld(camPath([{ t: -1, pos: [0.1, 0.4, 0.56], look: [0.09, 0, 0.14], fov: 34 }, { t: 4.5, pos: [0.19, 0.25, 0.47], look: [0.13, 0, 0.145], fov: 33 }], t), T, 0.25)} />
   <AbsoluteFill style={{ background: `linear-gradient(0deg, ${NIGHT}0.94) 0%, ${NIGHT}0.72) 30%, ${NIGHT}0) 58%)` }} />
-  <HookPaper T={T} who={1} lender={1} sum={on('sum', 1)} n={1400000 * easeOut(on('sum', 1))} />
-  {on('sum') > 0 && <Box x={900} y={668} w={964} style={{ textAlign: 'center', opacity: clamp(on('sum', 0.25)) }}>
+  <AbsoluteFill style={{ background: '#2a1509', opacity: 1 - smooth(tail(d, t)) }} />
+  <div style={{ position: 'absolute', inset: 0, opacity: tail(d, t) }}><HookPaper T={T} who={1} lender={1} sum={on('sum', 1)} n={1400000 * easeOut(on('sum', 1))} /></div>
+  {on('sum') > 0 && <Box x={900} y={668} w={964} style={{ textAlign: 'center', opacity: clamp(on('sum', 0.25)) * tail(d, t) }}>
     <Counter to={1400000} p={on('sum', 1)} s={190} style={{ textShadow: shadow }} />
     <Big p={on('sfx_coin', 0.5)} s={76}>బంగారు నాణేలు</Big>
   </Box>}
@@ -146,18 +151,20 @@ const WSeal: React.FC<{ x: number; y: number; p: number; T: number; k: 'lotus' |
 const SX = [230, 540, 850], SY = 640;
 const witnesses: Scene = ({ t, d, T, on }) => {
   // the tree stands in the painting too, but it is the punch line: only the two witnesses get light, one after the other
-  const b = smooth(on('brahma', 0.6, -0.15)), s = smooth(on('shiva', 0.7, -0.1)), z = lerp(1.24, 1.32, clamp(t / d)), fx = lerp(0.596, 0.62, smooth(clamp((t - 2.6) / 1.6)));
-  const from: Cam = [fx, 0.44, z], ox = clamp(W / 2 - fx * W * z, W - W * z, 0), oy = clamp(H / 2 - 0.44 * H * z, H - H * z, 0), px = (x: number) => ox + x * W * z, py = (y: number) => oy + y * H * z;
+  const b = smooth(on('brahma', 0.6, -0.15)), s = smooth(on('shiva', 0.7, -0.1)), z = lerp(1.15, 1.2, clamp(t / d)), fx = lerp(0.596, 0.62, smooth(clamp((t - 2.6) / 1.6)));
+  const from: Cam = [fx, 0.42, z], ox = clamp(W / 2 - fx * W * z, W - W * z, 0), oy = clamp(H / 2 - 0.42 * H * z, H - H * z, 0), px = (x: number) => ox + x * W * z, py = (y: number) => oy + y * H * z;
   const bx = px(0.752), sx = px(0.925), y = py(0.42);
-  const bo = b * (1 - 0.42 * s);
+  const bo = lerp(0.5, 1, b) * (1 - 0.34 * s), so = lerp(0.28, 1, s), tx = px(0.52);
   return <>
     <Art id="06_witnesses" from={from} vig={0} />
     <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>
       <defs>
         <radialGradient id="s1hole"><stop offset="0.55" stopColor="#000" /><stop offset="1" stopColor="#000" stopOpacity="0" /></radialGradient>
-        <mask id="s1mask"><rect width={W} height={H} fill="#fff" /><ellipse cx={bx} cy={y} rx={245} ry={620} fill="url(#s1hole)" opacity={bo} /><ellipse cx={sx} cy={y} rx={235} ry={620} fill="url(#s1hole)" opacity={s} /></mask>
+        <mask id="s1mask"><rect width={W} height={H} fill="#fff" /><ellipse cx={bx} cy={y} rx={245} ry={620} fill="url(#s1hole)" opacity={bo} /><ellipse cx={sx} cy={y} rx={235} ry={620} fill="url(#s1hole)" opacity={so} /></mask>
+        <linearGradient id="s1veil" x1="0" x2="1"><stop offset="0" stopColor="#3a1f0c" /><stop offset="0.36" stopColor="#2a1509" /><stop offset="1" stopColor="#331a0a" /></linearGradient>
+        <radialGradient id="s1tree"><stop offset="0.3" stopColor="#201006" stopOpacity="0.75" /><stop offset="1" stopColor="#201006" stopOpacity="0" /></radialGradient>
       </defs>
-      <rect width={W} height={H} fill="#170d06" opacity={0.93} mask="url(#s1mask)" />
+      <rect width={W} height={H} fill="url(#s1veil)" opacity={0.8} mask="url(#s1mask)" /><ellipse cx={tx} cy={py(0.36)} rx={430} ry={760} fill="url(#s1tree)" />
     </svg>
     <Motes T={T} n={20} seed={21} o={0.55} />
     <Box x={92} y={262}><Big p={on('three', 0.45, -0.75)} s={128} c={C.goldHi}>సాక్షులు ముగ్గురు</Big></Box>
@@ -168,23 +175,23 @@ const witnesses: Scene = ({ t, d, T, on }) => {
   </>;
 };
 const treeWitness: Scene = (sp) => {
-  const { t, T, on } = sp, lf = smooth(on('tree', 0.5, 0.25)), f = clamp((t - 1.5) / 2.3);
+  const { t, d, T, on } = sp, lf = smooth(on('tree', 0.5, 0.25)), f = clamp((t - 1.5) / 2.3);
   const cam = handheld(camPath([{ t: -0.9, pos: [-11.6, 1.35, 1.2], look: [-17.2, 1.9, 2.3], fov: 46 }, { t: 3.9, pos: [-13.0, 2.2, 1.7], look: [-17.2, 7.6, 2.6], fov: 52 }], t), T, 0.4);
   const lx = 1500 - 120 * Math.sin(f * 5.2), ly = -120 + f * 1050;
   return <>
     <Stage3D q={0.6} shadows {...treeTankStage('night')} exposure={1.05} cam={cam}><TreeTank t={T} time="night" glow={mix(0.35, 0.8, ss(0, 1.8, t))} mirror={false} /></Stage3D>
     <AbsoluteFill style={{ background: `linear-gradient(90deg, ${NIGHT}0.72) 0%, ${NIGHT}0.45) 38%, ${NIGHT}0) 60%)` }} />
-    <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}><defs><linearGradient id="s1leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#dbe27a" /><stop offset="0.5" stopColor="#93b440" /><stop offset="1" stopColor="#4d7426" /></linearGradient></defs><g transform={`translate(${lx} ${ly}) rotate(${32 * Math.cos(f * 5.2)}) scale(${1.15 * Math.max(0.25, Math.abs(Math.cos(f * 4.3)))} 1.15)`} style={{ filter: 'drop-shadow(0 0 22px rgba(255,205,110,0.7))' }}><Peepal c="url(#s1leaf)" /></g></svg>
-    <Box x={92} y={138}><Big p={clamp((t + 0.05) / 0.4)} s={112} c={C.goldHi}>మూడో సాక్షి</Big><Big p={on('tree', 0.45)} s={148}>ఒక చెట్టు</Big></Box>
+    <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}><defs><linearGradient id="s1leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#dbe27a" /><stop offset="0.5" stopColor="#93b440" /><stop offset="1" stopColor="#4d7426" /></linearGradient></defs><g opacity={tail(d, t)} transform={`translate(${lx} ${ly}) rotate(${32 * Math.cos(f * 5.2)}) scale(${1.15 * Math.max(0.25, Math.abs(Math.cos(f * 4.3)))} 1.15)`} style={{ filter: 'drop-shadow(0 0 22px rgba(255,205,110,0.7))' }}><Peepal c="url(#s1leaf)" /></g></svg>
+    <div style={{ position: 'absolute', inset: 0, opacity: tail(d, t) }}><Box x={92} y={138}><Big p={clamp((t + 0.05) / 0.4)} s={112} c={C.goldHi}>మూడో సాక్షి</Big><Big p={on('tree', 0.45)} s={148}>ఒక చెట్టు</Big></Box>
     <WSeal x={SX[0]} y={SY + 34} p={1} T={T} k="lotus" name="బ్రహ్మదేవుడు" /><WSeal x={SX[1]} y={SY + 34} p={1} T={T} k="trident" name="పరమశివుడు" />
-    <WSeal x={SX[2]} y={SY + 34} p={1} T={T} k="leaf" q={lf} name="రావి చెట్టు" np={on('ravi', 0.45)} lit={lf} />
+    <WSeal x={SX[2]} y={SY + 34} p={1} T={T} k="leaf" q={lf} name="రావి చెట్టు" np={on('ravi', 0.45)} lit={lf} /></div>
   </>;
 };
 
 // ── p1: what we say at home ──────────────────────────────────────────────────────────────────────────────────────────
 const bride: Scene = ({ t, d, T, on }) => <>
   <Lit id="27_padmavathi" from={[0.47, 0.5, 1.03]} to={[0.42, 0.42, 1.17]} u={t / d} T={T} vig={0.25} pool={{ x: 0.35, y: 0.42, r: 0.36, a: 0.3 }} halo={{ x: 0.347, y: 0.26, r: 0.2, a: 0.6 }} />
-  <Petals T={T} n={20} seed={31} clear={[0.2, 0.52]} cols={['#f7a8bf', '#f07f9f', '#ffd9e2', '#ffcf6e']} size={1.15} />
+  <Petals T={T} n={20} seed={31} clear={[0.08, 0.68]} cols={['#f7a8bf', '#f07f9f', '#ffd9e2', '#ffcf6e']} size={1.15} />
   <Box x={1376} y={500} w={484} style={{ textAlign: 'center' }}>
     <Rv p={on('wed', 0.5, -0.1)} dy={26}><Hd s={118} c={C.maroon} style={{ textShadow: '0 0 26px rgba(255,250,235,0.95), 0 0 8px rgba(255,250,235,0.9)' }}>పెళ్లి కోసం</Hd></Rv>
     <Rv p={on('wed', 0.5, 0.9)} dy={26} hold><Hd s={104} c={C.ink} style={{ textShadow: '0 0 26px rgba(255,250,235,0.95), 0 0 8px rgba(255,250,235,0.9)' }}>చేసిన అప్పు</Hd></Rv>
@@ -192,14 +199,17 @@ const bride: Scene = ({ t, d, T, on }) => <>
   </Box>
 </>;
 const hundi: Scene = ({ t, d, T, on }) => {
-  const a = lerp(38, -8, smooth(t / d) * 0.5 + (t / d) * 0.5) * DEG, r = lerp(2.35, 1.75, t / d), h = lerp(2.25, 1.95, smooth(t / d));
+  const a = lerp(38, -8, smooth(t / d) * 0.5 + (t / d) * 0.5) * DEG, r = lerp(2.75, 2.05, smooth(t / d)), h = lerp(2.05, 1.95, smooth(t / d));
   const pos: V3 = [Math.sin(a) * r, h, Math.cos(a) * r], rt: V3 = [Math.cos(a), 0, -Math.sin(a)], sh = -0.42;
-  const cam = handheld({ pos, look: [rt[0] * sh, lerp(1.62, 1.28, smooth(t / d)), rt[2] * sh], fov: 42 }, T, 0.4);
+  const cam = handheld({ pos, look: [rt[0] * sh, lerp(1.28, 1.2, smooth(t / d)), rt[2] * sh], fov: 42 }, T, 0.4);
   return <>
     <Stage3D q={0.6} shadows {...HALL_STAGE} cam={cam}>
       <PillaredHall t={T} hook={false} seat={false} lamps={0.45} day={0.1} rim={0.9} haze={0.6} shadow="lamp" mirror={false} />
       <OldHundi hook={PILLARED_HALL.hook[1]} position={PILLARED_HALL.hundi} sway={0.6 * Math.sin(T * 1.1)} glint={clamp01(t / d)} />
-      <CoinPour u={clamp01((t + 0.9) / 9.5)} count={620} fall={0.085} from={[0.05, 3.0, 0.03]} to={[0, 1.18, 0]} spread={0.15} />
+      <group scale={1.8}><CoinPour u={clamp01((t + 0.9) / 9.5)} count={900} fall={0.085} from={[0.03, 1.66, 0.017]} to={[0, 0.655, 0]} spread={0.075} glow={0.8} /></group>
+      <Glow pos={[0.03, 2.1, 0.02]} size={0.75} color="#ffb648" opacity={0.28} /><Glow pos={[0.02, 1.65, 0.02]} size={0.9} color="#ffb648" opacity={0.34} />
+      <pointLight position={[0.2, 2.6, 0.5]} color="#ffd48a" intensity={2.2} distance={1.8} decay={1.5} />
+      <pointLight position={[0.75, 0.95, 1.0]} color="#ffc27a" intensity={1.5} distance={2.2} decay={1.6} />
       <pointLight position={[0.35, 2.15, 0.55]} color="#ffe2a8" intensity={1.5} distance={1.8} decay={1.6} />
       <pointLight position={[0.9, 2.1, 1.1]} color="#ffc983" intensity={2.6 * flicker(T, 0.06)} distance={4} decay={1.8} />
     </Stage3D>
@@ -216,8 +226,8 @@ const hundi: Scene = ({ t, d, T, on }) => {
 const name: Scene = ({ t, d, T, on }) => <>
   <Stage3D q={0.7} shadows {...DESK_STAGE} cam={handheld({ pos: [-0.026, 0.05, lerp(0.17, 0.145, t / d)], look: [-0.034, 0.012, 0], fov: 30 }, T, 0.08)}>
     <DeskTop t={T} things={false} day={0.05} lamp={0.8} shadow="lamp" lampBody={false} lampAt={[-0.2, 0, 0.05]} beam={0} />
-    <GoldCoin kind="varaha" scale={2.7} position={[0.0, 0.001, 0]} tilt={86} spin={-58 + 34 * t} />
-    <pointLight position={[0.07, 0.09, 0.09]} color="#ffe0a8" intensity={0.05} distance={0.6} decay={1.6} />
+    <GoldCoin kind="varaha" scale={2.7} position={[0.0, 0.001, 0]} tilt={86} spin={-40 + 17 * t} />
+    <pointLight position={[0.07, 0.09, 0.09]} color="#ffe0a8" intensity={0.05} distance={0.6} decay={1.6} /><pointLight position={[-0.09, 0.08, 0.13]} color="#ffd69a" intensity={0.022} distance={0.5} decay={1.6} />
   </Stage3D>
   <AbsoluteFill style={{ background: `linear-gradient(90deg, ${NIGHT}0.66) 0%, ${NIGHT}0.3) 44%, ${NIGHT}0) 62%)` }} />
   <Motes T={T} n={24} seed={5} o={0.6} />
@@ -238,12 +248,24 @@ const question: Scene = ({ t, d, T, on }) => <>
 const WAIT = [{ s: 'wait' as const }, { s: 'wait' as const }, { s: 'wait' as const }];
 const board: Scene = ({ t, d, T, on }) => {
   const f = on('three') > 0 ? 2 : on('two') > 0 ? 1 : on('one') > 0 ? 0 : undefined;
+  // behind the board, soft and dim, the kind of thing each place holds; the camera leans toward the card that is being named
+  const two = smooth(on('two', 1.1, -0.2)), three = smooth(on('three', 1.1, -0.2)), one = smooth(on('one', 1, -0.2)), cx = lerp(lerp(lerp(960, 382, one), 960, two), 1538, three), z = 1 + 0.045 * one + 0.02 * (t / d);
+  const back = (k: number, child: React.ReactNode, blur = 5) => k <= 0 ? null : <div style={{ position: 'absolute', inset: 0, opacity: k, filter: `blur(${blur}px)` }}>{child}</div>;
   return <>
     <Ground t={T} tone="teak" lx={0.2 + 0.6 * (t / d)} ly={0.3} />
-    <div style={{ position: 'absolute', inset: 0, transform: `scale(${0.985 + 0.02 * (t / d)})` }}>
+    {back(0.42 * clamp(t / 0.9) * (1 - two), <Art id="04_palm_leaf_desk" from={[0.3, 0.4, 1.5]} to={[0.5, 0.5, 1.36]} u={t / 5} vig={0} />)}
+    {two > 0 && three < 1 && back(0.8 * two * (1 - three), <Stage3D q={0.45} exposure={1.5} vignette={0} cam={{ pos: [lerp(-0.16, 0.12, (t - 3) / 5.6), 0.2, 0.5], look: [lerp(-0.05, 0.05, (t - 3) / 5.6), 0.13, 0], fov: 36 }}>
+      <pointLight position={[0.35, 0.5, 0.6]} color="#ffd8a0" intensity={2} distance={3} decay={1.7} /><BookRow pull={[0, 0, 0, 0.35, 0, 0]} /></Stage3D>, 4)}
+    {back(0.5 * three, <div style={{ position: 'absolute', left: 60 - 90 * ((t - 7.8) / 5), top: 40, width: 1800, height: 1040, transformOrigin: '50% 50%', transform: `perspective(1700px) rotateX(38deg) rotateZ(${-7 + 0.8 * (t - 7.8)}deg) scale(1.15)`, background: `linear-gradient(90deg, #ead7ab 0%, #fbf0d4 44%, #b99a62 50%, #fbf0d4 56%, #ead7ab 100%)` }}>
+      {Array.from({ length: 18 }, (_, i) => <React.Fragment key={i}><div style={{ position: 'absolute', left: (i % 2 ? 960 : 70), width: 770, top: 96 + 104 * Math.floor(i / 2), height: 3, background: 'rgba(90,60,20,0.4)' }} /><div style={{ position: 'absolute', left: (i % 2 ? 980 : 90), top: 48 + 104 * Math.floor(i / 2), height: 38, width: 180 + ((i * 197) % 480), borderRadius: 6, background: i % 2 ? '#8a5a3a' : '#55805a' }} /></React.Fragment>)}</div>, 5)}
+    <AbsoluteFill style={{ background: `radial-gradient(1200px 700px at 50% 52%, ${NIGHT}0.5), ${NIGHT}0.28) 60%, ${NIGHT}0.72) 100%)` }} />
+    <Motes T={T} n={16} seed={14} o={0.5} />
+    <div style={{ position: 'absolute', inset: 0, transformOrigin: '50% 55%', transform: `translateX(${(960 - cx) * 0.035}px) scale(${z * 0.965}) perspective(2600px) rotateY(${(cx - 960) / 578 * -1.6}deg)` }}>
+      {/* the three places stand empty until each is named */}
+      {[0, 1, 2].map((i) => { const q = on((['one', 'two', 'three'] as const)[i], 0.45), o = clamp((t - 0.12 * i) / 0.35) * (1 - q); return o <= 0 ? null : <div key={i} style={{ position: 'absolute', left: 110 + i * 578, top: 302, width: 544, height: 594, boxSizing: 'border-box', borderRadius: 18, border: '3px dashed rgba(231,178,74,0.6)', background: 'rgba(24,14,8,0.42)', opacity: o, display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: 190, fontFamily: FONT.ui, fontWeight: 800, fontSize: 180, color: 'rgba(255,217,138,0.5)' }}>?</div>; })}
       <PlacesBoard t={T} p={clamp(t / 0.6)} rp={[on('one', 0.6), on('two', 0.6), on('three', 0.6)]} focus={f} rows={WAIT} />
       <Box x={722} y={770} w={476} style={{ textAlign: 'center' }}><Rv p={on('printed', 0.5)}><Ui s={40} style={{ opacity: 1 - 0.35 * on('three') }}>దేవస్థానం స్వయంగా ముద్రించినవి</Ui></Rv></Box>
-      <Box x={1300} y={780} w={476} style={{ textAlign: 'center' }}><Rv p={on('press', 0.5)}><Ui s={42}>పత్రికల్లో వచ్చిన పద్దులు</Ui></Rv></Box>
+      <Box x={1300} y={780} w={476} style={{ textAlign: 'center' }}><Rv p={on('press', 0.5)}><Ui s={42}><Mark p={on('press', 0.9, 0.6)}>పత్రికల్లో వచ్చిన పద్దులు</Mark></Ui></Rv></Box>
     </div>
   </>;
 };
@@ -344,7 +366,11 @@ const fourThings: Scene = ({ t, T, on }) => {
       {at.map(([, p], i) => <pointLight key={i} position={[p[0], 0.42, p[2] + 0.16]} color="#ffd59a" intensity={(i === 2 ? 0.16 : 0.5) * Math.max(k(i), 0.8 * all)} distance={1.1} decay={1.8} />)}
     </Stage3D>
     {/* first plain clay; a line of light passes and the real materials appear behind it */}
-    {scan < 1 && <div style={{ position: 'absolute', left: Math.max(0, sx), top: 0, width: W - Math.max(0, sx), height: H, backdropFilter: 'grayscale(1) contrast(0.78) brightness(1.12)', backgroundImage: 'linear-gradient(rgba(255,246,226,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,246,226,0.09) 1px, transparent 1px)', backgroundSize: '60px 60px', backgroundPosition: `${-Math.max(0, sx)}px 0` }} />}
+    {scan < 1 && <div style={{ position: 'absolute', left: Math.max(0, sx), top: 0, width: W - Math.max(0, sx), height: H, backdropFilter: 'grayscale(1) contrast(0.66) brightness(1.3) sepia(1) hue-rotate(-14deg) saturate(1.5)', overflow: 'hidden', backgroundImage: 'linear-gradient(rgba(120,58,16,0.34) 2px, transparent 2px), linear-gradient(90deg, rgba(120,58,16,0.34) 2px, transparent 2px), linear-gradient(rgba(214,158,92,0.2), rgba(214,158,92,0.2))', backgroundSize: '80px 80px, 80px 80px, auto', backgroundPosition: `${-Math.max(0, sx)}px 0, ${-Math.max(0, sx)}px 0, 0 0` }}>
+      {/* drawing marks round each model while it is still bare clay */}
+      <svg width={W} height={H} style={{ position: 'absolute', left: -Math.max(0, sx), top: 0 }}>{at.map(([, p, l], i) => { const [hw, hh, up, dx] = [[0.22, 0.09, 0.03, 0], [0.24, 0.05, 0, 0], [0.15, 0.22, 0, 0], [0.25, 0.105, 0.0, -0.075]][i], o = on3[i]; if (o <= 0) return null; const [x0, y0] = project(cam, [p[0] + dx - hw, p[1] + up, p[2]]), [x1] = project(cam, [p[0] + dx + hw, p[1] + up, p[2]]), h2 = hh * (x1 - x0) / (2 * hw), g = 22 * (1 - easeOut(o)), xa = x0 - g, xb = x1 + g, ya = y0 - h2 - g, yb = y0 + h2 + g, xm = (xa + xb) / 2, L = 34;
+        return <g key={l} opacity={o} stroke="#7a2f10" strokeWidth={5} fill="none"><path d={`M${xa} ${ya + L} V${ya} H${xa + L} M${xb - L} ${ya} H${xb} V${ya + L} M${xb} ${yb - L} V${yb} H${xb - L} M${xa + L} ${yb} H${xa} V${yb - L}`} /><path d={`M${xa} ${ya} H${xb} V${yb} H${xa} Z M${xm} ${ya - 26} V${yb + 26} M${xa - 26} ${y0} H${xb + 26}`} strokeWidth={2} strokeDasharray="12 9" opacity={0.75} />{[[xa, ya], [xb, ya], [xa, yb], [xb, yb]].map(([a, b], j) => <rect key={j} x={a - 8} y={b - 8} width={16} height={16} fill="#fff3d6" strokeWidth={3} />)}</g>; })}</svg>
+    </div>}
     {scan > 0 && scan < 1 && <div style={{ position: 'absolute', left: sx - 70, top: 0, width: 140, height: H, background: 'linear-gradient(90deg, rgba(255,200,100,0), rgba(255,226,160,0.55) 46%, #fff6dc 50%, rgba(255,226,160,0.55) 54%, rgba(255,200,100,0))' }} />}
     {at.map(([, p, l], i) => { const [x, y] = project(cam, p), o = Math.min(on3[i], out, i === 2 ? Math.max(clamp(1 - on3[3] * 1.6), clamp((all - 0.75) / 0.25)) : 1), yy = i === 2 ? lerp(520, y - 10, all) : y + (i === 3 ? lerp(190, 130, all) : 118), dx = i === 2 ? lerp(250, 190, all) : 0; return o > 0 && x > -300 && x < W + 300 ? <div key={l} style={{ position: 'absolute', left: x + dx, top: clamp(yy, 150, 880), transform: 'translateX(-50%)', opacity: clamp((x - 150) / 120) * clamp((W - 150 - x) / 120) }}><Chip p={o} s={lerp(56, 46, all)}>{l}</Chip></div> : null; })}
     {on('not') > 0 && <AbsoluteFill style={{ background: `linear-gradient(0deg, ${NIGHT}${0.85 * on('not', 0.3)}) 0%, ${NIGHT}0) 50%)` }} />}
@@ -353,11 +379,13 @@ const fourThings: Scene = ({ t, T, on }) => {
 };
 
 // ── p5: the tellings differ ──────────────────────────────────────────────────────────────────────────────────────────
-const Phone: React.FC<{ x: number; y: number; rot: number; p: number; h: number }> = ({ x, y, rot, p, h }) => p <= 0 ? null : (
+const Phone: React.FC<{ x: number; y: number; rot: number; p: number; h: number; id: ArtId; cam: Cam }> = ({ x, y, rot, p, h, id, cam }) => p <= 0 ? null : (
   <div style={{ position: 'absolute', left: x + (1 - easeOut(p)) * 500, top: y, width: 400, height: 724, borderRadius: 48, background: '#17110c', padding: 16, boxSizing: 'border-box', transform: `rotate(${rot + (1 - easeOut(p)) * 10}deg)`, opacity: clamp(p * 2), boxShadow: '0 34px 70px rgba(0,0,0,0.6), 0 0 0 2px rgba(231,178,74,0.5)' }}>
     <div style={{ height: '100%', borderRadius: 34, background: C.paper, overflow: 'hidden' }}>
-      <div style={{ height: 70, background: C.maroon, display: 'flex', alignItems: 'center', paddingLeft: 26, fontFamily: FONT.ui, fontWeight: 800, fontSize: 30, color: C.cream, paddingTop: 8, boxSizing: 'border-box' }}>వార్త</div>
-      <div style={{ margin: 22, height: 220, borderRadius: 14, background: `linear-gradient(150deg, #e6c98d, #b98a4a)`, position: 'relative' }}>{[0, 1, 2, 3, 4].map((i) => <svg key={i} width={90} height={60} viewBox="0 0 90 60" style={{ position: 'absolute', left: 76 + (i % 3) * 58, top: 110 - Math.floor(i / 3) * 44 }}><ellipse cx={45} cy={34} rx={38} ry={16} fill="#a8700f" /><ellipse cx={45} cy={27} rx={38} ry={16} fill="#ffd77f" stroke="#a8700f" strokeWidth={2} /></svg>)}</div>
+      <div style={{ height: 80, background: C.maroon, display: 'flex', alignItems: 'center', paddingLeft: 26, fontFamily: FONT.ui, fontWeight: 800, fontSize: 40, color: C.cream, paddingTop: 8, boxSizing: 'border-box' }}>వార్త</div>
+      <div style={{ margin: 22, height: 252, borderRadius: 14, position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: 'scale(0.235)', filter: 'blur(5px) brightness(0.8)' }}><Art id={id} from={cam} vig={0} /></div>
+        <div style={{ position: 'absolute', inset: 0, textAlign: 'center', fontFamily: FONT.ui, fontWeight: 800, fontSize: 210, lineHeight: '272px', color: '#ffe9ae', textShadow: '0 6px 24px rgba(20,8,0,0.9), 0 0 6px rgba(20,8,0,0.9)' }}>?</div></div>
       {Array.from({ length: h }, (_, i) => <div key={i} style={{ margin: '0 22px 18px', height: i === 0 ? 30 : 18, width: [330, 300, 320, 260, 310, 190][i % 6], borderRadius: 9, background: i === 0 ? 'rgba(58,28,10,0.55)' : 'rgba(58,28,10,0.2)' }} />)}
     </div>
   </div>
@@ -365,7 +393,7 @@ const Phone: React.FC<{ x: number; y: number; rot: number; p: number; h: number 
 const newsCards: Scene = ({ t, d, T, on }) => <>
   <Ground t={T} tone="desk" lx={0.7} ly={0.4} />
   <div style={{ position: 'absolute', inset: 0, transform: `translateX(${-20 * (t / d)}px)` }}>
-    <Phone x={1420} y={200} rot={9} p={on('sfx_paper_3', 0.5, 0.5)} h={5} /><Phone x={1210} y={176} rot={3} p={on('sfx_paper_3', 0.5, 0.25)} h={6} /><Phone x={1000} y={170} rot={-4} p={clamp((t - 0.35) / 0.5)} h={6} />
+    <Phone x={1420} y={200} rot={9} p={on('sfx_paper_3', 0.5, 0.5)} h={5} id="07_wedding_hall" cam={[0.7, 0.55, 1.6]} /><Phone x={1210} y={176} rot={3} p={on('sfx_paper_3', 0.5, 0.25)} h={6} id="14_gold_shower" cam={[0.68, 0.45, 1.5]} /><Phone x={1000} y={170} rot={-4} p={clamp((t - 0.35) / 0.5)} h={6} id="09_wedding_goods" cam={[0.3, 0.5, 1.5]} />
   </div>
   <Box x={110} y={250}><div style={{ height: 96 }}><Tag k="bel" p={on('sfx_paper_3', 0.4)} s={46} /></div><Big p={clamp((t - 0.2) / 0.4)} s={96}>జనం చెప్పుకునే కథ</Big><Big p={on('differ', 0.4, -0.15)} s={118} c={C.goldHi}>మూడు రకాల</Big><Big p={on('differ', 0.4, 0.1)} s={118} c={C.goldHi}>సంఖ్యలు</Big></Box>
 </>;
@@ -421,7 +449,7 @@ const website: Scene = (sp) => {
 export const SCENES: Record<string, Scene> = { paperOpen, theLord, kubera, amount, witnesses, treeWitness, bride, hundi, name, question, board, foot, later, beforeDawn, doors, leela, legend, madeUp, fourThings, newsCards, heapA, heapB, heapC, website };
 const PUR = 'భవిష్యోత్తర పురాణ భాగం, అధ్యాయం 11 · దేవస్థానం సంస్కృత ముద్రణలు, 1960, 1991';
 export const META: Record<string, SceneMeta> = {
-  paperOpen: { story: true, src: PUR }, theLord: { story: true, src: PUR }, kubera: { story: true, src: PUR }, amount: { story: true, src: PUR }, witnesses: { story: true, src: PUR }, treeWitness: { story: true, src: PUR, nofade: true },
+  paperOpen: { story: true, src: PUR }, theLord: { story: true, src: PUR }, kubera: { story: true, src: PUR, nofade: true }, amount: { story: true, src: PUR }, witnesses: { story: true, src: PUR }, treeWitness: { story: true, src: PUR, nofade: true },
   bride: { story: true }, hundi: { recon: true }, name: { recon: true, nofade: true },
   question: {}, board: {}, foot: { src: PUR }, later: {}, beforeDawn: { recon: true }, doors: { recon: true },
   leela: { story: true }, legend: {}, madeUp: {}, fourThings: { recon: true },

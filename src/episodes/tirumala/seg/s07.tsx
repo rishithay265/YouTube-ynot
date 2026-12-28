@@ -133,7 +133,7 @@ const website: Scene = ({ t, T, on }) => {
 // ── p46-C: the vessel was there before ───────────────────────────────────────────────────────────────────────────────
 const hall1803: Scene = (sp) => {
   const { t, d, T, on } = sp;
-  const a: V3 = [0.34, 0.5, 1.3], b: V3 = [0.6, 0.6, 1.22], cam = camMix(a, b, smooth(t / d));
+  const a: V3 = [0.46, 0.5, 1.16], b: V3 = [0.6, 0.6, 1.22], cam = camMix(a, b, smooth(t / d));
   const mouth = artAt(cam, [0.752, 0.71]), rim = artAt(cam, [0.655, 0.74]), g = since(sp, 'gifts') + 0.9;
   return <>
     <Art id="10_old_hundi_hall" from={a} to={b} u={t / d} ease scrim="L" scrimK={0.62} />
@@ -147,7 +147,7 @@ const hall1803: Scene = (sp) => {
     {g > 0 && Array.from({ length: 9 }, (_, i) => { const u = (g - i * 0.42) / 0.8; if (u <= 0 || u >= 1) return null; const x = mouth[0] + 34 * Math.sin(i * 2.4), y = mouth[1] - 40 + 70 * u * u;
       return <div key={i} style={{ position: 'absolute', left: x - 8, top: y - 8, width: 16, height: 16, borderRadius: 8, background: 'radial-gradient(circle, #fff7d2, #f0b43c)', boxShadow: '0 0 22px rgba(255,210,110,0.95)', opacity: Math.sin(u * Math.PI), transform: `scaleX(${0.35 + 0.65 * Math.abs(Math.cos(u * 9 + i))})` }} />; })}
     <YearRibbon at={1803} from={1821} appear={1} p={on('year', 1.3)} y={136} />
-    <Box x={110} y={400}><Rv p={Math.min(clamp((t - 0.25) / 0.5), 1 - on('q1', 0.35, -0.35))}><Hd s={96} style={light}>హుండీ అంతకు ముందే ఉంది</Hd><div style={{ marginTop: 26 }}><Chip p={on('year', 0.5, 0.9)} s={52} c={C.goldHi}>1803 నాటి ఇంకో నివేదికలో</Chip></div></Rv></Box>
+    <Box x={110} y={400}><Rv p={Math.min(clamp((t - 0.25) / 0.5), 1 - on('q1', 0.35, -0.35))}><Hd s={82} style={light}>హుండీ అంతకు ముందే ఉంది</Hd><div style={{ marginTop: 26 }}><Chip p={on('year', 0.5, 0.9)} s={52} c={C.goldHi}>1803 నాటి ఇంకో నివేదికలో</Chip></div></Rv></Box>
     <Quote p={on('q1', 0.6)} x={80} y={330} w={985} s={49} text="రంగమండపంలో ఒక కొప్పెర కట్టి ఉంది, యాత్రికులు అందులో కానుకలు వేస్తారు" hl="కానుకలు వేస్తారు" mark={on('gifts', 0.7)} who="1803 నాటి ఇంకో నివేదిక" tag="rec" from="L" rot={-0.4} />
     <Box x={120} y={800}><Chip p={on('book', 0.5)} s={44}>దేవస్థానం చరిత్ర గ్రంథంలో చదివాం</Chip></Box>
     <Pin p={on('vessel', 0.7)} o={1} at={rim} to={[rim[0] + 30, rim[1] - 150]} s={48} c={C.goldHi}>కొప్పెర</Pin>
@@ -211,7 +211,7 @@ const CUT1 = 6.2, CUT2 = 9.72;
 const manualCam = (t: number): Cam3 => handheld(
   t < CUT1 ? camPath([{ t: -1.5, pos: [-1.7, 1.55, 4.7], look: [0, 1.15, 0], fov: 42 }, { t: 3.6, pos: [-0.35, 1.2, 3.1], look: [0.0, 0.95, 0], fov: 41 }, { t: 7.2, pos: [0.85, 1.12, 1.55], look: [0.12, 0.56, 0], fov: 38 }], t)
     : t < CUT2 ? camPath([{ t: 5.6, pos: [0.75, 2.0, 1.75], look: [0.32, 2.75, 0], fov: 42 }, { t: 6.9, pos: [0.78, 1.95, 1.75], look: [0.3, 2.45, 0], fov: 42 }, { t: 9.6, pos: [0.72, 1.5, 1.6], look: [0.3, 0.82, 0.0], fov: 42 }], t)
-      : camPath([{ t: 8.9, pos: [-0.85, 0.95, 2.65], look: [-0.25, 0.86, -0.2], fov: 43 }, { t: 13.2, pos: [-0.42, 0.93, 2.3], look: [-0.16, 0.86, -0.2], fov: 43 }, { t: 15.2, pos: [0.4, 0.93, 2.3], look: [0.16, 0.86, -0.2], fov: 43 }, { t: 19.5, pos: [0.0, 1.05, 3.0], look: [0, 0.95, -0.2], fov: 43 }], t), t, 0.3);
+      : camPath([{ t: 8.9, pos: [-0.7, 1.12, 3.25], look: [-0.16, 0.58, -0.2], fov: 43 }, { t: 13.2, pos: [-0.36, 1.08, 2.95], look: [-0.1, 0.57, -0.2], fov: 43 }, { t: 15.2, pos: [0.32, 1.08, 2.95], look: [0.1, 0.57, -0.2], fov: 43 }, { t: 19.5, pos: [0.0, 1.12, 3.3], look: [0, 0.58, -0.2], fov: 43 }], t), t, 0.3);
 /** The name a gong is said to speak: rings of light and the word in the middle of them. */
 const Sound: React.FC<{ s: number; at: P2; children: string }> = ({ s, at, children }) => {
   if (s <= 0) return null;
@@ -220,7 +220,7 @@ const Sound: React.FC<{ s: number; at: P2; children: string }> = ({ s, at, child
     <svg width={W} height={H} style={{ position: 'absolute', inset: 0, mixBlendMode: 'screen' }}>
       {[0, 1, 2, 3].map((i) => { const u = (s - i * 0.42) / 2.4; return u > 0 && u < 1 ? <circle key={i} cx={at[0]} cy={at[1]} r={110 + 360 * easeOut(u)} fill="none" stroke="#ffcf70" strokeWidth={lerp(12, 1.5, u)} opacity={(1 - u) * 0.8} /> : null; })}
     </svg>
-    <div style={{ position: 'absolute', left: at[0] - 400, top: at[1] - 396, width: 800, textAlign: 'center', fontFamily: FONT.head, fontSize: 128, lineHeight: 1.3, color: C.goldHi, opacity: clamp(s / 0.35), transform: `translateY(${(1 - e) * 60}px) scale(${0.72 + 0.28 * e})`, textShadow: `0 3px 6px rgba(15,7,2,0.95), 0 0 26px rgba(15,7,2,0.95), 0 0 60px rgba(15,7,2,0.8), ${shadow}, 0 0 90px rgba(255,190,80,${0.35 + 0.5 * Math.exp(-s)})` }}>{children}</div>
+    <div style={{ position: 'absolute', left: at[0] - 400 + (at[0] < W / 2 ? 34 : 0), top: at[1] - 312, width: 800, textAlign: 'center', fontFamily: FONT.head, fontSize: 128, lineHeight: 1.3, color: C.goldHi, opacity: clamp(s / 0.35), transform: `translateY(${(1 - e) * 60}px) scale(${0.72 + 0.28 * e})`, textShadow: `0 3px 6px rgba(15,7,2,0.95), 0 0 26px rgba(15,7,2,0.95), 0 0 60px rgba(15,7,2,0.8), ${shadow}, 0 0 90px rgba(255,190,80,${0.35 + 0.5 * Math.exp(-s)})` }}>{children}</div>
   </>;
 };
 const manual: Scene = (sp) => {
@@ -235,16 +235,15 @@ const manual: Scene = (sp) => {
       <pointLight position={[1.1, 1.9, 1.9]} color="#ffd6a0" intensity={2.4} distance={6} decay={1.7} />
       <pointLight position={[-1.3, 1.5, 1.3]} color="#ffc584" intensity={1.3 * (s3 ? 1 : 0.4)} distance={4} decay={1.7} />
     </Stage3D>
-    {s1 && <YearRibbon at={1881} from={1803} appear={Math.min(t / 0.5, (CUT1 - 0.9 - t) / 0.4)} p={clamp((t - 0.35) / 1.4)} y={136} />}
-    {s1 && <Box x={90} y={274}><Tag k="rec" p={on('man', 0.4)} s={42} /></Box>}
+    {s1 && <YearRibbon at={1881} from={1803} appear={Math.min(t / 0.5, (4.1 - t) / 0.4)} p={clamp((t - 0.35) / 1.4)} y={136} />}
     {s1 && <Pin p={on('brass', 0.6)} at={project(cam, [-0.33, 0.36, 0.2])} to={[110, 850]} s={60} c={C.goldHi}>ఇత్తడి పాత్ర</Pin>}
-    {s2 && <Pin p={on('roof', 0.6)} at={project(cam, [mix(0.02, 0.23, ss(7.0, 8.6, t)), mix(2.9, 1.44, ss(7.0, 8.6, t)), 0.04])} to={[1080, 330]} s={52}>పైకప్పు నుంచి వేలాడే సంచి</Pin>}
-    {s2 && <Pin p={on('open', 0.6, 0.45)} at={project(cam, [0.17, 0.68, 0.14])} to={[1080, 640]} s={52} c={C.goldHi}>అడుగు తెరిచి ఉంది</Pin>}
-    {!s1 && <Box x={90} y={130}><Tag k="rec" s={38} /></Box>}
-    {s3 && <Box x={0} y={850} w={W} style={{ textAlign: 'center' }}><Chip p={Math.min(on('pair', 0.5), 1 - on('sfx_gong', 0.3, -0.35))} s={64} c={C.goldHi}>పక్కనే రెండు గంటలు</Chip></Box>}
+    {s2 && <Pin p={on('roof', 0.6)} at={project(cam, [mix(0.02, 0.23, ss(7.0, 8.6, t)), mix(2.9, 1.44, ss(7.0, 8.6, t)), 0.04])} to={[1080, 176]} s={48}>పైకప్పు నుంచి వేలాడే సంచి</Pin>}
+    {s2 && <Pin p={on('open', 0.6, 0.45)} at={project(cam, [0.17, 0.68, 0.14])} to={[1080, 278]} s={48} c={C.goldHi}>అడుగు తెరిచి ఉంది</Pin>}
+    <Box x={90} y={130}><Tag k="rec" p={clamp((t - 4.15) / 0.4)} s={38} /></Box>
+    {s3 && <Box x={0} y={864} w={W} style={{ textAlign: 'center' }}><Chip p={Math.min(on('pair', 0.5), 1 - on('sfx_gong', 0.3, -0.35))} s={52} c={C.goldHi}>పక్కనే రెండు గంటలు</Chip></Box>}
     {s3 && <Sound s={g1} at={pl}>గోవింద</Sound>}
     {s3 && <Sound s={g2} at={pr}>నారాయణ</Sound>}
-    {s3 && <Box x={0} y={868} w={W} style={{ textAlign: 'center' }}><Chip p={on('told', 0.45)} s={48}>అని పలుకుతుందని చెప్పేవారట</Chip></Box>}
+    {s3 && <Box x={0} y={870} w={W} style={{ textAlign: 'center' }}><Chip p={on('told', 0.45)} s={48}>అని పలుకుతుందని చెప్పేవారట</Chip></Box>}
   </>;
 };
 
@@ -269,14 +268,16 @@ const jewels: Scene = ({ t, d, T, on }) => {
 
 // ── p49-B: the bundle falls into the dark mouth ───────────────────────────────────────────────────────────────────────
 const drop: Scene = (sp) => {
-  const { t, on } = sp, f = clamp01((t + 0.35) / 4.3), y = 2.0 - 1.65 * Math.pow(f, 2.1); // one slow, unbroken fall
-  const cam = handheld(camPath([{ t: -1, pos: [0.5, 2.2, 1.12], look: [0.0, 1.66, 0], fov: 40 }, { t: 2.6, pos: [0.3, 2.16, 0.6], look: [0, 1.28, 0], fov: 38 }, { t: 7, pos: [0.2, 2.02, 0.42], look: [0, 1.0, 0], fov: 36 }], t), t, 0.25);
+  const { t, on } = sp, f = clamp01((t + 0.35) / 4.3), y = 1.9 - 1.55 * Math.pow(f, 2.1); // one slow, unbroken fall
+  const cam = handheld(camPath([{ t: -1, pos: [0.52, 2.22, 1.2], look: [0.0, 1.8, 0], fov: 40 }, { t: 2.6, pos: [0.3, 2.16, 0.6], look: [0, 1.28, 0], fov: 38 }, { t: 7, pos: [0.2, 2.02, 0.42], look: [0, 1.0, 0], fov: 36 }], t), t, 0.25);
   return <>
     <Stage3D shadows {...HALL_STAGE} q={0.65} cam={cam} exposure={1.25}>
       <WallBack /><PillaredHall t={t} hook={false} seat={false} lamps={0.5} day={0.15} haze={0.3} shadow="none" mirror={false} />
       <OldHundi hook={HALL.hook[1]} position={HALL.hundi} sway={ringDown(since(sp, 'into') - 0.55, 0.9)} />
       {f < 1 && <JewelBundle position={[0.0, y - 0.06, 0.03]} rotation={[0.25 * Math.sin(f * 4), 0.4 + f * 1.6, 0.2 * Math.sin(f * 5)]} scale={1.15} />}
-      <pointLight position={[0.55, 2.3, 0.75]} color="#ffd29a" intensity={1.5} distance={3} decay={1.8} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />
+      {/* a small greenish-gold light that travels with the bundle, so that the cloth reads as turmeric yellow and not orange */}
+      {f < 1 && <pointLight position={[0.05, y + 0.24, 0.12]} color="#ffec90" intensity={0.28 * (1 - ss(0.7, 1, f))} distance={0.42} decay={1.4} />}
+      <pointLight position={[0.55, 2.3, 0.75]} color="#fff0c8" intensity={1.25} distance={3} decay={1.8} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />
       <pointLight position={[0, 0.5, 0]} color="#ffb65a" intensity={0.9 * ss(2.6, 4.6, t)} distance={1.6} decay={1.6} />
       <Dust t={t} light={[0.4, 2.1, 0.5]} centre={[0, 1.6, 0]} size={[1.4, 1.2, 1.4]} count={90} mote={0.007} />
     </Stage3D>
@@ -382,12 +383,15 @@ const Stone: React.FC<{ i: number; lit: number }> = ({ i, lit }) => {
   const specks = React.useMemo(() => { const r = seeded(40 + i); return Array.from({ length: 90 }, () => [r() * SW, r() * 480, 1 + r() * 3.5, r()]); }, [i]);
   const h = H - STEPS[i].y + 10;
   return (
-    <div style={{ position: 'absolute', left: STEPS[i].x, top: STEPS[i].y, width: SW, height: h, filter: `brightness(${0.52 + 0.55 * lit})` }}>
+    <div style={{ position: 'absolute', left: STEPS[i].x, top: STEPS[i].y, width: SW, height: h, filter: `brightness(${0.62 + 0.34 * lit})` }}>
       <svg width={SW} height={h} style={{ position: 'absolute', overflow: 'visible' }}>
-        <defs><linearGradient id={`s7s${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8d8072" /><stop offset="0.35" stopColor="#6b6055" /><stop offset="1" stopColor="#2e2823" /></linearGradient><linearGradient id="s7top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a89a88" /><stop offset="1" stopColor="#d2c3ad" /></linearGradient></defs>
+        <defs><linearGradient id={`s7s${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a58a68" /><stop offset="0.4" stopColor="#80694e" /><stop offset="1" stopColor="#4a3a2a" /></linearGradient><linearGradient id="s7top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b59a78" /><stop offset="1" stopColor="#e0c8a2" /></linearGradient></defs>
         <polygon points={`26,-44 ${SW - 4},-44 ${SW},0 0,0`} fill="url(#s7top)" />
-        <rect width={SW} height={h} fill={`url(#s7s${i})`} />
-        <rect width={SW} height={16} fill="#c5b69f" /><rect y={16} width={SW} height={7} fill="rgba(0,0,0,0.35)" />
+        <filter id={`s7n${i}`} x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.034" numOctaves={5} seed={i * 7 + 3} /><feDiffuseLighting surfaceScale={5} lightingColor="#f0cfa0"><feDistantLight azimuth={240} elevation={48} /></feDiffuseLighting></filter>
+        <rect width={SW} height={h} fill={`url(#s7s${i})`} /><rect width={SW} height={h} filter={`url(#s7n${i})`} style={{ mixBlendMode: 'soft-light' }} opacity={0.95} /><polygon points={`26,-44 ${SW - 4},-44 ${SW},0 0,0`} filter={`url(#s7n${i})`} opacity={0.35} style={{ mixBlendMode: 'multiply' }} />
+        {/* a sunk panel cut into the face */}
+        <path d={`M34 ${h + 10} V24 H${SW - 34} V${h + 10}`} fill="rgba(20,10,4,0.34)" stroke="rgba(20,10,4,0.55)" strokeWidth={5} /><path d={`M39 ${h + 10} V29 H${SW - 29}`} fill="none" stroke="rgba(255,226,180,0.28)" strokeWidth={3} />
+        <rect width={SW} height={16} fill="#c5b69f" />
         {specks.map((s, k) => <circle key={k} cx={s[0]} cy={26 + s[1]} r={s[2]} fill={s[3] > 0.5 ? '#2a241f' : '#b7a893'} opacity={0.28} />)}
         <path d={`M0 0 V${h} M${SW} 0 V${h}`} stroke="rgba(0,0,0,0.55)" strokeWidth={4} />
       </svg>
@@ -396,17 +400,18 @@ const Stone: React.FC<{ i: number; lit: number }> = ({ i, lit }) => {
   );
 };
 const ran: Scene = (sp) => {
-  const { t, T, on } = sp, m1 = smooth(on('that', 1.1, 0.15)), m2 = smooth(on('ninety', 1.2)), pos = m1 + m2;
+  const { t, d, T, on } = sp, m1 = smooth(on('that', 1.1, 0.15)), m2 = smooth(on('ninety', 1.2)), pos = m1 + m2;
   const i = Math.min(1, Math.floor(pos)), f = pos - i, cx = (k: number) => STEPS[k].x + SW / 2, x = lerp(cx(i), cx(i + 1), f), y = lerp(STEPS[i].y, STEPS[i + 1].y, f) - 330 - (i ? 50 : 85) * Math.sin(f * Math.PI);
   const land = (c: string, dl: number) => { const s = since(sp, c) - dl; return s > 0 ? ringDown(s, 16, 0.9, 0.9) : 0; };
   const sw = 26 * Math.sin(f * Math.PI) + land('that', 1.25) + land('ninety', 1.2) + 1.6 * Math.sin(T * 1.7) + ringDown(t - 0.5, 14, 0.9, 0.9);
   const lit = (k: number) => clamp(1 - Math.abs(pos - k)) * 0.75 + (pos >= k ? 0.25 : 0);
   const Face: React.FC<{ k: number; p: number; a: string; b: string; c?: string }> = ({ k, p, a, b, c }) => (
-    <div style={{ position: 'absolute', left: STEPS[k].x, top: STEPS[k].y + 20, width: SW, textAlign: 'center' }}>
+    <div style={{ position: 'absolute', left: STEPS[k].x, top: STEPS[k].y + 36, width: SW, textAlign: 'center' }}>
       <Rv p={p} hold dy={16}><Ui s={50} w={800} c={C.goldHi} style={{ textShadow: shadow, lineHeight: 1.25 }}>{a}</Ui><Hd s={62} style={{ ...light, lineHeight: 1.28, whiteSpace: 'nowrap' }}>{b}</Hd>{c && <Hd s={62} style={{ ...light, lineHeight: 1.28 }}>{c}</Hd>}</Rv>
     </div>);
   return <>
-    <Ground t={T} tone="teak" lx={(x + 60) / W} ly={(y + 100) / H} />
+    <Art id="20_town_gopuram" from={[0.5, 0.42, 1.06]} to={[0.53, 0.44, 1.16]} u={t / d} vig={0.5} />
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(64,24,6,0.66) 0%, rgba(120,50,8,0.38) 45%, rgba(40,16,4,0.68) 100%)' }} />
     <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(520px 620px at ${x}px ${y + 150}px, rgba(255,205,120,0.3), rgba(255,200,110,0) 75%)` }} />
     {[0, 1, 2].map((k) => <Stone key={k} i={k} lit={lit(k)} />)}
     <YearRibbon at={m2 > 0 ? 1933 : 1843} from={m2 > 0 ? 1843 : 2022} appear={t / 0.5} p={m2 > 0 ? on('ninety', 1.3) : clamp((t - 0.35) / 1.5)} y={136} />
@@ -414,7 +419,7 @@ const ran: Scene = (sp) => {
     <Face k={0} p={on('co', 0.5, -0.5)} a="1843 వరకు" b="కంపెనీ ప్రభుత్వం" />
     <Face k={1} p={on('math', 0.5)} a="1843" b="హాథీరాంజీ మఠం" c="మహంతు" />
     <Face k={2} p={on('ninety', 0.5)} a="90 ఏళ్ల తర్వాత" b="" />
-    <Box x={STEPS[2].x} y={STEPS[2].y + 88} w={SW} style={{ textAlign: 'center' }}><Rv p={on('comm', 0.5)} hold dy={16}><Hd s={72} style={light}>ఒక కమిటీ</Hd></Rv></Box>
+    <Box x={STEPS[2].x} y={STEPS[2].y + 106} w={SW} style={{ textAlign: 'center' }}><Rv p={on('comm', 0.5)} hold dy={16}><Hd s={72} style={light}>ఒక కమిటీ</Hd></Rv></Box>
     <Box x={120} y={300}><Tag k="rec" p={on('co', 0.4)} s={42} /></Box>
   </>;
 };
@@ -423,7 +428,7 @@ const ran: Scene = (sp) => {
 const LawPage: React.FC<{ T: number; name: number; line: number; part: number; scroll: number; beam: number }> = ({ T, name, line, part, scroll, beam }) => (
   <div style={{ position: 'absolute', left: 0, top: 268, width: 1090, height: H - 268, overflow: 'hidden' }}>
     <div style={{ position: 'absolute', left: 110, top: 24 - scroll, width: 900, height: 1560, background: `linear-gradient(178deg, #fbf3df, ${C.paper2})`, boxShadow: '0 26px 60px rgba(0,0,0,0.6)', padding: '40px 64px', boxSizing: 'border-box' }}>
-      <div style={{ textAlign: 'center' }}><Hd s={78} c={C.ink} style={{ lineHeight: 1.25 }}>1987 నాటి చట్టం</Hd><div style={{ width: 420, height: 4, background: C.ink, margin: '4px auto 24px', opacity: 0.7 }} /></div>
+      <div style={{ textAlign: 'center' }}><Hd s={78} c={C.ink} style={{ lineHeight: 1.25 }}>1987 నాటి చట్టం</Hd><div style={{ width: 420, height: 4, background: C.ink, margin: '20px auto 12px', opacity: 0.7 }} /></div>
       <Strokes n={3} w={770} seed={21} o={0.6} c="#3a2c20" />
       <div style={{ position: 'relative', margin: '12px -26px 14px', padding: '14px 26px 8px', borderRadius: 12, background: `rgba(255,214,110,${0.24 * Math.max(name, line)})`, minHeight: 206, boxSizing: 'border-box' }}>
         <div style={{ position: 'absolute', left: 26, top: 24, opacity: 1 - clamp(line * 2) }}><Strokes n={5} w={770} seed={24} o={0.6} c="#3a2c20" /></div>
@@ -442,18 +447,23 @@ const Row: React.FC<{ y: number; p: number; name: string; a: number; children: R
     <Rv p={a} hold dy={12}>{children}</Rv>
   </Paper>
 );
-const act: Scene = ({ t, d, T, on }) => <>
-  <Ground t={T} tone="teak" lx={0.3} ly={0.5} />
+/** The ring of keys on its tray, laid behind the right half of the law scenes. u runs on from one scene to the next. */
+const KeysBehind: React.FC<{ T: number; u: number }> = ({ T, u }) => <>
+  <Art id="19_keys_tray" from={[0.52, 0.54, 1.1]} to={[0.56, 0.46, 1.2]} u={u} vig={0.45} />
+  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(18,9,4,0.86) 0%, rgba(18,9,4,0.7) 48%, rgba(18,9,4,0.44) 75%, rgba(18,9,4,0.42) 100%)' }} />
+  <Motes T={T} n={22} seed={12} x0={1000} o={0.7} />
+</>;
+const act: Scene = ({ t, T, on }) => <>
+  <KeysBehind T={T} u={t / 13.4} />
   <div style={{ opacity: clamp(t / 0.4), transform: `translateY(${(1 - easeOut(clamp(t / 0.7))) * 160}px)`, position: 'absolute', inset: 0 }}><LawPage T={T} name={on('name', 0.45)} line={on('line', 0.6)} part={on('part', 0.8)} scroll={3 * t} beam={0} /></div>
   <YearRibbon at={1987} from={1933} appear={1} p={on('act', 1.4, -0.3)} y={136} />
   <Box x={1100} y={330} w={760}><Rv p={Math.min(clamp((t - 0.3) / 0.5), 1 - on('name', 0.3, -0.35))}><Hd s={72} style={light}>ఇప్పుడు దేవస్థానం</Hd><Rv p={on('act', 0.5)} hold><Hd s={72} c={C.goldHi} style={light}>ఈ చట్టం కింద నడుస్తోంది</Hd></Rv></Rv></Box>
-  <div style={{ position: 'absolute', left: 1365, top: 610, opacity: Math.min(clamp((t - 0.4) / 0.6), clamp((d - 0.1 - t) / 0.45)) }}><KeyRing w={230} swing={ringDown(t - 0.4, 15, 0.9, 1.1) + 2.2 * Math.sin(T * 1.7)} /></div>
   <Row y={330} p={on('name', 0.5)} name="హుండీ పేరు" a={on('yes', 0.4)}><Chk p={on('yes', 0.5)} ok s={62}>చట్టంలో ఉంది</Chk></Row>
 </>;
 const search: Scene = ({ t, d, T, on }) => {
   const k = smooth(clamp(t / 2.6));
   return <>
-    <Ground t={T} tone="teak" lx={0.3} ly={0.5} />
+    <KeysBehind T={T} u={(t + 9.83) / 13.4} />
     <LawPage T={T} name={1} line={1} part={1} scroll={30 + 620 * k} beam={clamp(0.02 + 0.98 * (t / d))} />
     <YearRibbon at={1987} y={136} />
     <Row y={330} p={1} name="హుండీ పేరు" a={1}><Chk p={1} ok s={62}>చట్టంలో ఉంది</Chk></Row>
@@ -477,7 +487,7 @@ export const META: Record<string, SceneMeta> = {
   drop: { recon: true, src: HT1 },
   decline: { src: '1831 నాటి వ్యాసం · ది తిరుమల టెంపుల్ (దేవస్థానం, 1981), పేజీ 483' },
   y2022: { src: 'డెక్కన్ క్రానికల్ · 2023 జనవరి 1', nofade: true },
-  ran: { src: 'గెజిటీర్ ఆఫ్ సదరన్ ఇండియా, 1855 · హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 1, 1953' },
-  act: { src: ACT },
-  search: { src: ACT, nofade: true },
+  ran: { recon: true, src: 'గెజిటీర్ ఆఫ్ సదరన్ ఇండియా, 1855 · హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 1, 1953' },
+  act: { recon: true, src: ACT },
+  search: { recon: true, src: ACT, nofade: true },
 };

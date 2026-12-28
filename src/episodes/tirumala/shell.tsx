@@ -69,7 +69,7 @@ export type Part = { tl: SegTimeline; seg: SegModule };
 export const Player: React.FC<{ parts: Part[]; note?: string }> = ({ parts, note }) => {
   const T = useCurrentFrame() / FPS;
   const total = FILM.total;
-  const black = Math.max(1 - clamp(T / 0.8), clamp((T - (total - 1.4)) / 1.2));
+  const black = Math.max(1 - clamp(T / 0.3), clamp((T - (total - 1.4)) / 1.2));
   const all = React.useMemo(() => parts.flatMap((pt) => pt.tl.beats.map((bt) => ({ bt, seg: pt.seg }))), [parts]);
   const k = all.findIndex((x) => T >= x.bt.s - 1e-6 && T < x.bt.e - 1e-6);
   const audio = hasAudio() ? <Audio src={staticFile(FILM.audio)} /> : null;
@@ -130,10 +130,10 @@ export const Player: React.FC<{ parts: Part[]; note?: string }> = ({ parts, note
       )}
       {/* source strip, bottom-left */}
       {m.src && (
-        <div style={{ position: 'absolute', left: 56, bottom: 26, maxWidth: W - 112, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(24,14,8,0.84)', borderRadius: 8, padding: '8px 20px 3px 14px',
+        <div style={{ position: 'absolute', left: 56, bottom: 26, maxWidth: W - 112, boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(24,14,8,0.84)', borderRadius: 8, padding: '6px 20px 5px 14px',
           borderLeft: `5px solid ${C.gold}`, opacity: Math.min(srcIn, srcOut) }}>
           <Icon k="doc" s={30} c={C.goldHi} />
-          <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: 25, color: C.cream, lineHeight: 1.4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.src}</div>
+          <div style={{ fontFamily: FONT.ui, fontWeight: 500, fontSize: 25, color: C.cream, lineHeight: 1.4, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', padding: '6px 0', margin: '-6px 0' /* room for త్మ్య, స్థ: overflow cuts at the padding edge */ }}>{m.src}</div>
         </div>
       )}
       {progress}

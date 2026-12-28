@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Scene, SceneMeta } from '../shell';
-import { Art, BOOKS, BookCard, BookTable, Box, C, CLOTH, Chip, FONT, Ground, H, Hd, Icon, KaliDots, LOAN_FIELDS, LoanPaper, Mark, NotHere, OldSheet, PlacesBoard, PlainCoin, Quote, Rv, Tag, Ui, Volume, W, WriteIn, backOut, clamp, easeOut, lerp, seeded, shadow, smooth, type BookCell } from '../kit';
-import { Stage3D, camPath, clamp01, handheld, mix, ss, type Cam as Cam3 } from '../three/base';
+import { Art, BOOKS, BookCard, BookTable, Box, C, CLOTH, Chip, FONT, Ground, H, Hd, Icon, LOAN_FIELDS, LoanPaper, Mark, NotHere, OldSheet, PlacesBoard, PlainCoin, Quote, Rv, Tag, Ui, Volume, W, WriteIn, backOut, clamp, easeOut, lerp, seeded, shadow, smooth, type BookCell } from '../kit';
+import { Dust, Floor, LampLight, Stage3D, camPath, clamp01, handheld, mix, ss, type Cam as Cam3 } from '../three/base';
 import { DESK_STAGE, DeskTop } from '../three/sets';
 import { BookVolume, DIYA_FLAME, Diya, PalmLeafDeed } from '../three/props';
 
@@ -41,6 +41,13 @@ const Strokes: React.FC<{ w: number; rows: number; gap?: number; p?: number; kin
   const R = React.useMemo(() => { const r = seeded(seed); return Array.from({ length: rows }, (_, i) => { const end = w * (i === rows - 1 ? 0.55 : 0.93 + r() * 0.07); let x = 0, d = '', bar = ''; while (x < end) { const word = (kind === 'dev' ? 70 : 40) + r() * 80, e = Math.min(x + word, end); if (e - x < 34) break; bar += `M${x} 0 H${e} `; for (let q = x + 6; q < e - 8; q += kind === 'dev' ? 19 : 12) { const v = r(); d += kind === 'dev' ? (v < 0.5 ? `M${q + 12} 0 V24 M${q} 9 q6 -6 11 1 q1 8 -9 8 ` : `M${q} 5 q11 1 9 9 q-3 9 -11 5 M${q + 13} 0 V24 `) : (v < 0.5 ? `M${q} 6 V20 q5 2 7 -6 ` : `M${q + 7} 10 q-7 -5 -7 4 q2 9 8 2 `); } x = e + 16; } return { d, bar, end }; }); }, [w, rows, kind, seed]);
   return <svg width={w} height={rows * gap} style={{ overflow: 'visible' }}>{R.map((r, i) => { const q = clamp(p * rows - i); return q <= 0 ? null : <g key={i} transform={`translate(0 ${i * gap + 10})`} clipPath={undefined} style={{ clipPath: q < 1 ? `inset(-10px ${(1 - q) * 100}% -40px -4px)` : undefined }} fill="none" stroke={c} strokeLinecap="round" strokeWidth={2.8} opacity={0.8}><path d={r.d} />{kind === 'dev' && <path d={r.bar} strokeWidth={3.4} />}</g>; })}</svg>;
 };
+/** A picture of the Lord, of Padmavathi Devi or of Kubera never dissolves into a card: the scene goes down to a plain colour in its last `o` seconds and comes
+ *  up from it in its first `i` seconds (with nofade in META, so that the player adds no cross-fade of its own). */
+const DARK0 = '#1B110A', WARM0 = '#F3DFB2';
+const dip = (S: Scene, i: number, o: number, c = DARK0, c2 = c): Scene => (sp) => {
+  const a = i > 0 ? 1 - smooth(sp.t / i) : 0, b = o > 0 ? smooth((sp.t - sp.d + o + 0.04) / o) : 0;
+  return <><S {...sp} />{a > 0 && <div style={{ position: 'absolute', inset: 0, background: c, opacity: a }} />}{b > 0 && <div style={{ position: 'absolute', inset: 0, background: c2, opacity: b }} />}</>;
+};
 const Cream: React.FC<{ s: number; c?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ s, c = C.cream, style, children }) => <Hd s={s} c={c} style={{ textShadow: shadow, whiteSpace: 'nowrap', ...style }}>{children}</Hd>;
 
 // ── p18 the paper, filmed by a camera that leans in ──────────────────────────────────────────────────────────────────
@@ -48,12 +55,12 @@ const Cream: React.FC<{ s: number; c?: string; style?: React.CSSProperties; chil
 const VX = 706, ROW = (i: number) => 251 + 63 * i, MISS = (i: number) => 649 + 84 * i;
 type PCam = [number, number, number];
 const camMix = (a: PCam, b: PCam, k: number): PCam => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
-const PaperCam: React.FC<{ cam: PCam; T: number; children: React.ReactNode; over?: React.ReactNode }> = ({ cam: [cx, cy, z], T, children, over }) => (
+const PaperCam: React.FC<{ cam: PCam; T: number; children: React.ReactNode; over?: React.ReactNode; /** strength of the dark band behind the chapter label */ band?: number }> = ({ cam: [cx, cy, z], T, children, over, band = 1 }) => (
   <>
     <Ground t={T} tone="teak" lx={0.62} ly={0.35} />
     <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: `translate(${W / 2}px, ${H / 2}px) rotate(${-0.5 + 0.12 * Math.sin(T * 0.5)}deg) scale(${z}) translate(${-cx}px, ${-cy}px)` }}>{children}</div>
     <LeafShade T={T} o={0.28} />
-    <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: 210, background: 'linear-gradient(180deg, rgba(24,14,8,1) 0%, rgba(24,14,8,0.98) 50%, rgba(24,14,8,0) 100%)' }} />
+    <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: 210, opacity: band, background: 'linear-gradient(180deg, rgba(24,14,8,1) 0%, rgba(24,14,8,0.98) 50%, rgba(24,14,8,0) 100%)' }} />
     <div style={{ position: 'absolute', left: 0, bottom: 0, width: W, height: 150, background: 'linear-gradient(0deg, rgba(24,14,8,0.92) 0%, rgba(24,14,8,0.6) 45%, rgba(24,14,8,0) 100%)' }} />
     {over}
   </>
@@ -71,17 +78,18 @@ const RowMark: React.FC<{ k: 'date' | 'term'; word: string; p: number }> = ({ k,
 const Sought: React.FC<{ i: number; p: number; fade?: number; children: React.ReactNode }> = ({ i, p, fade = 0, children }) => (
   <Box x={1088} y={MISS(i)} h={84} style={{ display: 'flex', alignItems: 'center', opacity: 1 - fade }}><WriteIn p={p} s={33} c="#5E564C">{children}</WriteIn></Box>
 );
-const CAM_A: PCam = [640, 545, 0.86], CAM_B: PCam = [960, 600, 1.35], CAM_C: PCam = [955, 700, 1.33], CAM_D: PCam = [1357, 540, 0.82];
+const CAM_A: PCam = [640, 545, 0.86], CAM_B: PCam = [960, 600, 1.35], CAM_C: PCam = [955, 700, 1.33], CAM_D: PCam = [1250, 537, 1.0];
 
 const noThree: Scene = ({ t, T, d, on }) => {
-  const k = smooth(on('paper', 0.75, -0.25));
+  // two steps: the painting goes down to plain teak with nothing under it; only then do the paper and the heading come
+  const k = smooth(on('paper', 0.35, -0.3)), up = smooth(on('paper', 0.3, 0.07));
   return <>
     <PaperCam cam={camMix(CAM_A, [660, 560, 0.9], smooth(t / d))} T={T}>
-      <LoanPaper rot={0} p={on('paper', 0.8, -0.15)} extra={on('three', 0.8, -0.2)} mp={[on('three', 0.35, 0.1), on('three', 0.35, 0.3), on('three', 0.35, 0.5)]} np={[0, 0, 0]} />
+      <LoanPaper rot={0} p={on('paper', 0.75, 0.07)} extra={on('three', 0.8, -0.2)} mp={[on('three', 0.35, 0.1), on('three', 0.35, 0.3), on('three', 0.35, 0.5)]} np={[0, 0, 0]} />
     </PaperCam>
-    {k < 1 && <div style={{ position: 'absolute', inset: 0, opacity: 1 - k }}><Art id="23_loan_deed" from={[0.5, 0.42, 1.12]} to={[0.5, 0.47, 1.24]} u={t / 2.4} /></div>}
+    {k < 1 ? <><Art id="23_loan_deed" from={[0.5, 0.42, 1.12]} to={[0.5, 0.47, 1.24]} u={t / 2.4} /><div style={{ position: 'absolute', inset: 0, background: DARK0, opacity: k }} /></> : up < 1 && <div style={{ position: 'absolute', inset: 0, background: DARK0, opacity: 1 - up }} />}
     <Box x={74} y={300} w={600}>
-      <Rv p={on('paper', 0.5, 0.1)} hold><Cream s={76}>ఆ పత్రంలో<br />లేని</Cream></Rv>
+      <Rv p={on('paper', 0.45, 0.2)} hold><Cream s={76}>ఆ పత్రంలో<br />లేని</Cream></Rv>
       <Rv p={on('three', 0.45)} hold style={{ display: 'flex', alignItems: 'baseline', gap: 22 }}><Cream s={250} c={C.goldHi} style={{ lineHeight: 1.05 }}>3</Cream><Cream s={104}>మాటలు</Cream></Rv>
     </Box>
   </>;
@@ -118,46 +126,72 @@ const kali: Scene = ({ t, T, on }) => {
   const a = smooth(t / 0.9), b = smooth(on('back', 1.5, 0.3)), g = on('sfx_draw', 0.9), n = on('due', 0.9), dead = on('not', 0.6);
   const cam = camMix(camMix([955, 710, 1.37], [955, 730, 1.4], a), CAM_D, b);
   const wx = VX, wy = ROW(2) + 57, ty = ROW(4) + 30;
-  const chip: React.CSSProperties = { whiteSpace: 'nowrap' };
-  return <PaperCam cam={cam} T={T} over={<>
-    <Box x={1296} y={372}><Chip p={clamp(on('sfx_draw', 0.5, 0.65))} s={50} c={C.goldHi} style={chip}>అప్పు తీసుకున్న కాలం</Chip></Box>
-    <Box x={1296} y={500}><Chip p={on('not', 0.5)} s={50} style={chip}>తీరే గడువు కాదు</Chip></Box>
-    <Box x={1296} y={640}><Tag k="rec" s={40} p={on('sfx_draw', 0.4, 1.2)} /></Box>
+  // three places beside the paper: their outlines are drawn as the camera settles, and the words fill them one after the other
+  const place = (y: number, h: number, dl: number, p: number, words: React.ReactNode, c: string = C.cream) => <div style={{ position: 'absolute', left: 1400, top: y, width: 456, height: h }}>
+    <svg width={456} height={h} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}><rect x={2} y={2} width={452} height={h - 4} rx={16} fill={`rgba(24,14,8,${0.35 + 0.45 * clamp(p)})`} stroke={C.gold} strokeWidth={3} strokeOpacity={0.45 + 0.45 * clamp(p)} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - smooth(on('back', 0.9, 0.95 + dl))} opacity={on('back', 0.5, 0.95 + dl)} /></svg>
+    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}><Rv p={p} dy={14} hold><Hd s={54} c={c} style={{ lineHeight: 1.38 }}>{words}</Hd></Rv></div></div>;
+  return <PaperCam cam={cam} T={T} band={1 - b} over={<>
+    {place(176, 190, 0, on('word', 0.5, 0.35), <>“కలియుగం”<br />అన్న పదం ఉంది</>)}
+    <Box x={1400} y={382} w={456} style={{ textAlign: 'center' }}><Tag k="rec" s={38} p={on('word', 0.4, 0.8)} /></Box>
+    {place(478, 190, 0.25, clamp(on('sfx_draw', 0.5, 0.65)), <>అప్పు తీసుకున్న<br />కాలం</>, C.goldHi)}
+    {place(722, 130, 0.5, on('not', 0.5), 'తీరే గడువు కాదు')}
   </>}>
     <LoanPaper rot={0} extra={1} mp={[1, 1, 1]} np={[1, 1, on('not', 0.35, 0.1)]} />
     <RowMark k="date" word="కలియుగం" p={on('word', 0.6)} />
     <Focus y={lerp(MISS(1), MISS(2), a) + 4} h={76} k={1 - smooth(on('word', 0.5, -0.3))} />
     <svg width={W} height={H} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
       {on('word') > 0 && <circle cx={wx + 62} cy={ROW(2) + 32} r={lerp(150, 84, easeOut(on('word', 0.6)))} fill="none" stroke="#FFD98A" strokeWidth={4} opacity={0.9 * (1 - clamp(on('word', 1.1) * 1.6 - 0.6))} />}
-      {g > 0 && <path d={`M${wx} ${wy} H1650 C 1700 ${wy}, 1715 ${wy - 4}, 1762 ${wy - 14}`} pathLength={1} fill="none" stroke="#B4530E" strokeWidth={7} strokeLinecap="round" strokeDasharray={1} strokeDashoffset={1 - smooth(g)} />}
+      {g > 0 && <path d={`M${wx} ${wy} H1622 C 1668 ${wy}, 1660 ${wy + 90}, 1688 ${wy + 122}`} pathLength={1} fill="none" stroke="#B4530E" strokeWidth={7} strokeLinecap="round" strokeDasharray={1} strokeDashoffset={1 - smooth(g)} />}
       {n > 0 && <path d={`M${wx - 6} ${wy - 22} C ${wx - 44} ${wy + 10}, ${wx - 44} ${ty - 40}, ${wx - 26} ${lerp(wy, ty - 14, smooth(n))}`} fill="none" stroke="#33485E" strokeWidth={6} strokeLinecap="round" strokeDasharray="3 15" opacity={clamp(n * 3) * (1 - smooth(dead))} />}
     </svg>
   </PaperCam>;
 };
 
 const leafWord: Scene = ({ t, d, T, on }) => {
-  const x = mix(-0.1, 0.075, t / d), cam = handheld({ pos: [x - 0.03, 0.125, 0.3], look: [x + 0.012, 0.028, 0.06], fov: 27 }, t, 0.12);
+  const x = mix(-0.1, 0.075, t / d), cam = handheld({ pos: [x - 0.03, 0.125, 0.3], look: [x + 0.012, 0.001, 0.06], fov: 27 }, t, 0.12);
   return <>
     <Stage3D shadows {...DESK_STAGE} q={0.65} exposure={1.5} cam={cam}><DeskTop t={t} things={false} day={0} lamp={1} shadow="lamp" lampBody={false} lampAt={[0.36, 0, -0.06]} beam={0} /><PalmLeafDeed position={[0, 0.002, 0.1]} curl={0.12} /></Stage3D>
     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(14,7,3,0.72) 0%, rgba(14,7,3,0.45) 45%, rgba(14,7,3,0) 62%)' }} />
     <Box x={0} y={126} w={W} style={{ textAlign: 'center' }}>
-      {on('word') > 0 && <div style={{ opacity: clamp(on('word', 0.7) * 1.4), transform: `scale(${lerp(1.12, 1, easeOut(on('word', 0.9))) + 0.012 * (t - 1.7) / 6})`, filter: `blur(${(1 - easeOut(on('word', 0.6))) * 14}px)` }}><Hd s={218} c={C.goldHi} style={{ lineHeight: 1.18, textShadow: `0 0 60px rgba(255,190,80,0.55), ${shadow}` }}>సహస్రాంతే</Hd></div>}
+      {/* the word is there from the start, as if only scratched; it lights up when it is spoken */}
+      <div style={{ position: 'absolute', left: 0, top: 0, width: W, opacity: 0.34 * smooth((t - 0.15) / 0.5) * (1 - clamp(on('word', 0.35))), transform: `scale(${1.02 + 0.01 * t})` }}><Hd s={218} c="#D8A765" style={{ lineHeight: 1.18 }}>సహస్రాంతే</Hd></div>
+      {on('word') > 0 && <div style={{ opacity: clamp(on('word', 0.7) * 1.4), transform: `scale(${lerp(1.05, 1, easeOut(on('word', 0.9))) + 0.012 * (t - 1.7) / 6})`, filter: `blur(${(1 - easeOut(on('word', 0.6))) * 7}px)` }}><Hd s={218} c={C.goldHi} style={{ lineHeight: 1.18, textShadow: `0 0 60px rgba(255,190,80,0.55), ${shadow}` }}>సహస్రాంతే</Hd></div>}
     </Box>
     <Box x={0} y={414} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34 }}>
       <Rv p={on('means', 0.5)} hold><Cream s={98}>= వెయ్యి చివర</Cream></Rv>
       {on('years') > 0 && <div style={{ width: 460 * smooth(on('years', 0.5)), flex: 'none' }}><div style={{ width: 440, transform: `translate(${(1 - easeOut(on('years', 0.9))) * 260}px, ${6 * Math.sin(T * 1.3)}px) rotate(${1.5 + 1.2 * Math.sin(T * 0.9)}deg)`, opacity: clamp(on('years', 0.6) * 1.5), border: '5px dashed rgba(255,246,226,0.85)', borderRadius: 20, textAlign: 'center', background: 'rgba(30,16,8,0.6)', padding: '14px 0 4px', boxSizing: 'border-box' }}><Hd s={78} c="#EADFC8" style={{ lineHeight: 1.35 }}>సంవత్సరాలు</Hd></div></div>}
     </Box>
-    <Box x={0} y={824} w={W} style={{ textAlign: 'center' }}><Chip p={on('added', 0.5)} s={50}>“సంవత్సరాలు” · అనువాదకులు చేర్చిన పదం</Chip></Box>
+    <Box x={0} y={868} w={W} style={{ textAlign: 'center' }}><Chip p={on('added', 0.5)} s={50}>“సంవత్సరాలు” · అనువాదకులు చేర్చిన పదం</Chip></Box>
   </>;
 };
 
 // ── p19 one against 432 ──────────────────────────────────────────────────────────────────────────────────────────────
+/** One bright dot against 432 (24 x 18, exactly 432), every dot a small lit bead; slow rings of light run out from the first one. */
+const Beads: React.FC<{ T: number; p: number; z: number; xp: number }> = ({ T, p, z, xp }) => {
+  const e = easeOut(p), g = 39.5, k = Math.exp(lerp(Math.log(11), 0, smooth(z))), far = smooth(z), edge = Math.min(1, (k - 1) * 1.5);
+  const mask = `linear-gradient(90deg, #000 ${lerp(100, 74, edge)}%, rgba(0,0,0,${1 - edge}) 99%), linear-gradient(180deg, #000 ${lerp(100, 74, edge)}%, rgba(0,0,0,${1 - edge}) 99%)`;
+  return <div style={{ position: 'absolute', left: 100, top: 125, width: 1720, height: 800, background: 'linear-gradient(180deg, rgba(42,26,14,0.94), rgba(24,14,8,0.96))', border: '2px solid rgba(231,178,74,0.4)', boxShadow: '0 24px 60px rgba(0,0,0,0.5)', borderRadius: 24, boxSizing: 'border-box', overflow: 'hidden', opacity: clamp(p * 1.5), transform: `translateY(${(1 - e) * 50}px)` }}>
+    <div style={{ position: 'absolute', left: 40, top: 36, width: 960, height: 726, overflow: 'hidden', maskImage: mask, WebkitMaskImage: mask, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }}><svg width={960} height={726} viewBox="0 0 960 726">
+      <defs><radialGradient id="s3bead" cx="0.4" cy="0.34" r="0.72"><stop offset="0" stopColor="#F6CF72" /><stop offset="0.42" stopColor="#C98A1C" /><stop offset="0.86" stopColor="#6E430A" /><stop offset="1" stopColor="#3F2505" /></radialGradient><radialGradient id="s3bead1" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stopColor="#FFFFF4" /><stop offset="0.6" stopColor="#FFF0B8" /><stop offset="1" stopColor="#FFC95A" /></radialGradient></defs>
+      <g transform={`scale(${k})`}>
+        {Array.from({ length: 432 }, (_, i) => { if (!i) return null; const c = i % 24, w = Math.floor(i / 24), cx = (c + 0.5) * g, cy = (w + 0.5) * g; if ((cx - 14) * k > 960 || (cy - 14) * k > 726) return null;
+          const r = Math.hypot(c, w), ring = Math.pow(0.5 + 0.5 * Math.cos(r * 0.42 - T * 1.7), 6);
+          return <g key={i} opacity={clamp(z * 14 - r * 0.35) * 0.96}><circle cx={cx} cy={cy} r={12} fill="url(#s3bead)" /><circle cx={cx} cy={cy} r={12} fill="none" stroke="#F2C766" strokeWidth={0.8} opacity={0.5} /><circle cx={cx} cy={cy} r={12} fill="#FFE39A" opacity={(0.16 + 0.42 * far) * ring} /></g>; })}
+        <circle cx={g / 2} cy={g / 2} r={12 * backOut(p)} fill="url(#s3bead1)" /><circle cx={g / 2} cy={g / 2} r={17} fill="none" stroke={C.goldHi} strokeWidth={2.6} opacity={clamp(p * 2 - 1)} />
+      </g></svg></div>
+    <div style={{ position: 'absolute', left: 1040, top: 70, width: 630 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 22, opacity: clamp(p * 2 - 0.8) }}><div style={{ flex: 'none', width: 34, height: 34, borderRadius: '50%', background: '#FFF0B8', boxShadow: `0 0 0 5px #2A1A0E, 0 0 0 9px ${C.goldHi}` }} /><Hd s={58} c="#FFF0B8" style={{ lineHeight: 1.45, whiteSpace: 'nowrap' }}>1,000 సంవత్సరాలు</Hd></div>
+      <div style={{ marginTop: 40, opacity: clamp(z * 4 - 1.6), transform: `translateX(${(1 - easeOut(clamp(z * 4 - 1.6))) * 30}px)` }}><Ui s={36} c="rgba(255,246,226,0.85)" w={700}>కలియుగం · సంప్రదాయం ప్రకారం</Ui><Hd s={58} c={C.goldHi} style={{ lineHeight: 1.45, whiteSpace: 'nowrap' }}>4,32,000 సంవత్సరాలు</Hd></div>
+      {xp > 0 && <div style={{ marginTop: 44 }}><Hd s={190} c={C.goldHi} style={{ lineHeight: 1.12, whiteSpace: 'nowrap', opacity: clamp(xp * 2), transform: `scale(${0.5 + 0.5 * backOut(xp)})`, transformOrigin: '0 60%' }}>{Math.round(lerp(1, 432, easeOut(xp)))}<span style={{ fontSize: 88 }}> రెట్లు</span></Hd><div style={{ marginTop: 26 }}><Tag k="own" s={44} p={clamp(xp * 2 - 0.9)} /></div></div>}
+    </div>
+  </div>;
+};
 const dots: Scene = ({ t, d, T, on }) => {
   const z = on('lakhs', 3.6, -0.2), far = smooth(z), gx = lerp(355, 160, far), gy = lerp(378, 181, far);
   return <>
     <Ground t={T} tone="maroon" lx={0.25} ly={0.3} />
     <div style={{ position: 'absolute', inset: 0, transform: `scale(${1 + 0.018 * (t / d)})` }}>
-      <KaliDots p={t / 0.6} z={z} xp={on('sfx_tick', 1.1)} />
+      <Beads T={T} p={t / 0.6} z={z} xp={on('sfx_tick', 1.1)} />
       <Box x={210} y={640} w={1000} style={{ opacity: 1 - clamp(z * 9) }}><Rv p={(t - 0.45) / 0.6} hold><Cream s={118}>ఈ తేడా చిన్నది కాదు</Cream></Rv></Box>
       <div style={{ position: 'absolute', left: gx - 330, top: gy - 330, width: 660, height: 660, borderRadius: '50%', mixBlendMode: 'screen', opacity: clamp(t - 0.3) * lerp(0.75 + 0.12 * Math.sin(T * 7) * Math.sin(T * 2.3), 0.5, far), transform: `scale(${lerp(1, 0.22, far)})`, background: 'radial-gradient(circle, rgba(255,210,120,0.55) 0%, rgba(255,150,40,0.24) 32%, rgba(255,120,20,0) 68%)' }} />
     </div>
@@ -225,7 +259,7 @@ const books: Scene = ({ t, d, T, on }) => {
 
 // ── p22 to p26 the table of the six books ────────────────────────────────────────────────────────────────────────────
 type Cid = `${0 | 1 | 2}${0 | 1 | 2 | 3 | 4 | 5}`;
-const TX = 70, TY = 146, RH = 134, HWC = 210, CW = (1780 - HWC) / 6, BH = Math.min(222, CW * 0.84) * 1.32 + 44;   // the table's own geometry, for overlays
+const TX = 70, TY = 146, RH = 140, HWC = 210, CW = (1780 - HWC) / 6, BH = Math.min(222, CW * 0.84) * 1.32 + 44;   // the table's own geometry, for overlays
 const cx0 = (c: number) => TX + HWC + c * CW, cy0 = (r: number) => TY + BH + r * RH;
 // every cell of the plan's table; '' = the film does not speak about it
 const CELL: string[][] = [
@@ -233,16 +267,26 @@ const CELL: string[][] = [
   ['', '', 'యుగం ముగిసే\nవరకు వడ్డీ\nమాత్రమే', 'చక్రవడ్డీ', 'నెలకు\n100కి 1', 'ఉంది ·\nరేటు లేదు'],
   ['వెయ్యేళ్లు', 'వెయ్యేళ్ల\nలోపున', 'కలియుగాంతం', 'వెయ్యేళ్లు', 'లేదు', 'వెయ్యేళ్లు'],
 ];
-const SixTable: React.FC<{ p?: number; cells: Partial<Record<Cid, number>> | 'all'; text?: Partial<Record<Cid, string>>; blur?: number; foot?: number; hlRow?: number; hlRowP?: number; over?: React.ReactNode; T: number; z?: number }> = ({ p = 1, cells, text, blur = 0, foot = 0, hlRow, hlRowP, over, T, z = 1 }) => (
-  <>
+type TCam = [number, number, number];   // centre of the view on the table's own picture, and the zoom
+const FULL: TCam = [960, 540, 1];
+/** The kit's table gives the books and the sheet; the words are drawn here, larger (36 to 38 px before the camera moves in). When the camera leaves the first
+ *  column, the name of the row stays at the left edge of the frame, like the frozen column of a ledger. */
+const SixTable: React.FC<{ p?: number; cells: Partial<Record<Cid, number>> | 'all'; text?: Partial<Record<Cid, string>>; blur?: number; foot?: number; hlRow?: number; hlRowP?: number; over?: React.ReactNode; T: number; cam?: TCam }> = ({ p = 1, cells, text, blur = 0, foot = 0, hlRow, hlRowP = 1, over, T, cam = FULL }) => {
+  const [cx, cy, z] = cam, rk = hlRow === undefined ? 0 : easeOut(clamp(hlRowP)), fade = (r: number) => (r === hlRow ? 1 : 1 - 0.36 * rk), left = cx - W / 2 / z, stick = Math.max(0, left + 14 - TX), sk = clamp(stick / 40);
+  return <>
     <Ground t={T} tone="teak" lx={0.5} ly={0.2} />
-    <div style={{ position: 'absolute', inset: 0, transform: `scale(${(1 - 0.05 * blur) * z})`, filter: blur > 0 ? `blur(${7 * blur}px) brightness(${1 - 0.5 * blur})` : undefined }}>
-      <BookTable p={p} x={TX} y={TY} rowH={RH} foot="ఖాళీ గడి: ఈ వీడియోలో చెప్పని విషయం" footP={foot} hlRow={hlRow} hlRowP={hlRowP}
-        rows={['హుండీ', 'వడ్డీ', 'గడువు'].map((h, r) => ({ h, cells: CELL[r].map((s, c): BookCell | string => { const id = `${r}${c}` as Cid, q = cells === 'all' ? 1 : cells[id] ?? 0; return s ? { t: text?.[id] ?? s, k: s === 'ఉంది' ? 'yes' : 'plain', p: q } : ''; }) }))} />
-      {over}
+    <div style={{ position: 'absolute', inset: 0, transform: `scale(${1 - 0.05 * blur})`, filter: blur > 0 ? `blur(${7 * blur}px) brightness(${1 - 0.5 * blur})` : undefined }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: `translate(${W / 2 - cx * z}px, ${H / 2 - cy * z}px) scale(${z})` }}>
+        <BookTable p={p} x={TX} y={TY} rowH={RH} hlRow={hlRow} hlRowP={hlRowP} rows={[0, 1, 2].map(() => ({ h: '', cells: [] }))} />
+        {CELL.map((row, r) => row.map((s, c) => { const id = `${r}${c}` as Cid, q = cells === 'all' ? 1 : cells[id] ?? 0; if (!s || q <= 0) return null; const tx = text?.[id] ?? s, three = tx.split('\n').length > 2;
+          return <div key={id} style={{ position: 'absolute', left: cx0(c), top: cy0(r), width: CW, height: RH, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(q * 1.8) * fade(r) * (c === 0 ? 1 - clamp((stick - 34) / 30) : 1), transform: `scale(${0.82 + 0.18 * backOut(q)})` }}><div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: three ? 36 : 38, lineHeight: three ? 1.16 : 1.24, color: C.ink, textAlign: 'center', whiteSpace: 'pre', paddingTop: 6 }}>{tx}</div></div>; }))}
+        {over}
+        {['హుండీ', 'వడ్డీ', 'గడువు'].map((h, r) => { const q = clamp(p * 2 - 0.8 - r * 0.15); return <div key={h} style={{ position: 'absolute', left: TX + stick, top: cy0(r) + 6, width: 200, height: RH - 12, display: 'flex', alignItems: 'center', borderRadius: 10, background: sk > 0 ? `linear-gradient(90deg, rgba(240,222,180,${sk}) 86%, rgba(240,222,180,0))` : undefined, boxShadow: sk > 0 ? `-30px 0 0 rgba(240,222,180,${sk})` : undefined, opacity: clamp(q * 1.6), transform: `translateX(${(1 - easeOut(q)) * -24}px)` }}><Hd s={44} c={C.maroon} style={{ marginLeft: 26, whiteSpace: 'nowrap', opacity: fade(r) }}>{h}</Hd></div>; })}
+        {foot > 0 && <Ui s={34} w={700} c={C.cream} style={{ position: 'absolute', left: TX + 28, top: cy0(3) + 8, opacity: clamp(foot), whiteSpace: 'nowrap', textShadow: shadow }}>ఖాళీ గడి: ఈ వీడియోలో చెప్పని విషయం</Ui>}
+      </div>
     </div>
-  </>
-);
+  </>;
+};
 /** A coloured frame round one cell. */
 const Ring: React.FC<{ r: number; c: number; p: number; col: string; n?: number }> = ({ r, c, p, col, n }) => p <= 0 ? null : (
   <div style={{ position: 'absolute', left: cx0(c) + 7, top: cy0(r) + 7, width: CW - 14, height: RH - 14, boxSizing: 'border-box', borderRadius: 12, border: `6px solid ${col}`, background: `${col}22`, opacity: clamp(p * 2), transform: `scale(${1 + 0.22 * (1 - easeOut(p))})`, boxShadow: `0 0 ${34 * Math.sin(clamp(p) * Math.PI)}px ${col}` }}>
@@ -254,8 +298,9 @@ const Fly: React.FC<{ k: number; col: number; row: number; children: React.React
   const e = smooth(k); if (k >= 1) return null;
   return <div style={{ position: 'absolute', inset: 0, transformOrigin: '50% 48%', transform: `translate(${(cx0(col) + CW / 2 - W / 2) * e}px, ${(cy0(row) + RH / 2 - H * 0.48) * e}px) scale(${lerp(1, 0.1, e)})`, opacity: 1 - clamp(k * 3 - 2) }}>{children}</div>;
 };
+const K3 = ['#24557F', '#A8741A', '#5B3F7A'];   // blue, ochre, violet: one colour for each of the three kinds, the same in both rows; none reads as right or wrong
 const NEAR = [0, 1, 5];
-const tableOpen: Scene = ({ t, d, T, on }) => <SixTable T={T} p={t / 1.1} cells={{}} z={1 + 0.012 * (t / d)} over={<>
+const tableOpen: Scene = ({ t, d, T, on }) => <SixTable T={T} p={t / 1.1} cells={{}} cam={[960, 540, 1 + 0.012 * (t / d)]} over={<>
   {NEAR.map((c, i) => { const g = on('near', 0.5, i * 0.28); return g <= 0 ? null : <div key={c} style={{ position: 'absolute', left: cx0(c) + 3, top: TY - 14, width: CW - 6, height: BH + RH * 3 + 22, borderRadius: 18, opacity: easeOut(g), background: 'linear-gradient(180deg, rgba(255,217,138,0) 38%, rgba(226,166,28,0.34) 46%)', boxShadow: '0 0 0 4px rgba(255,217,138,0.95), 0 0 46px rgba(255,205,100,0.45)' }} />; })}
   <Box x={cx0(2)} y={cy0(1) + 14} w={CW * 3} style={{ textAlign: 'center' }}><Chip p={on('near', 0.45, 0.35)} s={56} c={C.goldHi}>సంస్కృత పత్రానికి దగ్గరగా</Chip></Box>
 </>} />;
@@ -285,7 +330,7 @@ const b1995: Scene = ({ t, d, T, on }) => {
 const b2025: Scene = ({ t, d, T, on }) => {
   const a = smooth((t - 0.05) / 0.6), f = on('fly', 0.75, -0.35), th = on('three', 0.5);
   return <><SixTable T={T} cells={{ '20': 1, '21': 1, '00': 1, '01': 1, '15': on('fly', 0.4, 0.4), '25': on('three', 0.4) }} text={{ '15': on('rate') > 0 ? CELL[1][5] : 'ఉంది' }} blur={a * (1 - smooth(f))} hlRow={2} hlRowP={th}
-      over={NEAR.map((c, i) => <Ring key={c} r={2} c={c} p={on('three', 0.5, 0.25 + i * 0.25)} col={C.rec} />)} />
+      over={NEAR.map((c, i) => <Ring key={c} r={2} c={c} p={on('three', 0.5, 0.25 + i * 0.25)} col={K3[0]} />)} />
     <Fly k={f} col={5} row={1}><div style={{ position: 'absolute', inset: 0, transform: `scale(${1 + 0.035 * (t / d)})` }}><BookCard p={(t - 0.1) / 0.7} op={on('verse', 0.7, -0.6)} b={BOOKS[5]} c={CLOTH[5]} kicker="2025 పుస్తకం" text="సంస్కృత శ్లోకాన్నే అనువదించింది" hl="సంస్కృత శ్లోకాన్నే" mark={on('verse', 0.8)} tag="rec" s={66} y={290} /></div></Fly></>;
 };
 
@@ -313,7 +358,7 @@ const compound: Scene = ({ t, d, T, on }) => {
   const COINS = React.useMemo(() => { let th = -1.2, r = 236; return Array.from({ length: 66 }, () => { const o = { x: Math.cos(th) * r, y: Math.sin(th) * r }; const k = 54 / r; th += k; r += k * 9.6; return o; }); }, []);
   const n = clamp((t - 0.2) / (d - 0.8)) * COINS.length, cx = 500, cy = 590;
   return <>
-    <Art id="05_kubera" from={[0.5, 0.52, 1.1]} to={[0.545, 0.47, 1.17]} u={t / d} scrim="L" scrimK={0.62} />
+    <Art id="05_kubera" from={[1, 0.5, 1.05]} to={[1, 0.3, 1.1]} u={t / d} scrim="L" scrimK={0.62} />
     <div style={{ position: 'absolute', left: cx, top: cy, transform: `rotate(${T * 5}deg)` }}>
       {COINS.map((c, i) => { const q = clamp(n - i); return q <= 0 ? null : <div key={i} style={{ position: 'absolute', left: c.x - 25, top: c.y - 25, transform: `rotate(${-T * 5}deg) scale(${backOut(q)})` }}><PlainCoin d={50} /></div>; })}
     </div>
@@ -386,35 +431,39 @@ const ammavaru: Scene = ({ t, d, T, on }) => <>
     <div style={{ marginTop: 30 }}><Chip p={on('modern', 0.45)} s={50}>ఆధునిక రచన</Chip></div>
   </Box>
 </>;
+const ROWZ = Array.from({ length: 12 }, (_, i) => -0.22 - i * 0.3);
 const lampRow: Scene = ({ t, d, T, on }) => {
-  const go = smooth(clamp((t + 0.25) / 2.9)), z0 = go * 36, N = 44, big = on('end', 0.8, -0.1), hy = 430;
-  const lamp = (x: number, y: number, s: number, lit: number, k: number) => <g key={k} transform={`translate(${x} ${y}) scale(${s})`} opacity={clamp(s * 14)}>
-    <ellipse cx={0} cy={9} rx={82} ry={13} fill="rgba(255,160,60,0.25)" /><circle cx={0} cy={-34} r={92} fill="url(#s3halo)" opacity={lit * (0.8 + 0.2 * Math.sin(T * 8 + k * 2.1))} /><path d="M-36 -14 Q0 -4 36 -14 Q30 10 0 12 Q-30 10 -36 -14 Z" fill="url(#s3clay)" /><ellipse cx={0} cy={-14} rx={36} ry={6.5} fill="#5b2a10" /><path d={`M0 -14 C -13 -26, -7 -44, ${2 * Math.sin(T * 9 + k)} -62 C 9 -44, 13 -26, 0 -14 Z`} fill="#FFC246" opacity={lit} /><path d="M0 -16 C -6 -24, -3 -34, 0 -43 C 4 -34, 6 -24, 0 -16 Z" fill="#FFF9DE" opacity={lit} /></g>;
-  const at = (z: number, X: number): [number, number, number] | null => { const q = z - z0; if (q < 0.9) return null; const k = 900 / q; return [960 + X * k * 0.62, hy + k * 0.68, k / 330]; };
-  const last = at(64, 0);
+  const go = smooth(clamp((t + 0.2) / (d + 0.2))), big = ss(0, 1, on('end', 0.8, -0.1)), zc = mix(0.98, 0.42, go);
+  const cam = handheld({ pos: [mix(0.05, 0, go), 0.3, zc], look: [0, 0.165, zc - 1.15], fov: 34 }, t, 0.15);
   return <>
-    <Ground t={T} tone="night" lx={0.5} ly={0.4} dust={20} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: hy, bottom: 0, background: 'linear-gradient(180deg, rgba(60,34,18,0) 0%, rgba(44,25,14,0.9) 16%, rgba(22,12,7,0.95) 45%, rgba(12,7,4,1))' }} />
-    <div style={{ position: 'absolute', left: 0, right: 0, top: hy - 160, height: 320, background: `radial-gradient(${900 + 300 * big}px 160px at 50% 50%, rgba(255,170,70,${0.35 + 0.35 * big}), rgba(255,140,40,0) 100%)` }} />
-    <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}><defs><radialGradient id="s3halo"><stop offset="0" stopColor="#FFD27A" stopOpacity="0.9" /><stop offset="0.35" stopColor="#FF9A30" stopOpacity="0.32" /><stop offset="1" stopColor="#FF8A20" stopOpacity="0" /></radialGradient><linearGradient id="s3clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C9713A" /><stop offset="1" stopColor="#6E3212" /></linearGradient></defs>
-      {last && big > 0 && lamp(last[0], last[1] + 150 * easeOut(big) , last[2] + 2.5 * backOut(big), 1, 99)}
-      {Array.from({ length: N }, (_, i) => N - 1 - i).map((i) => { const a = at(1.5 + i * 1.35, i % 2 ? 1.25 : -1.25); return a && a[2] < 3.2 ? lamp(a[0], a[1], a[2], 1, i) : null; })}
-    </svg>
+    <Stage3D shadows q={0.62} exposure={1.25} envIntensity={0.1} bg="#07050a" fog={['#0a0608', 1.6, 4.6]} cam={cam}>
+      <Floor size={[7, 9]} mat="stoneFloor" position={[0, 0, -2.4]} receiveShadow />
+      {ROWZ.map((z, i) => [-1, 1].map((q) => { const lit = clamp01((t - 0.12 - i * 0.07) / 0.35); return <Diya key={`${i}${q}`} t={t + i * 1.7 + q} seed={i * 2 + q} lit={lit} light={0} position={[q * 0.27, 0, z]} rotation={[0, q * -0.25, 0]} />; }))}
+      {/* a few travelling lights stand for the many flames */}
+      {[0, 1, 2, 3].map((i) => <pointLight key={i} position={[(i % 2 ? 1 : -1) * 0.25, 0.13, 0.05 - i * 0.62]} color="#ffa850" intensity={0.075 * clamp01((t - 0.12 - i * 0.14) / 0.5) * (1 + 0.07 * Math.sin(t * 9 + i * 2))} distance={2} decay={1.7} />)}
+      {/* the one large lamp at the far end */}
+      <Diya t={t} seed={5} lit={big} light={0} scale={3} position={[0, 0, -1.25]} />
+      <LampLight pos={[0, 0.36, -0.95]} t={t} intensity={0.02 + 0.13 * big} flame={false} castShadow distance={5} />
+      <Dust t={t} light={[0, 0.3, -1]} reach={1.4} count={90} mote={0.003} size={[2.4, 0.9, 2.6]} centre={[0, 0.4, -0.8]} />
+    </Stage3D>
     <Box x={0} y={150} w={W} style={{ textAlign: 'center' }}><Rv p={Math.min(on('only', 0.45), 1 - on('end', 0.3, -0.1))} hold><Cream s={120}>వడ్డీ మాత్రమే</Cream></Rv></Box>
     <Box x={0} y={130} w={W} style={{ textAlign: 'center' }}><Rv p={on('end', 0.5, 0.35)} hold><Cream s={58}>యుగం చివర</Cream><Cream s={150} c={C.goldHi} style={{ lineHeight: 1.2 }}>అసలు</Cream></Rv></Box>
   </>;
 };
 
 // ── p26 the whole table ──────────────────────────────────────────────────────────────────────────────────────────────
-const K3 = ['#1F6B45', '#9A2540', '#24557F'];   // one colour for each of the three kinds, the same in both rows
 const Kinds: React.FC<{ r: number; n: number; p: number }> = ({ r, n, p }) => p <= 0 ? null : (
-  <div style={{ position: 'absolute', left: TX + 166, top: cy0(r) + 16, display: 'flex', flexDirection: 'column', gap: 9, opacity: clamp(p * 2) }}>{K3.map((c, i) => <div key={c} style={{ width: 28, height: 28, borderRadius: 14, border: `3px solid ${c}`, background: i < n ? c : 'transparent', boxSizing: 'border-box' }} />)}</div>
+  <div style={{ position: 'absolute', left: TX + 164, top: cy0(r) + 18, display: 'flex', flexDirection: 'column', gap: 9, opacity: clamp(p * 2) }}>{K3.map((c, i) => <div key={c} style={{ width: 28, height: 28, borderRadius: 14, border: `3px solid ${c}`, background: i < n ? c : 'transparent', boxSizing: 'border-box' }} />)}</div>
 );
 const table: Scene = ({ t, d, T, on }) => {
   const second = on('rowT') > 0, i = [on('i1', 0.5), on('i2', 0.5), on('i3', 0.5)], g = [on('t1', 0.5), on('t2', 0.5), on('t3', 0.5)], n = (a: number[]) => a.filter((q) => q > 0).length;
   const o1 = 1 - 0.65 * on('rowT', 0.5);
   const fresh = (k: number) => clamp((t - 0.25 - k * 0.14) / 0.4);
-  return <SixTable T={T} foot={clamp((t - 1) / 0.6)} hlRow={second ? 2 : 1} hlRowP={second ? on('rowT', 0.5) : on('rowI', 0.5, 0.4)} z={1 + 0.014 * smooth(t / d)}
+  // in to వడ్డీ and the books that speak about it, then back and down for గడువు, which needs every column
+  const inn = smooth((t - 1.5) / 2.2), back = smooth(on('rowT', 1.5, 0.1)), A: TCam = [1046, 510, 1.17], B: TCam = [960, 566, 1.055];
+  const mixC = (a: TCam, b: TCam, k: number): TCam => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+  const cam = mixC(mixC(FULL, [A[0] + 6 * clamp((t - 3.7) / 5), A[1], A[2] + 0.008 * clamp((t - 3.7) / 5)], inn), B, back);
+  return <SixTable T={T} foot={Math.max(clamp((t - 0.4) / 0.4) * (1 - clamp(inn * 5)), clamp(back * 5 - 4))} hlRow={second ? 2 : 1} hlRowP={second ? on('rowT', 0.5) : on('rowI', 0.5, 0.4)} cam={cam}
     cells={{ '00': 1, '01': 1, '20': 1, '21': 1, '25': 1, '15': 1, '03': fresh(0), '13': fresh(1), '23': fresh(2), '04': fresh(2), '14': fresh(3), '24': fresh(4), '12': fresh(5), '22': fresh(6) }}
     over={<>
       <div style={{ opacity: o1 }}><Ring r={1} c={3} p={i[0]} col={K3[0]} n={1} /><Ring r={1} c={4} p={i[1]} col={K3[1]} n={2} /><Ring r={1} c={5} p={i[2]} col={K3[2]} n={3} /></div>
@@ -424,7 +473,7 @@ const table: Scene = ({ t, d, T, on }) => {
 };
 const notFault: Scene = ({ t, d, T }) => {
   const q = clamp((t - 0.1) / 0.5);
-  return <><SixTable T={T} cells="all" foot={1 - t * 2} blur={smooth(t / 0.6)} z={1.014} /><div style={{ position: 'absolute', inset: 0, background: `rgba(16,9,5,${0.5 * smooth(t / 0.6)})` }} />
+  return <><SixTable T={T} cells="all" foot={1 - t * 2} blur={smooth(t / 0.6)} cam={[960, 566, 1.055]} /><div style={{ position: 'absolute', inset: 0, background: `rgba(16,9,5,${0.5 * smooth(t / 0.6)})` }} />
     <Box x={0} y={250} w={W} style={{ textAlign: 'center' }}><Rv p={(t - 0.15) / 0.5} hold><Cream s={116}>తప్పు పట్టడానికి కాదు</Cream></Rv></Box>
     <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transform: `scale(${1.72 + 0.05 * (t / d)})`, transformOrigin: '960px 540px' }}><div style={{ position: 'absolute', left: 650, top: 555, width: 640 }}>
       <PlacesBoard compact anchor="tl" x={0} y={0} t={T} p={q} focus={1} say={{ i: 1, text: 'అప్పు ఉంది · షరతులు మూడు రకాలు', p: (t - 0.75) / 0.4 }} rows={[{ s: 'found' }, { s: 'found', from: 'search', p: clamp((t - 0.5) / 0.8) }, { s: 'wait' }]} />
@@ -467,19 +516,19 @@ const leela: Scene = ({ t, d, T, on }) => {
   </>;
 };
 
-export const SCENES: Record<string, Scene> = { noThree, rate, hundi, kali, leafWord, dots, yavat, varaha, lampLit, books, tableOpen, b1981, b1995, b2025, b2023, compound, vessel, b2024, yugaEnd, ammavaru, lampRow, table, notFault, tree, quietLeaf, leela };
+export const SCENES: Record<string, Scene> = { noThree: dip(noThree, 0.35, 0), rate, hundi, kali, leafWord, dots, yavat, varaha, lampLit, books, tableOpen, b1981, b1995, b2025, b2023: dip(b2023, 0, 0.3), compound: dip(compound, 0.4, 0.3), vessel: dip(vessel, 0.35, 0), b2024, yugaEnd: dip(yugaEnd, 0, 0.3), ammavaru: dip(ammavaru, 0.4, 0.3), lampRow, table, notFault, tree, quietLeaf: dip(quietLeaf, 0, 0.45, WARM0), leela: dip(leela, 0.6, 0.4, WARM0) };
 
 const PUR = 'భవిష్యోత్తర పురాణ భాగం, అధ్యాయం 11 · దేవస్థానం సంస్కృత ముద్రణలు, 1960, 1991', PURW = 'భవిష్యోత్తర పురాణ భాగం · సంస్కృత పాఠం, వెబ్ పేజీ, 2020';
 const SRC6 = 'దేవస్థానం ముద్రించిన ఆరు పుస్తకాలు: 1981 · తెలుగు వచనం · 2015 · 2023 · 2024 · 2025', B23 = 'ది ఆంబ్రోసియల్ గ్లోరీ ఆఫ్ తిరుమల · దేవస్థానం, 2023, పేజీలు 202-204', B15P = 'శాంక్టోరమ్ ఆఫ్ గాడెస్ పద్మావతి · దేవస్థానం, 2015, పేజీలు 76-77';
 export const META: Record<string, SceneMeta> = {
-  noThree: { story: true, src: PUR }, rate: { nofade: true, src: PURW }, hundi: { nofade: true, src: PURW }, kali: { nofade: true, src: PUR }, leafWord: { story: true, src: PUR },
+  noThree: { nofade: true, story: true, src: PUR }, rate: { nofade: true, src: PURW }, hundi: { nofade: true, src: PURW }, kali: { nofade: true, src: PUR }, leafWord: { story: true, src: PUR },
   dots: { src: 'భాగవత పురాణం 12.2.31 · 432 రెట్లు: మా లెక్క' },
   yavat: { src: PURW }, varaha: { story: true, src: PURW }, lampLit: { story: true, src: PURW },
   books: { recon: true, src: SRC6 },
   tableOpen: { src: SRC6 }, b1981: { nofade: true, src: 'ది తిరుమల టెంపుల్ · దేవస్థానం ప్రచురణ, 1981' }, b1995: { nofade: true, src: 'శ్రీ వేంకటాచల మాహాత్మ్యం, తెలుగు వచనం · దేవస్థానం, 1995 ముద్రణ, పేజీ 92' }, b2025: { nofade: true, src: 'ఆనంద నిలయం (ఇంగ్లీషు) · దేవస్థానం, 2025' },
-  b2023: { src: B23 }, compound: { story: true, src: B23 }, vessel: { recon: true, src: B23 },
+  b2023: { src: B23 }, compound: { nofade: true, story: true, src: B23 }, vessel: { nofade: true, recon: true, src: B23 },
   b2024: { src: 'ఎటర్నల్ గ్లోరీ ఆఫ్ తిరుమల తిరుపతి ష్రైన్ · దేవస్థానం, 2024' },
-  yugaEnd: { src: B15P }, ammavaru: { story: true, src: B15P }, lampRow: { src: B15P },
+  yugaEnd: { src: B15P }, ammavaru: { nofade: true, story: true /* no strip: it would lie on Her lotus; the scenes before and after carry the same source */ }, lampRow: { nofade: true, src: B15P },
   table: { src: SRC6 }, notFault: { nofade: true }, tree: { story: true },
-  quietLeaf: { story: true, src: B23 }, leela: { story: true, src: B23 },
+  quietLeaf: { story: true, src: B23 }, leela: { nofade: true, story: true, src: B23 },
 };

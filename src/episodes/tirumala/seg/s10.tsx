@@ -46,13 +46,13 @@ const Num: React.FC<{ n: number; p: number; s?: number; ink?: boolean }> = ({ n,
   <div style={{ flex: 'none', width: s, height: s, borderRadius: '50%', border: `4px solid ${ink ? C.maroon : C.gold}`, color: ink ? C.maroon : C.goldHi, boxSizing: 'border-box', fontFamily: FONT.ui, fontWeight: 800, fontSize: s * 0.58, lineHeight: `${s * 1.02}px`, textAlign: 'center', transform: `scale(${backOut(p)})` }}>{n}</div>
 );
 /** The answer opens from the left like a drawer, with one warm pulse: the same gesture as on the board. */
-const Answer: React.FC<{ p: number; k: AnswerState; s?: number; pad?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ p, k, s = 96, pad, style, children }) => {
+const Answer: React.FC<{ p: number; k: AnswerState; s?: number; pad?: string; font?: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ p, k, s = 96, pad, font = FONT.head, style, children }) => {
   if (p <= 0) return null;
   const e = easeOut(p), pulse = p < 1 ? Math.sin(p * Math.PI) : 0, a = ASTATE[k];
   return <div style={{ display: 'inline-flex', alignItems: 'center', gap: s * 0.36, padding: pad ?? `${s * 0.1}px ${s * 0.6}px ${s * 0.12}px ${s * 0.34}px`, borderRadius: 20, background: `linear-gradient(100deg, ${a.c}, ${a.c}E0)`, border: '3px solid rgba(255,255,255,0.85)', clipPath: p < 1 ? `inset(-120px ${(1 - e) * 112 - 12}% -120px -120px)` : undefined,
     boxShadow: `0 16px 40px rgba(0,0,0,0.42), 0 0 ${80 * pulse}px rgba(255,217,138,${0.9 * pulse})`, ...style }}>
     <div style={{ flex: 'none', transform: `scale(${backOut(clamp(p * 1.6 - 0.5))})`, marginTop: s * 0.02 }}><Icon k={a.icon} s={s * 0.86} c="#fff" w={6} /></div>
-    <div style={{ fontFamily: FONT.head, fontSize: s, lineHeight: 1.3, color: '#fff', opacity: clamp(p * 2 - 0.5) }}>{children}</div>
+    <div style={{ fontFamily: font, fontWeight: font === FONT.head ? 400 : 700, fontSize: s, lineHeight: font === FONT.head ? 1.3 : 1.5, color: '#fff', opacity: clamp(p * 2 - 0.5) }}>{children}</div>
   </div>;
 };
 
@@ -102,7 +102,7 @@ const Leaf: React.FC<{ w: number; h: number; seed?: number; lit?: number; dull?:
     <div style={{ ...full, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{children}</div>
   </div>;
 };
-const ans1: Scene = ({ t, d, T, on }) => {
+const Ans1View: Scene = ({ t, d, T, on }) => {
   const lf = easeOut(on('sfx_paper', 0.9)), v = on('var', 0.7), up = smooth(v), nf = on('nf', 0.5);
   const lens = clamp(on('var', 1.9, 0.25));
   return <>
@@ -127,12 +127,17 @@ const ans1: Scene = ({ t, d, T, on }) => {
   </>;
 };
 
+/** One picture in two beats, only so that the source strip names the right books: first the Bhavishyottara portion, then the two others. */
+const A1 = 6.59, A1D = 9.47;       // where the second beat begins inside the picture, and the length of both together
+const ans1: Scene = (sp) => <Ans1View {...sp} d={A1D} />;
+const ans1b: Scene = (sp) => <Ans1View {...sp} t={sp.t + A1} d={A1D} on={(k, dur = 0.45, delay = 0) => (k === 'var' || k === 'nf' ? sp.on(k, dur, delay) : 1)} />;
+
 // ── p71 answer 2: those words are not in that paper ──────────────────────────────────────────────────────────────────
 const ans2: Scene = ({ t, d, T, on }) => {
   const no = on('sfx_stamp', 0.7), z = smooth(on('sfx_stamp', 1.3, -0.5)), bk = on('other', 0.7);
   return <>
     <Ground t={T} tone="desk" lx={0.72} ly={0.42} />
-    <div style={{ ...full, transform: `translate(${-4 * Math.sin(T * 0.4)}px, ${3 * Math.sin(T * 0.6)}px) scale(${lerp(0.98 + 0.01 * (t / d), 1.095 + 0.01 * (t / d), z)})`, transformOrigin: '1850px 930px' }}>
+    <div style={{ ...full, transform: `translate(${-4 * Math.sin(T * 0.4)}px, ${3 * Math.sin(T * 0.6)}px) scale(${lerp(0.98 + 0.01 * (t / d), 1.02 + 0.008 * (t / d), z)})`, transformOrigin: '1850px 930px' }}>
       <LoanPaper w={1000} x={850} y={134} p={clamp((t + 0.1) / 0.6)} extra={1} mp={[clamp((t - 0.2) / 0.5), on('hundi', 0.6, 0.1), on('kali', 0.6)]} np={[on('sfx_stamp', 0.35, 0.1), on('sfx_stamp', 0.35, 0.3), on('sfx_stamp', 0.35, 0.5)]} />
       {/* the two words he is asking about: a ring of lamp light on each line */}
       {(['hundi', 'kali'] as const).map((k, i) => { const p = on(k, 0.8, 0.15); return p <= 0 ? null : <div key={k} style={{ position: 'absolute', left: 878, top: 134 + 122 + 63 * 6 + 20 + (i + 1) * 84 + 5, width: 944 * easeOut(p), height: 76, borderRadius: 12, background: 'rgba(226,166,28,0.30)', mixBlendMode: 'multiply' }} />; })}
@@ -141,9 +146,9 @@ const ans2: Scene = ({ t, d, T, on }) => {
     <Box x={84} y={140} w={620}><Num n={2} p={clamp((t - 0.05) / 0.5)} s={104} />
       <Rv p={clamp((t - 0.1) / 0.45)} dx={-40} dy={0}><Hd s={72} style={{ marginTop: 14, textShadow: shadow, whiteSpace: 'nowrap', lineHeight: 1.3 }}>హుండీ, కలియుగాంతం<br />ఆ పత్రంలో ఉన్నాయా?</Hd></Rv></Box>
     <Box x={84} y={474}><Answer p={no} k="no" s={104}>లేవు</Answer></Box>
-    {bk > 0 && <>{[3, 2].map((b, i) => { const q = easeOut(on('other', 0.7, i * 0.25)); return <div key={b} style={{ position: 'absolute', left: 84 + i * 172, top: 672 + (1 - q) * 200, opacity: q, transform: `rotate(${(i ? 2.5 : -2) + Math.sin(T * 0.7 + i)}deg)` }}><Volume b={BOOKS[b]} w={150} c={CLOTH[b]} /></div>; })}
-      <Box x={446} y={676} w={400}><Rv p={on('other', 0.5, 0.3)}><Hd s={56} c={C.goldHi} style={{ textShadow: shadow, lineHeight: 1.25 }}>ఆ మాటలు<br />వేరే రచనల్లో</Hd></Rv></Box></>}
-    {on('some') > 0 && <Box x={84} y={890}><Chip p={on('some', 0.5)} s={46}>కొన్ని <span style={{ color: C.goldHi }}>దేవస్థానం ముద్రించినవే</span></Chip></Box>}
+    {bk > 0 && <>{[3, 2].map((b, i) => { const q = easeOut(on('other', 0.7, i * 0.25)); return <div key={b} style={{ position: 'absolute', left: 84 + i * 200, top: 652 + (1 - q) * 200, opacity: q, transform: `rotate(${(i ? 2.5 : -2) + Math.sin(T * 0.7 + i)}deg)` }}><Volume b={{ ...BOOKS[b], kind: b === 2 ? 'రచన' : BOOKS[b].kind }} w={170} c={CLOTH[b]} /></div>; })}
+      <Box x={488} y={666} w={400}><Rv p={on('other', 0.5, 0.3)}><Bd s={50} w={700} c={C.goldHi} style={{ textShadow: shadow, lineHeight: 1.6, whiteSpace: 'nowrap' }}>ఆ మాటలు<br />వేరే రచనల్లో</Bd></Rv></Box></>}
+    {on('some') > 0 && <Box x={84} y={892}><Chip p={on('some', 0.5)} s={44}>కొన్ని <span style={{ color: C.goldHi }}>దేవస్థానం ముద్రించినవే</span></Chip></Box>}
   </>;
 };
 
@@ -169,11 +174,11 @@ const ans3: Scene = ({ t, d, T, on }) => {
         <Ui s={46} w={700} c={C.ink} style={{ position: 'absolute', left: 98, top: 26, whiteSpace: 'nowrap', opacity: clamp((t - 0.2 - i * 0.1) * 3) }}>{h}</Ui></div>; })}
       {sc > 0 && sc < 1 && <svg width={170} height={170} viewBox="0 0 150 150" style={{ position: 'absolute', right: 26, top: 100 + sc * 6 * 100, filter: 'drop-shadow(0 10px 12px rgba(80,45,5,0.5))' }}><circle cx={60} cy={60} r={44} fill="rgba(255,240,190,0.35)" stroke="#B9831F" strokeWidth={9} /><path d="M93 93 L134 134" stroke="#5B3513" strokeWidth={15} strokeLinecap="round" /></svg>}
     </div>
-    {book(0, 'sfx_paper_2', 'పూర్తి', 'బడ్జెట్', 'పుస్తకం')}{book(1, 'audit', 'ఆడిట్', 'అయిన', 'లెక్కలు')}
+    {book(0, 'sfx_paper_2', 'బడ్జెట్', 'పూర్తి', 'పుస్తకం')}{book(1, 'audit', 'ఆడిట్', 'అయిన', 'లెక్కలు')}
     {seen > 0 && <Box x={1050} y={752} w={770} style={{ textAlign: 'center' }}><div style={{ display: 'inline-block', opacity: clamp(seen * 2), transform: `translateY(${(1 - easeOut(seen)) * 26}px)`, background: C.unk, border: '3px solid rgba(255,255,255,0.9)', borderRadius: 20, padding: '14px 46px 2px', boxShadow: '0 16px 40px rgba(80,45,5,0.45)' }}><Hd s={64} c="#fff" style={{ whiteSpace: 'nowrap' }}>మేము చూడలేదు</Hd></div></Box>}
     <Box x={84} y={150} w={880}><Num n={3} p={clamp((t - 0.05) / 0.5)} s={104} ink />
-      <Rv p={clamp((t - 0.1) / 0.45)} dx={-40} dy={0}><Hd s={92} c={C.ink} style={{ marginTop: 14, lineHeight: 1.3 }}>దేవస్థానం<br />లెక్కల్లో ఉందా?</Hd></Rv></Box>
-    <Box x={84} y={560}><Answer p={nm} k="name" s={64} pad="22px 40px 6px 26px">ప్రచురితమైన పద్దుల్లో<br />ఆ పేరుతో లేదు</Answer></Box>
+      <Rv p={clamp((t - 0.1) / 0.45)} dx={-40} dy={0}><Bd s={82} w={900} c={C.ink} style={{ marginTop: 10, lineHeight: 1.55, whiteSpace: 'nowrap' }}>దేవస్థానం<br />లెక్కల్లో ఉందా?</Bd></Rv></Box>
+    <Box x={84} y={560}><Answer p={nm} k="name" s={58} font={FONT.body} pad="8px 40px 10px 26px">ప్రచురితమైన పద్దుల్లో<br />ఆ పేరుతో లేదు</Answer></Box>
     <Box x={84} y={822}><Tag k="unk" p={on('name', 0.4, 0.8)} s={46} /></Box>
   </>;
 };
@@ -192,9 +197,11 @@ const devBooks: Scene = ({ t, d, T, on }) => {
 };
 
 // ── p73 answer 4, and the four together ──────────────────────────────────────────────────────────────────────────────
+/** the board's question in the text face, which draws the deep joined letters (ల్లో) whole */
+const Q = (a: string) => (<span style={{ fontFamily: FONT.body, fontWeight: 700, fontSize: 41, lineHeight: 1.55 }}>{a}</span>) as unknown as string;
 const ROWS: AnswerRow[] = [
-  { q: 'పురాణంలో ఉందా?', a: 'ఉంది', s: 'yes' }, { q: 'హుండీ, కలియుగాంతం ఆ పత్రంలో ఉన్నాయా?', a: 'లేవు', s: 'no' },
-  { q: 'దేవస్థానం లెక్కల్లో ఉందా?', a: 'ప్రచురితమైన పద్దుల్లో ఆ పేరుతో లేదు', s: 'name' }, { q: 'ఆ పత్రం ఎక్కడైనా భద్రంగా ఉందా?', a: 'మాకు తెలియదు', s: 'unk' },
+  { q: Q('పురాణంలో ఉందా?'), a: 'ఉంది', s: 'yes' }, { q: Q('హుండీ, కలియుగాంతం ఆ పత్రంలో ఉన్నాయా?'), a: 'లేవు', s: 'no' },
+  { q: Q('దేవస్థానం లెక్కల్లో ఉందా?'), a: 'ప్రచురితమైన పద్దుల్లో ఆ పేరుతో లేదు', s: 'name' }, { q: Q('ఆ పత్రం ఎక్కడైనా భద్రంగా ఉందా?'), a: 'మాకు తెలియదు', s: 'unk' },
 ];
 const boardAt = (k: number): React.CSSProperties => ({ ...full, transform: `translateY(-62px) scale(${0.925 + 0.012 * k})` });
 const q4: Scene = ({ t, d, T }) => <>
@@ -303,22 +310,33 @@ const feast: Scene = ({ t, d, T, on }) => {
 };
 
 // ── p75 the advice ───────────────────────────────────────────────────────────────────────────────────────────────────
-/** A rumour, shown only as grey strokes nobody can read: no figure, no name. */
-const Bubble: React.FC<{ p: number; x: number; y: number; w: number; rows: number; seed: number; flip?: boolean; T: number }> = ({ p, x, y, w, rows, seed, flip, T }) => {
-  const r = seeded(seed), h = rows * 58 + 62; if (p <= 0) return null;
-  return <div style={{ position: 'absolute', left: x, top: y + 6 * Math.sin(T * 0.9 + seed), width: w, height: h, opacity: clamp(p * 1.8), transform: `scale(${0.7 + 0.3 * backOut(p)})`, transformOrigin: flip ? '100% 100%' : '0% 100%' }}>
-    <svg width={w} height={h + 40} style={{ position: 'absolute', overflow: 'visible', filter: 'drop-shadow(0 18px 26px rgba(0,0,0,0.45))' }}><path d={`M28 0 H${w - 28} Q${w} 0 ${w} 28 V${h - 28} Q${w} ${h} ${w - 28} ${h} ${flip ? `H${w - 60} L${w - 40} ${h + 38} L${w - 120} ${h}` : `H120 L40 ${h + 38} L60 ${h}`} H28 Q0 ${h} 0 ${h - 28} V28 Q0 0 28 0 Z`} fill="#d9d2c4" />
-      {Array.from({ length: rows }, (_, i) => { let q = 40; const e = w - 50 - (i === rows - 1 ? w * 0.35 : r() * 60), out = []; while (q < e) { const l = 26 + r() * 74; out.push(<path key={q} d={`M${q} ${52 + i * 58} H${Math.min(q + l, e)}`} stroke="#9a9182" strokeWidth={17} strokeLinecap="round" opacity={clamp(p * 3 - i * 0.4 - q / w)} />); q += l + 32; } return out; })}</svg>
+/** A rumour, shown only as grey strokes nobody can read: no figure, no name. It keeps talking: line after line writes itself and moves up.
+ *  a = seconds since it appeared, z = how near it is (size, blur, shadow, drift) */
+const Bubble: React.FC<{ a: number; x: number; y: number; w: number; rows: number; seed: number; flip?: boolean; T: number; z?: number }> = ({ a, x, y, w, rows, seed, flip, T, z = 1 }) => {
+  const lines = React.useMemo(() => { const r = seeded(seed); return Array.from({ length: 14 }, () => { const out: [number, number][] = []; let q = 40; const e = w - 50 - r() * w * 0.22; while (q < e - 20) { const l = 26 + r() * 78; out.push([q, Math.min(q + l, e)]); q += l + 32; } return out; }); }, [seed, w]);
+  if (a <= 0) return null;
+  const p = clamp(a / 0.5), h = rows * 58 + 62, id = `s10b${seed}`, pen = 0.4 + a / 0.85, k = Math.floor(pen - rows + 0.12), f = pen - rows + 0.12 - k, up = Math.max(0, pen - rows < -0.12 ? 0 : k + smooth(f / 0.3));
+  const box = `M28 0 H${w - 28} Q${w} 0 ${w} 28 V${h - 28} Q${w} ${h} ${w - 28} ${h} ${flip ? `H${w - 60} L${w - 40} ${h + 38} L${w - 120} ${h}` : `H120 L40 ${h + 38} L60 ${h}`} H28 Q0 ${h} 0 ${h - 28} V28 Q0 0 28 0 Z`;
+  return <div style={{ position: 'absolute', left: x + (flip ? -1 : 1) * 7 * z * a, top: y + 8 * z * Math.sin(T * 0.8 + seed) - 3 * a, width: w, height: h, opacity: clamp(p * 1.8), transform: `scale(${z * (0.7 + 0.3 * backOut(p))}) rotate(${(flip ? 1 : -1) * 0.8 + 0.7 * Math.sin(T * 0.5 + seed)}deg)`, transformOrigin: flip ? '100% 100%' : '0% 100%', filter: z < 0.9 ? 'blur(2.5px)' : undefined }}>
+    <svg width={w} height={h + 40} style={{ position: 'absolute', overflow: 'visible', filter: `drop-shadow(0 ${22 * z}px ${24 * z}px rgba(10,6,2,0.6))` }}>
+      <defs><linearGradient id={id} x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stopColor="#f3ead6" /><stop offset="0.6" stopColor="#ddd0b4" /><stop offset="1" stopColor="#bfae8c" /></linearGradient><clipPath id={`${id}c`}><rect x={0} y={24} width={w} height={h - 42} /></clipPath>
+        <filter id={`${id}p`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves={4} seed={seed} /><feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.24  0 0 0 0 0.1  0 0.55 0 0 -0.2" /><feComposite in2="SourceGraphic" operator="in" /></filter></defs>
+      <path d={box} fill={`url(#${id})`} stroke="rgba(90,64,30,0.55)" strokeWidth={2.5} /><path d={box} fill="#000" filter={`url(#${id}p)`} />
+      <g clipPath={`url(#${id}c)`}>{lines.map((l, i) => { const yy = 52 + (i - up) * 58, pr = clamp(pen - i) * w; if (yy < -10 || yy > h + 20 || pr <= 0) return null; return l.map(([a0, b0]) => pr <= a0 ? null : <path key={`${i}-${a0}`} d={`M${a0} ${yy} H${Math.min(b0, Math.max(a0 + 1, pr))}`} stroke="#857a67" strokeWidth={15} strokeLinecap="round" opacity={0.85} />); })}</g></svg>
   </div>;
 };
 const askKindly: Scene = ({ t, d, T, on }) => {
-  const k = smooth(on('sfx_paper_3', 0.8, -0.1)), kind = on('kind', 0.6);
+  const k = smooth(on('sfx_paper_3', 0.8, -0.1)), kind = on('kind', 0.6), since = (q: string) => 12 * on(q, 12);
   return <>
-    <Ground t={T} tone="hill" lx={0.5} ly={0.4} />
+    {/* the talk of the place: a village by its temple, out of focus, at dusk */}
+    <div style={{ ...full, filter: 'blur(7px) saturate(0.9)', transform: 'scale(1.03)' }}><Art id="21_village_temple" from={camAt([0.42, 0.58, 1.3], [0.58, 0.5, 1.16], smooth((t + 0.5) / (d + 1)))} vig={0} /></div>
+    <div style={{ ...full, mixBlendMode: 'multiply', background: 'linear-gradient(180deg, #6d6486 0%, #a5806e 48%, #4e4a4a 100%)' }} /><div style={{ ...full, background: 'radial-gradient(ellipse at 50% 45%, rgba(16,10,8,0.12) 30%, rgba(16,10,8,0.66) 100%)' }} /><Motes T={T} n={14} seed={8} o={0.4} />
     <div style={{ ...full, opacity: 1 - 0.86 * k, filter: `blur(${9 * k}px)`, transform: `scale(${1.0 + 0.03 * (t / d) - 0.08 * k})` }}>
-      <Bubble p={clamp((t - 0.25) / 0.5)} x={150} y={170} w={820} rows={2} seed={3} T={T} /><Bubble p={on('a', 0.5)} x={1030} y={270} w={780} rows={3} seed={8} flip T={T} />
-      <Bubble p={on('b', 0.5)} x={190} y={520} w={760} rows={2} seed={14} T={T} /><Bubble p={on('c', 0.5)} x={1080} y={690} w={660} rows={2} seed={21} flip T={T} />
+      <Bubble a={since('b')} x={1090} y={610} w={720} rows={2} seed={14} flip T={T} z={0.8} />
+      <Bubble a={t - 0.25} x={130} y={190} w={820} rows={3} seed={3} T={T} /><Bubble a={since('a')} x={1010} y={300} w={760} rows={3} seed={8} flip T={T} z={1.04} />
+      <Bubble a={since('c')} x={330} y={560} w={700} rows={2} seed={21} T={T} z={1.1} />
     </div>
+    <Box x={0} y={842} w={W} style={{ textAlign: 'center', opacity: 1 - clamp(k * 1.8) }}><Rv p={on('any', 0.6)}><Bd s={66} w={700} c={C.cream} style={{ textShadow: shadow, lineHeight: 1.5 }}>ఎవరైనా లెక్క చెబితే…</Bd></Rv></Box>
     {k > 0 && <Paper x={270} y={210} w={1380} h={600} p={k} rot={-0.5 + 0.12 * (t - 6)} pad="0">
       <div style={{ position: 'absolute', left: 44, top: 30 }}><PlaceArt k="purana" w={350} sway={3 * Math.sin(T * 0.7)} /></div><div style={{ position: 'absolute', left: 44, top: 216, opacity: clamp(on('sfx_paper_3', 0.5, 0.5)) }}><PlaceArt k="books" w={350} sway={3 * Math.sin(T * 0.6)} /></div>
       <Box x={470} y={62}><Rv p={on('sfx_paper_3', 0.5, 0.1)}><Hd s={138} c={C.ink} style={{ whiteSpace: 'nowrap' }}>“ఏ గ్రంథం,</Hd></Rv><Rv p={on('ch', 0.5)}><Hd s={138} c={C.maroon} style={{ whiteSpace: 'nowrap' }}>ఏ అధ్యాయం?”</Hd></Rv></Box>
@@ -340,6 +358,7 @@ const bond: Scene = ({ t, d, T, on }) => {
 };
 
 // ── p76 the promise to the viewer ────────────────────────────────────────────────────────────────────────────────────
+const PREDAWN = '#0b1024';
 const LEAF_D = 'M0 -46 C 14 -62, 50 -58, 56 -26 C 62 8, 26 34, 9 52 C 4 60, 3 74, 0 92 C -3 74, -4 60, -9 52 C -26 34, -62 8, -56 -26 C -50 -58, -14 -62, 0 -46 Z';
 const evening: Scene = ({ t, d, T, on }) => {
   const u = smooth((t + 0.4) / (d + 0.8)), c = camAt([0.44, 0.3, 1.34], [0.46, 0.68, 1.26], u);
@@ -359,6 +378,8 @@ const evening: Scene = ({ t, d, T, on }) => {
     </svg>
     <Box x={980} y={230} w={880} style={{ opacity: out }}>{row('new', 'book', <>కొత్త బడ్జెట్ వచ్చాక<br />మారితే చెబుతాం</>)}{row('list', 'doc', 'ఆధారాల జాబితా వీడియో కింద')}{row('wrong', 'chat', 'తప్పు కనిపిస్తే చెప్పండి.', 'సరిచేస్తాం.', on('fix', 0.4))}</Box>
     <Box r={60} y={890}><Ui s={34} w={500} c="rgba(255,246,226,0.92)" style={{ textShadow: shadow, whiteSpace: 'nowrap', opacity: clamp((t - 0.8) / 0.6) * out }}>దృశ్యాలు ఊహా చిత్రాలు · కంప్యూటర్ సహాయంతో తయారు చేసినవి</Ui></Box>
+    {/* the evening goes down into the blue before dawn; He rises out of that same blue */}
+    <div style={{ ...full, background: PREDAWN, opacity: smooth((t - d + 0.42) / 0.38) }} />
   </>;
 };
 
@@ -371,11 +392,12 @@ const govinda: Scene = ({ t, d, T, on }) => {
   const dawn = dawnOf(sun);
   return <>
     <Art id="22_srinivasa" from={c} vig={0.18} />
-    {/* the blue before dawn, lifted away as the sun comes; round Him it is always a little lighter */}
-    <div style={{ ...full, mixBlendMode: 'multiply', background: `radial-gradient(900px 900px at ${hx}px ${hy}px, ${dawn([176, 186, 226], [255, 244, 238])} 0%, ${dawn([112, 130, 194])} 45%, ${dawn([56, 72, 142])} 100%)` }} />
+    {/* the blue before dawn lies on the sky and the hills only; He Himself stands in true colour from the first moment */}
+    <div style={{ ...full, mixBlendMode: 'multiply', background: `radial-gradient(${520 * c[2]}px ${1000 * Math.sqrt(c[2])}px at ${hx}px ${hy + 200}px, ${dawn([242, 242, 251], [255, 250, 246])} 0%, ${dawn([242, 242, 251], [255, 250, 246])} 50%, ${dawn([128, 144, 204])} 74%, ${dawn([62, 78, 150])} 100%)` }} />
     {/* the first light over the hills, and a gold wash on Him */}
     <div style={{ ...full, mixBlendMode: 'screen', opacity: sun * (0.92 + 0.08 * Math.sin(T * 0.9)), background: `radial-gradient(${520 + 620 * sun}px ${300 + 330 * sun}px at ${sx}px ${sy}px, rgba(255,206,120,0.85), rgba(255,170,80,0.3) 45%, rgba(255,150,60,0) 100%)` }} />
     <div style={{ ...full, mixBlendMode: 'soft-light', opacity: 0.75 * sun, background: 'linear-gradient(95deg, #ffb347 0%, rgba(255,207,122,0.75) 42%, rgba(255,214,140,0.42) 62%, rgba(255,190,100,0.6) 100%)' }} />
+    <div style={{ ...full, mixBlendMode: 'soft-light', opacity: 0.55 * smooth((t - 0.2) / 1.4) * (1 - 0.7 * sun), background: `radial-gradient(${420 * c[2]}px ${900 * Math.sqrt(c[2])}px at ${hx}px ${hy + 160}px, rgba(255,214,140,0.95) 0%, rgba(255,206,130,0.8) 50%, rgba(255,200,120,0) 100%)` }} />
     <Halo c={c} x={0.705} y={0.2} r={0.21} k={0.25 + 0.9 * sun} T={T} />
     <Flames c={c} at={LORD_LAMPS} k={0.95 - 0.25 * sun} T={T} />
     {/* the last of the night stays high in the left of the sky: the namam is written on it */}
@@ -386,13 +408,14 @@ const govinda: Scene = ({ t, d, T, on }) => {
       {w > 0 && <div style={{ clipPath: `inset(-20% ${(1 - w) * 104}% -30% -4%)` }}><Hd s={152} c={C.goldHi} style={{ whiteSpace: 'nowrap', lineHeight: 1.24, textShadow: '0 3px 16px rgba(40,14,20,0.75), 0 0 46px rgba(255,196,90,0.55)' }}>గోవిందా<br />గోవింద</Hd></div>}
       <div style={{ opacity: clamp((t - 5.4) / 1.4), marginTop: 34, fontFamily: FONT.ui, fontWeight: 700, fontSize: 46, color: C.cream, letterSpacing: 1.5, textShadow: '0 2px 12px rgba(40,14,20,0.8)' }}>TheGodmanFiles</div>
     </Box>
+    {t < 0.7 && <div style={{ ...full, background: PREDAWN, opacity: 1 - smooth(t / 0.6) }} />}
   </>;
 };
 
-export const SCENES: Record<string, Scene> = { firstQ, ans1, ans2, ans3, devBooks, q4, unknown, four, yours, lamps, feast, askKindly, bond, evening, govinda };
+export const SCENES: Record<string, Scene> = { firstQ, ans1, ans1b, ans2, ans3, devBooks, q4, unknown, four, yours, lamps, feast, askKindly, bond, evening, govinda };
 const PUR = 'భవిష్యోత్తర పురాణ భాగం, అధ్యాయం 11 · దేవస్థానం సంస్కృత ముద్రణలు, 1960, 1991', B15P = 'శాంక్టోరమ్ ఆఫ్ గాడెస్ పద్మావతి · దేవస్థానం, 2015, పేజీలు 76-77';
 export const META: Record<string, SceneMeta> = {
-  firstQ: {}, ans1: { src: PUR }, ans2: { story: true, src: 'దేవస్థానం ముద్రించిన ఆరు పుస్తకాలు: 1981 · తెలుగు వచనం · 2015 · 2023 · 2024 · 2025' },
+  firstQ: {}, ans1: { src: PUR }, ans1b: { nofade: true, src: 'వరాహ పురాణ భాగం (దేవస్థానం ముద్రణ, 1959) · స్కాంద పురాణ భాగం (ఇంగ్లీషు అనువాదం, వెబ్)' }, ans2: { story: true, src: 'దేవస్థానం ముద్రించిన ఆరు పుస్తకాలు: 1981 · తెలుగు వచనం · 2015 · 2023 · 2024 · 2025' },
   ans3: { src: 'పద్దులు: డెక్కన్ క్రానికల్, 2026 ఫిబ్రవరి 28 · ది హన్స్ ఇండియా, 2026 మార్చి 1' }, devBooks: { recon: true, src: 'దేవస్థానం వెబ్ సైట్ · 2026 డిసెంబరు 28న చదివాం' },
-  q4: {}, unknown: { story: true }, four: {}, yours: { story: true, src: PUR }, lamps: { src: B15P }, feast: { story: true, src: B15P }, askKindly: {}, bond: { recon: true }, evening: { recon: true }, govinda: { story: true },
+  q4: {}, unknown: { story: true }, four: {}, yours: { story: true, src: PUR }, lamps: { src: B15P }, feast: { story: true, src: B15P }, askKindly: {}, bond: { recon: true }, evening: { recon: true }, govinda: { story: true, nofade: true },
 };

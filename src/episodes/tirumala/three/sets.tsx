@@ -6,6 +6,7 @@ import {
   Block, ContactShadow, Copies, Cyl, DayLight, Dust, Floor, Glow, LampLight, Panel, Stage3D, boxGeo, camPath, clamp01, cylGeo, flicker, handheld, mat, mix, rng, ss,
   type Cam, type Copy, type Stage3DProps, type V3,
 } from './base';
+import { CoinPile, CoinPour, GoldCoin } from './props'; // only for two gallery shots
 
 // ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 // Tirumala film: the 3D sets. HillsDawn, TreeTank, PillaredHall, DeskTop, CanalFields, CountingFloor.
@@ -1061,6 +1062,8 @@ export const PillaredHall: React.FC<PillaredHallProps> = ({ t, lamps = 1, day = 
       <Copies geometry={pillarGeo()} material={hallStone()} items={HALL_Z.flatMap((z, i) => [-1, 1].map((s): Copy => ({ p: [s * HX, 0, z], r: [0, (((i * 3 + (s > 0 ? 1 : 0)) % 4) * Math.PI) / 2, 0] })))} castShadow receiveShadow />
       <mesh geometry={shellGeo()} material={hallStone()} castShadow receiveShadow />
       <mesh geometry={wallsGeo()} material={hallStone()} receiveShadow />
+      {/* behind the end wall: its stones have open joints, and without this the bright sky shows through them when day > 0 */}
+      <mesh geometry={once('hall|endback', () => new THREE.PlaneGeometry(HW * 2 + 0.8, 4.4))} material={once('hall|endbackm', () => new THREE.MeshBasicMaterial({ color: '#0b0705', side: THREE.DoubleSide }))} position={[0, 1.8, -HZ - 0.17]} />
       {[-1, 1].map((s) => <Block key={s} size={[0.3, 3.9, HZ * 2 + 0.4]} mat="stoneBlock" position={[s * (HW + 0.28), 1.75, 0]} castShadow />)}
       <mesh geometry={once('hall|lineg', () => { const g = new THREE.BoxGeometry(0.06, 1.62, 4.3), uv = g.attributes.uv as THREE.BufferAttribute, p = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, -p.getZ(i) / 1.7, p.getY(i) / 1.25); return g; })} material={lineStone()} position={[-HW + 0.0, 1.55, -1.3]} receiveShadow />
       {mirror ? <PolishedFloor size={[HW * 2, HZ * 2]} base={hallFloor} amount={0.62} res={0.34} tile={[3, 3]} blur={1.6} /> : <Floor size={[HW * 2, HZ * 2]} mat={hallFloor()} tile={[3, 3]} receiveShadow />}
@@ -1615,6 +1618,11 @@ export const GALLERY_SETS: Record<string, Shot> = {
   'hall-walk': ({ t }) => <Stage3D shadows {...HALL_STAGE} cam={go(PILLARED_HALL.cams.entrance, PILLARED_HALL.cams.walkEnd, t)}><PillaredHall t={t} day={0.8} lamps={1} haze={0.6} /></Stage3D>,
   'hall-seat': ({ t }) => <Stage3D shadows {...HALL_STAGE} cam={go(PILLARED_HALL.cams.seat, { pos: [-0.35, 1.2, -2.6], look: [0, 1.25, -6.45], fov: 36 }, t)}><PillaredHall t={t} day={0} lamps={0.9} haze={0.6} shadow="lamp" /></Stage3D>,
   'hall-out': ({ t }) => <Stage3D shadows {...HALL_STAGE} cam={go(PILLARED_HALL.cams.outward, { pos: [-0.6, 1.55, -3.6], look: [0.2, 1.4, 4], fov: 44 }, t)}><PillaredHall t={t} day={1} lamps={0.8} haze={0.8} /></Stage3D>,
+  // the same coins twice: left as they are, right with `glow` (dark hall 0.7, counting hall 0.75)
+  'coins-glow-hall': ({ t }) => <Stage3D shadows {...HALL_STAGE} cam={go({ pos: [0.1, 0.42, 1.25], look: [0, 0.08, 0], fov: 36 }, { pos: [-0.1, 0.34, 1.0], look: [0, 0.08, 0], fov: 36 }, t)}><PillaredHall t={t} hook={false} seat={false} day={0} lamps={0.3} haze={0.5} shadow="none" mirror={false} />
+    {[0, 0.7].map((g, i) => <group key={g} position={[i ? 0.24 : -0.24, 0, 0]}><CoinPour u={clamp01((t + 1) / 6)} count={300} fall={0.075} from={[0.04, 0.6, 0]} glow={g} /><CoinPile count={60} kind="varaha" position={[0.0, 0, 0.24]} glow={g} /><GoldCoin tilt={70} spin={10 * t - 20} position={[0.13, 0, 0.2]} glow={g} /></group>)}</Stage3D>,
+  'coins-glow-counting': ({ t }) => { const [x, , z] = COUNTING.pile; return <Stage3D shadows {...COUNTING_STAGE} cam={go({ pos: [x + 0.1, 0.55, z + 1.2], look: [x, 0.06, z], fov: 36 }, { pos: [x - 0.1, 0.45, z + 1.0], look: [x, 0.06, z], fov: 36 }, t)}><CountingFloor t={t} fill={0.6} pile={false} />
+    {[0, 0.75].map((g, i) => <group key={g} position={[x + (i ? 0.24 : -0.24), 0.004, z]}><CoinPour u={clamp01((t + 1) / 6)} count={300} fall={0.075} from={[0.04, 0.6, 0]} glow={g} /><CoinPile count={60} kind="varaha" position={[0.0, 0, 0.24]} glow={g} /><GoldCoin tilt={70} spin={10 * t - 20} position={[0.13, 0, 0.2]} glow={g} /></group>)}</Stage3D>; },
   'hall-lines': ({ t }) => <Stage3D shadows {...HALL_STAGE} cam={go({ pos: [-0.5, 1.6, 3.4], look: [-4.2, 1.5, -0.2], fov: 44 }, PILLARED_HALL.cams.wall, t)}><PillaredHall t={t} day={0} lamps={0} haze={0.5} shadow="carry" carryK={0.8} carry={[mix(-1.2, -3.15, ss(0, 5, t)), 1.5, mix(3.2, -0.6, ss(0, 7, t))]} /></Stage3D>,
   'desk-company': ({ t }) => <Stage3D shadows {...DESK_STAGE} cam={go(DESK.cams.low, DESK.cams.threeQuarter, t)}><DeskTop t={t} era="company" /></Stage3D>,
   'desk-modern': ({ t }) => <Stage3D shadows {...DESK_STAGE} cam={go({ pos: [0.3, 0.5, 0.75], look: [0.45, 0, -0.04], fov: 42 }, { pos: [-0.35, 0.45, 0.72], look: [-0.42, 0, 0.02], fov: 42 }, t)}><DeskTop t={t} era="modern" /></Stage3D>,

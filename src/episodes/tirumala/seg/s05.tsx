@@ -1,5 +1,6 @@
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import React from 'react';
+import { Img } from 'remotion';
 import * as THREE from 'three';
 import type { Scene, SceneMeta } from '../shell';
 import { since } from '../shell';
@@ -34,6 +35,34 @@ const BlackTable: React.FC<{ o?: number }> = ({ o = 0.86 }) => {
   return <mesh rotation={[-Math.PI / 2, 0, 0]} material={m} receiveShadow><planeGeometry args={[14, 14]} /></mesh>;
 };
 type Emblem = 'bow' | 'mace';
+/** Rama's bow with its arrow, on a 1024 x 1024 field, in the colour that is set. */
+const bowArt = (g: CanvasRenderingContext2D) => {
+  g.lineWidth = 34; g.beginPath(); g.moveTo(440, 190); g.bezierCurveTo(520, 250, 640, 330, 650, 512); g.bezierCurveTo(640, 694, 520, 774, 440, 834); g.stroke();
+  g.lineWidth = 8; g.beginPath(); g.moveTo(440, 190); g.lineTo(440, 834); g.stroke();
+  g.lineWidth = 17; g.beginPath(); g.moveTo(270, 512); g.lineTo(770, 512); g.stroke(); g.beginPath(); g.moveTo(832, 512); g.lineTo(752, 470); g.lineTo(752, 554); g.fill();
+  for (const x of [290, 320, 350]) { g.lineWidth = 11; g.beginPath(); g.moveTo(x, 512); g.lineTo(x - 34, 478); g.moveTo(x, 512); g.lineTo(x - 34, 546); g.stroke(); }
+};
+/** The same coin as a flat picture for the drawn scene: its relief is lit once, in code, from the upper left. */
+let tankaUrl = '';
+const tankaPicture = () => {
+  if (tankaUrl) return tankaUrl;
+  const N = 640, k = N / 1024, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d')!; g.scale(k, k);
+  const edge = (a: number) => 498 + 6 * Math.sin(a * 2 + 1) + 4 * Math.sin(a * 5) + 3 * Math.sin(a * 9 + 2);
+  const ring = (q: number) => { g.beginPath(); for (let i = 0; i <= 180; i++) { const a = (i / 180) * 6.2832; g.lineTo(512 + Math.cos(a) * edge(a) * q, 512 + Math.sin(a) * edge(a) * q); } g.closePath(); };
+  g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.filter = 'blur(3px)'; g.fillStyle = '#c8c8c8'; ring(1); g.fill(); g.fillStyle = '#6a6a6a'; ring(0.92); g.fill();
+  g.fillStyle = g.strokeStyle = '#d2d2d2'; g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let i = 0; i < 44; i++) { const a = (i / 44) * 6.2832; g.beginPath(); g.arc(512 + Math.cos(a) * 424, 512 + Math.sin(a) * 424, 13, 0, 7); g.fill(); }
+  g.lineWidth = 11; g.beginPath(); g.arc(512, 512, 384, 0, 7); g.stroke(); g.save(); g.translate(512, 512); g.scale(0.92, 0.92); g.translate(-512, -512); bowArt(g); g.restore();
+  const r = seeded(21); g.filter = 'blur(9px)'; for (let i = 0; i < 150; i++) { g.globalAlpha = 0.04 + r() * 0.07; g.fillStyle = r() < 0.5 ? '#000' : '#fff'; const a = r() * 6.2832, q = Math.sqrt(r()) * 440; g.beginPath(); g.arc(512 + Math.cos(a) * q, 512 + Math.sin(a) * q, 6 + r() * 36, 0, 7); g.fill(); } g.globalAlpha = 1; g.filter = 'none';
+  const im = g.getImageData(0, 0, N, N), d = im.data, h = new Float32Array(N * N); for (let i = 0; i < N * N; i++) h[i] = d[i * 4] / 255;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const i = y * N + x, dx = (h[y * N + Math.min(N - 1, x + 1)] - h[y * N + Math.max(0, x - 1)]) * 9, dy = (h[Math.min(N - 1, y + 1) * N + x] - h[Math.max(0, y - 1) * N + x]) * 9, n = 1 / Math.hypot(dx, dy, 1);
+    const u = (x / N) * 2 - 1, v = (y / N) * 2 - 1, L = (0.5 * dx + 0.6 * dy + 0.62) * n - 0.16 * (u + v), sp = Math.pow(clamp(L * 1.02), 9), e = clamp(0.22 + 0.72 * L + 0.2 * (h[i] - 0.42)), q = Math.hypot(u, v) * 512, a = Math.atan2(v, u);
+    d[i * 4] = Math.min(255, lerp(92, 250, e) + 60 * sp); d[i * 4 + 1] = Math.min(255, lerp(48, 194, e) + 62 * sp); d[i * 4 + 2] = Math.min(255, lerp(8, 82, e) + 90 * sp); d[i * 4 + 3] = 255 * clamp((edge(a) - q) / 2);
+  }
+  g.putImageData(im, 0, 0); tankaUrl = c.toDataURL(); return tankaUrl;
+};
+const BowCoin: React.FC<{ d: number }> = ({ d }) => { const u = React.useMemo(tankaPicture, []); return <Img src={u} style={{ display: 'block', width: d, height: d, filter: `drop-shadow(0 ${d * 0.04}px ${d * 0.05}px rgba(0,0,0,0.6))` }} />; };
 /** A worn gold face with a simple emblem (an object, never a figure): Rama's bow, Hanuman's mace. */
 const faceMat = (k: Emblem) => {
   const N = 1024, mk = (draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d')!; draw(g); const c2 = document.createElement('canvas'); c2.width = c2.height = 512; const g2 = c2.getContext('2d')!; g2.filter = 'blur(1.8px)'; g2.drawImage(c, 0, 0, 512, 512); const t = new THREE.CanvasTexture(c2); t.anisotropy = 8; return t; };
@@ -42,10 +71,7 @@ const faceMat = (k: Emblem) => {
     const c = N / 2; for (let i = 0; i < 44; i++) { const a = (i / 44) * 6.2832; g.beginPath(); g.arc(c + Math.cos(a) * 462, c + Math.sin(a) * 462, 13, 0, 7); g.fill(); }
     g.lineWidth = 11; g.beginPath(); g.arc(c, c, 418, 0, 7); g.stroke();
     if (k === 'bow') {
-      g.lineWidth = 34; g.beginPath(); g.moveTo(440, 190); g.bezierCurveTo(520, 250, 640, 330, 650, 512); g.bezierCurveTo(640, 694, 520, 774, 440, 834); g.stroke();
-      g.lineWidth = 8; g.beginPath(); g.moveTo(440, 190); g.lineTo(440, 834); g.stroke();
-      g.lineWidth = 17; g.beginPath(); g.moveTo(270, 512); g.lineTo(770, 512); g.stroke(); g.beginPath(); g.moveTo(832, 512); g.lineTo(752, 470); g.lineTo(752, 554); g.fill();
-      for (const x of [290, 320, 350]) { g.lineWidth = 11; g.beginPath(); g.moveTo(x, 512); g.lineTo(x - 34, 478); g.moveTo(x, 512); g.lineTo(x - 34, 546); g.stroke(); }
+      bowArt(g);
     } else {
       g.save(); g.translate(c, c); g.rotate(0.5); g.fillRect(-19, -60, 38, 380); g.beginPath(); g.arc(0, 330, 34, 0, 7); g.fill(); g.fillRect(-44, 40, 88, 20); g.fillRect(-52, -66, 104, 26);
       g.beginPath(); g.ellipse(0, -190, 142, 134, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(-36, -314); g.lineTo(0, -392); g.lineTo(36, -314); g.fill();
@@ -212,7 +238,7 @@ const shelf25: Scene = ({ t, d, T, on }) => {
   return <>
     <Shelves cam={cam} b25={on('sfx_paper', 0.7, 0.05)} b24={0} poet={0} lit={k > 0.5 ? 2 : 0} T={T} />
     <Box x={0} y={0} w={W} h={H} style={{ background: 'radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)' }} />
-    <Box x={0} y={124} w={W} style={{ textAlign: 'center', opacity: 1 - k }}><Chip p={on('both', 0.5)} s={56} style={{ fontFamily: FONT.head, padding: '14px 44px 18px' }}>దేవస్థానం పుస్తకాల్లో రెండూ ఉన్నాయి</Chip></Box>
+    <Box x={0} y={124} w={W} style={{ textAlign: 'center', opacity: 1 - k }}><Chip p={on('both', 0.5)} s={56} style={{ fontFamily: FONT.head, padding: '14px 44px 18px' }}>దేవస్థానం పుస్తకాల్లోనూ ఈ రెండు ధోరణులూ</Chip></Box>
     <Paper x={1160} y={330} w={680} p={on('intro', 0.5)} from="L" rot={0.6 - 0.1 * (t / d)} pad="34px 48px 26px">
       <Ui s={42} c={C.red} w={800}>2025 పుస్తకం · పరిచయం</Ui><Bd s={64} w={900}><Mark p={on('second', 0.8)}>రెండో అర్థం</Mark> ఉంది</Bd></Paper>
     <Box x={1500} y={296}><Tag k="rec" s={38} p={on('second', 0.4, 0.4)} /></Box>
@@ -239,20 +265,34 @@ const shelfPoet: Scene = ({ t, d, T, on }) => {
   </>;
 };
 
+/** Coins under this group reflect a paler, yellower gold than the shared coin material, which turns copper in weak light. */
+const paler = new Map<string, THREE.Material>();
+const paleGold = (g: THREE.Group | null) => g?.traverse((o) => {
+  const m = o as THREE.Mesh, a = m.material as THREE.MeshStandardMaterial; if (!m.isMesh || !a?.isMeshStandardMaterial || a.userData.pale || a.metalness < 0.9) return;
+  let c = paler.get(a.uuid) as THREE.MeshStandardMaterial | undefined;
+  if (!c) { c = a.clone(); c.color.setRGB(1.35, 1.6, 2.1); c.userData.pale = true; paler.set(a.uuid, c); }
+  m.material = c;
+});
+/** A material without gloss, from one of the shared ones: no glare from the little lamp. */
+const matt = (m: THREE.MeshStandardMaterial, env = 0.25) => { const c = m.clone(); c.roughness = 1; c.roughnessMap = null; c.envMapIntensity = env; return c; };
+
 // ── p38 nishka and tanka ─────────────────────────────────────────────────────────────────────────────────────────────
 const nishka: Scene = (sp) => {
+  const wood = React.useMemo(() => matt(mat('teak', { tint: '#6b5648' })), []);
   const { t, on } = sp, v = ss(0, 1, on('veda', 1.7, -0.3)), lx = mix(-0.1, 3.8, v), s = since(sp, 'noone');
   const fall = (i: number) => { const q = clamp01((s - i * 0.28) / 0.42); return { on: s > i * 0.28, y: 0.75 * (1 - q * q), tilt: q < 1 ? 60 * (1 - q) : 7 * Math.exp(-(s - i * 0.28 - 0.42) * 6) * Math.abs(Math.cos((s - i * 0.28) * 22)) }; };
   const cam = handheld(camPath([
     { t: -1, pos: [-0.12, 0.52, 1.35], look: [0.2, 0.12, 0], fov: 32 }, { t: 6.6, pos: [0.3, 0.66, 1.4], look: [0.3, 0.06, 0.06] }, { t: 8.4, pos: [0.75, 0.86, 1.6], look: [0.6, 0.06, 0.05] },
-    { t: 10.6, pos: [3.25, 2.15, 2.0], look: [3.27, 0, 0.12], fov: 40 }, { t: 14, pos: [3.6, 1.95, 1.75], look: [3.25, 0, 0.14] }], t), t, 0.3);
+    { t: 10.6, pos: [2.85, 2.25, 2.1], look: [2.68, 0, 0.12], fov: 40 }, { t: 14, pos: [3.1, 2.1, 1.92], look: [2.56, 0, 0.14] }], t), t, 0.3);
   return <>
-    <Stage3D cam={cam} q={0.62} shadows exposure={1.35} bg={BLACK} fog={[BLACK, 2.6, 6]} envRot={-30 + t * 9} envIntensity={0.9}>
+    <Stage3D cam={cam} q={0.62} shadows exposure={1.35} bg={BLACK} fog={[BLACK, 2.6, 6]} envRot={-30 + t * 9} envIntensity={mix(2.1, 1, v)}>
       <LampLight pos={[lx + 0.55, mix(1.1, 1.9, v), mix(0.85, 1.1, v)]} t={t} castShadow intensity={mix(0.62, 1.7, v)} flame={false} color={KEY} flicker={0.04} />
       <pointLight position={[lx + 0.02, 0.55, -0.9]} color="#ffb765" intensity={0.3} distance={4} />
-      <Floor size={[16, 9]} mat="chlorite" receiveShadow />
-      <group scale={10}><GoldCoin kind="blank" position={[0, 0, 0]} tilt={74} spin={-34 + 7 * t} />
-        {([[0.052, 0.03, 1.2, 20], [-0.004, 0.05, 0.62, 0], [0.024, 0.045, 0.85, 70]] as const).map(([x, z, k, sp0], i) => { const f = fall(i); return f.on && <group key={i} position={[x, f.y * 0.1, z]} scale={k}><GoldCoin kind="blank" tilt={f.tilt} spin={sp0} /></group>; })}</group>
+      <pointLight position={[lx + 0.2, 1.7, 1.5]} color="#ffe9c0" intensity={mix(1.5, 0.6, v)} distance={5} />
+      <pointLight position={[lx + 0.1, 0.95, -1.5]} color="#ffe9c0" intensity={mix(1.3, 0, v)} distance={5} />
+      <Floor size={[16, 9]} mat={wood} receiveShadow />
+      <group scale={10} ref={paleGold}><GoldCoin kind="blank" position={[0, 0, 0]} tilt={74} spin={-34 + 7 * t} />
+        {([[0.052, 0.03, 1.2, 20], [-0.004, 0.05, 0.62, 0], [0.024, 0.045, 0.85, 70]] as const).map(([x, z, k, sp0], i) => { const f = fall(i); return f.on && <group key={i} position={[x, f.y * 0.1, z]} scale={k} ref={paleGold}><GoldCoin kind="blank" tilt={f.tilt} spin={sp0} /></group>; })}</group>
       <group position={[3.6, 0, 0]} rotation={[0, -0.12, 0]} scale={7.2}><VelvetTray color="red"><Necklace position={[-0.02, TRAY_Y, -0.012]} strands={3} width={0.17} length={0.19} bead={0.0046} /></VelvetTray></group>
       <Dust t={t} light={[lx + 0.3, 0.8, 0.5]} centre={[lx, 0.5, 0.1]} size={[3, 1, 1.6]} count={90} mote={0.008} reach={1.4} />
     </Stage3D>
@@ -284,9 +324,14 @@ const worship: Scene = (sp) => {
         <ellipse cy={34} rx={350} ry={300} fill="rgba(0,0,0,0.45)" /><circle r={312} fill="url(#s5br)" stroke="#5a3608" strokeWidth={4} /><circle r={274} fill="url(#s5red)" stroke="#e7b24a" strokeWidth={5} />
         {Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * 6.2832 + 0.1; return <Mari key={i} x={Math.cos(a) * 232} y={Math.sin(a) * 232} r={39} c={i % 3 === 0 ? '#F6C230' : i % 3 === 1 ? '#EE8A1C' : '#E2651A'} />; })}</g>}
     </svg>
-    {[-1, 1].map((k) => <div key={k} style={{ position: 'absolute', left: 1400 - 105 + k * 250 * (1 - one * 0.25), top: 470 - 105 + 8 * Math.sin(T * 1.2 + k), opacity: clamp((t - 0.25) / 0.5) * (1 - one), transform: `rotate(${k * 12}deg)` }}><PlainCoin d={210} /></div>)}
-    <div style={{ position: 'absolute', left: 1400 - 150, top: cy - 150, opacity: clamp(t / 0.5), transform: `scale(${lerp(0.8, 1, one)}) rotate(${6 * Math.sin(T * 0.7)}deg)`, filter: `drop-shadow(0 0 ${20 + 50 * tr}px rgba(255,214,120,${0.4 + 0.5 * tr}))` }}><PlainCoin d={300} /></div>
-    {one > 0 && hot < 1 && <Box x={1370 + 60 * Math.sin(t * 1.3)} y={390 + 30 * Math.cos(t * 1.1)} style={{ opacity: one * (1 - hot), filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.6))' }}><Icon k="lens" s={290} c="#f3dca6" w={4} /></Box>}
+    {[-1, 1].map((k) => <div key={k} style={{ position: 'absolute', left: 1400 - 105 + k * 250 * (1 - one * 0.25), top: 470 - 105 + 8 * Math.sin(T * 1.2 + k), opacity: clamp((t - 0.25) / 0.5) * (1 - one), transform: `rotate(${k * 12}deg)` }}><BowCoin d={210} /></div>)}
+    <div style={{ position: 'absolute', left: 1400 - 150, top: cy - 150, opacity: clamp(t / 0.5), transform: `scale(${lerp(0.8, 1, one)}) rotate(${6 * Math.sin(T * 0.7)}deg)`, filter: `drop-shadow(0 0 ${20 + 50 * tr}px rgba(255,214,120,${0.4 + 0.5 * tr}))` }}><BowCoin d={300} /></div>
+    {one > 0 && hot < 1 && (() => { // the lens: what lies under its glass is drawn again, 1.45 times as large
+      const lx = 1240 + 58 * Math.cos(t * 1.5), ly = 312 + 34 * Math.sin(t * 1.9), s = 400, r = (17 / 64) * s, gx = lx + (26 / 64) * s, gy = ly + (26 / 64) * s, z = 1.45, D = 300 * z;
+      return <div style={{ opacity: one * (1 - hot) }}><div style={{ position: 'absolute', left: gx - r, top: gy - r, width: r * 2, height: r * 2, borderRadius: '50%', overflow: 'hidden', background: '#3a0d14' }}>
+        <div style={{ position: 'absolute', left: r + (1400 - gx) * z - D / 2, top: r + (cy - gy) * z - D / 2, transform: `rotate(${6 * Math.sin(T * 0.7)}deg)` }}><BowCoin d={D} /></div>
+        <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', boxShadow: 'inset 0 0 30px rgba(20,4,0,0.55)', background: 'linear-gradient(135deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0) 34%)' }} /></div>
+        <div style={{ position: 'absolute', left: lx, top: ly, filter: 'drop-shadow(0 12px 16px rgba(0,0,0,0.6))' }}><Icon k="lens" s={s} c="#f3dca6" w={3.4} /></div></div>; })()}
     {tr > 0 && <Petals t={T} n={16} x0={1000} x1={1860} o={tr} />}
     <Box x={104} y={210} w={860}>
       <Swap p={clamp((t - 0.2) / 0.6)} out={on('year', 0.4, -0.2)} style={{ top: 90 }}><Bd s={66} c={C.cream} w={700} style={{ textShadow: shadow }}>సీతారాముల బొమ్మ ఉన్న<br />బంగారు నాణేలు</Bd><Rv p={on('are', 0.5)}><Hd s={132} c={C.goldHi} style={{ textShadow: shadow }}>ఉన్నాయి</Hd></Rv></Swap>
@@ -318,7 +363,7 @@ const tanka: Scene = (sp) => {
 // ── p39 the weight ───────────────────────────────────────────────────────────────────────────────────────────────────
 const balance: Scene = (sp) => {
   const { t, on } = sp, tilt = -0.42 + 0.34 * Math.sin(t * 1.25) + 0.16 * Math.sin(t * 2.3 + 1);
-  const cam = handheld(camPath([{ t: -1, pos: [0.42, 0.44, 1.22], look: [0.24, 0.235, 0], fov: 34 }, { t: 5.2, pos: [0.16, 0.36, 1.16], look: [0.22, 0.235, 0] }, { t: 8, pos: [-0.12, 0.33, 0.98], look: [0.2, 0.215, 0.02] }, { t: 12.4, pos: [-0.02, 0.3, 1.02], look: [0.2, 0.22, 0], fov: 34 }], t), t, 0.3);
+  const cam = handheld(camPath([{ t: -1, pos: [0.42, 0.44, 1.22], look: [0.24, 0.235, 0], fov: 34 }, { t: 5.2, pos: [0.16, 0.36, 1.16], look: [0.22, 0.235, 0] }, { t: 8, pos: [-0.1, 0.35, 1.13], look: [0.215, 0.245, 0.01] }, { t: 12.4, pos: [0, 0.33, 1.1], look: [0.21, 0.245, 0], fov: 34 }], t), t, 0.3);
   return <>
     <Stage3D cam={cam} q={0.62} shadows exposure={1.3} bg={BLACK} fog={[BLACK, 1.6, 4]} envRot={t * 6} envIntensity={0.85}>
       <LampLight pos={[0.42, 0.72, 0.5]} t={t} castShadow intensity={0.6} flame={false} color={KEY} flicker={0.05} /><pointLight position={[-0.6, 0.4, -0.35]} color="#ffb765" intensity={0.7} distance={2.4} />
@@ -375,7 +420,7 @@ const weights: Scene = ({ t, d, T, on }) => {
     </div>
     <Box x={104} y={146}><Tag k="own" s={48} p={clamp((t - 0.1) / 0.4)} /></Box>
     <Box x={104} y={250}><Rv p={clamp((t - 0.25) / 0.5)}><Bd s={50} c={C.cream} style={{ textShadow: shadow }}>14,00,000<br />నాణేల బరువు</Bd></Rv></Box>
-    <Box x={775} y={700}><Rv p={on('times', 0.5)}><div style={{ background: C.turm, color: C.ink, fontFamily: FONT.head, fontSize: 62, lineHeight: 1.36, padding: '14px 32px 6px', borderRadius: 16, boxShadow: '0 12px 30px rgba(0,0,0,0.5)', whiteSpace: 'nowrap' }}>4 రెట్లకు పైగా తేడా</div></Rv></Box>
+    <Box x={775} y={690}><Rv p={on('times', 0.5)}><div style={{ background: C.turm, color: C.ink, fontFamily: FONT.head, fontSize: 62, lineHeight: 1.36, padding: '10px 32px 24px', borderRadius: 16, boxShadow: '0 12px 30px rgba(0,0,0,0.5)', whiteSpace: 'nowrap' }}>4 రెట్లకు పైగా తేడా</div></Rv></Box>
   </>;
 };
 /** The page with our sums closes itself, half over half, and lies there folded. */
@@ -402,28 +447,30 @@ const fold: Scene = ({ t, T, on }) => {
 // ── p40 the coins that came in the hundi ─────────────────────────────────────────────────────────────────────────────
 /** A yellow cloth, flat in the middle, in soft folds toward its edges. */
 const Cloth: React.FC = () => {
-  const g = React.useMemo(() => { const q = new THREE.PlaneGeometry(2.6, 1.9, 170, 120); q.rotateX(-Math.PI / 2); const p = q.attributes.position as THREE.BufferAttribute;
+  const g = React.useMemo(() => { const q = new THREE.PlaneGeometry(4.2, 3.8, 230, 200); q.rotateX(-Math.PI / 2); const p = q.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), e = ss(0.3, 0.8, Math.hypot(x, z * 1.2)), a = Math.atan2(z, x); p.setY(i, e * (0.008 + 0.009 * Math.sin(a * 13 + 3 * Math.hypot(x, z)) + 0.004 * Math.sin(a * 23 + 1 + x * 9))); }
     q.computeVertexNormals(); return q; }, []);
-  return <mesh geometry={g} material={mat('velvetYellow', { repeat: [8.7, 6.3], tint: '#c08a34' })} receiveShadow castShadow />;
+  const m = React.useMemo(() => { const c = matt(mat('velvetYellow', { repeat: [14, 12.7] }), 0.12); c.color.setRGB(1.45, 1.3, 0.75); return c; }, []);
+  return <mesh geometry={g} material={m} receiveShadow castShadow />;
 };
 const museum: Scene = (sp) => {
   const { t, on } = sp, k = ss(0, 1, on('old', 1.4, -0.2)), R: [number, number, number] = [0.005, 0.0005, 0.185], up = ss(0, 1, on('nero', 1.2, -0.7)), c1 = on('c1', 0.35, -0.12);
   const cam = handheld(camPath([
-    { t: -1, pos: [-0.3, 0.13, 0.5], look: [0.08, 0.07, 0], fov: 34 }, { t: 5, pos: [-0.02, 0.2, 0.5], look: [0.09, 0.04, 0.01] }, { t: 9.3, pos: [0.16, 0.2, 0.47], look: [0.07, 0.03, 0.03], fov: 34 },
+    { t: -1, pos: [-0.3, 0.3, 0.5], look: [0.08, 0.03, 0], fov: 34 }, { t: 5, pos: [-0.02, 0.34, 0.48], look: [0.09, 0.012, 0.01] }, { t: 9.3, pos: [0.14, 0.32, 0.45], look: [0.07, 0.01, 0.03], fov: 34 },
     { t: 11.6, pos: [0.03, 0.055, 0.35], look: [-0.012, 0.0115, 0.185], fov: 24 }, { t: 16, pos: [-0.012, 0.045, 0.325], look: [-0.0145, 0.0105, 0.185], fov: 23 }], t), t, 0.08);
   return <>
-    <Stage3D cam={{ ...cam, near: 0.02 }} q={0.62} shadows exposure={1.3} bg={BLACK} fog={[BLACK, 0.7, 1.35]} envRot={60 + t * 7} envIntensity={mix(2.1, 1.1, k)}>
+    <Stage3D cam={{ ...cam, near: 0.02 }} q={0.62} shadows exposure={1.3} bg={BLACK} fog={[BLACK, mix(0.9, 0.7, k), mix(2.4, 1.35, k)]} envRot={60 + t * 7} envIntensity={mix(2.3, 1.1, k)}>
       <LampLight pos={[0.36, 0.56, 0.42]} t={t} castShadow intensity={mix(0.4, 0.05, k)} flame={false} color={KEY} flicker={0.04} />
+      <pointLight position={[-0.1, 0.42, 0.5]} color="#ffe9c0" intensity={0.16 * (1 - k)} distance={2} decay={2} />
       <pointLight position={[0.05, 0.05, 0.31]} color={KEY} intensity={0.03 * k} distance={0.5} decay={2} /><pointLight position={[-0.07, 0.05, 0.13]} color="#ffbe6a" intensity={0.018 * k} distance={0.3} decay={2} />
       <Floor size={[4, 4]} mat="teak" position={[0, -0.004, 0]} receiveShadow /><Cloth />
-      <CoinPour kind="tanka" count={210} u={clamp01((t + 1.1) / 7.2)} fall={0.07} from={[-0.05, 0.5, -0.04]} to={[-0.06, 0.001, -0.03]} />
-      <CoinPour kind="varaha" count={170} u={clamp01((t + 0.3) / 7.2)} fall={0.07} from={[0.0, 0.5, -0.2]} to={[0.03, 0.001, -0.17]} /><CoinPile kind="roman" count={26} max={26} position={[-0.21, 0.001, 0.05]} />
+      <group ref={paleGold}><CoinPour kind="tanka" count={210} u={clamp01((t + 1.1) / 7.2)} fall={0.07} from={[-0.05, 0.5, -0.04]} to={[-0.06, 0.001, -0.03]} />
+      <CoinPour kind="varaha" count={170} u={clamp01((t + 0.3) / 7.2)} fall={0.07} from={[0.0, 0.5, -0.2]} to={[0.03, 0.001, -0.17]} /><CoinPile kind="roman" count={26} max={26} position={[-0.21, 0.001, 0.05]} /></group>
       <GoldCoin kind="roman" position={[R[0], R[1], R[2]]} tilt={mix(0, 82, up)} spin={mix(30, -4, up) + (t > 9 ? (t - 9) * 4 : 0)} />
       <GoldCoin kind="tanka" position={[0.075, 0.001, 0.13]} spin={40} /><GoldCoin kind="varaha" position={[0.12, 0.001, 0.19]} spin={10} /><Marigold position={[-0.2, 0.001, 0.17]} /><Marigold position={[-0.165, 0.001, 0.195]} color="yellow" />
       <Dust t={t} light={[0.2, 0.3, 0.2]} centre={[0, 0.2, 0]} size={[0.8, 0.4, 0.4]} count={70} mote={0.0024} reach={0.4} />
     </Stage3D>
-    <Box x={0} y={0} w={W} h={H} style={{ opacity: 1 - k, background: 'linear-gradient(270deg, rgba(4,3,2,0.72) 0%, rgba(4,3,2,0.5) 34%, rgba(4,3,2,0) 56%)' }} />
+    <Box x={0} y={0} w={W} h={H} style={{ opacity: 1 - k, background: 'linear-gradient(270deg, rgba(4,3,2,0.7) 0%, rgba(4,3,2,0.56) 24%, rgba(4,3,2,0.36) 44%, rgba(4,3,2,0.14) 62%, rgba(4,3,2,0) 82%)' }} />
     <Box x={0} y={0} w={W} h={H} style={{ opacity: k, background: 'radial-gradient(1000px 820px at 1100px 580px, rgba(4,3,2,0) 26%, rgba(4,3,2,0.72) 100%)' }} />
     <Box x={0} y={0} w={W} h={H} style={{ background: 'linear-gradient(180deg, rgba(4,3,2,0.86) 0%, rgba(4,3,2,0.6) 9%, rgba(4,3,2,0) 24%)' }} />
     <Box x={1130} y={300} w={730}>

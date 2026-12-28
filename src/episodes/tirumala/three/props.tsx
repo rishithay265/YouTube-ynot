@@ -567,6 +567,18 @@ const coinMat = (f: Face): THREE.Material => {
   return relief(`coin|${f}`, { N: 512, wrap: false, draw: FACE[f], blur: 2, k: f === 'steel' || f === 'modern' ? 0.9 : 1.5, metal: 1, rough: gold ? 0.36 : 0.33, env: gold ? 1.5 : 1.35, mottle: gold ? 0.16 : 0.1,
     low: gold ? [128, 72, 18] : f === 'steel' ? [96, 94, 90] : [112, 78, 30], mid: gold ? [226, 158, 58] : f === 'steel' ? [186, 184, 178] : [200, 152, 74], high: gold ? [255, 208, 112] : f === 'steel' ? [226, 224, 218] : [236, 196, 116] });
 };
+/** The coin material that also shines by itself (glow 0..1, in steps of 0.05). It is lit from the upper front left inside the shader, so that tilted
+ *  coins still differ from each other and the relief stays readable. glow 0 gives the normal material itself, untouched. */
+const coinMatGlow = (f: Face, glow = 0): THREE.Material => {
+  const q = Math.round(clamp01(glow) * 20) / 20, base = coinMat(f) as THREE.MeshStandardMaterial; if (q <= 0) return base;
+  return plain(`coinglow|${f}|${q}`, () => {
+    const m = base.clone(); m.emissive = new THREE.Color(f === 'steel' ? '#e9e4da' : '#ffe2a2'); m.emissiveMap = base.map; m.emissiveIntensity = 0.9 * q; m.envMapIntensity = base.envMapIntensity * (1 + 0.6 * q);
+    m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      { vec3 gL = normalize((viewMatrix * vec4(-0.45, 0.8, 0.5, 0.0)).xyz), gV = normalize(vViewPosition); float gD = max(dot(normal, gL), 0.0), gS = pow(max(dot(reflect(-gV, normal), gL), 0.0), 14.0);
+        totalEmissiveRadiance *= 0.16 + 0.95 * gD * gD + 1.7 * gS; }`); };
+    m.customProgramCacheKey = () => 'coinglow'; return m;
+  });
+};
 const coinGeo = (f: Face, fine: boolean) => once(`coin|${f}|${fine}`, () => {
   const { r, h } = COINS[f === 'steel' ? 'modern' : f], old = f !== 'steel' && f !== 'modern', seg = fine ? 72 : 22, cup = f === 'tanka' ? 0.0007 : 0;
   const prof: [number, number][] = fine
@@ -584,11 +596,12 @@ export type GoldCoinProps = GroupProps & {
   /** modern only: 'brass' (default) or 'steel' */ metal?: 'brass' | 'steel';
   /** turn about its own upright axis, degrees */ spin?: number;
   /** degrees: 0 = lying flat, 90 = standing on its edge with the face toward +Z */ tilt?: number;
+  /** 0..1 (0): the coins also shine by themselves, so that gold stays bright and warm in weak light (dark hall 0.5 to 0.8, daylit counting hall 0.6 to 0.9). Not a light: it does not light what is around */ glow?: number;
 };
 /** One coin. It rests on the origin at every tilt (the lowest point of its rim touches y = 0). */
-export const GoldCoin: React.FC<GoldCoinProps> = ({ kind = 'tanka', metal = 'brass', spin = 0, tilt = 0, ...rest }) => {
+export const GoldCoin: React.FC<GoldCoinProps> = ({ kind = 'tanka', metal = 'brass', spin = 0, tilt = 0, glow = 0, ...rest }) => {
   const f: Face = kind === 'modern' && metal === 'steel' ? 'steel' : kind, { r, h } = COINS[kind], a = tilt * DEG;
-  return <group {...rest}><group position={[0, Math.abs(Math.sin(a)) * r + Math.abs(Math.cos(a)) * h * 0.5, 0]} rotation={[0, spin * DEG, 0]}><Me g={coinGeo(f, true)} m={coinMat(f)} rotation={[a, 0, 0]} /></group></group>;
+  return <group {...rest}><group position={[0, Math.abs(Math.sin(a)) * r + Math.abs(Math.cos(a)) * h * 0.5, 0]} rotation={[0, spin * DEG, 0]}><Me g={coinGeo(f, true)} m={coinMatGlow(f, glow)} rotation={[a, 0, 0]} /></group></group>;
 };
 const heaps = new Map<string, Copy[]>();
 /** coins dropped one by one on a height map; each comes to rest on what lies below it, so any first part of the list is a proper heap */
@@ -609,23 +622,24 @@ const heap = (kind: CoinKind, max: number, spread: number, seed: number): Copy[]
   heaps.set(key, out); return out;
 };
 /** draws a list of coins; modern ones are split into brass and steel (every third is steel) */
-const CoinSet: React.FC<{ kind: CoinKind; items: Copy[]; max: number }> = ({ kind, items, max }) => {
+const CoinSet: React.FC<{ kind: CoinKind; items: Copy[]; max: number; glow?: number }> = ({ kind, items, max, glow = 0 }) => {
   const fine = max <= 40;
-  if (kind !== 'modern') return <Many g={coinGeo(kind, fine)} m={coinMat(kind)} items={items} max={max} />;
-  return <><Many g={coinGeo('modern', fine)} m={coinMat('modern')} items={items.filter((_, i) => i % 5 < 2)} max={max} /><Many g={coinGeo('steel', fine)} m={coinMat('steel')} items={items.filter((_, i) => i % 5 >= 2)} max={max} /></>;
+  if (kind !== 'modern') return <Many g={coinGeo(kind, fine)} m={coinMatGlow(kind, glow)} items={items} max={max} />;
+  return <><Many g={coinGeo('modern', fine)} m={coinMatGlow('modern', glow)} items={items.filter((_, i) => i % 5 < 2)} max={max} /><Many g={coinGeo('steel', fine)} m={coinMatGlow('steel', glow)} items={items.filter((_, i) => i % 5 >= 2)} max={max} /></>;
 };
 export type CoinPileProps = GroupProps & {
   /** coins shown now; may be animated from 0 up to max */ count?: number;
   /** size of the full heap; keep it constant during a shot (default: count rounded up when count is fixed) */ max?: number;
   kind?: CoinKind;
   /** radius of the heap in metres (default follows count and kind) */ spread?: number;
+  /** 0..1 (0): the coins also shine by themselves, so that gold stays bright and warm in weak light (dark hall 0.5 to 0.8, daylit counting hall 0.6 to 0.9). Not a light: it does not light what is around */ glow?: number;
   seed?: number;
 };
 /** A natural heap of coins on its origin. */
-export const CoinPile: React.FC<CoinPileProps> = ({ count = 200, max, kind = 'tanka', spread, seed = 1, ...rest }) => {
+export const CoinPile: React.FC<CoinPileProps> = ({ count = 200, max, kind = 'tanka', spread, glow = 0, seed = 1, ...rest }) => {
   const M = Math.max(1, Math.round(max ?? Math.ceil(count))), all = heap(kind, M, spread ?? COINS[kind].r * 0.62 * Math.sqrt(M), seed), n = Math.min(M, Math.max(0, count)), k = Math.floor(n), items = all.slice(0, k);
   if (n > k && all[k]) items.push({ ...all[k], p: [all[k].p[0], all[k].p[1] + (1 - (n - k)) * 0.02, all[k].p[2]] });
-  return <group {...rest}><CoinSet kind={kind} items={items} max={M} /></group>;
+  return <group {...rest}><CoinSet kind={kind} items={items} max={M} glow={glow} /></group>;
 };
 /** A stack of n coins (a fraction lets the last one come down). lean = degrees the whole stack leans toward +X. Origin = bottom centre. */
 export const CoinStack: React.FC<GroupProps & { n?: number; max?: number; lean?: number; kind?: CoinKind; seed?: number }> = ({ n = 12, max, lean = 0, kind = 'tanka', seed = 1, ...rest }) => {
@@ -640,10 +654,11 @@ export type CoinPourProps = GroupProps & {
   /** point the coins come from, and centre of the heap on the surface (metres, in the prop's own space) */ from?: V3; to?: V3;
   kind?: CoinKind; spread?: number;
   /** part of u that one coin needs to fall (default 0.14; for a real-looking fall choose 0.45 s / length of the pour in seconds) */ fall?: number;
+  /** 0..1 (0): the coins also shine by themselves, so that gold stays bright and warm in weak light (dark hall 0.5 to 0.8, daylit counting hall 0.6 to 0.9). Not a light: it does not light what is around */ glow?: number;
   seed?: number;
 };
 /** Coins falling in an arc from `from`, bouncing and coming to rest as a growing heap at `to`. A pure function of u. */
-export const CoinPour: React.FC<CoinPourProps> = ({ u, count = 220, from = [0.1, 0.4, 0], to = [0, 0, 0], kind = 'tanka', spread, fall = 0.14, seed = 1, ...rest }) => {
+export const CoinPour: React.FC<CoinPourProps> = ({ u, count = 220, from = [0.1, 0.4, 0], to = [0, 0, 0], kind = 'tanka', spread, fall = 0.14, glow = 0, seed = 1, ...rest }) => {
   const M = Math.max(1, Math.round(count)), all = heap(kind, M, spread ?? COINS[kind].r * 0.62 * Math.sqrt(M), seed), R = COINS[kind].r, items: Copy[] = [], span = 1 - fall * 1.75;
   for (let i = 0; i < M; i++) {
     const r = rng(seed * 1009 + i * 13), t0 = span * ((i + r() * 0.9) / M), s = (u - t0) / fall, e = all[i];
@@ -658,7 +673,7 @@ export const CoinPour: React.FC<CoinPourProps> = ({ u, count = 220, from = [0.1,
     const wob2 = s > 1 ? 0.3 * Math.max(0, 1.75 - s) * Math.sin(s * 40 + i) : 0;
     items.push({ p, r: [rot[0] + spin[0] * k + wob2, rot[1] + spin[1] * k, rot[2] + spin[2] * k + wob2 * 0.6], s: e.s });
   }
-  return <group {...rest}><CoinSet kind={kind} items={items} max={M} /></group>;
+  return <group {...rest}><CoinSet kind={kind} items={items} max={M} glow={glow} /></group>;
 };
 
 // ── 3. the old hundi and its gongs ───────────────────────────────────────────────────────────────────────────────────

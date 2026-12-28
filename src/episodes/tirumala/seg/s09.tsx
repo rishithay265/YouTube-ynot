@@ -3,8 +3,8 @@ import * as THREE from 'three';
 import type { Scene, SceneMeta } from '../shell';
 import { Art, Bd, Box, C, Chip, Counter, FONT, Ground, H, Hd, Icon, OldSheet, Rv, Tag, Ui, Volume, W, YearRibbon, backOut, clamp, easeOut, lerp, seeded, shadow, smooth, type ArtId } from '../kit';
 import { Glow, LampLight, Stage3D, camPath, clamp01, handheld, mix, ss, type Cam as Cam3 } from '../three/base';
-import { COUNTING_STAGE, CountingFloor, DESK_STAGE, DeskTop, HALL_STAGE, HILLS_STAGE, HillsDawn, PILLARED_HALL, PillaredHall } from '../three/sets';
-import { Diya, KeyBunch, Ledger, ringDown } from '../three/props';
+import { COUNTING, COUNTING_STAGE, CountingFloor, DESK_STAGE, DeskTop, HALL_STAGE, HILLS_STAGE, HillsDawn, PILLARED_HALL, PillaredHall } from '../three/sets';
+import { Diya, KeyBunch, Ledger, Marigold, ringDown } from '../three/props';
 
 // Segment 09: paragraphs 59..68. The counting of the gifts (daylight, white cotton), one day in numbers, and then the quiet half of the
 // film: the accounts are read out in the morning, and to whom. The seat is empty while the question is open (17); the Lord is there with
@@ -52,8 +52,8 @@ const Motes: React.FC<{ T: number; n?: number; k?: number; at?: [number, number]
 };
 /** a few petals that fall slowly. off = circles [x, y, r] on the frame that they fade away from (faces, hands) */
 const PETAL = [['#ffd9e2', '#e77a99'], ['#fffdf2', '#e9d9ae'], ['#ffd873', '#e08a1c']];
-const Petals: React.FC<{ T: number; n?: number; k?: number; seed?: number; cols?: number[]; off?: [number, number, number][] }> = ({ T, n = 12, k = 1, seed = 7, cols = [0, 1, 2], off = [] }) => {
-  const g = React.useMemo(() => { const r = seeded(seed); return Array.from({ length: n }, (_, i) => ({ x: r(), y: r(), z: i % 8 === 7 ? 2.3 : 0.9 + r() * 0.5, ph: r() * 6.28, s: 0.7 + r() * 0.6, c: PETAL[cols[Math.floor(r() * cols.length)]] })); }, [n, seed]); // eslint-disable-line
+const Petals: React.FC<{ T: number; n?: number; k?: number; seed?: number; cols?: number[]; off?: [number, number, number][]; big?: boolean }> = ({ T, n = 12, k = 1, seed = 7, cols = [0, 1, 2], off = [], big = true }) => {
+  const g = React.useMemo(() => { const r = seeded(seed); return Array.from({ length: n }, (_, i) => ({ x: r(), y: r(), z: big && i % 8 === 7 ? 2.3 : 0.9 + r() * 0.5, ph: r() * 6.28, s: 0.7 + r() * 0.6, c: PETAL[cols[Math.floor(r() * cols.length)]] })); }, [n, seed]); // eslint-disable-line
   return <div style={{ ...full, overflow: 'hidden' }}>{g.map((q, i) => {
     const y = (((q.y + T * 0.05 * q.z) % 1.2) - 0.1) * H, x = (((q.x + 0.035 * Math.sin(T * 0.6 * q.s + q.ph)) % 1) + 1) % 1 * W, s = 23 * q.z * q.s;
     const away = off.reduce((m, [a, b, R]) => Math.min(m, clamp((Math.hypot(x - a, y - b) - R) / 50)), 1), o = k * (q.z > 2 ? 0.5 : 0.92) * away; if (o <= 0.01) return null;
@@ -67,15 +67,15 @@ const Sun: React.FC<{ T: number; k?: number }> = ({ T, k = 0.3 }) => <div style=
 /** quiet words for the second half: no card, they only breathe in and out. x, y = top-left */
 const Say: React.FC<{ p: number; out?: number; x: number; y: number; w?: number; s?: number; c?: string; font?: string; lh?: number; center?: boolean; children: React.ReactNode }> = ({ p, out = 0, x, y, w = 1000, s = 60, c = C.cream, font = FONT.body, lh = 1.5, center, children }) => {
   const o = smooth(clamp(p)) * (1 - smooth(clamp(out))); if (o <= 0) return null;
-  return <div style={{ position: 'absolute', left: x, top: y + (1 - easeOut(p)) * 14, width: w, textAlign: center ? 'center' : 'left', fontFamily: font, fontWeight: 700, fontSize: s, lineHeight: lh, color: c, opacity: o, textShadow: shadow }}>{children}</div>;
+  return <div style={{ position: 'absolute', left: x, top: y + (1 - easeOut(p)) * 14, width: w, textAlign: center ? 'center' : 'left', fontFamily: font, fontWeight: font === FONT.head ? 400 : 700, fontSize: s, lineHeight: lh, color: c, opacity: o, textShadow: shadow }}>{children}</div>;
 };
 const GoldRule: React.FC<{ p: number; x: number; y: number; w?: number }> = ({ p, x, y, w = 150 }) => p <= 0 ? null : <div style={{ position: 'absolute', left: x, top: y, width: w * easeOut(p), height: 3, background: `linear-gradient(90deg, ${C.gold}, rgba(231,178,74,0.1))` }} />;
 /** a hundi tied up in its white cloth, drawn. Origin = middle of its foot, 100 wide, about 150 high */
 const Bundle: React.FC<{ x?: number; y?: number; s?: number; o?: number; r?: number }> = ({ x = 0, y = 0, s = 1, o = 1, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} opacity={o}>
-  <path d="M-34 0 C-60 -26 -56 -78 -30 -98 L30 -98 C56 -78 60 -26 34 0 Z" fill="#f4ead2" stroke="#6b4a24" strokeWidth={3} />
+  <path d="M-36 0 C-70 -24 -66 -78 -28 -100 L28 -100 C66 -78 70 -24 36 0 Z" fill="#efe2c4" stroke="#5a3c1c" strokeWidth={3} /><path d="M8 -2 C40 -20 44 -70 22 -98 L28 -100 C66 -78 70 -24 36 0 Z" fill="#c7ae7e" opacity={0.7} />
   <path d="M-8 -98 C-30 -40 -26 -20 -18 -2 M10 -98 C30 -50 26 -20 20 -2 M0 -96 V-4 M-28 -96 C-46 -60 -44 -30 -34 -6 M28 -96 C46 -60 44 -30 34 -6" stroke="#cbb68c" strokeWidth={3} fill="none" />
-  <path d="M-30 -98 C-20 -112 -14 -112 -12 -120 C-24 -132 -18 -146 0 -150 C18 -146 24 -132 12 -120 C14 -112 20 -112 30 -98 Z" fill="#fbf4e2" stroke="#6b4a24" strokeWidth={3} />
-  <path d="M-16 -118 H16" stroke="#a4281c" strokeWidth={8} strokeLinecap="round" />
+  <path d="M-28 -100 C-16 -110 -12 -114 -9 -122 C-14 -128 -20 -134 -25 -142 Q-16 -140 -12 -147 Q-5 -141 0 -148 Q6 -141 13 -146 Q17 -139 25 -141 C20 -133 14 -128 9 -122 C12 -114 16 -110 28 -100 Z" fill="#fbf4e2" stroke="#5a3c1c" strokeWidth={3} strokeLinejoin="round" />
+  <path d="M-13 -113 Q0 -107 13 -113" stroke="#a4281c" strokeWidth={8} strokeLinecap="round" fill="none" />
 </g>;
 
 // ── p59 the counting ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -106,54 +106,93 @@ const counting: Scene = ({ t, on }) => {
 const rows: Scene = ({ t, d, T, on }) => {
   const c = cam2([0.432, 0.36, 1.17], [0.5, 0.5, 1.0], smooth(t / (d + 0.3)));
   return <><Art id="16_counting_hall" from={c} vig={0.12} /><Sun T={T} k={0.32} />
-    <Box x={110} y={330} w={760}><Rv p={on('n', 0.5)}><Hd s={128} c={C.maroon} style={{ lineHeight: 1.25, whiteSpace: 'nowrap' }}>దాదాపు 600</Hd></Rv><Rv p={on('n', 0.5, 0.25)}><Hd s={84} c={C.ink}>మంది</Hd></Rv><div style={{ marginTop: 26 }}><Chip p={on('shift', 0.45)} s={52}>వంతుల వారీగా</Chip></div></Box></>;
+    <Box x={110} y={330} w={760} style={{ opacity: clamp((d - 0.05 - t) / 0.3) }}><Rv p={on('n', 0.5)}><Hd s={128} c={C.maroon} style={{ lineHeight: 1.25, whiteSpace: 'nowrap' }}>దాదాపు 600</Hd></Rv><Rv p={on('n', 0.5, 0.25)}><Hd s={84} c={C.ink}>మంది</Hd></Rv><div style={{ marginTop: 26 }}><Chip p={on('shift', 0.45)} s={52}>వంతుల వారీగా</Chip></div></Box></>;
 };
 
-/** The vessel's way to the new building, on one long drawn street: the camera shows the building, goes back to the start, then rides with the lorry. */
+/** The same painting runs on (no cut): the camera walks up the hall to its far end while the date of the new building stands on the bare wall. */
+const newHall: Scene = ({ t, d, T, on }) => {
+  const c = cam2([0.5, 0.5, 1.0], [0.36, 0.1, 1.5], smooth(t / (d + 0.4)));
+  return <><Art id="16_counting_hall" from={c} vig={0.12} /><Sun T={T} k={0.32} />
+    <Box x={110} y={290} w={860} style={{ opacity: clamp((d - 0.05 - t) / 0.3) }}><Rv p={(t - 0.25) / 0.5}><Hd s={108} c={C.maroon} style={{ lineHeight: 1.3, whiteSpace: 'nowrap' }}>2023 ఫిబ్రవరి 5</Hd></Rv>
+      <Rv p={on('bld', 0.5, -0.1)}><Hd s={78} c={C.ink} style={{ lineHeight: 1.4, whiteSpace: 'nowrap' }}>నుంచి కొత్త భవనంలో<br />లెక్కింపు</Hd></Rv></Box></>;
+};
+
+/** a dark, uneven roadside tree */
+const Tree: React.FC<{ x: number; y: number; s: number; seed: number; T: number }> = ({ x, y, s, seed, T }) => {
+  const g = React.useMemo(() => { const r = seeded(seed); return Array.from({ length: 30 }, (_, i) => { const a = r() * 6.28, q = Math.sqrt(r()), l = Math.floor(i / 10); return { x: Math.cos(a) * q * (128 - l * 22) - l * 13, y: -232 + Math.sin(a) * q * (82 - l * 12) - l * 20, r: (46 - l * 11) * (0.7 + r() * 0.6), l }; }); }, [seed]);
+  return <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-13 6 C-8 -60 -10 -90 -34 -170 L-18 -174 C-6 -130 0 -120 2 -110 C8 -140 20 -160 34 -178 L46 -168 C22 -130 12 -80 16 6 Z" fill="#3d2a1a" />
+    <g transform={`rotate(${0.5 * Math.sin(T * 0.7 + seed)} 0 0)`} filter="url(#s9leaf)">{g.map((c, i) => <circle key={i} cx={c.x} cy={c.y} r={c.r} fill={['#1f3826', '#2f5233', '#567a3f'][c.l]} opacity={c.l === 2 ? 0.75 : 1} />)}</g></g>;
+};
+/** The vessel's way to the new building, on one long street: it rolls on its trolley into the lift, down, out of the door, up the ramp; then we ride with the lorry. */
 const lorry: Scene = ({ t, T, on }) => {
-  const back = smooth(on('hundi', 1.25)), lift = smooth(on('sfx_swoosh', 1.35, 0.1)), load = smooth(on('van', 1.0, 0.25)), go = on('go', 3.4), g = go * go * (3 - 2 * go);
-  const vx = lerp(1010, 2440, g), G = 850, shaft = 700, zoom = lerp(lerp(1, 1.12, back), 1, g);
-  const cx = lerp(lerp(2760 - 10 * t, 850, back), vx + 330, clamp(g * 1.25)), X = (x: number) => (x - cx) * zoom + W / 2, Y = (y: number) => (y - 620) * zoom + 600;
-  const bx = lerp(lerp(430, shaft, smooth(on('hundi', 1.1, 0.75))), vx - 40, load), by = lerp(lerp(462, 790, lift), 752, load), hills = (k: number, y: number, a: number, f: string, sd: number) => { const r = seeded(sd); let p = `M-200 1100 L-200 ${y}`; for (let i = 0; i < 16; i++) p += ` Q ${-200 + i * 170 + 85} ${y - a * (0.5 + r())} ${-200 + (i + 1) * 170} ${y - a * 0.3 * r()}`; return <path d={`${p} L2700 1100 Z`} fill={f} transform={`translate(${-(cx - 800) * k} 0)`} />; };
-  const wheel = (x: number) => <g transform={`translate(${x} 846) rotate(${(vx - 1010) * 1.5})`}><circle r={39} fill="#1c1713" /><circle r={21} fill="#b9b2a3" /><path d="M-19 0 H19 M0 -19 V19" stroke="#5b5348" strokeWidth={6} /></g>;
+  const roll = smooth((t - 0.2) / 1.2), lift = smooth(on('sfx_swoosh', 1.2)), load = smooth(on('van', 1.4, -0.05)), shut = smooth(on('go', 0.55, -0.1)), go = on('go', 3.0, 0.4), g = go * go * (3 - 2 * go);
+  const G = 850, shaft = 700, vx0 = 1130, vx = lerp(vx0, 2500, g), zoom = lerp(1.12 + 0.012 * t, 1, g), cx = lerp(850, vx + 330, clamp(g * 1.25));
+  const X = (x: number) => (x - cx) * zoom + W / 2, Y = (y: number) => (y - 620) * zoom + 600;
+  // the trolley always stands on something: upper floor, lift floor, ground, ramp, lorry floor
+  const rear = vx0 - 150, deck = 814, foot = 862, cage = lerp(462, G, lift), inLorry = go > 0;
+  const tx = inLorry ? vx - 30 : lerp(lerp(400, shaft, roll), vx0 - 30, load), ty = load > 0 ? lerp(G, deck, clamp((tx - foot) / (rear - foot))) : lift > 0 ? cage : 462, tilt = load > 0 && tx > foot - 20 && tx < rear + 20 ? -15 * Math.sin(Math.PI * clamp((tx - foot + 20) / (rear - foot + 40))) : 0;
+  const bump = go > 0 && go < 1 ? 1.4 * Math.sin(T * 21) : 0, spin = (tx * 57.3) / 9;
+  const load3d = <g transform={`translate(${tx} ${ty + (inLorry ? bump : 0)}) rotate(${tilt})`}><Bundle y={-27} s={0.92} /><rect x={-48} y={-29} width={96} height={10} rx={3} fill="#6d4a26" stroke="#2f1d0d" strokeWidth={2.5} />{[-34, 34].map((w) => <g key={w} transform={`translate(${w} -10) rotate(${spin})`}><circle r={9.5} fill="#241a12" /><path d="M-6 0 H6 M0 -6 V6" stroke="#b9a37a" strokeWidth={2.5} /></g>)}</g>;
+  const wheel = (x: number) => <g transform={`translate(${x} 0) rotate(${((vx - vx0) * 57.3) / 39})`}><circle r={39} fill="#191512" /><circle r={31} fill="none" stroke="#3b332b" strokeWidth={3} /><circle r={21} fill="#a59c8b" stroke="#4a4238" strokeWidth={4} />{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={13 * Math.cos((a * Math.PI) / 180)} cy={13 * Math.sin((a * Math.PI) / 180)} r={3} fill="#4a4238" />)}</g>;
+  const ramp = lerp(163, 270, shut);           // degrees: lies on the ground, then folds up and closes the back
   return <>
-    <div style={{ ...full, background: 'linear-gradient(180deg, #f3c98a 0%, #f7deb0 42%, #e6cf9a 78%)' }} />
+    <div style={{ ...full, filter: 'blur(5px) sepia(0.35) saturate(0.95) brightness(0.93)', transform: 'scale(1.02)' }}><Art id="21_village_temple" from={[0.262 + 0.05 * ((cx - 850) / 1920), 0.5, 1.98]} vig={0} /></div>
+    <div style={{ ...full, background: 'linear-gradient(180deg, rgba(255,226,170,0) 30%, rgba(255,226,176,0.42) 74%)' }} />
     <svg width={W} height={H} style={full}>
-      <circle cx={1500 - cx * 0.05} cy={300} r={78} fill="#fff1c9" opacity={0.9} />
-      {hills(0.1, 640, 190, '#b9b98a', 4)}{hills(0.2, 720, 150, '#87985f', 9)}{hills(0.34, 780, 80, '#5d7a49', 15)}
+      <defs>
+        <radialGradient id="s9warm" cx="0.5" cy="0.12" r="0.95"><stop offset="0" stopColor="#ffcf78" stopOpacity="0.72" /><stop offset="0.5" stopColor="#e09a44" stopOpacity="0.2" /><stop offset="1" stopColor="#2a1509" stopOpacity="0.4" /></radialGradient>
+        {([['s9new', '#fdf4e0', '#cdbb98', 0, 1], ['s9old', '#d8bb8b', '#9a7446', 1, 1], ['s9road', '#a8926f', '#5a4a38', 0, 1], ['s9cab', '#54976a', '#25503a', 0, 1], ['s9cur', '#3f7650', '#1f4430', 0, 1], ['s9in', '#33261a', '#6a5236', 0, 1], ['s9roof', '#a8623a', '#6d3720', 0, 1], ['s9col', '#6e4a28', '#b58a54', 1, 0]] as const).map(([id, a, b, x, y]) => <linearGradient key={id} id={id} x1="0" y1="0" x2={x} y2={y}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>)}
+        {/* paint: uneven washes and edges that are not ruler-straight, so that the drawing sits with the paintings */}
+        <filter id="s9paint" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves={4} seed={4} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={6} xChannelSelector="R" yChannelSelector="G" result="g" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.13  0 0 0 0 0.05  0 1.3 0 0 -0.52" result="w" /><feComposite in="w" in2="g" operator="in" result="wash" /><feMerge><feMergeNode in="g" /><feMergeNode in="wash" /></feMerge></filter>
+        <filter id="s9clean" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves={3} seed={4} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={5} xChannelSelector="R" yChannelSelector="G" result="g" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.12  0 0.6 0 0 -0.2" result="w" /><feComposite in="w" in2="g" operator="in" result="wash" /><feMerge><feMergeNode in="g" /><feMergeNode in="wash" /></feMerge></filter>
+        <filter id="s9leaf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={3} seed={9} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={38} xChannelSelector="R" yChannelSelector="G" /></filter>
+      </defs>
       <g transform={`translate(${W / 2} 600) scale(${zoom}) translate(${-cx} -620)`}>
-        <rect x={-900} y={G} width={5200} height={600} fill="#8f7d63" /><rect x={-900} y={G} width={5200} height={10} fill="#6f5f49" />
-        {Array.from({ length: 34 }, (_, i) => <rect key={i} x={-800 + i * 150} y={G + 92} width={76} height={9} fill="#e9d9b4" opacity={0.75} />)}
+        {[-60, 1500, 1700, 2010, 2380, 3700].map((x, i) => <Tree key={x} x={x} y={G - 2} s={[1.15, 0.95, 1.25, 1.05, 1.2, 1.2][i]} seed={i + 3} T={T} />)}
+        <g filter="url(#s9paint)"><rect x={cx - 1050} y={G} width={2100} height={420} fill="url(#s9road)" /></g>
+        <rect x={cx - 1050} y={G} width={2100} height={60} fill="url(#s9warm)" opacity={0.35} />
+        {Array.from({ length: 34 }, (_, i) => <path key={i} d={`M${-800 + i * 150} ${G + 104} h78 l-7 11 h-78 Z`} fill="#eadbb8" opacity={0.6} />)}
         {/* the first building, cut open */}
-        <rect x={150} y={250} width={690} height={600} fill="#c9a877" stroke="#5a3c1e" strokeWidth={7} /><rect x={120} y={222} width={750} height={36} fill="#a47d49" stroke="#5a3c1e" strokeWidth={6} />
-        <rect x={186} y={292} width={418} height={160} fill="#6a4526" /><rect x={186} y={292} width={418} height={160} fill="url(#s9warm)" /><rect x={186} y={500} width={418} height={320} fill="#7b5531" /><rect x={186} y={500} width={418} height={320} fill="url(#s9warm)" opacity={0.6} />
-        {[250, 400, 550].map((x) => <g key={x}><rect x={x - 13} y={500} width={26} height={320} fill="#9a7042" /><rect x={x - 22} y={500} width={44} height={20} fill="#b58a54" /></g>)}
-        <rect x={shaft - 74} y={292} width={148} height={558} fill="#2c2119" stroke="#e7b24a" strokeWidth={5} />
-        {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${shaft - 66} ${330 + i * 60} h14 M${shaft + 52} ${330 + i * 60} h14`} stroke="#8f7650" strokeWidth={5} />)}
-        <path d={`M${shaft - 26} 292 V${by - 150} M${shaft + 26} 292 V${by - 150}`} stroke="#d8c7a0" strokeWidth={4} opacity={load > 0.02 ? 0.35 : 1} />
-        {(() => { const cy = load > 0.02 ? 790 : lerp(462, 790, lift); return <g><rect x={shaft - 62} y={cy - 162} width={124} height={172} fill="rgba(255,226,160,0.16)" stroke="#d8c7a0" strokeWidth={5} /><rect x={shaft - 66} y={cy} width={132} height={13} fill="#d8c7a0" /></g>; })()}
-        <rect x={774} y={640} width={66} height={210} fill="#2c2119" />
-        <defs><radialGradient id="s9warm" cx="0.5" cy="0.2" r="0.9"><stop offset="0" stopColor="#ffd27a" stopOpacity="0.62" /><stop offset="1" stopColor="#ffd27a" stopOpacity="0" /></radialGradient>
-          <linearGradient id="s9new" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="1" stopColor="#e6dbc4" /></linearGradient></defs>
-        {/* the new building */}
-        <g><rect x={2620} y={360} width={980} height={490} fill="url(#s9new)" stroke="#6b5a40" strokeWidth={6} /><rect x={2590} y={332} width={1040} height={34} fill="#3f6b4a" /><rect x={2620} y={590} width={980} height={16} fill="#3f6b4a" opacity={0.75} />
-          {[0, 1, 2, 3, 4, 5].map((i) => [410, 640].map((y, j) => j && (i === 0) ? null : <g key={`${i}${j}`}><rect x={2668 + i * 154} y={y} width={106} height={132} fill="#ffe3a0" stroke="#6b5a40" strokeWidth={5} /><path d={`M${2721 + i * 154} ${y} v132 M${2668 + i * 154} ${y + 62} h106`} stroke="#6b5a40" strokeWidth={4} /><rect x={2668 + i * 154} y={y} width={106} height={132} fill="#fff6d8" opacity={0.35 + 0.35 * Math.sin(T * 0.8 + i)} /></g>))}
-          <rect x={2650} y={632} width={138} height={218} fill="#4a3a28" /></g>
-        {[1240, 1530, 1900, 2210, 2500, 3760].map((x, i) => <g key={x} transform={`translate(${x} ${G})`}><path d="M-9 0 L-5 -170 H5 L9 0 Z" fill="#6b4a2a" />{[[0, -210, 78], [-52, -170, 54], [54, -176, 58]].map(([a, b, r]) => <circle key={a} cx={a + 3 * Math.sin(T + i)} cy={b} r={r} fill={i % 2 ? '#4d7440' : '#5b8448'} />)}</g>)}
-        {/* lorry: the body is open at the back until the vessel is in */}
-        <g transform={`translate(0 ${go > 0 && go < 1 ? 1.6 * Math.sin(T * 21) : 0})`}>
-          <rect x={vx - 150} y={600} width={300} height={226} rx={8} fill="#5c4a34" />
-          <Bundle x={bx} y={by + (load > 0.6 ? 56 * (load - 0.6) / 0.4 : 0) } />
-          <rect x={vx - 150 + 300 * (1 - smooth(on('go', 0.5, -0.2)))} y={600} width={300 * smooth(on('go', 0.5, -0.2))} height={226} rx={8} fill="#2f5e3f" /><rect x={vx - 156} y={592} width={312} height={16} rx={5} fill="#e7b24a" /><rect x={vx - 156} y={814} width={440} height={20} rx={5} fill="#3a2d1f" />
-          <path d={`M${vx + 160} 826 V660 Q${vx + 160} 648 ${vx + 174} 648 H${vx + 236} L${vx + 282} 734 V826 Z`} fill="#3f7a52" stroke="#1f3a28" strokeWidth={5} /><path d={`M${vx + 182} 668 H${vx + 228} L${vx + 258} 730 H${vx + 182} Z`} fill="#cfe6ec" /><circle cx={vx + 274} cy={780} r={11} fill="#ffe7a0" />
-          {wheel(vx - 84)}{wheel(vx + 212)}
+        <path d={`M846 ${G} L980 ${G + 60} L250 ${G + 60} L144 ${G} Z`} fill="rgba(30,16,6,0.42)" />
+        <g filter="url(#s9paint)">
+          <rect x={150} y={250} width={690} height={600} fill="url(#s9old)" stroke="#4a2f16" strokeWidth={6} />
+          {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M153 ${296 + i * 43} H837 M${190 + (i % 2) * 44} ${296 + i * 43} v43 M${800 - (i % 2) * 26} ${296 + i * 43} v43`} stroke="rgba(74,47,22,0.35)" strokeWidth={2.5} fill="none" />)}
+          <path d="M108 258 L140 206 H850 L882 258 Z" fill="url(#s9roof)" stroke="#4a2212" strokeWidth={5} />{Array.from({ length: 27 }, (_, i) => <path key={i} d={`M${140 + i * 27} 208 L${128 + i * 28} 256`} stroke="rgba(60,24,10,0.45)" strokeWidth={3} />)}
+          <rect x={186} y={280} width={418} height={182} fill="#5d3b1f" /><rect x={186} y={280} width={418} height={182} fill="url(#s9warm)" />
+          <rect x={186} y={506} width={418} height={344} fill="#5d3b1f" /><rect x={186} y={506} width={418} height={344} fill="url(#s9warm)" opacity={0.8} />
+          {[250, 400, 550].map((x) => <g key={x}><rect x={x - 14} y={506} width={28} height={344} fill="url(#s9col)" /><rect x={x - 24} y={506} width={48} height={20} fill="#b58a54" /><rect x={x - 22} y={830} width={44} height={20} fill="#8a6236" /></g>)}
         </g>
+        {[232, 306].map((x, i) => <Bundle key={x} x={x} y={462} s={0.84 - i * 0.05} />)}
+        <rect x={shaft - 74} y={280} width={148} height={570} fill="#21180f" />
+        {/* the two ways through: upper room to lift, lift to street */}
+        <rect x={602} y={288} width={26} height={174} fill="#21180f" /><rect x={772} y={640} width={74} height={210} fill="#21180f" />
+        <path d={`M600 288 H628 M626 280 V288 M626 462 V850 M774 280 V640 H846`} stroke="#d9a94a" strokeWidth={5} fill="none" />
+        {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${shaft - 66} ${326 + i * 60} h14 M${shaft + 52} ${326 + i * 60} h14`} stroke="#8f7650" strokeWidth={4} opacity={0.7} />)}
+        <path d={`M${shaft - 22} 282 V${cage - 176} M${shaft + 22} 282 V${cage - 176}`} stroke="#d8c7a0" strokeWidth={3.5} />
+        <rect x={shaft - 66} y={cage - 178} width={132} height={178} fill="rgba(255,214,140,0.17)" />
+        <path d={`M150 462 H626`} stroke="#3a2410" strokeWidth={6} />
+        {/* lorry, back to front: inside, vessel, curtain and frame */}
+        <ellipse cx={vx + 65} cy={G + 34} rx={265} ry={20} fill="rgba(20,10,4,0.5)" />
+        <g transform={`translate(${vx} ${bump})`}><rect x={-150} y={600} width={300} height={222} fill="url(#s9in)" />{[-90, -30, 30, 90].map((x) => <path key={x} d={`M${x} 604 V814`} stroke="rgba(0,0,0,0.35)" strokeWidth={4} />)}
+          {shut < 1 && <g transform={`translate(-150 816) rotate(${ramp})`}><rect x={0} y={-4} width={lerp(124, 206, shut)} height={9} fill="#8a8274" stroke="#3a332a" strokeWidth={2.5} /></g>}</g>
+        {load3d}
+        <g><rect x={shaft - 68} y={cage - 180} width={136} height={8} fill="#d8c7a0" /><rect x={shaft - 68} y={cage - 1} width={136} height={9} fill="#d8c7a0" />{lift > 0 && lift < 1 && [-60, 60].map((x) => <rect key={x} x={shaft + x - 3} y={cage - 176} width={6} height={176} fill="#d8c7a0" />)}</g>
+        <g filter="url(#s9clean)" opacity={X(3700) < -50 || X(2560) > W + 60 ? 0 : 1}>
+          {/* the new building */}
+          <path d={`M2620 ${G} L2560 ${G + 50} L3600 ${G + 50} L3660 ${G} Z`} fill="rgba(30,16,6,0.35)" />
+          <rect x={2620} y={360} width={980} height={490} fill="url(#s9new)" stroke="#5a4a34" strokeWidth={5} /><rect x={2590} y={326} width={1040} height={40} fill="#3a6247" stroke="#1f3828" strokeWidth={4} /><rect x={2620} y={366} width={980} height={22} fill="rgba(60,40,15,0.28)" /><rect x={2620} y={590} width={980} height={16} fill="#3a6247" /><rect x={2620} y={606} width={980} height={14} fill="rgba(60,40,15,0.25)" /><rect x={2620} y={818} width={980} height={32} fill="#9d8a68" />
+          {[0, 1, 2, 3, 4, 5].map((i) => [410, 640].map((y, j) => j && i === 0 ? null : <g key={`${i}${j}`}><rect x={2662 + i * 154} y={y - 6} width={118} height={144} fill="#7d6a4c" /><rect x={2668 + i * 154} y={y} width={106} height={132} fill={(i + j) % 3 ? '#f3d391' : '#c9b288'} /><path d={`M${2703 + i * 154} ${y} v132 M${2739 + i * 154} ${y} v132 M${2668 + i * 154} ${y + 44} h106`} stroke="#5a4a34" strokeWidth={4} /><path d={`M${2668 + i * 154} ${y} h106 v14 h-106 Z`} fill="rgba(60,30,5,0.35)" /></g>))}
+          <rect x={2648} y={634} width={142} height={216} fill="#33261a" stroke="#5a4a34" strokeWidth={6} /></g>
+        <g transform={`translate(${vx} ${bump})`}>
+          {shut > 0 && <g><rect x={-150 + 300 * (1 - shut)} y={606} width={300 * shut} height={212} fill="url(#s9cur)" />{Array.from({ length: 12 }, (_, i) => { const x = 150 - (i + 0.5) * 25 * shut; return <path key={i} d={`M${x} 608 V816`} stroke="rgba(8,24,14,0.4)" strokeWidth={5} />; })}</g>}
+          <rect x={-156} y={592} width={312} height={17} rx={4} fill="#d6a23e" stroke="#5c3d0e" strokeWidth={3} /><rect x={-156} y={600} width={11} height={222} fill="#c6943a" stroke="#5c3d0e" strokeWidth={2} /><rect x={145} y={600} width={11} height={222} fill="#c6943a" stroke="#5c3d0e" strokeWidth={2} /><rect x={-156} y={814} width={440} height={20} rx={4} fill="#2e2318" stroke="#17100a" strokeWidth={2} />
+          <path d="M160 826 V660 Q160 648 174 648 H236 L282 734 V826 Z" fill="url(#s9cab)" stroke="#17301f" strokeWidth={4} /><path d="M182 668 H228 L258 730 H182 Z" fill="#bcd6d8" stroke="#17301f" strokeWidth={3} /><path d="M190 672 L212 672 L196 726 H188 Z" fill="rgba(255,255,255,0.5)" /><path d="M172 742 H274 M172 742 V820" stroke="rgba(10,30,18,0.5)" strokeWidth={3} fill="none" /><rect x={184} y={752} width={20} height={5} fill="#d6a23e" /><circle cx={274} cy={782} r={10} fill="#ffe7a0" stroke="#5c3d0e" strokeWidth={2} /></g>
+        <g transform={`translate(${vx} 846)`}>{wheel(-84)}{wheel(212)}</g>
       </g>
     </svg>
-    <Vig k={0.34} />
-    <Box x={110} y={190} style={{ opacity: 1 - smooth(on('hundi', 0.5)) }}><Rv p={t / 0.6}><Hd s={104} c={C.maroon} style={{ lineHeight: 1.3 }}>2023 ఫిబ్రవరి 5</Hd></Rv><Rv p={on('bld', 0.5, -0.1)}><Hd s={78} c={C.ink}>నుంచి కొత్త భవనంలో లెక్కింపు</Hd></Rv></Box>
-    {on('sfx_swoosh') > 0 && <div style={{ position: 'absolute', left: X(shaft + 120), top: Y(400), opacity: 1 - clamp(on('van', 0.4) * 1.5) }}><Chip p={on('sfx_swoosh', 0.45)} s={56}>సన్నని లిఫ్టు</Chip></div>}
-    {on('van') > 0 && <div style={{ position: 'absolute', left: X(vx - 150), top: Y(478) }}><Chip p={on('van', 0.45, 0.2)} s={56}>ప్రత్యేక లారీ</Chip></div>}
+    <Vig k={0.42} />
+    {on('sfx_swoosh') > 0 && <div style={{ position: 'absolute', left: X(shaft + 170), top: Y(330), opacity: 1 - clamp(on('van', 0.4) * 1.5) }}><Chip p={on('sfx_swoosh', 0.45)} s={56}>సన్నని లిఫ్టు</Chip></div>}
+    {on('van') > 0 && <div style={{ position: 'absolute', left: X(vx - 150), top: Y(466) }}><Chip p={on('van', 0.45, 0.2)} s={56}>ప్రత్యేక లారీ</Chip></div>}
     <Box x={110} y={876}><Chip p={on('note', 0.5)} s={42} c={C.goldHi}>అప్పటి దేవస్థానం ప్రకటన ప్రకారం</Chip></Box>
   </>;
 };
@@ -167,12 +206,22 @@ const people: Scene = ({ t, d, T, on }) => {
       {([['a', 'దేవస్థానం సిబ్బంది', 'book'], ['b', 'బ్యాంకు సిబ్బంది', 'coin'], ['c', 'స్వచ్ఛంద సేవకులు', 'lamp']] as const).map(([k, w, ic]) => <Chip key={k} hold p={on(k, 0.45)} s={50} c={k === 'c' ? C.goldHi : C.cream}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 18 }}><span style={{ marginTop: -10 }}><Icon k={ic} s={48} c={C.gold} /></span>{w}</span></Chip>)}
     </Box></>;
 };
+/** one stack of n plain brass coins, bright enough to shine on the white cloth */
+const Stack: React.FC<{ n: number; at: [number, number, number] }> = ({ n, at }) => {
+  const g = React.useMemo(() => { const R = 0.0195, H1 = 0.0029, p = [new THREE.Vector2(0.0001, 0)]; for (let i = 0; i < n; i++) p.push(new THREE.Vector2(R * 0.93, i * H1), new THREE.Vector2(R, (i + 0.25) * H1), new THREE.Vector2(R, (i + 0.75) * H1), new THREE.Vector2(R * 0.93, (i + 1) * H1)); p.push(new THREE.Vector2(R * 0.8, n * H1 - 0.0004), new THREE.Vector2(0.0001, n * H1 - 0.0004)); return new THREE.LatheGeometry(p, 30); }, [n]);
+  return n <= 0 ? null : <mesh geometry={g} position={at} castShadow receiveShadow><meshStandardMaterial color="#ffc94f" metalness={0.2} roughness={0.26} emissive="#7a5208" emissiveIntensity={0.5} side={THREE.DoubleSide} flatShading /></mesh>;
+};
 const seva: Scene = ({ t, on }) => {
-  const c = handheld(camPath([{ t: -1, pos: [-0.62, 0.5, 3.62], look: [-1.42, 0.02, 2.66], fov: 38 }, { t: 7, pos: [-1.0, 0.4, 3.42], look: [-1.5, 0.02, 2.66], fov: 36 }], t), t, 0.25);
-  return <><Stage3D shadows {...COUNTING_STAGE} exposure={0.66} q={0.7} cam={c}><CountingFloor t={t + 20} rows={3} pile={false} fill={0.25 + 0.7 * ss(-0.5, 6.4, t)} beams={0.8} /><pointLight position={[-1.6, 0.7, 2.2]} color="#ffc074" intensity={1.1} distance={2.6} decay={1.7} /></Stage3D>
-    <div style={{ ...full, background: 'linear-gradient(180deg, rgba(24,13,6,0.8) 0%, rgba(24,13,6,0.5) 24%, rgba(24,13,6,0) 46%)' }} />
+  const c = handheld(camPath([{ t: -1, pos: [-0.72, 0.5, 3.56], look: [-1.38, 0.05, 2.81], fov: 34 }, { t: 7, pos: [-0.98, 0.38, 3.46], look: [-1.35, 0.03, 2.86], fov: 33 }], t), t, 0.25), S = COUNTING.stacks(0, 1), gold = ss(-0.5, 5.6, t);
+  return <><Stage3D shadows {...COUNTING_STAGE} exposure={0.56} q={0.7} cam={c}><CountingFloor t={t + 20} rows={3} pile={false} fill={0.25 + 0.7 * ss(-0.5, 6.4, t)} beams={0.8} />
+      {/* brass-coloured coins in stacks in front of the steel ones, and a few flowers on the cloth */}
+      {Array.from({ length: 9 }, (_, i) => <Stack key={i} n={Math.ceil(clamp01(gold * 9 - i) * (8 + (i * 5) % 4))} at={[S[0] - 0.2 + i * 0.05, S[1], S[2] + 0.155 + (i % 2) * 0.05]} />)}
+      {([[-0.31, 0.09, 'yellow', 1.9], [-0.27, 0.15, 'orange', 1.7], [0.29, 0.1, 'yellow', 1.8], [0.335, 0.05, 'orange', 1.6], [-0.345, 0.17, 'yellow', 1.5]] as const).map(([x, z, col, sc], i) => <Marigold key={i} color={col} scale={sc} position={[S[0] + x, S[1], S[2] + z]} />)}
+      <pointLight position={[-2.1, 0.55, 2.95]} color="#ffb765" intensity={1.5} distance={2.6} decay={1.7} /></Stage3D>
+    <div style={{ ...full, mixBlendMode: 'soft-light', background: 'linear-gradient(100deg, rgba(255,176,80,0.75), rgba(255,190,110,0.2) 70%)' }} />
+    <div style={{ ...full, background: 'linear-gradient(180deg, rgba(24,13,6,0.66) 0%, rgba(24,13,6,0.42) 20%, rgba(24,13,6,0) 38%)' }} />
     <Box x={0} y={140} w={W} style={{ textAlign: 'center' }}><Rv p={on('free', 0.5)} style={{ display: 'inline-block' }}><Hd s={84} style={{ textShadow: shadow }}>జీతం లేదు</Hd></Rv><Rv p={on('seva', 0.6)} style={{ display: 'inline-block', marginLeft: 50 }}><Hd s={104} c={C.goldHi} style={{ textShadow: shadow }}>స్వామి సేవ</Hd></Rv></Box>
-    <Box x={0} y={850} w={W} style={{ textAlign: 'center' }}><Chip p={on('hours', 0.5)} s={48}>గంటల తరబడి, నేల మీద కూర్చుని</Chip></Box></>;
+    <Box x={0} y={882} w={W} style={{ textAlign: 'center' }}><Chip p={on('hours', 0.5)} s={44}>గంటల తరబడి, నేల మీద కూర్చుని</Chip></Box></>;
 };
 const Ornament: React.FC = () => <g>
   {Array.from({ length: 41 }, (_, i) => { const a = Math.PI * (0.06 + (0.88 * i) / 40), x = -Math.cos(a) * 470, y = Math.sin(a) * 400, big = i % 4 === 0; return <g key={i} transform={`translate(${x} ${y}) rotate(${90 - (a * 180) / Math.PI})`}><circle r={big ? 27 : 17} fill="url(#s9gold)" stroke="#7a4a10" strokeWidth={2.5} />{big && <><circle r={13} fill={i % 8 === 0 ? '#c3202c' : '#1f7a4c'} stroke="#7a4a10" strokeWidth={2} /><circle cx={-4} cy={-5} r={3.6} fill="#fff" opacity={0.8} /><path d="M0 27 l-8 22 q8 12 16 0 z" fill="url(#s9gold)" stroke="#7a4a10" strokeWidth={2} /></>}</g>; })}
@@ -180,11 +229,15 @@ const Ornament: React.FC = () => <g>
 </g>;
 const loupe: Scene = ({ t, T, d, on }) => {
   const u = smooth(t / (d - 0.3)), a = Math.PI * lerp(0.3, 0.5, u), lx = 660 - Math.cos(a) * 470 * 1, ly = 200 + lerp(Math.sin(a) * 400, 462, u), Z = 2.0, R = 205;
-  return <><Ground t={T} tone="maroon" lx={0.35} ly={0.4} />
+  return <>
+    {/* red silk, lit from the upper left, under the necklace */}
+    <svg width={W} height={H} style={full}><defs><filter id="s9silk" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.0011 0.0052" numOctaves={3} seed={21} /><feColorMatrix type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" /><feComponentTransfer><feFuncR type="table" tableValues="0.16 0.2 0.5 0.3 0.62 0.36 0.74 0.5 0.4" /><feFuncG type="table" tableValues="0.01 0.02 0.07 0.03 0.12 0.04 0.2 0.08 0.05" /><feFuncB type="table" tableValues="0.03 0.05 0.12 0.06 0.17 0.08 0.24 0.12 0.08" /></feComponentTransfer></filter></defs>
+      <g transform="rotate(-24 960 540)"><rect x={-300} y={-500} width={2520} height={2080} filter="url(#s9silk)" /></g></svg>
+    <div style={{ ...full, background: `radial-gradient(900px 760px at ${640 + 20 * Math.sin(T * 0.5)}px 460px, rgba(40,4,10,0) 40%, rgba(34,4,10,0.72) 100%), linear-gradient(90deg, rgba(34,4,10,0) 52%, rgba(34,4,10,0.6) 72%)` }} />
     <svg width={W} height={H} style={full}><defs><linearGradient id="s9gold" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stopColor="#ffeaa4" /><stop offset="0.5" stopColor="#e3a93a" /><stop offset="1" stopColor="#9a641a" /></linearGradient><clipPath id="s9lens"><circle cx={lx} cy={ly} r={R} /></clipPath><radialGradient id="s9glass" cx="0.32" cy="0.26" r="0.9"><stop offset="0" stopColor="#fff" stopOpacity="0.34" /><stop offset="0.4" stopColor="#fff" stopOpacity="0.04" /><stop offset="1" stopColor="#fff" stopOpacity="0.16" /></radialGradient></defs>
-      <g transform={`translate(660 200) rotate(${1.2 * Math.sin(T)})`} opacity={0.92}><Ornament /></g>
-      <g transform={`rotate(38 ${lx} ${ly})`}><rect x={lx + R + 12} y={ly - 20} width={250} height={40} rx={20} fill="#3b2110" stroke="#e7b24a" strokeWidth={4} /></g>
-      <circle cx={lx} cy={ly} r={R} fill="#38111a" /><g clipPath="url(#s9lens)"><g transform={`translate(${lx - (lx - 660) * Z} ${ly - (ly - 200) * Z}) scale(${Z})`}><Ornament /></g></g>
+      <g transform="translate(660 200)" style={{ filter: 'drop-shadow(5px 12px 7px rgba(20,0,4,0.75))' }}><path d="M-462 75 C-470 -10 -330 -62 -170 -40 S 120 -96 270 -58 S 470 -6 462 75" fill="none" stroke="#7a4a10" strokeWidth={9} strokeLinecap="round" /><path d="M-462 75 C-470 -10 -330 -62 -170 -40 S 120 -96 270 -58 S 470 -6 462 75" fill="none" stroke="#efc05a" strokeWidth={6} strokeDasharray="9 4" strokeLinecap="round" /><Ornament /></g>
+      <g transform={`rotate(38 ${lx} ${ly})`} style={{ filter: 'drop-shadow(8px 16px 9px rgba(20,0,4,0.6))' }}><rect x={lx + R + 26} y={ly - 20} width={244} height={40} rx={18} fill="#3b2110" stroke="#1d0f06" strokeWidth={3} /><rect x={lx + R + 40} y={ly - 13} width={214} height={8} rx={4} fill="rgba(255,220,170,0.28)" /><rect x={lx + R - 6} y={ly - 13} width={24} height={26} fill="url(#s9gold)" stroke="#7a4a10" strokeWidth={2} /><rect x={lx + R + 14} y={ly - 24} width={34} height={48} rx={7} fill="url(#s9gold)" stroke="#7a4a10" strokeWidth={3} /></g>
+      <circle cx={lx} cy={ly} r={R} fill="#7d1526" style={{ filter: 'drop-shadow(8px 18px 12px rgba(20,0,4,0.6))' }} /><g clipPath="url(#s9lens)"><g transform={`translate(${lx - (lx - 660) * Z} ${ly - (ly - 200) * Z}) scale(${Z})`}><Ornament /></g></g>
       <circle cx={lx} cy={ly} r={R} fill="url(#s9glass)" stroke="#e7b24a" strokeWidth={17} /><circle cx={lx} cy={ly} r={R + 8} fill="none" stroke="#7a4a10" strokeWidth={3} />
     </svg>
     <Box x={1200} y={340} w={640}><Rv p={t / 0.5}><Hd s={84} style={{ lineHeight: 1.3, textShadow: shadow }}>బంగారం,<br />విలువైన వస్తువులు</Hd></Rv><div style={{ marginTop: 40 }}><Chip p={on('exp', 0.45)} s={60} c={C.goldHi}>నిపుణుల పరీక్ష</Chip></div></Box></>;
@@ -232,14 +285,19 @@ const oneDay: Scene = ({ t, d, T, on }) => {
   const row = (p: number, l: string, v: React.ReactNode, m: string, col: string) => p <= 0 ? null : <div style={{ opacity: clamp(p * 1.8), transform: `translateX(${(1 - easeOut(p)) * 40}px)`, padding: '10px 0 4px', borderTop: '2px solid rgba(231,178,74,0.4)' }}>
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}><Ui s={46} c={C.cream} w={700} style={{ whiteSpace: 'nowrap' }}>{l}</Ui><span style={{ fontFamily: FONT.head, fontSize: 80, lineHeight: 1.25, color: col, whiteSpace: 'nowrap' }}>{v}</span></div><Ui s={40} c="rgba(255,246,226,0.86)" w={600} style={{ textAlign: 'right', marginTop: -8, minHeight: 10 }}>{m}</Ui></div>;
   const cnt = (key: string, to: number) => Math.round(to * easeOut(on(key, 1.1)));
-  return <><Art id="02_temple_front" from={c} vig={0.1} />
+  return <><div style={{ ...full, filter: `contrast(${1 + 0.1 * noon}) brightness(${1 + 0.12 * noon})` }}><Art id="02_temple_front" from={c} vig={0.1} /></div>
     <div style={{ ...full, opacity: dawn, mixBlendMode: 'multiply', background: 'linear-gradient(180deg, #5a74b8 0%, #a7a3c9 45%, #b9a7b4 100%)' }} />
-    <div style={{ ...full, opacity: noon, mixBlendMode: 'screen', background: 'linear-gradient(180deg, #4a8cc4 0%, #3d7497 32%, #1f2a22 60%, #2a2214 100%)' }} /><div style={{ ...full, opacity: noon * 0.7, mixBlendMode: 'soft-light', background: '#fff6df' }} />
+    {/* noon: the blue lies only in the open sky right of the tower; the town itself gets hard warm light, so its ink lines stay dark */}
+    {noon > 0 && (() => { const [sx, sy] = onArt(c, 0.43, 0.56), m = `linear-gradient(90deg, rgba(0,0,0,0) ${sx - 150}px, #000 ${sx + 130}px), linear-gradient(180deg, #000 ${sy * 0.62}px, rgba(0,0,0,0) ${sy}px)`, m2 = `linear-gradient(90deg, rgba(0,0,0,0) ${sx - 150}px, #000 ${sx + 130}px), linear-gradient(180deg, #000 ${sy * 0.36}px, rgba(0,0,0,0) ${sy * 0.86}px)`; return <>
+      <div style={{ ...full, opacity: noon * 0.8, mixBlendMode: 'soft-light', background: 'linear-gradient(180deg, #dfeaf6 0%, #fff3d6 55%, #ffe9c0 100%)' }} />
+      <div style={{ ...full, opacity: noon * 0.62, mixBlendMode: 'screen', background: 'linear-gradient(180deg, #4a90cc 0%, #4a86ae 60%, #2c4a55 100%)', maskImage: m, WebkitMaskImage: m, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }} />
+      <div style={{ ...full, opacity: noon * 0.8, mixBlendMode: 'color', background: '#6fa8d8', maskImage: m2, WebkitMaskImage: m2, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }} />
+      {DIYAS.map(([x, y], i) => { const [a, b] = onArt(c, x, y), R = 26 * c[2]; return <div key={i} style={{ position: 'absolute', left: a - R, top: b - R, width: 2 * R, height: 2 * R, opacity: noon, mixBlendMode: 'color', background: 'radial-gradient(circle, #a8947e 40%, rgba(168,148,126,0) 72%)' }} />; })}</>; })()}
     <div style={{ ...full, opacity: night, mixBlendMode: 'multiply', background: 'linear-gradient(180deg, #2a3670 0%, #4a5490 48%, #7d7396 100%)' }} />
     {night > 0 && stars.map((s, i) => { const [x, y] = onArt(c, s.x, s.y); return <div key={i} style={{ position: 'absolute', left: x, top: y, width: s.s, height: s.s, borderRadius: '50%', background: '#fff', opacity: night * (0.45 + 0.4 * Math.sin(T * 2 + s.ph)) }} />; })}
     <Lit c={c} x={0.287} y={0.7} r={0.1} k={(0.2 + 0.4 * night) * (1 - noon) * flick(T)} />{DIYAS.map(([x, y], i) => <Lit key={i} c={c} x={x} y={y} r={0.014} k={(0.4 + 0.6 * night) * (1 - noon) * flick(T, i * 1.7)} col="255,196,100" />)}
     <div style={{ position: 'absolute', left: 1080, top: 130, width: 784, boxSizing: 'border-box', padding: '22px 40px 20px', borderRadius: 20, background: 'rgba(20,12,8,0.8)', border: '1.5px solid rgba(231,178,74,0.6)', boxShadow: '0 20px 50px rgba(0,0,0,0.45)', opacity: clamp(on('one', 0.5) * 1.6) }}>
-      <Hd s={80} c={C.goldHi} style={{ lineHeight: 1.25 }}>ఒక్క రోజు</Hd>
+      <Hd s={80} c={C.goldHi} style={{ lineHeight: 1.36 }}>ఒక్క రోజు</Hd>
       {on('date') <= 0 ? <Rv p={on('week', 0.5)} hold><Ui s={46} c={C.cream} w={700}>ఈ వీడియో సిద్ధం చేస్తున్న వారంలో</Ui></Rv> : <Rv p={on('date', 0.5)}><Hd s={64} style={{ lineHeight: 1.25, paddingBottom: 8 }}>2026 డిసెంబరు 27</Hd></Rv>}
       {row(on('darshan', 0.5), 'దర్శనం', <>{cnt('darshan', 92000).toLocaleString('en-IN')}</>, 'మందికి పైగా', C.cream)}
       {row(on('hair', 0.5), 'తలనీలాలు', <>{cnt('hair', 21000).toLocaleString('en-IN')}</>, 'మందికి పైగా', C.cream)}
@@ -262,27 +320,33 @@ const ask: Scene = ({ t, T, on }) => <>
   <Say p={on('panch', 0.7, 0.1)} out={on('lekka', 0.5, -0.4)} x={120} y={450} w={760} s={70}>ఆ రోజు పంచాంగం</Say>
   <Say p={on('lekka', 0.7, 0.1)} out={on('off', 0.5)} x={120} y={410} w={760} s={70}>నిన్నటి<br />ఆదాయ వ్యయాల లెక్క</Say>
 </>;
-const answer: Scene = ({ t, d, T, on }) => {
-  const c = cam2([0.74, 0.47, 1.045], [0.78, 0.4, 1.12], smooth((t + 1) / (d + 2.5))), k = smooth((t - 0.32) / 1.0), warm = smooth((t - 0.3) / 2.4);
-  return <>{k < 1 && <EmptySeatView t={t + 12.83} T={T} />}<div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.5) }} />
-    <div style={{ ...full, opacity: k }}>
+/** the Lord on His throne, the answer. Drawn again, without words, under the dip to dark that opens the next beat. */
+const LordView: React.FC<{ t: number; d: number; T: number }> = ({ t, d, T }) => {
+  const c = cam2([0.74, 0.47, 1.045], [0.78, 0.4, 1.12], smooth((t + 1) / (d + 2.5))), warm = smooth((t - 0.3) / 2.4);
+  return <>
       <Art id="28_koluvu" from={c} vig={0} />
       <Halo c={c} x={0.7797} y={0.285} r={0.075} k={0.62 * warm} T={T} />
       <Lit c={c} x={0.78} y={0.5} r={0.34} k={0.1 * warm * flick(T, 2)} />
       <FlameOn c={c} x={0.8632} y={0.468} s={0.95} T={T} glow={0.75} />{[[0.337, 0.468]].map(([x, y], i) => <Lit key={i} c={c} x={x} y={y} r={0.03} k={0.4 * flick(T, 4 + i)} />)}
-      <Motes T={T} n={20} k={0.55 * warm} at={onArt(c, 0.84, 0.42)} reach={620} seed={28} /><Vig k={0.42} />
-    </div>
+      <Motes T={T} n={20} k={0.55 * warm} at={onArt(c, 0.84, 0.42)} reach={620} seed={28} /><Vig k={0.42} /></>;
+};
+const answer: Scene = ({ t, d, T, on }) => {
+  const k = smooth((t - 0.32) / 1.0), out = (t - d + 0.36) / 0.32;
+  return <>{k < 1 && <EmptySeatView t={t + 12.83} T={T} />}<div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.5) }} />
+    <div style={{ ...full, opacity: k }}><LordView t={t} d={d} T={T} /></div>
     <Say p={(t - 0.12) / 0.55} out={(t - 2.0) / 0.6} x={120} y={410} w={760} s={186} c={C.goldHi} font={FONT.head} lh={1.3}>స్వామికే.</Say>
-    <Say p={on('over', 0.8)} x={120} y={400} w={780} s={62} lh={1.55}><span style={{ fontFamily: FONT.ui, fontSize: 42, color: C.goldHi }}>దేవస్థానం పుస్తకం</span><br />ఆదాయ వ్యయాలను<br />పర్యవేక్షించేవారు ఆయనే</Say>
-    <GoldRule p={on('over', 1, 0.3)} x={122} y={706} />
+    <Say p={on('over', 0.8)} out={out} x={120} y={400} w={780} s={62} lh={1.55}><span style={{ fontFamily: FONT.ui, fontSize: 42, color: C.goldHi }}>దేవస్థానం పుస్తకం</span><br />ఆదాయ వ్యయాలను<br />పర్యవేక్షించేవారు ఆయనే</Say>
+    <div style={{ opacity: 1 - clamp(out) }}><GoldRule p={on('over', 1, 0.3)} x={122} y={706} /></div>
   </>;
 };
-const mangalam: Scene = ({ t, on }) => { const [x, , z] = PILLARED_HALL.reader;
-  const c = handheld(camPath([{ t: -1, pos: [0.92, 1.02, -2.1], look: [0.1, 0.52, -3.75], fov: 38 }, { t: 6.5, pos: [0.62, 0.8, -2.55], look: [0.2, 0.44, -3.7], fov: 32 }], t), t, 0.25);
-  return <><Stage3D shadows {...HALL_STAGE} exposure={1.35} q={0.65} cam={c}><PillaredHall t={t} day={0} lamps={0.35} haze={0.5} shadow="lamp" />
+const mangalam: Scene = ({ t, T, on }) => { const [x, , z] = PILLARED_HALL.reader;
+  const c = handheld(camPath([{ t: -1, pos: [0.62, 1.2, -2.64], look: [0.13, 0.4, -3.62], fov: 36 }, { t: 6.5, pos: [0.44, 0.98, -2.78], look: [0.17, 0.4, -3.6], fov: 33 }], t), t, 0.2);
+  // the reading is over: only the book, the flame and the dark floor. We come here through the dark, never across Him.
+  return <>{t < 0.4 && <><LordView t={t + 8.56} d={8.56} T={T} /><div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.28) }} /></>}<div style={{ ...full, opacity: smooth((t - 0.24) / 0.5) }}><Stage3D shadows {...HALL_STAGE} exposure={1.35} q={0.65} cam={c}><PillaredHall t={t} day={0} lamps={0.35} haze={0.5} shadow="lamp" />
     <mesh position={[x, 0.15, z]} castShadow receiveShadow><boxGeometry args={[0.95, 0.3, 0.5]} /><meshStandardMaterial color="#4a2a16" roughness={0.6} /></mesh><mesh position={[x, 0.31, z]} castShadow receiveShadow><boxGeometry args={[1.03, 0.025, 0.56]} /><meshStandardMaterial color="#5c3620" roughness={0.5} /></mesh>
     <Ledger open={1} write={1} ribbon position={[x + 0.02, 0.323, z + 0.02]} /><Diya t={t} scale={1.7} rotation={[0, 0.5, 0]} position={[x + 0.38, 0.323, z - 0.1]} /><Glow pos={[x + 0.42, 0.42, z]} size={0.42} color="#ffb050" opacity={0.42 * flick(t)} /><pointLight position={[x + 0.36, 0.62, z + 0.02]} color="#ffb765" intensity={0.8 * flick(t)} distance={3.5} decay={1.8} /></Stage3D>
-    <Say p={on('bless', 0.9)} x={0} y={170} w={W} center s={112} c={C.goldHi} font={FONT.head} lh={1.35}>“నిత్యైశ్వర్యో భవ”</Say></>;
+    <div style={{ ...full, background: 'linear-gradient(180deg, rgba(5,6,12,0.97) 0%, rgba(5,6,12,0.9) 24%, rgba(5,6,12,0.42) 42%, rgba(5,6,12,0) 56%)' }} /></div>
+    <Say p={on('bless', 0.9)} x={0} y={150} w={W} center s={100} c={C.goldHi} lh={1.7}>“నిత్యైశ్వర్యో భవ”</Say></>;
 };
 const doors: Scene = ({ t, d, T, on }) => {
   const c = cam2([0.8, 0.5, 1.22], [0.62, 0.5, 1.03], smooth((t + 0.8) / (d + 1.6)));
@@ -316,13 +380,17 @@ const q1953: Scene = ({ t, T, on }) => <><Ground t={T} tone="night" lx={0.2} ly=
   <div style={{ opacity: 0.8 }}><YearRibbon at={1953} appear={on('year', 0.8)} y={136} /></div>
   <NightLamp x={330} y={842} T={T} s={0.85} />
   <Say p={(t - 0.3) / 0.8} out={on('year', 0.6, 1.6)} x={0} y={470} w={W} center s={84}>ఇది కొత్త ఆచారం కాదు</Say>
-  <div style={{ position: 'absolute', left: 190, top: 330, opacity: smooth(on('year', 0.9, 2.3)), transform: `translateY(${lerp(26, 0, easeOut(on('year', 0.9, 2.3))) + 5 * Math.sin(T * 0.6)}px) rotate(-3deg)` }}><Volume b={{ year: '1953', lang: 'దేవస్థానం', kind: 'చరిత్ర గ్రంథం' }} w={300} c="#4a2230" /></div>
+  {/* the book comes first, large in the middle; it makes room when its words begin */}
+  {(() => { const a = on('year', 0.9, 2.15), m = smooth(on('coins', 1.3, -0.75)); return <div style={{ position: 'absolute', left: lerp(750, 190, m), top: lerp(296, 330, m), opacity: smooth(a), transformOrigin: '0 0', transform: `translateY(${lerp(40, 0, easeOut(a)) + 5 * Math.sin(T * 0.6)}px) scale(${lerp(1 + 0.012 * (t - 4), 300 / 420, m)}) rotate(${lerp(-1.5, -3, m)}deg)` }}><Volume b={{ year: '1953', lang: 'దేవస్థానం', kind: 'చరిత్ర గ్రంథం' }} w={420} c="#4a2230" /></div>; })()}
   <Phrases x={640} y={330} w={1200} s={64} list={[['“ముందు రోజు హుండీలో వచ్చిన', on('coins', 0.8)], ['నాణేల లెక్క,', on('coins', 0.6, 1.6), true], ['నగల లెక్క', on('jewels', 0.6), true], ['ప్రతి ఉదయం', on('morn', 0.6)], ['స్వామి ముందు,', on('morn', 0.6, 0.7), true], ['అందరి సమక్షంలో చదివేవారు”', on('all', 0.8)]]} />
   <Say p={on('coins', 0.8, 0.4)} x={642} y={720} w={900} s={46} c={C.goldHi} font={FONT.ui}>1953 పుస్తకం</Say><Box x={940} y={717}><Tag k="rec" s={38} p={on('coins', 0.5, 0.9)} /></Box></>;
-const q1803: Scene = ({ t, T, on }) => <><Ground t={T} tone="night" lx={0.2} ly={0.6} />
+const q1803: Scene = ({ t, d, T, on }) => <><Ground t={T} tone="desk" lx={0.2} ly={0.55} />
+  {/* a wooden desk at night, one lamp somewhere out of the frame on the left */}
+  <div style={{ ...full, mixBlendMode: 'multiply', background: `radial-gradient(ellipse ${1250 * (0.97 + 0.03 * flick(T, 2))}px ${860 * (0.97 + 0.03 * flick(T, 2))}px at 250px 640px, rgb(255,236,206) 0%, rgb(226,178,134) 34%, rgb(128,100,96) 66%, rgb(60,54,72) 100%)` }} /><div style={{ ...full, background: 'linear-gradient(90deg, rgba(10,8,14,0) 26%, rgba(10,8,14,0.62) 44%)' }} />
   <div style={{ opacity: 0.8 }}><YearRibbon at={1803} from={1953} p={on('year', 2.4)} y={136} /></div>
-  <NightLamp x={330} y={842} T={T} s={0.85} />
-  <div style={{ position: 'absolute', left: 170, top: 316, opacity: smooth((t - 0.5) / 0.9), transform: `translateY(${5 * Math.sin(T * 0.6)}px) rotate(${2.4 - 0.2 * t}deg)` }}><OldSheet w={340} h={440} seed={18} /><div style={{ position: 'absolute', left: 30, top: 96, width: 280, textAlign: 'center' }}><Hd s={92} c={C.maroon}>1803</Hd><Bd s={46} w={700}>నివేదిక</Bd></div></div>
+  <div style={{ position: 'absolute', left: 130, top: 326, opacity: smooth((t - 0.35) / 0.7), transform: `translate(${-3 * t}px, ${(1 - easeOut((t - 0.35) / 0.9)) * 60}px) rotate(${-4 + 3 * (1 - easeOut((t - 0.35) / 0.9))}deg)`, filter: 'drop-shadow(16px 20px 14px rgba(0,0,0,0.6))' }}><OldSheet w={420} h={540} seed={18} />
+    <svg width={420} height={540} style={{ position: 'absolute', left: 0, top: 0 }}>{Array.from({ length: 5 }, (_, i) => { const r = seeded(40 + i); let p = `M64 ${322 + i * 36}`; for (let x = 0; x < (i === 4 ? 170 : 270); x += 13) p += ` q3 ${-7 - r() * 9} 7 0 t6 ${(r() - 0.5) * 3}`; return <path key={i} d={p} fill="none" stroke="#5a3412" strokeWidth={2.4} opacity={0.5} />; })}</svg>
+    <div style={{ position: 'absolute', left: 40, top: 88, width: 340, textAlign: 'center' }}><Hd s={112} c={C.maroon}>1803</Hd><Bd s={54} w={700}>నివేదిక</Bd></div></div>
   <Say p={on('year', 0.8, 0.5)} x={642} y={340} w={1100} s={54} c={C.goldHi} font={FONT.ui}>1803 నాటి ఇంకో నివేదిక</Say><Phrases x={640} y={430} w={1200} s={74} list={[['“లెక్కలన్నీ', on('all', 0.6)], ['శ్రీనివాస మూర్తి', on('all', 0.7, 0.6), true], ['సన్నిధిలో', on('read', 0.5, -0.1), true], ['చదువుతారు”', on('read', 0.6, 0.3)]]} />
   <Box x={642} y={730}><Tag k="rec" s={38} p={on('all', 0.5, 0.9)} /></Box></>;
 
@@ -331,7 +399,7 @@ const useGlowTex = () => React.useMemo(() => { const c = document.createElement(
 const clerk: Scene = ({ t, on }) => { const tex = useGlowTex(), k = smooth(on('who', 1.2)), L: [number, number, number] = [-0.06, 0.002, 0.05];
   const c = handheld(camPath([{ t: -1, pos: [-0.3, 0.42, 0.5], look: [-0.03, 0.02, 0.03], fov: 34 }, { t: 9.5, pos: [0.14, 0.3, 0.4], look: [-0.01, 0.03, 0.07], fov: 27 }], t), t, 0.12);
   return <><Stage3D shadows {...DESK_STAGE} q={0.75} cam={c}><DeskTop t={t} things={false} day={0} lamp={1} shadow="lamp" lampAt={[0.3, 0, -0.17]} /><Ledger open={1} write={0.25 + 0.4 * ss(0, 5.5, t)} position={L} />
-      <mesh position={[L[0] + 0.035, L[1] + 0.066, L[2] + 0.006]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={30}><planeGeometry args={[0.15, 0.024]} /><meshBasicMaterial map={tex} transparent blending={THREE.AdditiveBlending} depthWrite={false} depthTest={false} opacity={0.5 * k * flick(t)} toneMapped={false} /></mesh>
+      <mesh position={[L[0] - 0.036, L[1] + 0.064, L[2] + 0.004]} rotation={[-Math.PI / 2, 0, -0.035]} renderOrder={30}><planeGeometry args={[0.12, 0.014]} /><meshBasicMaterial map={tex} transparent blending={THREE.AdditiveBlending} depthWrite={false} depthTest={false} opacity={0.26 * k * flick(t)} toneMapped={false} /></mesh>
       <Glow pos={[L[0], 0.1, L[2] + 0.03]} size={0.4} color="#ffb860" opacity={0.1 * k} depthTest={false} /></Stage3D>
     <div style={{ ...full, background: 'linear-gradient(0deg, rgba(8,6,8,0.88) 0%, rgba(8,6,8,0.6) 20%, rgba(8,6,8,0) 38%)', opacity: k }} />
     <Box x={0} y={810} w={W} style={{ textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT.body, fontWeight: 700, fontSize: 66, lineHeight: 1.5, color: C.cream, textShadow: shadow }}><span style={{ opacity: k }}>యాత్రికుల్లో భక్తి: </span><span style={{ opacity: smooth(on('more', 0.7)), color: C.goldHi }}>ఎక్కువగా? </span><span style={{ opacity: smooth(on('less', 0.7)), color: C.goldHi }}>తక్కువగా?</span></Box></>;
@@ -350,47 +418,55 @@ const stone: Scene = ({ t, d, T, on }) => {
 const keys: Scene = ({ t, d, T, on }) => {
   const c = cam2([0.44, 0.5, 1.12], [0.6, 0.48, 1.16], smooth((t + 0.6) / (d + 1.2))), sw = 0.5 + 0.09 * t;
   return <><Art id="19_keys_tray" from={c} vig={0} /><Dusk c={c} x={0.75} y={0.45} rx={0.6} ry={0.85} k={0.7} col="14,8,4" /><Lit c={c} x={sw} y={0.35} r={0.24} k={0.2 * flick(T)} /><Petals T={T} n={9} seed={19} cols={[1]} /><Vig k={0.45} />
-    <Say p={on('name', 0.7)} x={110} y={280} w={800} s={100} c={C.goldHi} font={FONT.head} lh={1.3}>ఆణివార ఆస్థానం</Say><Say p={t / 0.7} x={114} y={220} w={700} s={52} font={FONT.ui}>ఏడాదికి ఒకసారి</Say><GoldRule p={on('acc', 0.8)} x={114} y={450} />
-    <Say p={on('acc', 0.6)} x={110} y={486} w={700} s={64}>ఆలయ లెక్కలు</Say><Say p={on('chevulu', 0.6)} x={110} y={580} w={700} s={64}>తాళం చెవులు</Say><Say p={on('chevulu', 0.6, 0.7)} x={110} y={674} w={700} s={64} c={C.goldHi}>స్వామికి సమర్పణ</Say></>;
+    <div style={{ ...full, opacity: clamp((d - 0.05 - t) / 0.3) }}><Say p={on('name', 0.7)} x={110} y={280} w={800} s={100} c={C.goldHi} font={FONT.head} lh={1.3}>ఆణివార ఆస్థానం</Say><Say p={t / 0.7} x={114} y={220} w={700} s={52} font={FONT.ui}>ఏడాదికి ఒకసారి</Say><GoldRule p={on('acc', 0.8)} x={114} y={450} />
+    <Say p={on('acc', 0.6)} x={110} y={486} w={700} s={64}>ఆలయ లెక్కలు</Say><Say p={on('chevulu', 0.6)} x={110} y={580} w={700} s={64}>తాళం చెవులు</Say><Say p={on('chevulu', 0.6, 0.7)} x={110} y={674} w={700} s={64} c={C.goldHi}>స్వామికి సమర్పణ</Say></div></>;
 };
 const lacchanna: Scene = ({ t, on }) => {
   const c = handheld(camPath([{ t: -1, pos: [0.1, 0.27, 1.08], look: [-0.2, 0.27, 0], fov: 32 }, { t: 5, pos: [-0.05, 0.27, 0.86], look: [-0.19, 0.265, 0], fov: 31 }], t), t, 0.1);
   return <><Stage3D shadows exposure={1.8} q={0.75} bg="#0a0705" env="lamp" envIntensity={0.8} envRot={t * 9} cam={c}><LampLight pos={[-0.55, 0.62, 0.6]} t={t} castShadow intensity={0.55} flame={false} /><LampLight pos={[0.5, 0.35, -0.35]} t={t} intensity={0.3} flame={false} color="#ff9d50" />
       <Glow pos={[0, 0.25, -0.5]} size={1.7} color="#c8651e" opacity={0.22} /><group rotation={[0, mix(-1.5, 0.12, ss(-0.6, 3.1, t)), 0]}><KeyBunch lift={1} tray={false} sway={ringDown(t + 0.3, 6)} /></group></Stage3D>
-    <Say p={on('name', 0.4)} x={150} y={380} w={800} s={190} c={C.goldHi} font={FONT.head} lh={1.35}>లచ్చన్న</Say><Say p={t / 0.6} x={156} y={310} w={760} s={54} font={FONT.ui}>తాళం చెవుల గుత్తి పేరు</Say></>;
+    <Say p={on('name', 0.2)} x={150} y={380} w={800} s={190} c={C.goldHi} font={FONT.head} lh={1.35}>లచ్చన్న</Say><Say p={(t - 0.35) / 0.5} x={156} y={310} w={760} s={54} font={FONT.ui}>తాళం చెవుల గుత్తి పేరు</Say></>;
 };
-const atFeet: Scene = ({ t, d, T, on }) => {
+const AtFeetView: React.FC<{ t: number; d: number; T: number; ft: number; fk: number }> = ({ t, d, T, ft, fk }) => {
   const u = smooth((t + 0.5) / (d + 1)), c = cam2([0.72, 0.16, 1.32], [0.6, 0.56, 1.14], u);
-  return <><Art id="19_keys_tray" from={c} vig={0} /><Dusk c={c} x={0.78} y={lerp(0.3, 0.55, u)} rx={0.52} ry={0.75} k={0.85} col="14,8,4" /><Lit c={c} x={0.79} y={lerp(0.2, 0.48, u)} r={0.27} k={(0.16 + 0.2 * on('feet', 1.5)) * flick(T)} /><Petals T={T * 1.15} n={20} seed={41} cols={[0, 1, 2]} k={0.4 + 0.6 * on('feet', 1.2)} off={[[360, 500, 330]]} /><Vig k={0.5} />
-    <Say p={on('give', 0.6)} out={on('feet', 0.45, -0.45)} x={110} y={420} w={660} s={58}>జీయరు స్వాములు<br />కార్యనిర్వహణాధికారి</Say><Say p={on('feet', 0.7, 0.05)} x={110} y={400} w={700} s={66}>ఆ తర్వాత<br /><span style={{ color: C.goldHi }}>స్వామి పాదాల దగ్గర</span></Say></>;
+  return <><Art id="19_keys_tray" from={c} vig={0} /><Dusk c={c} x={0.78} y={lerp(0.3, 0.55, u)} rx={0.52} ry={0.75} k={0.85} col="14,8,4" /><Lit c={c} x={0.79} y={lerp(0.2, 0.48, u)} r={0.27} k={(0.16 + 0.2 * ft) * flick(T)} /><Petals T={T * 1.15} n={20} seed={41} cols={[0, 1, 2]} k={0.4 + 0.6 * fk} off={[[360, 500, 330]]} /><Vig k={0.5} /></>;
+};
+const atFeet: Scene = ({ t, d, T, on }) => { const out = on('feet', 0.4, -0.4);
+  return <><AtFeetView t={t} d={d} T={T} ft={on('feet', 1.5)} fk={on('feet', 1.2)} />
+    {/* the name stands exactly where it stood in the shot before, then moves up to make room */}
+    {(() => { const m = smooth((t - 0.35) / 0.7); return <div style={{ position: 'absolute', left: lerp(150, 110, m), top: lerp(380, 280, m), transformOrigin: '0 0', transform: `scale(${lerp(1, 0.68, m)})`, fontFamily: FONT.head, fontWeight: 400, fontSize: 190, lineHeight: 1.35, color: C.goldHi, textShadow: shadow, whiteSpace: 'nowrap', opacity: 1 - smooth(out) }}>లచ్చన్న</div>; })()}
+    <Say p={on('give', 0.6, 0.35)} out={out} x={112} y={490} w={760} s={58}>జీయరు స్వాములు<br />కార్యనిర్వహణాధికారి</Say><Say p={on('feet', 0.6, 0.05)} out={(t - d + 0.36) / 0.32} x={110} y={400} w={700} s={66}>ఆ తర్వాత<br /><span style={{ color: C.goldHi }}>స్వామి పాదాల దగ్గర</span></Say></>;
 };
 
 // ── p68 the story, and the morning ───────────────────────────────────────────────────────────────────────────────────
 const LordStory: React.FC<{ t: number; T: number }> = ({ t, T }) => { const c = cam2([0.56, 0.4, 1.13], [0.66, 0.35, 1.2], smooth((t + 0.8) / 5)), [fx, fy] = onArt(c, 0.705, 0.26);
   return <><Art id="22_srinivasa" from={c} vig={0} /><div style={{ ...full, mixBlendMode: 'multiply', background: 'linear-gradient(90deg, rgb(150,96,62) 0%, rgb(214,160,110) 38%, #fff 66%)' }} /><Halo c={c} x={0.705} y={0.2} r={0.1} k={0.9} T={T} />
-    {[[0.459, 0.712], [0.519, 0.712], [0.889, 0.712], [0.95, 0.712]].map(([x, y], i) => <Lit key={i} c={c} x={x} y={y} r={0.035} k={0.55 * flick(T, i * 2)} />)}<Petals T={T} n={13} seed={22} off={[[fx, fy, 230 * c[2]], [300, 560, 330]]} /><Vig k={0.35} /></>; };
+    {[[0.459, 0.712], [0.519, 0.712], [0.889, 0.712], [0.95, 0.712]].map(([x, y], i) => <Lit key={i} c={c} x={x} y={y} r={0.035} k={0.55 * flick(T, i * 2)} />)}<Petals T={T} n={13} seed={22} big={false} off={[[fx, fy, 430 * c[2]], ...[0.42, 0.6, 0.78, 0.95].map((y): [number, number, number] => [onArt(c, 0.705, y)[0], onArt(c, 0.705, y)[1], 430 * c[2]]), [300, 560, 330]]} /><Vig k={0.35} /></>; };
 const LINE = { x: 110, y: 400, w: 720, s: 66, lh: 1.55 };
-const story: Scene = ({ t, T }) => <><LordStory t={t} T={T} /><Say {...LINE} p={(t - 0.1) / 0.5}>కథలో స్వామి<br />అప్పు పత్రం<br />రాసి ఇచ్చారు.</Say></>;
+/** through a short dip to dark: the keys never lie over Him */
+const story: Scene = ({ t, T }) => <>{t < 0.3 && <AtFeetView t={t + 5.31} d={5.34} T={T} ft={1} fk={1} />}<div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.22) }} /><div style={{ ...full, opacity: smooth((t - 0.18) / 0.42) }}><LordStory t={t} T={T} /></div><Say {...LINE} p={(t - 0.35) / 0.4}>కథలో స్వామి<br />అప్పు పత్రం<br />రాసి ఇచ్చారు.</Say></>;
 const listens: Scene = ({ t, d, T }) => {
   const c = cam2([0.63, 0.448, 1.35], [0.58, 0.5, 1.06], smooth((t + 0.5) / (d + 0.9))), k = smooth((t - 0.3) / 0.85);
   return <><LordStory t={t + 2.33} T={T} /><Say {...LINE} p={1} out={t / 0.5}>కథలో స్వామి<br />అప్పు పత్రం<br />రాసి ఇచ్చారు.</Say>
     <div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.45) }} /><div style={{ ...full, opacity: k }}><Art id="28_koluvu" from={c} vig={0} /><Halo c={c} x={0.7797} y={0.285} r={0.075} k={0.62} T={T} /><FlameOn c={c} x={0.8632} y={0.468} s={0.95} T={T} glow={0.75} /><Motes T={T} n={18} k={0.5} at={onArt(c, 0.84, 0.42)} reach={620} seed={28} /><Vig k={0.42} /></div>
-    <Say {...LINE} p={(t - 0.45) / 0.55}>ఆలయంలో<br />ప్రతి ఉదయం<br />లెక్క వింటున్నారు.</Say></>;
+    <Say {...LINE} p={(t - 0.45) / 0.55}>ఆలయంలో<br />ప్రతి ఉదయం<br />లెక్క వింటున్నారు.</Say>
+    <div style={{ ...full, background: '#05060c', opacity: smooth((t - d + 0.36) / 0.32) }} /></>;
 };
 
-export const SCENES: Record<string, Scene> = { counting, rows, lorry, people, seva, loupe, foreign, climb, oneDay, fourAM, ask, answer, mangalam, doors, quarter, q1953, q1803, clerk, stone, keys, lacchanna, atFeet, story, listens };
+export const SCENES: Record<string, Scene> = { counting, rows, newHall, lorry, people, seva, loupe, foreign, climb, oneDay, fourAM, ask, answer, mangalam, doors, quarter, q1953, q1803, clerk, stone, keys, lacchanna, atFeet, story, listens };
 
 const B15U = 'ఉత్సవాస్ ఆఫ్ లార్డ్ శ్రీ వేంకటేశ్వర · దేవస్థానం, 2015, పేజీలు 39-43';
 const PK20 = 'దేవస్థానం ప్రకటన · 2020 ఆగస్టు 14';
+const PK23 = 'దేవస్థానం ప్రకటన · 2023 ఫిబ్రవరి 5';
 const PKS = 'దేవస్థానం వెబ్ సైట్, పరకామణి సేవ · దేవస్థానం ప్రకటన, 2024 ఆగస్టు 30';
 const R1803B = '1803 నాటి ఇంకో నివేదిక · ది తిరుమల టెంపుల్ (దేవస్థానం, 1981), పేజీలు 537-538';
 const ANI = 'దేవస్థానం ప్రకటనలు · 2024 జూలై 16, 2026 జూలై 5';
 export const META: Record<string, SceneMeta> = {
-  counting: { recon: true, src: PK20 }, rows: { recon: true, src: PK20 }, lorry: { src: 'దేవస్థానం ప్రకటన · 2023 ఫిబ్రవరి 5' },
+  counting: { recon: true, src: PK20 }, rows: { recon: true, src: PK20 }, newHall: { recon: true, nofade: true, src: PK23 }, lorry: { src: PK23 },
   people: { recon: true, src: PKS }, seva: { recon: true, src: PKS }, loupe: { src: PKS }, foreign: { src: 'దేవస్థానం ప్రకటన · 2016 అక్టోబరు 26' },
   climb: { src: 'డెక్కన్ క్రానికల్ · 2025 జనవరి' }, oneDay: { recon: true, src: 'దేవస్థానం రోజువారీ ప్రకటన · 2026 డిసెంబరు 28' },
-  fourAM: { recon: true }, ask: { recon: true, src: B15U }, answer: { recon: true, src: B15U, nofade: true }, mangalam: { recon: true, src: B15U }, doors: { recon: true, src: B15U },
+  fourAM: { recon: true }, ask: { recon: true, src: B15U }, answer: { recon: true, src: B15U, nofade: true }, mangalam: { recon: true, src: B15U, nofade: true }, doors: { recon: true, src: B15U },
   quarter: { src: 'దేవస్థానం వెబ్ సైట్ · 2026 డిసెంబరు 28న చదివాం' }, q1953: { src: 'హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 1 · దేవస్థానం, 1953' }, q1803: { src: R1803B }, clerk: { recon: true, src: R1803B },
   stone: { recon: true, src: 'టెంపుల్స్ ఆఫ్ తిరుమల, తిరుపతి, తిరుచానూరు · దేవస్థానం, 2013 ముద్రణ, పేజీ 67' },
-  keys: { recon: true, src: ANI }, lacchanna: { recon: true, src: ANI }, atFeet: { recon: true, src: ANI }, story: { story: true }, listens: { recon: true, nofade: true },
+  keys: { recon: true, src: ANI }, lacchanna: { recon: true, src: ANI }, atFeet: { recon: true, src: ANI }, story: { story: true, nofade: true }, listens: { recon: true, nofade: true },
 };
