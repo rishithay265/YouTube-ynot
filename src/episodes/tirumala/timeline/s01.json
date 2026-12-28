@@ -6,58 +6,325 @@
  "e": 127.985,
  "beats": [
   {
-   "scene": "todo",
+   "scene": "paperOpen",
    "p": 0,
    "s": 0.0,
+   "e": 2.221,
+   "last": 1.601,
+   "ch": 0,
+   "cues": {
+    "sfx_paper": 0.66
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "theLord",
+   "p": 0,
+   "s": 2.221,
+   "e": 4.803,
+   "last": 4.422,
+   "ch": 0,
+   "cues": {
+    "who": 3.682
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "kubera",
+   "p": 0,
+   "s": 4.803,
+   "e": 7.265,
+   "last": 6.804,
+   "ch": 0,
+   "cues": {
+    "lender": 6.264
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "amount",
+   "p": 0,
+   "s": 7.265,
+   "e": 10.747,
+   "last": 10.186,
+   "ch": 0,
+   "cues": {
+    "sum": 8.325,
+    "sfx_coin": 9.326
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "witnesses",
+   "p": 0,
+   "s": 10.747,
+   "e": 15.23,
+   "last": 14.849,
+   "ch": 0,
+   "cues": {
+    "three": 11.547,
+    "brahma": 12.508,
+    "shiva": 13.929
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "treeWitness",
+   "p": 0,
+   "s": 15.23,
    "e": 18.672,
    "last": 18.052,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "tree": 16.21,
+    "ravi": 17.211
+   },
+   "mood": "reveal"
   },
   {
-   "scene": "todo",
+   "scene": "bride",
    "p": 1,
    "s": 18.672,
+   "e": 22.915,
+   "last": 22.375,
+   "ch": 0,
+   "cues": {
+    "wed": 19.833
+   },
+   "mood": "warm"
+  },
+  {
+   "scene": "hundi",
+   "p": 1,
+   "s": 22.915,
+   "e": 30.54,
+   "last": 30.14,
+   "ch": 0,
+   "cues": {
+    "gifts": 24.056,
+    "interest": 25.317,
+    "kali": 26.697,
+    "home": 29.159
+   },
+   "mood": "warm"
+  },
+  {
+   "scene": "name",
+   "p": 1,
+   "s": 30.54,
    "e": 33.482,
    "last": 32.641,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "name": 31.361
+   },
+   "mood": "warm"
   },
   {
-   "scene": "todo",
+   "scene": "question",
    "p": 2,
    "s": 33.482,
+   "e": 37.445,
+   "last": 36.844,
+   "ch": 0,
+   "cues": {
+    "one": 34.383,
+    "ask": 35.643,
+    "ask2": 36.364
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "board",
+   "p": 2,
+   "s": 37.445,
    "e": 50.353,
    "last": 49.693,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "one": 39.266,
+    "two": 40.687,
+    "printed": 43.088,
+    "three": 45.21,
+    "press": 47.732
+   },
+   "mood": "calm"
   },
   {
-   "scene": "todo",
+   "scene": "foot",
    "p": 3,
    "s": 50.353,
+   "e": 59.78,
+   "last": 59.299,
+   "ch": 0,
+   "cues": {
+    "differ": 51.674,
+    "sfx_paper_2": 52.755,
+    "hundi": 54.496,
+    "rate": 55.817,
+    "kali": 57.158,
+    "kaliNo": 58.559
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "later",
+   "p": 3,
+   "s": 59.78,
+   "e": 62.622,
+   "last": 62.041,
+   "ch": 0,
+   "cues": {
+    "later": 61.361
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "beforeDawn",
+   "p": 3,
+   "s": 62.622,
+   "e": 69.907,
+   "last": 69.446,
+   "ch": 0,
+   "cues": {
+    "daily": 65.083,
+    "read": 68.285
+   },
+   "mood": "warm"
+  },
+  {
+   "scene": "doors",
+   "p": 3,
+   "s": 69.907,
    "e": 74.61,
    "last": 73.769,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "sfx_bell": 70.347,
+    "whom": 70.047,
+    "new": 71.808
+   },
+   "mood": "reveal"
   },
   {
-   "scene": "todo",
+   "scene": "leela",
    "p": 4,
    "s": 74.61,
+   "e": 84.236,
+   "last": 83.616,
+   "ch": 0,
+   "cues": {
+    "leela": 76.191,
+    "books": 78.152,
+    "verdict": 82.035
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "legend",
+   "p": 4,
+   "s": 84.236,
+   "e": 89.84,
+   "last": 89.199,
+   "ch": 0,
+   "cues": {
+    "tags": 84.376,
+    "unread": 86.778
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "madeUp",
+   "p": 4,
+   "s": 89.84,
+   "e": 93.943,
+   "last": 93.502,
+   "ch": 0,
+   "cues": {
+    "sfx_stamp": 92.822
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "fourThings",
+   "p": 4,
+   "s": 93.943,
    "e": 103.549,
    "last": 103.149,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "deed": 94.803,
+    "hundi": 95.704,
+    "read": 97.105,
+    "made": 99.987,
+    "not": 102.248
+   },
+   "mood": "calm"
   },
   {
-   "scene": "todo",
+   "scene": "newsCards",
    "p": 5,
    "s": 103.549,
+   "e": 106.791,
+   "last": 106.311,
+   "ch": 0,
+   "cues": {
+    "sfx_paper_3": 104.51,
+    "differ": 105.69
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "heapA",
+   "p": 5,
+   "s": 106.791,
+   "e": 111.074,
+   "last": 110.634,
+   "ch": 0,
+   "cues": {
+    "n": 108.372
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "heapB",
+   "p": 5,
+   "s": 111.074,
+   "e": 114.116,
+   "last": 113.636,
+   "ch": 0,
+   "cues": {
+    "n": 111.995
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "heapC",
+   "p": 5,
+   "s": 114.116,
+   "e": 117.879,
+   "last": 117.318,
+   "ch": 0,
+   "cues": {
+    "n": 114.997
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "website",
+   "p": 5,
+   "s": 117.879,
    "e": 127.985,
    "last": 127.405,
    "ch": 0,
-   "cues": {}
+   "cues": {
+    "says": 120.901,
+    "big": 123.262,
+    "total": 125.284,
+    "rate": 126.124,
+    "none": 126.845
+   },
+   "mood": "calm"
   }
  ]
 }

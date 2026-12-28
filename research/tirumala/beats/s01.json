@@ -1,8 +1,31 @@
 [
- {"p": 0, "scene": "todo", "cues": {}},
- {"p": 1, "scene": "todo", "cues": {}},
- {"p": 2, "scene": "todo", "cues": {}},
- {"p": 3, "scene": "todo", "cues": {}},
- {"p": 4, "scene": "todo", "cues": {}},
- {"p": 5, "scene": "todo", "cues": {}}
+ {"p": 0, "scene": "paperOpen", "cues": {"sfx_paper": "ఒక అప్పు పత్రం"}, "mood": "calm"},
+ {"p": 0, "scene": "theLord", "start": "అప్పు తీసుకున్నవారు", "cues": {"who": "శ్రీనివాసుడు"}, "mood": "calm"},
+ {"p": 0, "scene": "kubera", "start": "అప్పు ఇచ్చినవాడు", "cues": {"lender": "కుబేరుడు"}, "mood": "calm"},
+ {"p": 0, "scene": "amount", "start": "మొత్తం పద్నాలుగు", "cues": {"sum": "పద్నాలుగు లక్షల", "sfx_coin": "బంగారు నాణేలు"}, "mood": "calm"},
+ {"p": 0, "scene": "witnesses", "start": "సాక్షులు ముగ్గురు", "cues": {"three": "ముగ్గురు", "brahma": "ఒకరు బ్రహ్మదేవుడు", "shiva": "ఒకరు పరమశివుడు"}, "mood": "calm"},
+ {"p": 0, "scene": "treeWitness", "start": "మూడో సాక్షి", "cues": {"tree": "ఒక చెట్టు", "ravi": "ఒక రావి చెట్టు"}, "mood": "reveal"},
+
+ {"p": 1, "scene": "bride", "cues": {"wed": "పెళ్లి కోసం"}, "mood": "warm"},
+ {"p": 1, "scene": "hundi", "start": "మనం హుండీలో", "cues": {"gifts": "కానుకలతో ఆ", "interest": "వడ్డీ కడుతున్నారని", "kali": "కలియుగం ముగిసే", "home": "ఇళ్లలో చెప్పుకుంటాం"}, "mood": "warm"},
+ {"p": 1, "scene": "name", "start": "అందుకే ఆయన", "cues": {"name": "వడ్డికాసులవాడు"}, "mood": "warm"},
+
+ {"p": 2, "scene": "question", "cues": {"one": "ఒకే ప్రశ్న", "ask": "ఆ అప్పు ఎక్కడ", "ask2": "రాసి ఉంది"}, "mood": "calm"},
+ {"p": 2, "scene": "board", "start": "మేము మూడు చోట్ల", "cues": {"one": "ఒకటి, పురాణం", "two": "రెండు, తిరుమల", "printed": "స్వయంగా ముద్రించిన", "three": "మూడు, దేవస్థానం", "press": "పత్రికల్లో వచ్చిన"}, "mood": "calm"},
+
+ {"p": 3, "scene": "foot", "cues": {"differ": "ఒకేలా లేవు", "sfx_paper_2": "పురాణంలోని అప్పు", "hundi": "హుండీ మాట లేదు", "rate": "వడ్డీ ఎంతో", "kali": "కలియుగం ముగిసే", "kaliNo": "అన్న మాటా లేదు"}, "mood": "calm"},
+ {"p": 3, "scene": "later", "start": "ఇక బడ్జెటులో", "cues": {"later": "తర్వాత చూద్దాం"}, "mood": "calm"},
+ {"p": 3, "scene": "beforeDawn", "start": "వీటితో పాటు", "cues": {"daily": "ప్రతి రోజూ", "read": "నిన్నటి లెక్క"}, "mood": "warm"},
+ {"p": 3, "scene": "doors", "start": "ఎవరికి చదువుతారో", "cues": {"sfx_bell": "ఎవరికి చదువుతారో @+0.3", "whom": "ఎవరికి చదువుతారో", "new": "ఈ కథ మీకు"}, "mood": "reveal"},
+
+ {"p": 4, "scene": "leela", "cues": {"leela": "ఈ కథ స్వామి", "books": "దేవస్థానం పుస్తకాలు", "verdict": "తీర్పు చెప్పడం"}, "mood": "calm"},
+ {"p": 4, "scene": "legend", "start": "ఏ మాట ఏ గ్రంథంలో", "cues": {"tags": "ఏ మాట ఏ గ్రంథంలో", "unread": "మేము చదవలేకపోయిన"}, "mood": "calm"},
+ {"p": 4, "scene": "madeUp", "start": "ఈ వీడియోలో కనిపించే", "cues": {"sfx_stamp": "ఊహా చిత్రాలు"}, "mood": "calm"},
+ {"p": 4, "scene": "fourThings", "start": "పెళ్లి, అప్పు పత్రం", "cues": {"deed": "అప్పు పత్రం", "hundi": "పాత రోజుల", "read": "తెల్లవారుజామున లెక్క", "made": "కంప్యూటర్ సహాయంతో", "not": "ఇవి ఫోటోలు"}, "mood": "calm"},
+
+ {"p": 5, "scene": "newsCards", "cues": {"sfx_paper_3": "జనం చెప్పుకునే", "differ": "తేడాలు ఉన్నాయి"}, "mood": "calm"},
+ {"p": 5, "scene": "heapA", "start": "ఒక తెలుగు వార్తా", "cues": {"n": "పద్నాలుగు లక్షల"}, "mood": "calm"},
+ {"p": 5, "scene": "heapB", "start": "ఇంకొకటి కోటి", "cues": {"n": "కోటి గడ్యాల"}, "mood": "calm"},
+ {"p": 5, "scene": "heapC", "start": "మరొకటి కోటి", "cues": {"n": "కోటి పద్నాలుగు"}, "mood": "calm"},
+ {"p": 5, "scene": "website", "start": "దేవస్థానం వెబ్ సైట్", "cues": {"says": "పెళ్లి ఖర్చుల", "big": "పెద్ద అప్పు", "total": "మొత్తం ఎంతో", "rate": "వడ్డీ ఎంతో", "none": "అక్కడ లేదు"}, "mood": "calm"}
 ]

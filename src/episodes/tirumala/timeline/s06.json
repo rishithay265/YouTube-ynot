@@ -6,49 +6,192 @@
  "e": 906.399,
  "beats": [
   {
-   "scene": "todo",
+   "scene": "stones",
    "p": 41,
    "s": 811.615,
    "e": 821.422,
    "last": 820.701,
    "ch": 10,
-   "cues": {}
+   "cues": {
+    "stones": 814.097,
+    "gift": 816.258,
+    "ask": 817.679,
+    "there": 819.78
+   },
+   "mood": "calm"
   },
   {
-   "scene": "todo",
+   "scene": "firstDonor",
    "p": 42,
    "s": 821.422,
+   "e": 826.605,
+   "last": 826.125,
+   "ch": 10,
+   "cues": {
+    "first": 822.362,
+    "name": 825.084
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "samavai",
+   "p": 42,
+   "s": 826.605,
+   "e": 833.149,
+   "last": 832.609,
+   "ch": 10,
+   "cues": {
+    "silver": 827.666,
+    "today": 829.627,
+    "bhoga": 831.128
+   },
+   "mood": "warm"
+  },
+  {
+   "scene": "year966",
+   "p": 42,
+   "s": 833.149,
+   "e": 838.393,
+   "last": 837.993,
+   "ch": 10,
+   "cues": {
+    "sfx_draw": 834.11,
+    "about": 835.431
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "jewels",
+   "p": 42,
+   "s": 838.393,
+   "e": 844.757,
+   "last": 844.257,
+   "ch": 10,
+   "cues": {
+    "dia": 839.894,
+    "pearl": 841.235,
+    "stone": 843.056
+   }
+  },
+  {
+   "scene": "land",
+   "p": 42,
+   "s": 844.757,
    "e": 850.741,
    "last": 850.421,
    "ch": 10,
-   "cues": {}
+   "cues": {
+    "land": 845.978,
+    "sun": 847.519
+   },
+   "mood": "warm"
   },
   {
-   "scene": "todo",
+   "scene": "visits",
    "p": 43,
    "s": 850.741,
+   "e": 855.585,
+   "last": 854.964,
+   "ch": 10,
+   "cues": {
+    "seven": 852.402,
+    "who": 853.623
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "goldShower",
+   "p": 43,
+   "s": 855.585,
+   "e": 863.05,
+   "last": 862.489,
+   "ch": 10,
+   "cues": {
+    "won": 857.586,
+    "sfx_coin": 859.267,
+    "bath": 861.128
+   }
+  },
+  {
+   "scene": "gilding",
+   "p": 43,
+   "s": 863.05,
    "e": 868.073,
    "last": 867.532,
    "ch": 10,
-   "cues": {}
+   "cues": {
+    "gild": 864.57,
+    "more": 866.152
+   }
   },
   {
-   "scene": "todo",
+   "scene": "report",
    "p": 44,
    "s": 868.073,
+   "e": 878.32,
+   "last": 877.859,
+   "ch": 10,
+   "cues": {
+    "sfx_paper": 870.995,
+    "few": 875.638,
+    "lent": 877.179
+   },
+   "mood": "calm"
+  },
+  {
+   "scene": "canal",
+   "p": 44,
+   "s": 878.32,
+   "e": 888.206,
+   "last": 887.586,
+   "ch": 10,
+   "cues": {
+    "village": 879.38,
+    "fresh": 881.502,
+    "old": 883.223,
+    "crop": 885.024,
+    "food": 886.185
+   },
+   "mood": "warm"
+  },
+  {
+   "scene": "sum",
+   "p": 44,
+   "s": 888.206,
    "e": 897.813,
    "last": 897.492,
    "ch": 10,
-   "cues": {}
+   "cues": {
+    "eg": 889.927,
+    "cap": 891.769,
+    "yield": 893.97,
+    "sfx_tick": 896.812
+   }
   },
   {
-   "scene": "todo",
+   "scene": "inStory",
    "p": 45,
    "s": 897.813,
+   "e": 900.315,
+   "last": 899.854,
+   "ch": 10,
+   "cues": {
+    "who": 898.974
+   },
+   "mood": "warm"
+  },
+  {
+   "scene": "inStone",
+   "p": 45,
+   "s": 900.315,
    "e": 906.399,
    "last": 905.958,
    "ch": 10,
-   "cues": {}
+   "cues": {
+    "water": 903.497,
+    "ours": 905.098
+   },
+   "mood": "reveal"
   }
  ]
 }

@@ -1,7 +1,16 @@
 [
- {"p": 41, "scene": "todo", "cues": {}},
- {"p": 42, "scene": "todo", "cues": {}},
- {"p": 43, "scene": "todo", "cues": {}},
- {"p": 44, "scene": "todo", "cues": {}},
- {"p": 45, "scene": "todo", "cues": {}}
+ {"p": 41, "scene": "stones", "cues": {"stones": "రాతి శాసనాల", "gift": "భక్తులు ఇచ్చిన", "ask": "ఆలయం ఏం", "there": "జవాబు అక్కడ"}, "mood": "calm"},
+ {"p": 42, "scene": "firstDonor", "cues": {"first": "తొలి దాతల్లో", "name": "పేరు సామవై"}, "mood": "calm"},
+ {"p": 42, "scene": "samavai", "start": "ఆమె స్వామికి", "cues": {"silver": "ఒక వెండి", "today": "ఈనాటికీ పూజలందుకుంటున్న", "bhoga": "భోగ శ్రీనివాస"}, "mood": "warm"},
+ {"p": 42, "scene": "year966", "start": "చరిత్రకారుల లెక్కన", "cues": {"sfx_draw": "లెక్కన ఇది", "about": "సుమారు తొమ్మిది"}, "mood": "calm"},
+ {"p": 42, "scene": "jewels", "start": "ఆ మూర్తి కిరీటంలో", "cues": {"dia": "ఇరవై మూడు", "pearl": "పదహారు పెద్ద", "stone": "శాసనమే లెక్క"}},
+ {"p": 42, "scene": "land", "start": "పూజ ఖర్చు కోసం", "cues": {"land": "ఆమె భూమి", "sun": "సూర్యచంద్రులు ఉన్నంత"}, "mood": "warm"},
+ {"p": 43, "scene": "visits", "cues": {"seven": "ఏడు సార్లు", "who": "శాసన పరిశోధకుడి"}, "mood": "calm"},
+ {"p": 43, "scene": "goldShower", "start": "పదిహేను వందల పద్నాలుగులో", "cues": {"won": "ఉదయగిరి గెలిచి", "sfx_coin": "ముప్పై వేల", "bath": "స్వామికి అభిషేకం"}},
+ {"p": 43, "scene": "gilding", "start": "పదిహేను వందల పదిహేడులో", "cues": {"gild": "విమానానికి బంగారు", "more": "మరో ముప్పై"}},
+ {"p": 44, "scene": "report", "cues": {"sfx_paper": "పంతొమ్మిది వందల", "few": "కొద్ది సందర్భాల్లో", "lent": "వడ్డీకి ఇచ్చారు"}, "mood": "calm"},
+ {"p": 44, "scene": "canal", "start": "సాధారణంగా ఆలయ", "cues": {"village": "ఆలయ గ్రామాల్లో", "fresh": "కొత్త కాలువలు", "old": "పాతవి బాగు", "crop": "అలా పెరిగిన", "food": "స్వామికి నైవేద్యాలు"}, "mood": "warm"},
+ {"p": 44, "scene": "sum", "start": "దేవస్థానం చరిత్రకారుడు ఒక", "cues": {"eg": "ఉదాహరణకు లెక్క", "cap": "పదిహేను వందల", "yield": "నూట ఎనభై", "sfx_tick": "పన్నెండు శాతం"}},
+ {"p": 45, "scene": "inStory", "cues": {"who": "అప్పు తీసుకున్నవారు"}, "mood": "warm"},
+ {"p": 45, "scene": "inStone", "start": "రాతి శాసనాల్లో ఆయన", "cues": {"water": "ఊళ్లకు నీళ్లు", "ours": "ఈ పోలిక"}, "mood": "reveal"}
 ]
