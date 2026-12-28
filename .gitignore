@@ -47,3 +47,6 @@ research/padmanabha/art/*.png
 # Puri Ratna Bhandar: image copies, fonts and mix (rebuilt by research/puri/build.py, fonts.mjs and the art prompts)
 public/puri/
 research/puri/art/*.png
+
+# Tirumala film: paintings, fonts copy and the mix (rebuilt)
+public/tirumala/
