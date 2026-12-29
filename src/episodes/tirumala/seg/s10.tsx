@@ -34,6 +34,8 @@ const Flames: React.FC<{ c: Cam; at: [number, number][]; r?: number; k?: number;
   return <div key={i} style={{ position: 'absolute', left: a - R, top: b - R, width: 2 * R, height: 2 * R, mixBlendMode: 'screen', opacity: k * flicker(T, 0.26, i), background: 'radial-gradient(circle, rgba(255,216,136,0.95) 0%, rgba(255,172,66,0.42) 22%, rgba(255,140,40,0.14) 46%, rgba(255,130,30,0) 70%)' }} />;
 })}</>;
 const LORD_LAMPS: [number, number][] = [[0.457, 0.712], [0.517, 0.712], [0.886, 0.712], [0.946, 0.712]];
+/** A mask that keeps a light layer off His figure in painting 22: clear over Him, full strength around Him, with a soft edge. Warm washes and halos laid over His dark skin turn it grey. */
+const offHim = (c: Cam): React.CSSProperties => { const [x, y] = onArt(c, 0.705, 0.55), m = `radial-gradient(${0.165 * W * c[2]}px ${0.66 * H * c[2]}px at ${x}px ${y}px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 62%, rgba(0,0,0,1) 100%)`; return { maskImage: m, WebkitMaskImage: m }; };
 /** Petals that fall slowly in front of a painting and never cross the band `clear` of the frame, where He stands. */
 const PET = [['#ffd9e2', '#e77a99'], ['#fffdf2', '#e9d9ae'], ['#ffd873', '#e08a1c'], ['#ff9fb4', '#c93a5e']];
 const Petals: React.FC<{ T: number; n?: number; seed?: number; o?: number; clear?: [number, number] }> = ({ T, n = 14, seed = 7, o = 1, clear = [2, 3] }) => {
@@ -247,8 +249,8 @@ const yours: Scene = ({ t, d, T, on }) => {
   const u = smooth((t + 0.4) / (d + 0.9)), c = camAt([0.535, 0.4, 1.1], [0.566, 0.37, 1.32], u);   // fy * z stays under 0.5: the top of the painting is the top of the frame, so His crown is whole from the first frame
   return <>
     <Art id="22_srinivasa" from={c} vig={0.24} />
-    <Halo c={c} x={0.705} y={0.2} r={0.2} k={0.5 + 0.6 * u} T={T} /><Flames c={c} at={LORD_LAMPS} T={T} />
-    <div style={{ ...full, mixBlendMode: 'soft-light', background: 'linear-gradient(100deg, rgba(255,170,60,0.75), rgba(255,206,110,0.35))', opacity: 0.35 + 0.5 * u }} />
+    <div style={{ ...full, ...offHim(c) }}><Halo c={c} x={0.705} y={0.2} r={0.2} k={0.5 + 0.6 * u} T={T} /></div><Flames c={c} at={LORD_LAMPS} T={T} />
+    <div style={{ ...full, ...offHim(c), mixBlendMode: 'soft-light', background: 'linear-gradient(100deg, rgba(255,170,60,0.75), rgba(255,206,110,0.35))', opacity: 0.35 + 0.5 * u }} />
     <Petals T={T} n={13} seed={19} clear={[0.4, 0.98]} />
     <Box x={92} y={300} w={680}>
       <Rv p={on('said', 0.5)}><Ui s={52} w={800} c={C.maroon} style={{ textShadow: GLOW }}>కుబేరుడి మాట</Ui></Rv>
@@ -410,10 +412,10 @@ const govinda: Scene = ({ t, d, T, on }) => {
     {/* the blue before dawn lies on the sky and the hills only; He Himself stands in true colour from the first moment */}
     <div style={{ ...full, mixBlendMode: 'multiply', background: `radial-gradient(${520 * c[2]}px ${1000 * Math.sqrt(c[2])}px at ${hx}px ${hy + 200}px, ${dawn([242, 242, 251], [255, 250, 246])} 0%, ${dawn([242, 242, 251], [255, 250, 246])} 50%, ${dawn([128, 144, 204])} 74%, ${dawn([62, 78, 150])} 100%)` }} />
     {/* the first light over the hills, and a gold wash on Him */}
-    <div style={{ ...full, mixBlendMode: 'screen', opacity: sun * (0.92 + 0.08 * Math.sin(T * 0.9)), background: `radial-gradient(${520 + 620 * sun}px ${300 + 330 * sun}px at ${sx}px ${sy}px, rgba(255,206,120,0.85), rgba(255,170,80,0.3) 45%, rgba(255,150,60,0) 100%)` }} />
-    <div style={{ ...full, mixBlendMode: 'soft-light', opacity: 0.75 * sun, background: 'linear-gradient(95deg, #ffb347 0%, rgba(255,207,122,0.75) 42%, rgba(255,214,140,0.42) 62%, rgba(255,190,100,0.6) 100%)' }} />
-    <div style={{ ...full, mixBlendMode: 'soft-light', opacity: 0.55 * smooth((t - 0.2) / 1.4) * (1 - 0.7 * sun), background: `radial-gradient(${420 * c[2]}px ${900 * Math.sqrt(c[2])}px at ${hx}px ${hy + 160}px, rgba(255,214,140,0.95) 0%, rgba(255,206,130,0.8) 50%, rgba(255,200,120,0) 100%)` }} />
-    <Halo c={c} x={0.705} y={0.2} r={0.21} k={0.25 + 0.9 * sun} T={T} />
+    <div style={{ ...full, ...offHim(c), mixBlendMode: 'screen', opacity: sun * (0.92 + 0.08 * Math.sin(T * 0.9)), background: `radial-gradient(${520 + 620 * sun}px ${300 + 330 * sun}px at ${sx}px ${sy}px, rgba(255,206,120,0.85), rgba(255,170,80,0.3) 45%, rgba(255,150,60,0) 100%)` }} />
+    <div style={{ ...full, ...offHim(c), mixBlendMode: 'soft-light', opacity: 0.75 * sun, background: 'linear-gradient(95deg, #ffb347 0%, rgba(255,207,122,0.75) 42%, rgba(255,214,140,0.42) 62%, rgba(255,190,100,0.6) 100%)' }} />
+    <div style={{ ...full, ...offHim(c), mixBlendMode: 'soft-light', opacity: 0.55 * smooth((t - 0.2) / 1.4) * (1 - 0.7 * sun), background: `radial-gradient(${420 * c[2]}px ${900 * Math.sqrt(c[2])}px at ${hx}px ${hy + 160}px, rgba(255,214,140,0.95) 0%, rgba(255,206,130,0.8) 50%, rgba(255,200,120,0) 100%)` }} />
+    <div style={{ ...full, ...offHim(c) }}><Halo c={c} x={0.705} y={0.2} r={0.21} k={0.25 + 0.9 * sun} T={T} /></div>
     <Flames c={c} at={LORD_LAMPS} k={0.95 - 0.25 * sun} T={T} />
     {/* the last of the night stays high in the left of the sky: the namam is written on it. It thins out before it reaches Him, so it never tints Him */}
     <div style={{ ...full, mixBlendMode: 'multiply', opacity: 0.3 + 0.65 * w, maskImage: NIGHT_MASK, background: 'linear-gradient(152deg, #43386e 0%, #6d4f78 20%, #b9848a 36%, #f3d3b8 47%, #ffffff 55%)' }} />
