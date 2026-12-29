@@ -4,7 +4,7 @@ import type { Scene, SceneMeta } from '../shell';
 import { Art, Bd, Box, C, Chip, Counter, FONT, Ground, H, Hd, Icon, OldSheet, Rv, Tag, Ui, Volume, W, YearRibbon, backOut, clamp, easeOut, lerp, seeded, shadow, smooth, type ArtId } from '../kit';
 import { Glow, LampLight, Stage3D, camPath, clamp01, handheld, mix, ss, type Cam as Cam3 } from '../three/base';
 import { COUNTING, COUNTING_STAGE, CountingFloor, DESK_STAGE, DeskTop, HALL_STAGE, HILLS_STAGE, HillsDawn, PILLARED_HALL, PillaredHall } from '../three/sets';
-import { Diya, KeyBunch, Ledger, Marigold, ringDown } from '../three/props';
+import { Flame, KeyBunch, Ledger, Marigold, ringDown } from '../three/props';
 
 // Segment 09: paragraphs 59..68. The counting of the gifts (daylight, white cotton), one day in numbers, and then the quiet half of the
 // film: the accounts are read out in the morning, and to whom. The seat is empty while the question is open (17); the Lord is there with
@@ -109,19 +109,39 @@ const rows: Scene = ({ t, d, T, on }) => {
     <Box x={110} y={330} w={760} style={{ opacity: clamp((d - 0.05 - t) / 0.3) }}><Rv p={on('n', 0.5)}><Hd s={128} c={C.maroon} style={{ lineHeight: 1.25, whiteSpace: 'nowrap' }}>దాదాపు 600</Hd></Rv><Rv p={on('n', 0.5, 0.25)}><Hd s={84} c={C.ink}>మంది</Hd></Rv><div style={{ marginTop: 26 }}><Chip p={on('shift', 0.45)} s={52}>వంతుల వారీగా</Chip></div></Box></>;
 };
 
-/** The same painting runs on (no cut): the camera walks up the hall to its far end while the date of the new building stands on the bare wall. */
-const newHall: Scene = ({ t, d, T, on }) => {
-  const c = cam2([0.5, 0.5, 1.0], [0.36, 0.1, 1.5], smooth(t / (d + 0.4)));
-  return <><Art id="16_counting_hall" from={c} vig={0.12} /><Sun T={T} k={0.32} />
-    <Box x={110} y={290} w={860} style={{ opacity: clamp((d - 0.05 - t) / 0.3) }}><Rv p={(t - 0.25) / 0.5}><Hd s={108} c={C.maroon} style={{ lineHeight: 1.3, whiteSpace: 'nowrap' }}>2023 ఫిబ్రవరి 5</Hd></Rv>
-      <Rv p={on('bld', 0.5, -0.1)}><Hd s={78} c={C.ink} style={{ lineHeight: 1.4, whiteSpace: 'nowrap' }}>నుంచి కొత్త భవనంలో<br />లెక్కింపు</Hd></Rv></Box></>;
-};
-
 /** a dark, uneven roadside tree */
 const Tree: React.FC<{ x: number; y: number; s: number; seed: number; T: number }> = ({ x, y, s, seed, T }) => {
   const g = React.useMemo(() => { const r = seeded(seed); return Array.from({ length: 30 }, (_, i) => { const a = r() * 6.28, q = Math.sqrt(r()), l = Math.floor(i / 10); return { x: Math.cos(a) * q * (128 - l * 22) - l * 13, y: -232 + Math.sin(a) * q * (82 - l * 12) - l * 20, r: (46 - l * 11) * (0.7 + r() * 0.6), l }; }); }, [seed]);
   return <g transform={`translate(${x} ${y}) scale(${s})`}><path d="M-13 6 C-8 -60 -10 -90 -34 -170 L-18 -174 C-6 -130 0 -120 2 -110 C8 -140 20 -160 34 -178 L46 -168 C22 -130 12 -80 16 6 Z" fill="#3d2a1a" />
     <g transform={`rotate(${0.5 * Math.sin(T * 0.7 + seed)} 0 0)`} filter="url(#s9leaf)">{g.map((c, i) => <circle key={i} cx={c.x} cy={c.y} r={c.r} fill={['#1f3826', '#2f5233', '#567a3f'][c.l]} opacity={c.l === 2 ? 0.75 : 1} />)}</g></g>;
+};
+/** The new building from the street, in the same drawing as the lorry's ride that follows: its windows light up when the building is named, the date stands on the open sky. */
+const newHall: Scene = ({ t, d, T, on }) => {
+  const u = smooth((t + 0.3) / (d + 0.6)), z = lerp(1.0, 1.06, u), G = 850, bld = on('bld', 1.2, -0.1), X0 = 900, id = (n: string) => `url(#s9n${n})`;
+  return <>
+    <div style={{ ...full, filter: 'blur(5px) sepia(0.35) saturate(0.95) brightness(0.93)', transform: 'scale(1.02)' }}><Art id="21_village_temple" from={[0.33 - 0.012 * u, 0.5, 1.98]} vig={0} /></div>
+    <div style={{ ...full, background: 'linear-gradient(180deg, rgba(255,226,170,0) 30%, rgba(255,226,176,0.42) 74%)' }} />
+    <svg width={W} height={H} style={full}>
+      <defs>
+        <linearGradient id="s9nwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fdf4e0" /><stop offset="1" stopColor="#cdbb98" /></linearGradient><linearGradient id="s9nroad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a8926f" /><stop offset="1" stopColor="#5a4a38" /></linearGradient>
+        <filter id="s9npaint" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves={3} seed={4} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={5} xChannelSelector="R" yChannelSelector="G" result="g" /><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.12  0 0.6 0 0 -0.2" result="w" /><feComposite in="w" in2="g" operator="in" result="wash" /><feMerge><feMergeNode in="g" /><feMergeNode in="wash" /></feMerge></filter>
+        <filter id="s9leaf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves={3} seed={9} result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale={38} xChannelSelector="R" yChannelSelector="G" /></filter>
+      </defs>
+      <g transform={`translate(1400 ${G}) scale(${z}) translate(-1400 ${-G})`}>
+        {[-20, 200, 770].map((x, i) => <Tree key={x} x={x} y={G - 2} s={[0.66, 0.56, 0.72][i]} seed={i + 11} T={T} />)}
+        <g filter={id('paint')}><rect x={-100} y={G} width={2200} height={320} fill={id('road')} /></g>
+        {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M${-60 + i * 150} ${G + 104} h78 l-7 11 h-78 Z`} fill="#eadbb8" opacity={0.6} />)}
+        <path d={`M${X0} ${G} L${X0 - 60} ${G + 50} L${X0 + 1100} ${G + 50} V${G} Z`} fill="rgba(30,16,6,0.35)" />
+        <g filter={id('paint')}>
+          <rect x={X0} y={360} width={1100} height={490} fill={id('wall')} stroke="#5a4a34" strokeWidth={5} /><rect x={X0 - 30} y={326} width={1160} height={40} fill="#3a6247" stroke="#1f3828" strokeWidth={4} /><rect x={X0} y={366} width={1100} height={22} fill="rgba(60,40,15,0.28)" /><rect x={X0} y={590} width={1100} height={16} fill="#3a6247" /><rect x={X0} y={606} width={1100} height={14} fill="rgba(60,40,15,0.25)" /><rect x={X0} y={818} width={1100} height={32} fill="#9d8a68" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => [410, 640].map((y, j) => { const x = X0 + 48 + i * 154, on1 = smooth(bld * 2.4 - i * 0.16 - j * 0.1); return j && i === 0 ? null : <g key={`${i}${j}`}><rect x={x - 6} y={y - 6} width={118} height={144} fill="#7d6a4c" /><rect x={x} y={y} width={106} height={132} fill="#a08c69" /><rect x={x} y={y} width={106} height={132} fill="#ffdc92" opacity={on1} /><path d={`M${x + 35} ${y} v132 M${x + 71} ${y} v132 M${x} ${y + 44} h106`} stroke="#5a4a34" strokeWidth={4} /><path d={`M${x} ${y} h106 v14 h-106 Z`} fill="rgba(60,30,5,0.35)" /></g>; }))}
+          <rect x={X0 + 28} y={634} width={142} height={216} fill="#33261a" stroke="#5a4a34" strokeWidth={6} /><rect x={X0 + 31} y={637} width={136} height={213} fill="#f0b65a" opacity={0.55 * smooth(bld * 1.6)} /></g>
+      </g>
+    </svg>
+    <Vig k={0.3} />
+    <div style={{ ...full, background: 'radial-gradient(760px 420px at 420px 420px, rgba(255,248,228,0.75), rgba(255,248,228,0))' }} />
+    <Box x={110} y={224} w={760} style={{ opacity: clamp((d - 0.05 - t) / 0.3) }}><Rv p={(t - 0.25) / 0.5}><Hd s={100} c={C.maroon} style={{ lineHeight: 1.3, whiteSpace: 'nowrap' }}>2023 ఫిబ్రవరి 5</Hd></Rv>
+      <Rv p={on('bld', 0.5, -0.1)}><Hd s={78} c={C.ink} style={{ lineHeight: 1.4, whiteSpace: 'nowrap' }}>నుంచి కొత్త భవనంలో<br />లెక్కింపు</Hd></Rv></Box></>;
 };
 /** The vessel's way to the new building, on one long street: it rolls on its trolley into the lift, down, out of the door, up the ramp; then we ride with the lorry. */
 const lorry: Scene = ({ t, T, on }) => {
@@ -339,12 +359,29 @@ const answer: Scene = ({ t, d, T, on }) => {
     <div style={{ opacity: 1 - clamp(out) }}><GoldRule p={on('over', 1, 0.3)} x={122} y={706} /></div>
   </>;
 };
+/** The earthen lamp of this close shot. Same bowl as the shared lamp, but a short burnt wick lying in the spout; the scene adds the flame. Spout toward +Z. */
+const BOWL: [number, number][] = [[0.0005, 0], [0.02, 0], [0.024, 0.002], [0.036, 0.011], [0.0445, 0.022], [0.0468, 0.03], [0.0455, 0.0318], [0.0432, 0.03], [0.04, 0.022], [0.031, 0.0135], [0.016, 0.009], [0.0005, 0.0085]];
+const ClayLamp: React.FC<{ position: [number, number, number]; rotation: [number, number, number]; scale: number }> = (rest) => {
+  const [bowl, wick] = React.useMemo(() => {
+    const g = new THREE.LatheGeometry(new THREE.SplineCurve(BOWL.map(([a, b]) => new THREE.Vector2(a, b))).getPoints(44).map((p) => new THREE.Vector2(Math.max(p.x, 1e-6), p.y)), 96), p = g.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(x, z), R = Math.hypot(x, z), far = ss(0.02, 0.046, R), k = Math.exp(-(a * a) / 0.16) * far, sd = Math.exp(-((Math.abs(a) - 0.72) ** 2) / 0.09) * far, m = 1 + 0.42 * k - 0.1 * sd + 0.012 * Math.sin(a * 5); p.setXYZ(i, x * m * (1 - 0.35 * k), p.getY(i) + 0.003 * k, z * m); }
+    g.computeVertexNormals();
+    return [g, new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.002, 0.0245, 0.03], [0, 0.028, 0.046], [0, 0.0345, 0.057]].map((q) => new THREE.Vector3(...(q as [number, number, number])))), 16, 0.0021, 8)];
+  }, []);
+  return <group {...rest}>
+    <mesh geometry={bowl} receiveShadow><meshStandardMaterial color="#7d4128" roughness={0.95} side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0, 0.0232, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.0385, 40]} /><meshStandardMaterial color="#1f0f03" roughness={0.25} /></mesh>
+    <mesh geometry={wick}><meshStandardMaterial color="#1c120b" roughness={1} /></mesh>
+  </group>;
+};
 const mangalam: Scene = ({ t, T, on }) => { const [x, , z] = PILLARED_HALL.reader;
   const c = handheld(camPath([{ t: -1, pos: [0.62, 1.2, -2.64], look: [0.13, 0.4, -3.62], fov: 36 }, { t: 6.5, pos: [0.44, 0.98, -2.78], look: [0.17, 0.4, -3.6], fov: 33 }], t), t, 0.2);
+  // The flame and its glow stand half way to the camera at half the size: the same to the eye, but no glow disc cuts through the cloth (the cut showed as a straight line).
+  const near = (p: number[]) => p.map((v, i) => lerp(v, c.pos[i], 0.5)) as [number, number, number], tip = [x + 0.38 + 1.7 * 0.058 * Math.sin(0.5), 0.323 + 1.7 * 0.0335, z - 0.1 + 1.7 * 0.058 * Math.cos(0.5)];
   // the reading is over: only the book, the flame and the dark floor. We come here through the dark, never across Him.
   return <>{t < 0.4 && <><LordView t={t + 8.56} d={8.56} T={T} /><div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.28) }} /></>}<div style={{ ...full, opacity: smooth((t - 0.24) / 0.5) }}><Stage3D shadows {...HALL_STAGE} exposure={1.35} q={0.65} cam={c}><PillaredHall t={t} day={0} lamps={0.35} haze={0.5} shadow="lamp" />
-    <mesh position={[x, 0.15, z]} castShadow receiveShadow><boxGeometry args={[0.95, 0.3, 0.5]} /><meshStandardMaterial color="#4a2a16" roughness={0.6} /></mesh><mesh position={[x, 0.31, z]} castShadow receiveShadow><boxGeometry args={[1.03, 0.025, 0.56]} /><meshStandardMaterial color="#5c3620" roughness={0.5} /></mesh>
-    <Ledger open={1} write={1} ribbon position={[x + 0.02, 0.323, z + 0.02]} /><Diya t={t} scale={1.7} rotation={[0, 0.5, 0]} position={[x + 0.38, 0.323, z - 0.1]} /><Glow pos={[x + 0.42, 0.42, z]} size={0.42} color="#ffb050" opacity={0.42 * flick(t)} /><pointLight position={[x + 0.36, 0.62, z + 0.02]} color="#ffb765" intensity={0.8 * flick(t)} distance={3.5} decay={1.8} /></Stage3D>
+    <mesh position={[x, 0.15, z]} castShadow receiveShadow><boxGeometry args={[0.95, 0.3, 0.5]} /><meshStandardMaterial color="#4a2a16" roughness={0.6} /></mesh><mesh position={[x, 0.31, z]} castShadow receiveShadow><boxGeometry args={[1.03, 0.025, 0.56]} /><meshStandardMaterial color="#5c3620" roughness={1} /></mesh>
+    <Ledger open={1} write={1} ribbon position={[x + 0.02, 0.323, z + 0.02]} /><ClayLamp scale={1.7} rotation={[0, 0.5, 0]} position={[x + 0.38, 0.323, z - 0.1]} /><Flame t={t} size={0.085 * 1.7 * 0.5} position={near(tip)} /><Glow pos={near([x + 0.427, 0.44, z - 0.013])} size={0.25} color="#ffb050" opacity={0.34 * flick(t)} /><pointLight position={[x + 0.427, 0.6, z - 0.013]} color="#ffb765" intensity={0.62 * flick(t)} distance={3.5} decay={1.8} /></Stage3D>
     <div style={{ ...full, background: 'linear-gradient(180deg, rgba(5,6,12,0.97) 0%, rgba(5,6,12,0.9) 24%, rgba(5,6,12,0.42) 42%, rgba(5,6,12,0) 56%)' }} /></div>
     <Say p={on('bless', 0.9)} x={0} y={150} w={W} center s={100} c={C.goldHi} lh={1.7}>“నిత్యైశ్వర్యో భవ”</Say></>;
 };
@@ -410,8 +447,8 @@ const stone: Scene = ({ t, d, T, on }) => {
     <div style={{ ...full, mixBlendMode: 'multiply', background: `radial-gradient(ellipse ${620 * f}px ${560 * f}px at ${a}px ${b}px, rgb(255,226,176) 0%, rgb(196,140,86) 34%, rgb(70,50,48) 68%, rgb(24,22,34) 100%)` }} />
     <div style={{ ...full, mixBlendMode: 'multiply', background: 'linear-gradient(90deg, rgb(40,36,48) 0%, rgb(70,60,66) 30%, #fff 56%)' }} />
     <Lit c={c} x={lx} y={0.56} r={0.13} k={0.2 * f} /><FlameOn c={c} x={0.614} y={0.634} s={0.7} T={T} glow={0.8} /><Motes T={T} n={18} k={0.6} at={[a, b]} reach={640} seed={13} /><Vig k={0.5} />
-    <Say p={on('y1493', 0.8)} x={120} y={300} w={760} s={112} c={C.goldHi} font={FONT.head} lh={1.3}>సుమారు 1493</Say><Say p={on('ins', 0.7)} x={120} y={450} w={700} s={60}>ఒక శాసనం</Say><GoldRule p={on('newacc', 0.8)} x={122} y={572} />
-    <Say p={on('newacc', 0.7)} out={on('govinda', 0.45, -0.45)} x={120} y={600} w={760} s={60}>కొత్త లెక్కలు తెరిచే రోజు</Say><Say p={on('govinda', 0.7, 0.05)} x={120} y={600} w={760} s={60}>గోవిందరాజ స్వామి<br />లెక్కలు వినే ఆచారం</Say></>;
+    <div style={{ ...full, opacity: clamp((d - 0.06 - t) / 0.28) }}><Say p={on('y1493', 0.8)} x={120} y={300} w={760} s={112} c={C.goldHi} font={FONT.head} lh={1.3}>సుమారు 1493</Say><Say p={on('ins', 0.7)} x={120} y={450} w={700} s={60}>ఒక శాసనం</Say><GoldRule p={on('newacc', 0.8)} x={122} y={572} />
+    <Say p={on('newacc', 0.7)} out={on('govinda', 0.45, -0.45)} x={120} y={600} w={760} s={60}>కొత్త లెక్కలు తెరిచే రోజు</Say><Say p={on('govinda', 0.7, 0.05)} x={120} y={600} w={760} s={60}>గోవిందరాజ స్వామి<br />లెక్కలు వినే ఆచారం</Say></div></>;
 };
 
 // ── p67 the keys ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -446,7 +483,7 @@ const LINE = { x: 110, y: 400, w: 720, s: 66, lh: 1.55 };
 /** through a short dip to dark: the keys never lie over Him */
 const story: Scene = ({ t, T }) => <>{t < 0.3 && <AtFeetView t={t + 5.31} d={5.34} T={T} ft={1} fk={1} />}<div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.22) }} /><div style={{ ...full, opacity: smooth((t - 0.18) / 0.42) }}><LordStory t={t} T={T} /></div><Say {...LINE} p={(t - 0.35) / 0.4}>కథలో స్వామి<br />అప్పు పత్రం<br />రాసి ఇచ్చారు.</Say></>;
 const listens: Scene = ({ t, d, T }) => {
-  const c = cam2([0.63, 0.448, 1.35], [0.58, 0.5, 1.06], smooth((t + 0.5) / (d + 0.9))), k = smooth((t - 0.3) / 0.85);
+  const c = cam2([0.6296, 0.37, 1.35], [0.58, 0.471, 1.06], smooth((t + 0.5) / (d + 0.9))), k = smooth((t - 0.3) / 0.85);
   return <><LordStory t={t + 2.33} T={T} /><Say {...LINE} p={1} out={t / 0.5}>కథలో స్వామి<br />అప్పు పత్రం<br />రాసి ఇచ్చారు.</Say>
     <div style={{ ...full, background: '#05060c', opacity: smooth(t / 0.45) }} /><div style={{ ...full, opacity: k }}><Art id="28_koluvu" from={c} vig={0} /><Halo c={c} x={0.7797} y={0.285} r={0.075} k={0.62} T={T} /><FlameOn c={c} x={0.8632} y={0.468} s={0.95} T={T} glow={0.75} /><Motes T={T} n={18} k={0.5} at={onArt(c, 0.84, 0.42)} reach={620} seed={28} /><Vig k={0.42} /></div>
     <Say {...LINE} p={(t - 0.45) / 0.55}>ఆలయంలో<br />ప్రతి ఉదయం<br />లెక్క వింటున్నారు.</Say>
@@ -462,7 +499,7 @@ const PKS = 'దేవస్థానం వెబ్ సైట్, పరకా
 const R1803B = '1803 నాటి ఇంకో నివేదిక · ది తిరుమల టెంపుల్ (దేవస్థానం, 1981), పేజీలు 537-538';
 const ANI = 'దేవస్థానం ప్రకటనలు · 2024 జూలై 16, 2026 జూలై 5';
 export const META: Record<string, SceneMeta> = {
-  counting: { recon: true, src: PK20 }, rows: { recon: true, src: PK20 }, newHall: { recon: true, nofade: true, src: PK23 }, lorry: { src: PK23 },
+  counting: { recon: true, src: PK20 }, rows: { recon: true, src: PK20 }, newHall: { recon: true, src: PK23 }, lorry: { recon: true, src: PK23 },
   people: { recon: true, src: PKS }, seva: { recon: true, src: PKS }, loupe: { src: PKS }, foreign: { src: 'దేవస్థానం ప్రకటన · 2016 అక్టోబరు 26' },
   climb: { src: 'డెక్కన్ క్రానికల్ · 2025 జనవరి' }, oneDay: { recon: true, src: 'దేవస్థానం రోజువారీ ప్రకటన · 2026 డిసెంబరు 28' },
   fourAM: { recon: true }, ask: { recon: true, src: B15U }, answer: { recon: true, src: B15U, nofade: true }, mangalam: { recon: true, src: B15U, nofade: true }, doors: { recon: true, src: B15U },

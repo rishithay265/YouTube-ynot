@@ -34,12 +34,15 @@ const Petals: React.FC<{ t: number; n?: number; bands: [number, number][]; o?: n
 };
 
 // ── p41 to the stones ────────────────────────────────────────────────────────────────────────────────────────────────
+const FILL = 3.6;
 const stones: Scene = (sp) => {
   const { t, d, on } = sp, k = ss(0, d - 1.6, t);
   const cam = handheld(camPath([{ t: -1.5, pos: [-0.3, 1.62, 4.4], look: [-3.6, 1.55, -0.4], fov: 46 }, { t: d + 0.6, ...PILLARED_HALL.cams.wall }], t), t, 0.4);
   return <>
     <Stage3D shadows {...HALL_STAGE} q={0.6} cam={cam}>
       <PillaredHall t={t} day={0} lamps={0.18} haze={0.55} shadow="carry" carryFlame={false} carryK={0.8 + 0.35 * on('there', 1.2)} carry={[mix(-1.2, -3.15, ss(0, d * 0.62, t)), 1.5 + 0.02 * Math.sin(t * 4.2), mix(3.2, -0.6, k)]} />
+      {/* a weak fill that travels with the eye and rises before the carried lamp has passed the pillar, so its front does not go black at once; it sinks again as the eye comes close */}
+      <pointLight position={[cam.pos[0] + 0.25, cam.pos[1] + 0.35, cam.pos[2]]} color="#ffc27c" intensity={FILL * ss(1, 3.8, t) * mix(1, 0.15, ss(4.1, 6.2, t)) * (1 - ss(6, 9, t))} distance={5} decay={2} />
     </Stage3D>
     <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 520, background: 'linear-gradient(0deg, rgba(10,6,3,0.82), rgba(10,6,3,0))' }} />
     <Box x={90} y={560}><Rv p={on('stones', 0.7)} dy={20}><Hd s={lerp(120, 76, smooth(on('gift', 0.7)))} c={C.goldHi} style={light}>రాతి శాసనాలు</Hd></Rv></Box>
@@ -240,22 +243,27 @@ const goldShower: Scene = ({ t, d, T, on }) => {
     <Box x={90} b={150}><Tag k="rec" s={36} p={on('bath', 0.5, 0.4)} /></Box>
   </>;
 };
-/** One small square of beaten gold leaf: finely creased, its edges torn. */
+/** One small square of beaten gold leaf: large creases with rounded backs, a wavy edge, smooth all over (shared vertices, smooth normals). */
 const LEAF = 0.105;
 const leafGeo = (k: number) => {
-  const n = 44, g0 = new THREE.PlaneGeometry(LEAF, LEAF, n, n), p = g0.attributes.position as THREE.BufferAttribute, r = seeded(90 + k), h = LEAF / n;
-  const cr = Array.from({ length: 9 }, () => { const a = r() * 6.2832; return [Math.cos(a), Math.sin(a), (r() - 0.5) * LEAF, 0.0014 + 0.0022 * r()]; });
-  for (let i = 0; i < p.count; i++) { // every vertex is pushed about a little: small flat facets, sharp folds, a ragged edge
-    const x = p.getX(i) + (r() - 0.5) * h * 0.85, y = p.getY(i) + (r() - 0.5) * h * 0.85, e = Math.max(Math.abs(x), Math.abs(y)) / (LEAF / 2); let z = 0.0003 + 0.0011 * r() * r() * (0.22 + 0.78 * Math.pow(0.5 + 0.5 * Math.sin(x * 74 + k * 2 + 1.7 * Math.sin(y * 61 + k)), 1.5));
-    for (const [c, q, o, w] of cr) z += w * 0.8 * Math.max(0, 1 - Math.abs(x * c + y * q - o) / 0.007);
-    p.setXYZ(i, x, y, z + 0.004 * Math.pow(Math.max(0, e - 0.78) / 0.22, 2) * (0.5 + 0.5 * Math.sin(x * 88 + y * 71 + k * 2)));
+  const n = 110, g = new THREE.PlaneGeometry(LEAF, LEAF, n, n), p = g.attributes.position as THREE.BufferAttribute, r = seeded(90 + k), hf = LEAF / 2;
+  const cr = Array.from({ length: 9 }, () => { const a = r() * 6.2832; return [Math.cos(a), Math.sin(a), (r() - 0.5) * LEAF, 0.0009 + 0.0015 * r(), 0.002 + 0.0026 * r()]; });
+  const rip = Array.from({ length: 9 }, () => { const a = r() * 6.2832, f = 120 + 230 * r(); return [Math.cos(a) * f, Math.sin(a) * f, r() * 6.2832]; });
+  for (let i = 0; i < p.count; i++) {
+    const x0 = p.getX(i), y0 = p.getY(i), ex = Math.abs(x0) / hf, ey = Math.abs(y0) / hf, e = Math.max(ex, ey);
+    const wob = (q: number, s: number) => 0.0011 * Math.sin(q * 130 + k * 2 + s) + 0.0007 * Math.sin(q * 310 + k * 5 + s * 3) + 0.0004 * Math.sin(q * 790 + k + s * 7); // the torn edge, drawn in from the straight one
+    const x = x0 + Math.sign(x0) * Math.pow(ex, 6) * (wob(y0, x0 > 0 ? 1 : 4) - 0.0012), y = y0 + Math.sign(y0) * Math.pow(ey, 6) * (wob(x0, y0 > 0 ? 2 : 5) - 0.0012);
+    let z = 0.0003 + 0.0006 * (0.5 + 0.5 * Math.sin(x * 74 + k * 2 + 1.7 * Math.sin(y * 61 + k)));
+    for (const [c, q, o, w, s] of cr) { const v = (x * c + y * q - o + 0.002 * Math.sin((x * q - y * c) * 95 + o * 400)) / s; z += w * Math.exp(1 - Math.sqrt(1 + 3 * v * v)); } // a fold with a narrow, rounded back
+    for (const [fx, fy, ph] of rip) z += 0.00007 * Math.sin(x * fx + y * fy + ph + 1.5 * Math.sin(x * 90 - y * 70 + ph));
+    p.setXYZ(i, x, y, z + 0.003 * Math.pow(Math.max(0, e - 0.78) / 0.22, 2) * (0.5 + 0.5 * Math.sin(x * 88 + y * 71 + k * 2)));
   }
-  const g = g0.toNonIndexed(); g.computeVertexNormals(); return g;
+  g.computeVertexNormals(); return g;
 };
 /** x, z, turn, lift, geometry */
 const LEAVES = [[-0.005, 0.075, 0.12, 0, 0], [0.098, 0.052, -0.2, 0.0012, 1], [0.03, -0.028, 0.5, 0.0024, 2], [0.14, -0.05, 0.16, 0.0008, 3], [-0.085, -0.02, -0.32, 0.001, 1], [0.06, -0.128, -0.1, 0.0016, 0], [-0.045, -0.115, 0.3, 0.0004, 3], [0.185, 0.03, 0.42, 0.0004, 2], [0.165, -0.15, -0.36, 0.001, 1]];
 const gilding: Scene = ({ t, d, on }) => {
-  const geo = React.useMemo(() => [0, 1, 2, 3].map(leafGeo), []), leaf = React.useMemo(() => new THREE.MeshStandardMaterial({ color: '#ffd062', metalness: 1, roughness: 0.24, side: THREE.DoubleSide, envMapIntensity: 1.7, emissive: '#7a4600', emissiveIntensity: 0.22 }), []), L = d + 1.8;
+  const geo = React.useMemo(() => [0, 1, 2, 3].map(leafGeo), []), leaf = React.useMemo(() => new THREE.MeshStandardMaterial({ color: '#ffd062', metalness: 1, roughness: 0.3, side: THREE.DoubleSide, envMapIntensity: 1.7, emissive: '#7a4600', emissiveIntensity: 0.22 }), []), L = d + 1.8;
   const cam = handheld(camPath([{ t: -1, pos: [-0.24, 0.27, 0.3], look: [-0.06, 0.03, 0], fov: 38 }, { t: d + 1, pos: [0.03, 0.2, 0.25], look: [-0.07, 0.01, 0] }], t), t, 0.12);
   return <>
     <Stage3D cam={cam} shadows exposure={1.45} q={0.7} envIntensity={2.1} envRot={20 + t * 16}>
@@ -267,7 +275,7 @@ const gilding: Scene = ({ t, d, on }) => {
     </Stage3D>
     <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(10,6,3,0.9) 0%, rgba(10,6,3,0.72) 36%, rgba(10,6,3,0) 64%)' }} />
     <Box x={90} y={250}>
-      <Rv p={t / 0.6}><Hd s={150} c={C.goldHi} style={light}>1517</Hd></Rv>
+      <Rv p={(t - 0.35) / 0.5}><Hd s={150} c={C.goldHi} style={light}>1517</Hd></Rv>
       <Rv p={on('gild', 0.6)}><Hd s={68} style={light}>విమానానికి బంగారు పూత</Hd></Rv>
       <Rv p={on('more', 0.6)} style={{ marginTop: 26 }}><Hd s={84} c={C.goldHi} style={light}>మరో 30,000 వరహాలు</Hd></Rv>
       <div style={{ marginTop: 26 }}><Tag k="rec" s={36} p={on('more', 0.5, 0.4)} /></div>
@@ -385,21 +393,27 @@ const inStone: Scene = ({ t, d, T, on }) => {
   </>;
 };
 
+/** The join beside the silver Lord: down to one plain dark colour, then up from it, so that no wall and no letters show through Him. */
+const DARK6 = '#120b06';
+const dip = (S: Scene, i: number, o: number): Scene => (sp) => {
+  const a = i > 0 ? 1 - smooth(sp.t / i) : 0, b = o > 0 ? smooth((sp.t - sp.d + o + 0.04) / o) : 0;
+  return <><S {...sp} />{a > 0 && <div style={{ position: 'absolute', inset: 0, background: DARK6, opacity: a }} />}{b > 0 && <div style={{ position: 'absolute', inset: 0, background: DARK6, opacity: b }} />}</>;
+};
 const TI1 = 'తిరుమల తిరుపతి దేవస్థానం శాసనాలు, సంపుటి 1, 1931', RI30 = 'దేవస్థానం శాసనాల నివేదిక, 1930';
-export const SCENES: Record<string, Scene> = { stones, firstDonor, samavai, year966, jewels, land, visits, goldShower, gilding, report, canal, sum, inStory, inStone };
+export const SCENES: Record<string, Scene> = { stones, firstDonor: dip(firstDonor, 0, 0.35), samavai: dip(samavai, 0.4, 0.35), year966: dip(year966, 0.35, 0), jewels, land, visits, goldShower, gilding, report, canal, sum, inStory, inStone };
 export const META: Record<string, SceneMeta> = {
   stones: { recon: true },
   firstDonor: { recon: true, src: TI1 },
-  samavai: { recon: true, src: TI1 },
-  year966: { src: 'హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 1, 1953 · 966: చరిత్రకారుల లెక్క' },
+  samavai: { recon: true, src: TI1, nofade: true },
+  year966: { src: 'హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 1, 1953 · 966: చరిత్రకారుల లెక్క', nofade: true },
   jewels: { src: TI1 },
-  land: { src: TI1 },
+  land: { recon: true, src: TI1 },
   visits: { recon: true, src: RI30 },
   goldShower: { recon: true, src: RI30 },
   gilding: { recon: true, src: RI30 },
   report: { src: RI30 },
   canal: { recon: true, src: RI30 },
   sum: { src: 'హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 2 · దేవస్థానం, 1954' },
-  inStory: {},
+  inStory: { story: true },
   inStone: { recon: true, src: RI30, nofade: true },
 };

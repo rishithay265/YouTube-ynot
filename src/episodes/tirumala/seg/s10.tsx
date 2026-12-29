@@ -11,6 +11,14 @@ import { PalmLeafDeed } from '../three/props';
 const LINE = 'rgba(231,178,74,0.7)', INK = '#3A1C0A';
 const GLOW = '0 0 26px rgba(255,246,222,0.95), 0 0 9px rgba(255,246,222,0.95)';       // dark words on a light sky
 const full: React.CSSProperties = { position: 'absolute', inset: 0 };
+/** A join next to the Lord: the scene before goes down to this one plain dark colour, the next one rises from it. Nothing ever shows through Him. i, o = seconds in, out. */
+const DARK0 = '#120806';
+const dip = (S: Scene, i: number, o: number): Scene => (sp) => {
+  const a = i > 0 ? 1 - smooth(sp.t / i) : 0, b = o > 0 ? smooth((sp.t - sp.d + o + 0.04) / o) : 0;
+  return <><S {...sp} />{a > 0 && <div style={{ ...full, background: DARK0, opacity: a }} />}{b > 0 && <div style={{ ...full, background: DARK0, opacity: b }} />}</>;
+};
+/** The words and cards of a beat are gone just before the next beat fades in over it. */
+const leave = (t: number, d: number, dur = 0.26) => clamp((d - 0.05 - t) / dur);
 
 // ── light over a painting ────────────────────────────────────────────────────────────────────────────────────────────
 /** The camera of a painting at u, and where a point of the painting then lands on the frame. */
@@ -102,12 +110,12 @@ const Leaf: React.FC<{ w: number; h: number; seed?: number; lit?: number; dull?:
     <div style={{ ...full, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{children}</div>
   </div>;
 };
-const Ans1View: Scene = ({ t, d, T, on }) => {
+const Ans1View: React.FC<React.ComponentProps<Scene> & { /** 1 = the cards stand, 0 = gone (only the second beat uses it) */ o?: number }> = ({ t, d, T, on, o }) => {
   const lf = easeOut(on('sfx_paper', 0.9)), v = on('var', 0.7), up = smooth(v), nf = on('nf', 0.5);
   const lens = clamp(on('var', 1.9, 0.25));
   return <>
     <Ground t={T} tone="maroon" lx={0.25 + 0.3 * (t / d)} ly={0.35} />
-    <div style={{ ...full, transform: `scale(${1 + 0.02 * (t / d)})`, transformOrigin: '50% 55%' }}>
+    <div style={{ ...full, transform: `scale(${1 + 0.02 * (t / d)})`, transformOrigin: '50% 55%', opacity: o }}>
       <div style={{ position: 'absolute', left: 110, top: lerp(400, 150, lf), display: 'flex', alignItems: 'center', gap: 34 }}>
         <Num n={1} p={clamp((t - 0.05) / 0.5)} s={110} />
         <Rv p={clamp((t - 0.05) / 0.45)} dx={-40} dy={0}><Hd s={120} style={{ whiteSpace: 'nowrap', textShadow: shadow }}>పురాణంలో ఉందా?</Hd></Rv>
@@ -130,13 +138,14 @@ const Ans1View: Scene = ({ t, d, T, on }) => {
 /** One picture in two beats, only so that the source strip names the right books: first the Bhavishyottara portion, then the two others. */
 const A1 = 6.59, A1D = 9.47;       // where the second beat begins inside the picture, and the length of both together
 const ans1: Scene = (sp) => <Ans1View {...sp} d={A1D} />;
-const ans1b: Scene = (sp) => <Ans1View {...sp} t={sp.t + A1} d={A1D} on={(k, dur = 0.45, delay = 0) => (k === 'var' || k === 'nf' ? sp.on(k, dur, delay) : 1)} />;
+const ans1b: Scene = (sp) => <Ans1View {...sp} t={sp.t + A1} d={A1D} o={leave(sp.t, sp.d)} on={(k, dur = 0.45, delay = 0) => (k === 'var' || k === 'nf' ? sp.on(k, dur, delay) : 1)} />;
 
 // ── p71 answer 2: those words are not in that paper ──────────────────────────────────────────────────────────────────
 const ans2: Scene = ({ t, d, T, on }) => {
-  const no = on('sfx_stamp', 0.7), z = smooth(on('sfx_stamp', 1.3, -0.5)), bk = on('other', 0.7);
+  const no = on('sfx_stamp', 0.7), z = smooth(on('sfx_stamp', 1.3, -0.5)), bk = on('other', 0.7), o = leave(t, d);
   return <>
     <Ground t={T} tone="desk" lx={0.72} ly={0.42} />
+    <AbsoluteFill style={{ opacity: o < 1 ? o : undefined }}>
     <div style={{ ...full, transform: `translate(${-4 * Math.sin(T * 0.4)}px, ${3 * Math.sin(T * 0.6)}px) scale(${lerp(0.98 + 0.01 * (t / d), 1.02 + 0.008 * (t / d), z)})`, transformOrigin: '1850px 930px' }}>
       <LoanPaper w={1000} x={850} y={134} p={clamp((t + 0.1) / 0.6)} extra={1} mp={[clamp((t - 0.2) / 0.5), on('hundi', 0.6, 0.1), on('kali', 0.6)]} np={[on('sfx_stamp', 0.35, 0.1), on('sfx_stamp', 0.35, 0.3), on('sfx_stamp', 0.35, 0.5)]} />
       {/* the two words he is asking about: a ring of lamp light on each line */}
@@ -149,6 +158,7 @@ const ans2: Scene = ({ t, d, T, on }) => {
     {bk > 0 && <>{[3, 2].map((b, i) => { const q = easeOut(on('other', 0.7, i * 0.25)); return <div key={b} style={{ position: 'absolute', left: 84 + i * 200, top: 652 + (1 - q) * 200, opacity: q, transform: `rotate(${(i ? 2.5 : -2) + Math.sin(T * 0.7 + i)}deg)` }}><Volume b={{ ...BOOKS[b], kind: b === 2 ? 'రచన' : BOOKS[b].kind }} w={170} c={CLOTH[b]} /></div>; })}
       <Box x={488} y={666} w={400}><Rv p={on('other', 0.5, 0.3)}><Bd s={50} w={700} c={C.goldHi} style={{ textShadow: shadow, lineHeight: 1.6, whiteSpace: 'nowrap' }}>ఆ మాటలు<br />వేరే రచనల్లో</Bd></Rv></Box></>}
     {on('some') > 0 && <Box x={84} y={892}><Chip p={on('some', 0.5)} s={44}>కొన్ని <span style={{ color: C.goldHi }}>దేవస్థానం ముద్రించినవే</span></Chip></Box>}
+    </AbsoluteFill>
   </>;
 };
 
@@ -220,8 +230,8 @@ const unknown: Scene = ({ t, d, T, on }) => {
       <pointLight position={[lerp(-0.12, 0.42, u), 0.09, 0.14]} color="#ffd89a" intensity={0.09} distance={0.55} decay={1.7} />
     </Stage3D></div>
     <AbsoluteFill style={{ background: 'radial-gradient(1100px 620px at 50% 46%, rgba(14,8,4,0.62), rgba(14,8,4,0.12) 100%)' }} />
-    <Box x={0} y={236} w={W} style={{ textAlign: 'center' }}><Rv p={clamp((t - 0.15) / 0.45)}><Hd s={196} style={{ textShadow: shadow, transform: `scale(${1 + 0.03 * u})` }}>మాకు తెలియదు.</Hd></Rv></Box>
-    <Box x={0} y={590} w={W} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34 }}>
+    <Box x={0} y={236} w={W} style={{ textAlign: 'center', opacity: leave(t, d) }}><Rv p={clamp((t - 0.15) / 0.45)}><Hd s={196} style={{ textShadow: shadow, transform: `scale(${1 + 0.03 * u})` }}>మాకు తెలియదు.</Hd></Rv></Box>
+    <Box x={0} y={590} w={W} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34, opacity: leave(t, d) }}>
       <Chip p={on('photo', 0.5)} s={62} hold><span style={{ color: C.goldHi }}>ఫోటో:</span> మాకు దొరకలేదు</Chip>
       <Chip p={on('list', 0.5)} s={62} hold><span style={{ color: C.goldHi }}>జాబితాల్లో:</span> మాకు కనిపించలేదు</Chip></Box>
   </>;
@@ -234,7 +244,7 @@ const four: Scene = ({ t, d, T, on }) => <>
 
 // ── p74 Kubera's words, the 2015 book's words ────────────────────────────────────────────────────────────────────────
 const yours: Scene = ({ t, d, T, on }) => {
-  const u = smooth((t + 0.4) / (d + 0.9)), c = camAt([0.575, 0.49, 1.38], [0.572, 0.335, 1.5], u);
+  const u = smooth((t + 0.4) / (d + 0.9)), c = camAt([0.535, 0.4, 1.1], [0.566, 0.37, 1.32], u);   // fy * z stays under 0.5: the top of the painting is the top of the frame, so His crown is whole from the first frame
   return <>
     <Art id="22_srinivasa" from={c} vig={0.24} />
     <Halo c={c} x={0.705} y={0.2} r={0.2} k={0.5 + 0.6 * u} T={T} /><Flames c={c} at={LORD_LAMPS} T={T} />
@@ -287,7 +297,7 @@ const lamps: Scene = ({ t, d, T, on }) => {
         <Rv p={on('word', 0.5)}><Hd s={128} style={{ textShadow: shadow, lineHeight: 1.3, marginTop: 24 }}>స్వామి ఇంకో<br />మాట అంటారు</Hd></Rv></Box>}
       {g > 0 && <>
         <Box x={84} y={150} w={1740} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Rv p={on('gift', 0.6, 0.35)}><Hd s={76} style={{ whiteSpace: 'nowrap', textShadow: shadow }}>“భక్తులు ఇచ్చే ఈ ధనాన్ని <span style={{ color: C.goldHi }}>…కోసం</span>”</Hd></Rv><Tag k="rec" p={on('gift', 0.4, 0.8)} s={44} /></Box>
-        {FOUR.map(([k, word], i) => { const x = 440 + i * 354, a = clamp(g * 2.4 - 0.7 - i * 0.22), p = lit[i]; return a <= 0 ? null : <div key={k} style={{ position: 'absolute', left: x, top: 0, width: 340, height: H, opacity: easeOut(a) }}>
+        {FOUR.map(([k, word], i) => { const x = 440 + i * 354, a = on('gift', 0.4, 0.78 + i * 0.1), p = lit[i];   /* only when the book has reached its place */ return a <= 0 ? null : <div key={k} style={{ position: 'absolute', left: x, top: 0, width: 340, height: H, opacity: easeOut(a) }}>
           {p > 0 && <div style={{ position: 'absolute', left: -130, top: 220, width: 600, height: 700, background: 'radial-gradient(closest-side, rgba(255,204,104,0.5), rgba(255,180,70,0))', opacity: p * flicker(T, 0.14, i), mixBlendMode: 'screen' }} />}
           <div style={{ position: 'absolute', left: 40, top: 640 - 110 + (1 - easeOut(a)) * 60 }}><BrassLamp p={p} T={T} i={i} /></div>
           {p > 0 && <div style={{ position: 'absolute', left: 60, top: 268 + (1 - easeOut(p)) * 60 + 4 * Math.sin(T * 0.9 + i), width: 220, height: 220, borderRadius: '50%', background: 'radial-gradient(circle at 40% 32%, #fffaf0, #f3dfae)', border: `5px solid ${C.gold}`, boxShadow: '0 16px 36px rgba(0,0,0,0.45)', opacity: clamp(p * 1.8), display: 'flex', alignItems: 'center', justifyContent: 'center' }}><div style={{ transform: 'scale(0.82)' }}><Draw k={i} p={on(k, 1.1, 0.1)} /></div></div>}
@@ -386,9 +396,14 @@ const evening: Scene = ({ t, d, T, on }) => {
 // ── p77 the film closes on Him ───────────────────────────────────────────────────────────────────────────────────────
 /** Night blue turns to rose and then to nothing (white under multiply), so the light never goes grey on the way to gold. */
 const dawnOf = (sun: number) => (n: [number, number, number], rose = [255, 204, 178]) => { const a = clamp(sun / 0.5), b = clamp((sun - 0.5) / 0.5); return `rgb(${n.map((v, i) => Math.round(lerp(lerp(v, rose[i], a), 255, b))).join(',')})`; };
+/** solid at the left, gone before Him, with eased ends: a plain two-stop fade shows its start as an upright edge on the sky */
+const NIGHT_MASK = `linear-gradient(100deg, ${Array.from({ length: 13 }, (_, i) => `rgba(0,0,0,${(1 - smooth(i / 12)).toFixed(3)}) ${(12 + (i * 42) / 12).toFixed(1)}%`).join(', ')})`;
+const G2 = 1.44;   // the second word, seconds after the first
 const govinda: Scene = ({ t, d, T, on }) => {
-  const k = 1 - (1 - clamp((t + 0.35) / (d + 0.35))) ** 3.4, c = camAt([0.645, 0.29, 1.85], [0.52, 0.5, 1.035], k);
-  const sun = smooth((t - 0.5) / 6.5), w = smooth(on('g', 1.5, 0.95)), [sx, sy] = onArt(c, 0.1, 0.665), [hx, hy] = onArt(c, 0.705, 0.3);
+  const k = 1 - (1 - clamp((t + 0.35) / (d + 0.35))) ** 3.4, z = lerp(1.85, 1.0, k);
+  // the painting grows and shrinks about one point of its top edge, straight over Him: the tip of His crown is inside the frame at every moment, His feet at the end
+  const c: Cam = [(0.5 + 0.8156 * (z - 1)) / z, 0.5 / z, z];
+  const sun = smooth((t - 0.5) / 6.5), w = smooth(on('g', 1.5, 0.05)), w1 = smooth(on('g', 0.8, 0.02)), w2 = smooth(on('g', 0.65, G2)), [sx, sy] = onArt(c, 0.1, 0.665), [hx, hy] = onArt(c, 0.705, 0.3);
   const dawn = dawnOf(sun);
   return <>
     <Art id="22_srinivasa" from={c} vig={0.18} />
@@ -400,22 +415,23 @@ const govinda: Scene = ({ t, d, T, on }) => {
     <div style={{ ...full, mixBlendMode: 'soft-light', opacity: 0.55 * smooth((t - 0.2) / 1.4) * (1 - 0.7 * sun), background: `radial-gradient(${420 * c[2]}px ${900 * Math.sqrt(c[2])}px at ${hx}px ${hy + 160}px, rgba(255,214,140,0.95) 0%, rgba(255,206,130,0.8) 50%, rgba(255,200,120,0) 100%)` }} />
     <Halo c={c} x={0.705} y={0.2} r={0.21} k={0.25 + 0.9 * sun} T={T} />
     <Flames c={c} at={LORD_LAMPS} k={0.95 - 0.25 * sun} T={T} />
-    {/* the last of the night stays high in the left of the sky: the namam is written on it */}
-    <div style={{ ...full, mixBlendMode: 'multiply', opacity: 0.3 + 0.65 * w, background: 'linear-gradient(152deg, #43386e 0%, #6d4f78 20%, #b9848a 36%, #f3d3b8 47%, #ffffff 55%)' }} />
+    {/* the last of the night stays high in the left of the sky: the namam is written on it. It thins out before it reaches Him, so it never tints Him */}
+    <div style={{ ...full, mixBlendMode: 'multiply', opacity: 0.3 + 0.65 * w, maskImage: NIGHT_MASK, background: 'linear-gradient(152deg, #43386e 0%, #6d4f78 20%, #b9848a 36%, #f3d3b8 47%, #ffffff 55%)' }} />
     <Motes T={T} n={16} seed={5} o={0.35 + 0.35 * sun} />
     <Petals T={T} n={18} seed={12} clear={[0.44, 0.985]} o={clamp((t - 0.3) / 1.5)} />
     <Box x={110} y={172} w={720}>
-      {w > 0 && <div style={{ clipPath: `inset(-20% ${(1 - w) * 104}% -30% -4%)` }}><Hd s={152} c={C.goldHi} style={{ whiteSpace: 'nowrap', lineHeight: 1.24, textShadow: '0 3px 16px rgba(40,14,20,0.75), 0 0 46px rgba(255,196,90,0.55)' }}>గోవిందా<br />గోవింద</Hd></div>}
+      {/* each word is written as it is said; the second keeps its place from the start */}
+      <Hd s={152} c={C.goldHi} style={{ whiteSpace: 'nowrap', lineHeight: 1.24, textShadow: '0 3px 16px rgba(40,14,20,0.75), 0 0 46px rgba(255,196,90,0.55)' }}>{[w1, w2].map((q, i) => <div key={i} style={{ visibility: q > 0 ? undefined : 'hidden', clipPath: `inset(-30% ${(1 - q) * 104 - 4}% -40% -4%)` }}>{i ? 'గోవింద' : 'గోవిందా'}</div>)}</Hd>
       <div style={{ opacity: clamp((t - 5.4) / 1.4), marginTop: 34, fontFamily: FONT.ui, fontWeight: 700, fontSize: 46, color: C.cream, letterSpacing: 1.5, textShadow: '0 2px 12px rgba(40,14,20,0.8)' }}>TheGodmanFiles</div>
     </Box>
     {t < 0.7 && <div style={{ ...full, background: PREDAWN, opacity: 1 - smooth(t / 0.6) }} />}
   </>;
 };
 
-export const SCENES: Record<string, Scene> = { firstQ, ans1, ans1b, ans2, ans3, devBooks, q4, unknown, four, yours, lamps, feast, askKindly, bond, evening, govinda };
+export const SCENES: Record<string, Scene> = { firstQ, ans1, ans1b, ans2, ans3, devBooks, q4, unknown, four: dip(four, 0, 0.3), yours: dip(yours, 0.4, 0.33), lamps: dip(lamps, 0.4, 0), feast, askKindly, bond, evening, govinda };
 const PUR = 'భవిష్యోత్తర పురాణ భాగం, అధ్యాయం 11 · దేవస్థానం సంస్కృత ముద్రణలు, 1960, 1991', B15P = 'శాంక్టోరమ్ ఆఫ్ గాడెస్ పద్మావతి · దేవస్థానం, 2015, పేజీలు 76-77';
 export const META: Record<string, SceneMeta> = {
   firstQ: {}, ans1: { src: PUR }, ans1b: { nofade: true, src: 'వరాహ పురాణ భాగం (దేవస్థానం ముద్రణ, 1959) · స్కాంద పురాణ భాగం (ఇంగ్లీషు అనువాదం, వెబ్)' }, ans2: { story: true, src: 'దేవస్థానం ముద్రించిన ఆరు పుస్తకాలు: 1981 · తెలుగు వచనం · 2015 · 2023 · 2024 · 2025' },
   ans3: { src: 'పద్దులు: డెక్కన్ క్రానికల్, 2026 ఫిబ్రవరి 28 · ది హన్స్ ఇండియా, 2026 మార్చి 1' }, devBooks: { recon: true, src: 'దేవస్థానం వెబ్ సైట్ · 2026 డిసెంబరు 28న చదివాం' },
-  q4: {}, unknown: { story: true }, four: {}, yours: { story: true, src: PUR }, lamps: { src: B15P }, feast: { story: true, src: B15P }, askKindly: {}, bond: { recon: true }, evening: { recon: true }, govinda: { story: true, nofade: true },
+  q4: {}, unknown: { story: true }, four: {}, yours: { story: true, nofade: true, src: PUR }, lamps: { nofade: true, src: B15P }, feast: { story: true, src: B15P }, askKindly: {}, bond: { recon: true }, evening: { recon: true }, govinda: { story: true, nofade: true },
 };

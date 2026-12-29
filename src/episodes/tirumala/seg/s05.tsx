@@ -213,18 +213,18 @@ const twoSides: Scene = (sp) => {
 };
 
 /** Two shelves, one for each meaning. cam: [centre x, centre y, zoom] on a 1920 x 1080 board. */
-const Shelves: React.FC<{ cam: [number, number, number]; b25: number; b24: number; poet: number; lit: 0 | 1 | 2; T: number; o25?: number }> = ({ cam, o25 = 1, b25, b24, poet, lit, T }) => {
+const Shelves: React.FC<{ cam: [number, number, number]; b25: number; b24: number; poet: number; lit: 0 | 1 | 2; T: number; o25?: number; oLoan?: number }> = ({ cam, o25 = 1, oLoan = 1, b25, b24, poet, lit, T }) => {
   const [cx, cy, z] = cam, fill = (seed: number, x0: number, x1: number, base: number) => { const r = seeded(seed), o: React.ReactNode[] = []; let x = x0, i = 0;
     while (x < x1) { const w = 34 + r() * 26, h = 190 + r() * 80, c = ['#4b3325', '#3a3f35', '#54302f', '#33424a', '#5a4526'][Math.floor(r() * 5)]; o.push(<div key={i++} style={{ position: 'absolute', left: x, top: base - h, width: w - 3, height: h, background: `linear-gradient(90deg, rgba(0,0,0,0.45), ${c} 30%, ${c} 65%, rgba(0,0,0,0.5))`, borderRadius: 3, boxShadow: 'inset 0 22px 0 -18px rgba(231,178,74,0.5), inset 0 -30px 0 -26px rgba(231,178,74,0.5)' }} />); x += w; } return o; };
-  const board = (y: number, text: string, c: string, on: boolean) => <>
+  const board = (y: number, text: string, c: string, on: boolean, o = 1) => <>
     <div style={{ position: 'absolute', left: -200, top: y, width: 2400, height: 40, background: 'linear-gradient(180deg, #b0713a, #6d3c1a 55%, #3c1e0c)', boxShadow: '0 26px 40px rgba(0,0,0,0.55)' }} />
-    <div style={{ position: 'absolute', left: 110, top: y + 4, padding: '14px 34px 4px', background: C.paper, borderTop: `8px solid ${c}`, borderRadius: 6, boxShadow: `0 10px 22px rgba(0,0,0,0.5), 0 0 ${on ? 60 : 0}px rgba(255,205,100,0.7)`, filter: `brightness(${on ? 1 : 0.68})`, fontFamily: FONT.body, fontWeight: 900, fontSize: 44, lineHeight: 1.4, color: C.ink, whiteSpace: 'nowrap' }}>{text}</div></>;
+    <div style={{ position: 'absolute', left: 110, top: y + 4, padding: '14px 34px 4px', background: C.paper, borderTop: `8px solid ${c}`, borderRadius: 6, boxShadow: `0 10px 22px rgba(0,0,0,0.5), 0 0 ${on ? 60 : 0}px rgba(255,205,100,0.7)`, filter: `brightness(${on ? 1 : 0.68})`, fontFamily: FONT.body, fontWeight: 900, fontSize: 44, lineHeight: 1.4, color: C.ink, whiteSpace: 'nowrap', ...(o < 1 ? { opacity: o } : {}) }}>{text}</div></>;
   const drop = (p: number, dx: number): React.CSSProperties => ({ opacity: clamp(p * 3), transform: `translate(${(1 - easeOut(p)) * dx}px, ${-(1 - backOut(clamp(p))) * 90}px) rotate(${(1 - easeOut(p)) * 9}deg)`, transformOrigin: '50% 100%' });
   return <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: `translate(${W / 2 - cx * z}px, ${H / 2 - cy * z}px) scale(${z})` }}>
     <div style={{ position: 'absolute', left: -300, top: -300, width: 2600, height: 1800, background: 'repeating-linear-gradient(90deg, #2b190e 0px, #331f12 118px, #1c0f07 122px, #2b190e 126px)' }} />
     <div style={{ position: 'absolute', left: -300, top: -300, width: 2600, height: 1800, background: `radial-gradient(1000px 520px at ${1000 + 40 * Math.sin(T * 0.4)}px ${lit === 2 ? 1010 : lit === 1 ? 560 : 780}px, rgba(255,196,104,0.36), rgba(0,0,0,0) 72%)` }} />
     {fill(4, 1240, 1890, 440)}{fill(9, 1240, 1890, 880)}
-    {board(440, VOW, C.hill, lit !== 2)}{board(880, LOAN, C.maroon, lit !== 1)}
+    {board(440, VOW, C.hill, lit !== 2)}{board(880, LOAN, C.maroon, lit !== 1, oLoan)}
     {b25 > 0 && <div style={{ position: 'absolute', left: 620, top: 880 - 304, ...drop(b25, 420), opacity: clamp(b25 * 3) * o25 }}><Volume b={{ year: '2025', lang: 'ఇంగ్లీషు', kind: 'ఆలయ గ్రంథం' }} c={CLOTH[5]} w={230} /></div>}
     {b24 > 0 && <div style={{ position: 'absolute', left: 520, top: 440 - 304, ...drop(b24, 420) }}><Volume b={{ year: '2024', lang: 'ఇంగ్లీషు', kind: 'ఆలయ గ్రంథం' }} c={CLOTH[4]} w={230} /></div>}
     {poet > 0 && <div style={{ position: 'absolute', left: 800, top: 440 - 92, ...drop(poet, 300) }}><svg width={380} height={96} viewBox="0 0 380 96" style={{ overflow: 'visible' }}>
@@ -241,13 +241,13 @@ const shelf25: Scene = ({ t, d, T, on }) => {
     <Box x={0} y={124} w={W} style={{ textAlign: 'center', opacity: 1 - k }}><Chip p={on('both', 0.5)} s={56} style={{ fontFamily: FONT.head, padding: '14px 44px 18px' }}>దేవస్థానం పుస్తకాల్లోనూ ఈ రెండు ధోరణులూ</Chip></Box>
     <Paper x={1160} y={330} w={680} p={on('intro', 0.5)} from="L" rot={0.6 - 0.1 * (t / d)} pad="34px 48px 26px">
       <Ui s={42} c={C.red} w={800}>2025 పుస్తకం · పరిచయం</Ui><Bd s={64} w={900}><Mark p={on('second', 0.8)}>రెండో అర్థం</Mark> ఉంది</Bd></Paper>
-    <Box x={1500} y={296}><Tag k="rec" s={38} p={on('second', 0.4, 0.4)} /></Box>
+    <Box x={1500} y={274}><Tag k="rec" s={38} p={on('second', 0.4, 0.4)} /></Box>
   </>;
 };
 const shelf24: Scene = ({ t, d, T, on }) => {
   const k = smooth(clamp((t - 0.1) / 1.5)), cam = camMix([745, 690, 1.41], [835, 362, 1.18 + 0.03 * (t / d)], k);
   return <>
-    <Shelves cam={cam} b25={1} o25={1 - smooth(on('quote', 0.6, -0.5))} b24={clamp((t - 0.9) / 0.7)} poet={0} lit={k > 0.4 ? 1 : 2} T={T} />
+    <Shelves cam={cam} b25={1} oLoan={1 - smooth(clamp((t - 0.13) / 0.29)) /* gone before the source strip comes in at 0.45 s */} o25={1 - smooth(on('quote', 0.6, -0.5))} b24={clamp((t - 0.9) / 0.7)} poet={0} lit={k > 0.4 ? 1 : 2} T={T} />
     <Box x={0} y={0} w={W} h={H} style={{ background: 'radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)' }} />
     <Box x={880} y={360}><Chip p={on('first', 0.5)} s={52} style={{ fontFamily: FONT.head, padding: '14px 38px 18px' }}>మొదటి అర్థానికి దగ్గరగా</Chip></Box>
     <Paper x={300} y={764} w={1320} p={on('quote', 0.6)} pad="30px 60px 22px" rot={-0.4} style={{ borderLeft: `14px solid ${C.hill}` }}>
@@ -425,9 +425,9 @@ const weights: Scene = ({ t, d, T, on }) => {
 };
 /** The page with our sums closes itself, half over half, and lies there folded. */
 const fold: Scene = ({ t, T, on }) => {
-  const f1 = smooth(on('sfx_paper', 0.8, -0.3)), f2 = smooth(on('sfx_paper', 0.7, 0.45)), up = smooth(on('loan', 0.8, 0.2)), w = 1180, h = 300;
+  const f1 = smooth(on('sfx_paper', 0.8, -0.3)), f2 = smooth(on('sfx_paper', 0.7, 0.45)), up = smooth(on('loan', 0.8, 0.2)), w = 1180, h = 300, ink = clamp((t - 0.35) / 0.3); // the sheet comes in empty: its numbers wait until the two stacks are gone
   const page = (top: boolean) => <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h, overflow: 'hidden', backfaceVisibility: 'hidden', borderRadius: top ? '10px 10px 0 0' : '0 0 10px 10px', background: `linear-gradient(${top ? 170 : 190}deg, ${C.paper}, ${C.paper2})` }}>
-    <div style={{ position: 'absolute', left: 0, top: top ? 0 : -h, width: w, height: h * 2, padding: '44px 60px', boxSizing: 'border-box' }}><Tag k="own" s={46} />
+    <div style={{ position: 'absolute', left: 0, top: top ? 0 : -h, width: w, height: h * 2, padding: '44px 60px', boxSizing: 'border-box', opacity: ink }}><Tag k="own" s={46} />
       <Ui s={44} w={700} style={{ marginTop: 30 }}>14,00,000 నాణేల బరువు</Ui>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 96 }}>{TWO.map((q) => <div key={q.n}><Ui s={36} c={C.inkSoft} w={700}>{q.coin}</Ui><Hd s={56} c={C.maroon} style={{ whiteSpace: 'nowrap' }}>{q.pre} {q.n} కిలోలు</Hd></div>)}</div></div></div>;
   const back = <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h, backfaceVisibility: 'hidden', transform: 'rotateX(180deg)', background: `linear-gradient(20deg, #efdfba, ${C.paper2})`, borderRadius: '0 0 10px 10px' }} />;
@@ -463,7 +463,7 @@ const museum: Scene = (sp) => {
       <LampLight pos={[0.36, 0.56, 0.42]} t={t} castShadow intensity={mix(0.4, 0.05, k)} flame={false} color={KEY} flicker={0.04} />
       <pointLight position={[-0.1, 0.42, 0.5]} color="#ffe9c0" intensity={0.16 * (1 - k)} distance={2} decay={2} />
       <pointLight position={[0.05, 0.05, 0.31]} color={KEY} intensity={0.03 * k} distance={0.5} decay={2} /><pointLight position={[-0.07, 0.05, 0.13]} color="#ffbe6a" intensity={0.018 * k} distance={0.3} decay={2} />
-      <Floor size={[4, 4]} mat="teak" position={[0, -0.004, 0]} receiveShadow /><Cloth />
+      <Floor size={[4, 4]} mat="teak" position={[0, -0.012, 0]} receiveShadow /><Cloth />{/* the folds dip to -0.005: the floor must lie below them */}
       <group ref={paleGold}><CoinPour kind="tanka" count={210} u={clamp01((t + 1.1) / 7.2)} fall={0.07} from={[-0.05, 0.5, -0.04]} to={[-0.06, 0.001, -0.03]} />
       <CoinPour kind="varaha" count={170} u={clamp01((t + 0.3) / 7.2)} fall={0.07} from={[0.0, 0.5, -0.2]} to={[0.03, 0.001, -0.17]} /><CoinPile kind="roman" count={26} max={26} position={[-0.21, 0.001, 0.05]} /></group>
       <GoldCoin kind="roman" position={[R[0], R[1], R[2]]} tilt={mix(0, 82, up)} spin={mix(30, -4, up) + (t > 9 ? (t - 9) * 4 : 0)} />

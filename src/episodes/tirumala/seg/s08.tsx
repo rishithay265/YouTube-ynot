@@ -2,7 +2,7 @@ import React from 'react';
 import { Img, staticFile } from 'remotion';
 import type { Scene, SceneMeta, SP } from '../shell';
 import { since } from '../shell';
-import { Art, Bd, Box, C, Chip, FONT, Ground, H, Hd, Icon, Lower, Mark, Paper, PlacesBoard, PlainCoin, Rv, Tag, Ui, Volume, W, WriteIn, YearRibbon, backOut, clamp, crore, easeOut, inr, lerp, seeded, shadow, smooth, type Cam } from '../kit';
+import { Art, Bd, Box, C, Chip, FONT, Ground, H, Hd, Icon, Lower, Mark, Paper, PlacesBoard, PlainCoin, Rv, Tag, Ui, W, WriteIn, YearRibbon, backOut, clamp, crore, easeOut, inr, lerp, seeded, shadow, smooth, type Cam } from '../kit';
 import { Stage3D, camPath, handheld, mix, ss } from '../three/base';
 import { DESK_STAGE, DeskTop } from '../three/sets';
 import { GoldBars, Ledger, PalmLeafDeed } from '../three/props';
@@ -106,6 +106,26 @@ const total: Scene = ({ t, d, T, bt, on }) => {
   </>;
 };
 
+/** The budget book: the kit's Volume with its label set looser (no red line at the foot of పూర్తి, a smaller second line). */
+const BudgetBook: React.FC<{ w: number; c: string; style?: React.CSSProperties }> = ({ w, c, style }) => {
+  const h = w * 1.32;
+  return (
+    <div style={{ position: 'relative', width: w, height: h, ...style }}>
+      <div style={{ position: 'absolute', left: w * 0.06, top: w * 0.045, width: w * 0.975, height: h - w * 0.02, borderRadius: w * 0.02, background: 'repeating-linear-gradient(90deg, #EBD9B2 0px, #EBD9B2 2px, #C9AF7C 3px)', boxShadow: '0 18px 30px rgba(0,0,0,0.5)' }} />
+      <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h, borderRadius: `${w * 0.02}px ${w * 0.045}px ${w * 0.045}px ${w * 0.02}px`, overflow: 'hidden', background: c }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.07) 0px, rgba(0,0,0,0.05) 2px, rgba(255,255,255,0) 4px), repeating-linear-gradient(90deg, rgba(0,0,0,0.10) 0px, rgba(255,255,255,0.05) 2px, rgba(0,0,0,0) 4px)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(115deg, rgba(255,240,205,0.28) 0%, rgba(255,240,205,0) 42%, rgba(0,0,0,0.28) 100%)' }} />
+        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: w * 0.1, background: 'linear-gradient(90deg, rgba(0,0,0,0.38), rgba(255,255,255,0.12) 55%, rgba(0,0,0,0.42))' }} />
+        <div style={{ position: 'absolute', left: w * 0.15, right: w * 0.05, top: w * 0.05, bottom: w * 0.05, border: `${Math.max(1.5, w * 0.008)}px solid rgba(231,178,74,0.55)`, borderRadius: w * 0.02 }} />
+        <div style={{ position: 'absolute', left: w * 0.19, width: w * 0.73, top: h * 0.17, padding: `${w * 0.05}px 0 ${w * 0.045}px`, background: '#F6E8C6', boxShadow: '0 2px 5px rgba(0,0,0,0.45), inset 0 0 0 3px #F6E8C6, inset 0 0 0 4.5px rgba(90,50,12,0.55)', textAlign: 'center', color: C.ink }}>
+          <div style={{ fontFamily: FONT.head, fontSize: w * 0.2, lineHeight: 1.12, marginBottom: w * 0.055 }}>పూర్తి</div>
+          <div style={{ fontFamily: FONT.ui, fontWeight: 700, fontSize: w * 0.106, lineHeight: 1.45 }}>బడ్జెట్ పుస్తకం</div>
+          <div style={{ fontFamily: FONT.ui, fontWeight: 700, fontSize: w * 0.118, lineHeight: 1.35, color: C.maroon }}>2026-27</div>
+        </div>
+      </div>
+    </div>
+  );
+};
 const sheets: Scene = ({ t, d, T, on }) => {
   const a = clamp(t / 0.55), b = on('heads', 0.6), c = on('sfx_paper', 0.6), seen = on('unseen', 0.5), fl = (i: number) => 5 * Math.sin(T * 0.7 + i * 1.7);
   const card = (i: number, p: number, rot: number, big: string, small: string, sp: number, dim: number, child: React.ReactNode) => p <= 0 ? null : (
@@ -118,12 +138,12 @@ const sheets: Scene = ({ t, d, T, on }) => {
     <Daylight T={T} dim={0.1} />
     <div style={{ position: 'absolute', inset: 0, transform: `scale(${1 + 0.025 * (t / d)})`, transformOrigin: '50% 45%' }}>
       {card(0, a, -1.4, 'మొత్తం మాత్రమే', 'దేవస్థానం ప్రకటన', on('only'), on('heads'), <Sheet w={540} h={610} white><div style={{ position: 'absolute', left: 46, top: 48 }}><div style={{ width: 250, height: 18, background: INK, borderRadius: 4, marginBottom: 30 }} /><Print w={448} rows={7} seed={3} lh={24} /></div>
-        <div style={{ position: 'absolute', left: 34, right: 34, top: 262, height: 120, borderRadius: 10, border: `4px solid ${C.turmDeep}`, background: `rgba(255,205,70,${0.2 + 0.35 * on('only')})`, textAlign: 'center' }}><Hd s={62} c={INK} style={{ lineHeight: '122px' }}>₹5,456.26 కోట్లు</Hd></div>
+        <div style={{ position: 'absolute', left: 34, right: 34, top: 262, height: 120, borderRadius: 10, border: `4px solid ${C.turmDeep}`, background: `rgba(255,205,70,${0.2 + 0.35 * on('only')})`, textAlign: 'center' }}><Hd s={62} c={INK} style={{ lineHeight: '114px' }}>₹5,456.26 కోట్లు</Hd></div>
         <div style={{ position: 'absolute', left: 46, top: 424 }}><Print w={448} rows={6} seed={9} lh={24} /></div></Sheet>)}
       {card(1, b, 0.8, 'పత్రికల్లో చదివాం', 'పద్దుల వారీ వివరాలు', on('press'), on('sfx_paper'), <Sheet w={540} h={610} style={{ background: 'linear-gradient(170deg,#EFE9DC,#DDD4C0)' }}><div style={{ position: 'absolute', left: 36, top: 34, width: 468, height: 54, background: '#2B2723', borderRadius: 3 }} /><div style={{ position: 'absolute', left: 36, top: 102, width: 468, borderTop: '3px solid #2B2723', borderBottom: '1px solid #2B2723', height: 5 }} />
         <div style={{ position: 'absolute', left: 36, top: 128 }}><Print w={210} rows={19} seed={5} lh={24} /></div>
         <div style={{ position: 'absolute', left: 272, top: 128, width: 232, height: 440, background: '#FBF6E8', border: '3px solid #2B2723', boxSizing: 'border-box', padding: 16 }}>{Array.from({ length: 11 }, (_, i) => { const q = clamp(on('heads', 1.5) * 11 - i); return <div key={i} style={{ display: 'flex', justifyContent: 'space-between', height: 36, alignItems: 'center', borderBottom: `1.5px solid ${RULE}` }}><div style={{ width: (80 + ((i * 37) % 50)) * q, height: 9, borderRadius: 3, background: 'rgba(27,39,64,0.6)' }} /><div style={{ width: 42 * q, height: 11, borderRadius: 3, background: C.turmDeep }} /></div>; })}</div></Sheet>)}
-      {card(2, c, 1.2, 'మేము చూడలేదు', 'పూర్తి బడ్జెట్ పుస్తకం', seen, 0, <div style={{ width: 540, height: 610, display: 'flex', justifyContent: 'center' }}><Volume b={{ year: 'పూర్తి', lang: 'బడ్జెట్ పుస్తకం', kind: '2026-27' } as never} w={446} c="#2E4468" style={{ marginTop: 6 }} /></div>)}
+      {card(2, c, 1.2, 'మేము చూడలేదు', 'పూర్తి బడ్జెట్ పుస్తకం', seen, 0, <div style={{ width: 540, height: 610, display: 'flex', justifyContent: 'center' }}><BudgetBook w={446} c="#2E4468" style={{ marginTop: 6 }} /></div>)}
     </div>
   </>;
 };
@@ -334,22 +354,23 @@ const search: Scene = ({ t, d, T, on }) => (
   </>
 );
 const ordinary: Scene = ({ t, T, on }) => {
-  const up = smooth(on('loans', 1.0, 0.15)), ap = smooth(on('apart', 1.0)), nn = on('none', 0.6, -0.2);
+  const up = smooth(on('loans', 1.0, 0.15)), ap = smooth(on('apart', 1.0)), lf = smooth(on('apart', 0.55, 0.8)), nn = on('none', 0.6, -0.2);
   const strip = (x0: number, y0: number, txt: string) => up <= 0 || up >= 1 ? null : <div style={{ position: 'absolute', left: lerp(x0, 560, up), top: lerp(y0, 190, up), width: 800, textAlign: up > 0.3 ? 'center' : 'left', background: '#FFE08A', borderRadius: 8, fontFamily: FONT.ui, fontWeight: 800, fontSize: lerp(40, 64, up), lineHeight: 1.35, color: INK, padding: '8px 14px 0', boxShadow: `0 ${24 * up}px 40px rgba(0,0,0,0.45)`, opacity: 1 - clamp(up * 6 - 5) }}>{txt}</div>;
   const kind = (i: number, k: string, label: string, pic: React.ReactNode) => { const p = on(k, 0.55); return p <= 0 ? null : <div key={k} style={{ position: 'absolute', left: 26 + i * 484, top: 268, width: 450, height: 370, opacity: clamp(p * 1.8), transform: `translateY(${(1 - easeOut(p)) * 90 + 4 * Math.sin(T * 0.9 + i)}px) rotate(${[-1.2, 0.6, 1.3][i]}deg)` }}><Sheet w={450} h={370} white><div style={{ position: 'absolute', left: 140, top: 34 }}>{pic}</div><Ui s={52} c={INK} w={800} style={{ position: 'absolute', left: 0, right: 0, bottom: 26, textAlign: 'center', whiteSpace: 'nowrap' }}>{label}</Ui></Sheet></div>; };
   return <>
-    <Lists T={T} scan={1} lit={on('loans', 0.4) * (0.75 + 0.25 * Math.cos(T * 5))} dim={0.997 * up} />
+    <Lists T={T} scan={1} lit={on('loans', 0.4) * (0.75 + 0.25 * Math.cos(T * 5))} />
+    {up > 0 && <div style={{ position: 'absolute', inset: 0, opacity: up }}><Ground t={T} tone="teak" lx={0.78} ly={0.4} /></div>}
     {t < 1.05 && <Finding q={1} a={1 - clamp((t - 0.75) / 0.3)} />}
     {strip(90, LY + 9 * LH - 6, 'అప్పులు, అడ్వాన్సులు')}{strip(1010, LY + 11 * LH - 6, 'అప్పులు, అడ్వాన్సులు')}
     {up > 0.82 && <div style={{ position: 'absolute', left: 0, top: 0, width: 1500, transformOrigin: '0 0', transform: `translate(${lerp(210, 70, ap)}px, ${lerp(150, 190, ap)}px) scale(${lerp(1, 0.74, ap)})`, opacity: clamp((up - 0.82) * 6) }}>
-      <div style={{ position: 'absolute', left: 150, top: 0, width: 1200, padding: '20px 30px 8px', boxSizing: 'border-box', textAlign: 'center', background: 'linear-gradient(175deg,#FFE9A6,#FBCF5E)', borderRadius: 10, boxShadow: '0 22px 44px rgba(0,0,0,0.5)' }}><Hd s={84} c={INK} style={{ lineHeight: 1.2 }}>అప్పులు, అడ్వాన్సులు</Hd></div>
+      <div style={{ position: 'absolute', left: 150, top: 0, width: 1200, padding: '8px 30px 20px', boxSizing: 'border-box', textAlign: 'center', background: 'linear-gradient(175deg,#FFE9A6,#FBCF5E)', borderRadius: 10, boxShadow: '0 22px 44px rgba(0,0,0,0.5)' }}><Hd s={84} c={INK} style={{ lineHeight: 1.2 }}>అప్పులు, అడ్వాన్సులు</Hd></div>
       <div style={{ position: 'absolute', left: 0, width: 1500, top: 150, textAlign: 'center' }}><Chip p={on('both', 0.45)} s={50}>రెండు వైపులా ఉంది</Chip></div>
       {kind(0, 'c1', 'ఉద్యోగుల రుణాలు', <Draw k="staff" s={170} />)}{kind(1, 'c2', 'అడ్వాన్సులు', <Draw k="voucher" s={170} />)}{kind(2, 'c3', 'డిపాజిట్లు', <Draw k="bank" s={170} />)}
       <div style={{ position: 'absolute', left: 0, width: 1500, top: 672, textAlign: 'center' }}><Chip p={on('usual', 0.45)} s={62} c={C.goldHi}>మామూలు వ్యవహారం</Chip></div>
     </div>}
-    {ap > 0 && <>
-      <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}><path d={`M1226 ${520 - 300 * ap} V${520 + 260 * ap}`} stroke={C.gold} strokeWidth={5} strokeDasharray="4 20" strokeLinecap="round" /></svg>
-      <div style={{ position: 'absolute', left: 1276, top: 300, width: 580, opacity: ap, transform: `translateX(${(1 - ap) * 120}px)`, textAlign: 'center' }}>
+    {lf > 0 && <>
+      <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}><path d={`M1226 ${520 - 300 * lf} V${520 + 260 * lf}`} stroke={C.gold} strokeWidth={5} strokeDasharray="4 20" strokeLinecap="round" /></svg>
+      <div style={{ position: 'absolute', left: 1276, top: 300, width: 580, opacity: lf, transform: `translateX(${(1 - lf) * 90}px)`, textAlign: 'center' }}>
         <svg width={580} height={210} viewBox="0 0 580 210"><defs><linearGradient id="s8leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F3DDA4" /><stop offset="1" stopColor="#CFA55A" /></linearGradient></defs><ellipse cx={296} cy={176} rx={270} ry={16} fill="rgba(0,0,0,0.45)" /><path d="M12 70 Q290 36 568 70 V150 Q290 178 12 150 Z" fill="url(#s8leaf)" stroke="#8A6126" strokeWidth={3} /><circle cx={60} cy={110} r={9} fill="#3a2412" />{[0, 1, 2].map((r) => <path key={r} d={`M92 ${86 + r * 24} ${Array.from({ length: 21 }, (_, i) => `q5 ${i % 3 ? -12 : -6} 10 0 t10 ${(i % 2) * 2 - 1}`).join(' ')}`} fill="none" stroke="#4A2E12" strokeWidth={3.4} />)}</svg>
         <Hd s={66} style={{ textShadow: shadow }}>కుబేరుడి అప్పు కథ</Hd></div>
       <Box x={0} y={830} w={W} style={{ textAlign: 'center' }}><Chip p={nn} s={64} c={C.goldHi}>కుబేరుడి అప్పు కథకు సంబంధం లేదు</Chip></Box>
@@ -381,20 +402,24 @@ const Petals: React.FC<{ T: number; n?: number }> = ({ T, n = 16 }) => {
   const r = seeded(41);
   return <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>{Array.from({ length: n }, (_, i) => { const side = i % 2 ? 1 - r() * 0.34 : r() * 0.34, v = 55 + r() * 45, ph = r() * 1200, y = ((T * v + ph) % 1240) - 70, x = side * W + 34 * Math.sin(T * 0.8 + ph), s = 0.7 + r() * 0.7, c = ['#F7B23B', '#FFE1E8', '#E98AA6'][i % 3]; return <path key={i} d="M0 -15 C12 -11, 14 6, 0 16 C-14 6, -12 -11, 0 -15 Z" fill={c} opacity={0.82} transform={`translate(${x} ${y}) rotate(${T * 50 + ph}) scale(${s} ${s * (0.45 + 0.55 * Math.abs(Math.cos(T * 1.3 + ph)))})`} />; })}</svg>;
 };
+const DIP = '#0b0704';
 const leela: Scene = ({ t, d, T, on }) => {
   const a: Cam = [0.5, 0.46, 1.02], b: Cam = [0.5, 0.4, 1.17], u = smooth(t / d) * 0.7 + (t / d) * 0.3;
+  const words = clamp((d - 0.24 - t) / 0.18), dark = smooth((t - (d - 0.36)) / 0.32); // the words leave, then the whole picture goes down to DIP, before the next painting
   return <>
     <Art id="23_loan_deed" from={a} to={b} u={u} vig={0.55} />
     <Petals T={T} />
-    <Box x={56} y={852}><Chip p={on('leela', 0.5, -0.5)} s={56} c={C.goldHi} style={{ whiteSpace: 'nowrap', padding: '14px 26px 4px' }}>అప్పు కథ: స్వామి లీల</Chip></Box>
-    <Box r={56} y={852}><Chip p={on('both', 0.5, -0.1)} s={56} style={{ whiteSpace: 'nowrap', padding: '14px 26px 4px' }}>రెండూ వేరు వేరు</Chip></Box>
+    {/* both lines lie on the leaves at the upper left, above Brahma's crowns: no figure is covered */}
+    <Box x={56} y={98} style={{ opacity: words }}><Chip p={on('leela', 0.5, -0.5)} s={43} c={C.goldHi} style={{ whiteSpace: 'nowrap', padding: '12px 22px 3px' }}>అప్పు కథ: స్వామి లీల</Chip></Box>
+    <Box x={56} y={177} style={{ opacity: words }}><Chip p={on('both', 0.5, -0.1)} s={43} style={{ whiteSpace: 'nowrap', padding: '12px 22px 3px' }}>రెండూ వేరు వేరు</Chip></Box>
+    {dark > 0 && <div style={{ position: 'absolute', inset: 0, background: DIP, opacity: dark }} />}
   </>;
 };
 
 // ── p57 the question of 2014 ─────────────────────────────────────────────────────────────────────────────────────────
 const LAMPS: [number, number][] = [[0.016, 0.838], [0.029, 0.85], [0.044, 0.864], [0.058, 0.88], [0.073, 0.893], [0.014, 0.9], [0.166, 0.807], [0.208, 0.806], [0.365, 0.8], [0.392, 0.8], [0.413, 0.8], [0.45, 0.798], [0.858, 0.788], [0.877, 0.787], [0.9, 0.79], [0.936, 0.791], [0.976, 0.79]];
 const asked: Scene = ({ t, d, T, on }) => {
-  const a: Cam = [0.5, 0.52, 1.03], b: Cam = [0.46, 0.6, 1.2], u = t / d, c = lc(a, b, u), door = place(c, 0.295, 0.66);
+  const a: Cam = [0.5, 0.52, 1.03], b: Cam = [0.46, 0.47, 1.1], u = t / d, c = lc(a, b, u), door = place(c, 0.295, 0.66);
   return <>
     <Art id="02_temple_front" from={a} to={b} u={u} scrim="R" scrimK={0.5} />
     <div style={{ position: 'absolute', left: door[0] - 260, top: door[1] - 330, width: 520, height: 660, borderRadius: '50%', mixBlendMode: 'screen', opacity: 0.55 + 0.1 * Math.sin(T * 2.1), background: 'radial-gradient(closest-side, rgba(255,190,80,0.6), rgba(255,170,60,0))' }} />
@@ -403,6 +428,7 @@ const asked: Scene = ({ t, d, T, on }) => {
       <Rv p={on('q', 0.6)} dy={20} hold><Hd s={82} style={{ textShadow: shadow, whiteSpace: 'nowrap' }}>ఎవరైనా నేరుగా అడిగారా?</Hd></Rv>
       <Rv p={on('yes', 0.5)} dy={30} hold><Hd s={128} c={C.goldHi} style={{ textShadow: shadow, marginTop: 6 }}>“అడిగారు.”</Hd></Rv>
     </Box>
+    {t < 0.45 && <div style={{ position: 'absolute', inset: 0, background: DIP, opacity: 1 - smooth(t / 0.45) }} />}
   </>;
 };
 const cutting: Scene = ({ t, d, T, on }) => {
@@ -478,8 +504,8 @@ const bank: Scene = ({ t, d, T, on }) => {
     <div style={{ position: 'absolute', inset: 0, transform: `scale(${1 + 0.05 * smooth(k)}) rotate(${lerp(-0.9, -0.3, k)}deg)`, transformOrigin: '55% 60%' }}>
       <div style={{ position: 'absolute', left: 120, top: 138 }}><Sheet w={1680} h={1040} white>
         <div style={{ position: 'absolute', left: 60, top: 34 }}><Draw k="bank" s={210} p={clamp((t + 0.2) / 0.5)} fill={0.15 + 0.85 * g} /></div>
-        <div style={{ position: 'absolute', left: 310, top: 40 }}><Hd s={92} c={INK} style={{ lineHeight: 1.25, whiteSpace: 'nowrap' }}>బ్యాంకుల్లో పెట్టుబడులు</Hd>
-          <Rv p={on('date', 0.5)} dx={-20} dy={0} hold><Ui s={60} c={C.red} w={800}>2022 సెప్టెంబరు 30 నాటికి</Ui></Rv></div>
+        <div style={{ position: 'absolute', left: 310, top: 30 }}><Hd s={92} c={INK} style={{ lineHeight: 1.25, whiteSpace: 'nowrap' }}>బ్యాంకుల్లో పెట్టుబడులు</Hd>
+          <Rv p={on('date', 0.5)} dx={-20} dy={0} hold><Ui s={60} c={C.red} w={800} style={{ marginTop: 18 }}>2022 సెప్టెంబరు 30 నాటికి</Ui></Rv></div>
         <div style={{ position: 'absolute', left: 60, right: 60, top: 268, borderTop: `5px solid ${INK}` }}>
           {other(61, 560)}{other(62, 690)}
           <div style={{ position: 'relative', height: 236, borderBottom: `2px solid ${RULE}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 40px' }}>
@@ -542,5 +568,5 @@ const BUDT = 'దేవస్థానం ప్రకటన · 2026 ఫిబ�
 const RTI = 'డెక్కన్ క్రానికల్, 2014 డిసెంబరు 14 · సాక్షి పోస్ట్, 2014 డిసెంబరు 13', WP = 'దేవస్థానం శ్వేత పత్రం · 2022 నవంబరు 5';
 export const META: Record<string, SceneMeta> = {
   third: {}, opening: { recon: true, src: BUDT }, total: { src: BUDT }, sheets: { src: BUD }, income: { src: BUD }, spending: { src: BUD, nofade: true }, sums: { src: BUD }, search: { src: BUD2 }, ordinary: { src: BUD, nofade: true },
-  closed: { src: BUD2 }, two: { story: true }, leela: { story: true }, asked: { recon: true }, cutting: { src: RTI }, letter: { src: RTI }, paper: { src: WP }, bank: { src: WP }, gold: { recon: true, src: WP }, flow: { src: WP }, after: { src: WP },
+  closed: { src: BUD2 }, two: { story: true }, leela: { story: true }, asked: { recon: true, nofade: true }, cutting: { src: RTI }, letter: { src: RTI }, paper: { src: WP }, bank: { src: WP }, gold: { recon: true, src: WP }, flow: { src: WP }, after: { src: WP },
 };

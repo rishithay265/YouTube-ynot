@@ -25,6 +25,7 @@ const Glow: React.FC<{ x: number; y: number; r: number; o: number; c?: string; r
 );
 /** A picture of the Lord never dissolves into a card: the scene goes down to a plain colour in its last `o` seconds and comes up from it in its first `i`
  *  seconds (with nofade in META, so that the player adds no cross-fade of its own). */
+const NIGHT0 = '#0B111D';   // between the two grey-blue papers
 const DARK0 = '#0E0805', WARM0 = '#F3DFB2';   // WARM0: segment 03 ends its picture of the Lord on the same plain light
 const dip = (S: Scene, i: number, o: number, c = DARK0, c2 = c): Scene => (sp) => {
   const a = i > 0 ? 1 - smooth(sp.t / i) : 0, b = o > 0 ? smooth((sp.t - sp.d + o + 0.04) / o) : 0;
@@ -222,7 +223,7 @@ const town: Scene = ({ t, d, T, on }) => {
     <Art id="20_town_gopuram" from={c} vig={0.25} />
     <Over cam={c} blend="screen"><Glow x={1560} y={150} r={520} ry={380} o={0.2 + 0.05 * Math.sin(T * 0.8)} c="255,226,160" /></Over>
     <AbsoluteFill>{Array.from({ length: 7 }, (_, i) => { const x = -120 + ((T * (52 + i * 3) + i * 90) % 2300), y = 250 + i * 26 + 24 * Math.sin(T * 0.6 + i * 1.7), f = 9 * Math.sin(T * 8 + i * 1.3); return <svg key={i} width={40} height={24} viewBox="-20 -12 40 24" style={{ position: 'absolute', left: x, top: y, opacity: 0.55 }}><path d={`M-16 ${-f * 0.6} Q-7 ${-4 - f * 0.2} 0 2 Q7 ${-4 - f * 0.2} 16 ${-f * 0.6}`} fill="none" stroke="#40352c" strokeWidth={2.6} strokeLinecap="round" /></svg>; })}</AbsoluteFill>
-    <Box x={92} y={150} style={{ opacity: 1 - on('sfx_paper', 0.4) }}><Rv p={on('name', 0.6)}><Chip s={76}>గోవిందరాజ స్వామి ఆలయం</Chip><div style={{ marginTop: 18 }}><Chip s={52}>తిరుపతి</Chip></div></Rv></Box>
+    <Box x={92} y={150} style={{ opacity: 1 - on('sfx_paper', 0.35, -0.38) }}><Rv p={on('name', 0.6)}><Chip s={56}>గోవిందరాజ స్వామి ఆలయం</Chip><div style={{ marginTop: 16 }}><Chip s={44}>తిరుపతి</Chip></div></Rv></Box>
     <Paper x={92} y={180} w={770} p={on('sfx_paper', 0.6)} from="L" pad="40px 50px 34px" rot={-0.8 + 0.06 * t}>
       <Ui s={48} c={C.red} w={800}>2026 మే</Ui>
       <Hd s={82} c={C.ink}>దేవస్థానం ప్రకటన</Hd>
@@ -277,7 +278,7 @@ const stone1491: Scene = ({ t, d, T, on }) => {
     <Art id="13_inscription_wall" from={cam} vig={0.35} />
     {/* raking light: a bright bar crosses the stone, the rest lies in shade */}
     <AbsoluteFill style={{ background: `linear-gradient(98deg, rgba(14,8,4,0.86) ${L - 46}%, rgba(14,8,4,0.7) ${L - 24}%, rgba(255,200,110,0.1) ${L - 4}%, rgba(255,214,130,0.16) ${L + 5}%, rgba(14,8,4,0.6) ${L + 27}%, rgba(14,8,4,0.8) ${L + 50}%)` }} />
-    <Over cam={cam} blend="screen"><Glow x={1213} y={685} r={210 * flick(T, 1)} o={0.5 * flick(T, 2)} /><Glow x={1213} y={680} r={40 * flick(T, 3)} o={0.7} c="255,236,180" /></Over>
+    <Over cam={cam} blend="screen"><Glow x={1182} y={680} r={210 * flick(T, 1)} o={0.5 * flick(T, 2)} /><Glow x={1182} y={674} r={40 * flick(T, 3)} o={0.7} c="255,236,180" /></Over>
     <Box x={92} y={170} w={1000}>
       <Rv p={t / 0.5}><div style={{ display: 'flex', alignItems: 'baseline', gap: 28 }}><Hd s={190} c={C.goldHi} style={{ textShadow: shadow, lineHeight: 1.15 }}>1491</Hd><Rv p={on('day', 0.45)} hold dx={-20} dy={0}><Hd s={100} style={{ textShadow: shadow }}>జూన్ 27</Hd></Rv></div></Rv>
       <Rv p={on('read', 0.6)} hold><Hd s={76} style={{ textShadow: shadow, lineHeight: 1.45 }}>తిరువేంగడ మాహాత్మ్యం<br />చదివే ఏర్పాటు</Hd></Rv>
@@ -304,7 +305,7 @@ const bundle: Scene = ({ t, on }) => {
 // ── p32 1803 ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 const SLIPS = [{ y: '1803', k: 'కలెక్టర్ నివేదిక' }, { y: '1831', k: 'పత్రికా వ్యాసం' }, { y: '1871', k: 'పత్రికా వార్త' }, { y: '1881', k: 'జిల్లా మాన్యువల్' }];
 const searching: Scene = ({ t, T, on }) => {
-  const old = smooth(on('oldest', 0.9)), rec = on('recs', 0.6), talk = Math.min(t / 0.6, 1 - on('recs', 0.4));
+  const old = smooth(on('oldest', 0.9)), rec = on('recs', 0.6), talk = Math.min(t / 0.6, 1 - on('recs', 0.35, -0.38));
   const lens = lerp(1700, 330, smooth(on('recs', 3.4))), lensO = Math.min(rec, 1 - on('oldest', 0.5));
   return <>
     <Ground t={T} tone="teak" lx={0.5} ly={0.6} />
@@ -363,14 +364,17 @@ const rivers: Scene = ({ t, d, T, on }) => {
   // the camera walks east along the rivers while a first thin line of water runs ahead of the words; it opens for the whole map, then leans in on the land between
   const land = on('land', 1.5), ease = (a: Cam, b: Cam, q: number) => camAt(a, b, smooth(clamp(q)));
   const cam = ease(ease(ease([300, 395, 1.5], [700, 455, 1.42], (t - 0.2) / 5.2), [650, 415, 1], on('sfx_draw', 1.3, -0.35)), [640, 430, 1.1], on('land', 2.6, 0.2)), z = 0.9 * cam[2];
+  const whole = on('sfx_draw', 0.5, 0.6);   // the lettering at the edges of the map waits until the whole map is in the frame; until then its note is pinned to the screen
   const run = (dl: number) => 0.5 * clamp((t - dl) / 4.6);   // under 0.58 the river has no name yet
   return <>
     <Ground t={T} tone="desk" lx={0.35} ly={0.5} />
-    <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: `translate(${640 - cam[0] * z}px, ${545 - cam[1] * z}px) scale(${cam[2]})` }}>
+    <style>{`.s04map > div > svg:last-child > text, .s04map > div > svg:last-child > g:last-of-type { opacity: ${whole} !important; }`}</style>
+    <div className="s04map" style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: `translate(${640 - cam[0] * z}px, ${545 - cam[1] * z}px) scale(${cam[2]})` }}>
       <RiverMap p={0.3 + t / 0.7} x={0} y={0} w={1170} palar={Math.max(run(0.2), on('sfx_draw') > 0 ? 0.5 + 0.5 * on('sfx_draw', 0.9) : 0)} suvarna={Math.max(run(0.9), on('suv') > 0 ? 0.5 + 0.5 * on('suv', 0.9) : 0)} land={land} landLabel="ఈ దేశం" rot={-0.5} />
     </div>
     <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(36,21,11,0) 61%, rgba(36,21,11,0.97) 68%, rgba(30,18,9,1) 100%)' }} />
     <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(24,14,8,0.85) 0%, rgba(24,14,8,0) 12%, rgba(24,14,8,0) 90%, rgba(24,14,8,0.8) 100%)' }} />
+    {whole < 1 && <Box x={56} y={930}><div style={{ display: 'inline-block', padding: '4px 20px 2px', borderRadius: 8, background: 'rgba(24,14,8,0.8)', opacity: clamp((t - 0.45) / 0.4) * (1 - on('sfx_draw', 0.4, -0.35)) }}><Ui s={32} w={700} c={C.cream} style={{ whiteSpace: 'nowrap' }}>నమూనా పటం · కొలతలకు కాదు</Ui></div></Box>}
     <Box x={1310} y={176} w={550}>
       <Rv p={(t - 0.4) / 0.5}><Ui s={48} c={C.goldHi} w={800}>1803 నాటి రూపం</Ui></Rv>
       <Rv p={on('diff', 0.5)} hold><Hd s={76} c={C.goldHi} style={{ textShadow: shadow }}>ఒక తేడా</Hd></Rv>
@@ -389,13 +393,14 @@ const manual1881: Scene = (sp) => {
     <Ground t={T} tone="teak" lx={0.3} ly={0.6} />
     <YearRibbon at={1881} from={1803} p={clamp((t - 0.2) / 1.4)} y={136} />
     <div style={{ position: 'absolute', left: 180, top: 320, opacity: clamp(bk(0.5) * 1.5), transform: `translateX(${(1 - easeOut(bk(0.8))) * -160}px) rotate(${-2.4 + 0.5 * Math.sin(T * 0.6)}deg)` }}><Volume b={{ year: '1881', lang: 'జిల్లా', kind: 'మాన్యువల్' }} c="#4E3A24" w={430} /></div>
+    {/* the coins fall behind the words */}
+    {COINS.map((q, i) => { const c1 = q.early ? since(sp, 'book') - 0.1 : c, f = clamp((c1 - q.dl) / 0.6); return f <= 0 ? null : <PlainCoin key={i} d={q.d} style={{ position: 'absolute', left: q.x, opacity: clamp(f * 4), top: q.y - (1 - f * f) * (q.y - 730) - 26 * Math.sin(Math.PI * clamp((c1 - q.dl - 0.6) / 0.26)), transform: `scaleY(${lerp(1, 0.46, f)}) rotate(${q.a * 360}deg)` }} />; })}
     <Box x={760} y={300} w={1100}>
       <Rv p={on('book', 0.5, -0.2)} hold><Hd s={64} style={{ textShadow: shadow }}>ఉత్తర ఆర్కాటు జిల్లా మాన్యువల్</Hd></Rv>
       <Rv p={on('same', 0.5)} hold style={{ marginTop: 4 }}><div style={{ display: 'flex', alignItems: 'center', gap: 22 }}><Icon k="river" s={68} c={C.goldHi} /><Bd s={52} c={C.cream}>అదే మాట: ఆ దేశాన్ని ఏలినవారికి</Bd></div></Rv>
       {on('sfx_coin') > 0 && <div style={{ marginTop: 26 }}><Counter to={11400000} p={on('sfx_coin', 1.3)} s={176} /></div>}
       <div style={{ display: 'flex', alignItems: 'center', gap: 34 }}><Rv p={on('unit', 0.4)}><Hd s={88} style={{ textShadow: shadow }}>రామ టంకాలు</Hd></Rv><Tag k="rec" p={on('unit', 0.45, 0.4)} s={42} /></div>
     </Box>
-    {COINS.map((q, i) => { const c1 = q.early ? since(sp, 'book') - 0.1 : c, f = clamp((c1 - q.dl) / 0.6); return f <= 0 ? null : <PlainCoin key={i} d={q.d} style={{ position: 'absolute', left: q.x, opacity: clamp(f * 4), top: q.y - (1 - f * f) * (q.y - 730) - 26 * Math.sin(Math.PI * clamp((c1 - q.dl - 0.6) / 0.26)), transform: `scaleY(${lerp(1, 0.46, f)}) rotate(${q.a * 360}deg)` }} />; })}
   </>;
 };
 const years145: Scene = ({ t, T, on }) => {
@@ -488,8 +493,8 @@ const repay: Scene = (sp) => {
       <DayLight azimuth={-58} elevation={44} intensity={0.75} sky={0.42} color="#ffe2b4" castShadow area={0.6} />
       <pointLight position={[0.05, 0.3, -0.1]} color="#ffc070" intensity={0.12} distance={1.4} decay={1.7} />
       <Floor size={[1.8, 1.3]} mat="teak" position={[0, 0, 0]} receiveShadow />
-      <CoinPile position={[-0.128, 0, 0.012]} max={70} count={70 - 44 * clamp(fl / (N * SP))} spread={0.042} seed={3} />
-      <CoinPile position={[0.128, 0, 0.012]} max={70} count={6 + 58 * got} spread={0.042} seed={8} />
+      <CoinPile position={[-0.128, 0, 0.012]} max={70} count={70 - 44 * clamp(fl / (N * SP))} spread={0.042} seed={3} glow={0.65} />
+      <CoinPile position={[0.128, 0, 0.012]} max={70} count={6 + 58 * got} spread={0.042} seed={8} glow={0.65} />
       {Array.from({ length: N }, (_, i) => { const q = (fl - i * SP) / DUR; if (q <= 0 || q >= 1) return null; const e = q < 0.5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q), m = 0.35 * e + 0.65 * q, lane = ((i * 2) % 5 - 2) * 0.0085; return <GoldCoin key={i} position={[-0.094 + 0.188 * m, 0.0002 + (i % 5) * 0.00005, 0.012 + lane * 1.6 - 0.022 * Math.sin(Math.PI * m)]} spin={i * 47 + 130 * m} />; })}
     </Stage3D>
     <Framed id="20_town_gopuram" p={0.4 + t / 0.4} x={104} y={290} w={470} h={430} cam={[0.78, 0.4, 2.15 + 0.02 * t]} rot={-1.2} />
@@ -511,7 +516,7 @@ const apart: Scene = ({ t, T, on }) => {
   </>;
 };
 
-export const SCENES: Record<string, Scene> = { route: dip(route, 0.45, 0, WARM0), weddingTown, ashram, treeToday, tankPlan, town: dip(town, 0, 0.3), govinda: dip(govinda, 0.45, 0.35), howOld: dip(howOld, 0.3, 0), stone1491, bundle, searching, collector, inBook, rivers, manual1881, years145, notInPaper, otherLoan, nawab, repay, apart };
+export const SCENES: Record<string, Scene> = { route: dip(route, 0.45, 0, WARM0), weddingTown, ashram: dip(ashram, 0, 0.4, WARM0), treeToday: dip(treeToday, 0.45, 0, WARM0), tankPlan: dip(tankPlan, 0, 0.4), town: dip(town, 0.4, 0.3), govinda: dip(govinda, 0.45, 0.35), howOld: dip(howOld, 0.3, 0), stone1491, bundle, searching, collector, inBook, rivers, manual1881, years145, notInPaper, otherLoan: dip(otherLoan, 0, 0.25, NIGHT0), nawab: dip(nawab, 0.3, 0, NIGHT0), repay, apart };
 
 const R1803A = 'కలెక్టర్ నివేదిక, 1803 జనవరి 31 · ది తిరుమల టెంపుల్ (దేవస్థానం, 1981), పేజీ 497';
 const M1881 = 'ఉత్తర ఆర్కాటు జిల్లా మాన్యువల్, 1881, పేజీ 151';
@@ -519,10 +524,10 @@ const HT254 = 'హిస్టరీ ఆఫ్ తిరుపతి, సంప�
 const PRESS26 = 'దేవస్థానం ప్రకటన · 2026 మే 21';
 export const META: Record<string, SceneMeta> = {
   route: { nofade: true }, weddingTown: { recon: true }, ashram: { story: true, src: 'దేవస్థానం వెబ్ సైట్ · 2026 డిసెంబరు 28న చదివాం' },
-  treeToday: { recon: true, src: 'టీవీ9 తెలుగు · 2026 డిసెంబరు 3' }, tankPlan: { story: true, src: 'ఆనంద నిలయం (ఇంగ్లీషు) · దేవస్థానం, 2025' },
-  town: { recon: true, src: PRESS26 }, govinda: { nofade: true, story: true, src: PRESS26 },
+  treeToday: { nofade: true, recon: true, src: 'టీవీ9 తెలుగు · 2026 డిసెంబరు 3' }, tankPlan: { story: true, src: 'ఆనంద నిలయం (ఇంగ్లీషు) · దేవస్థానం, 2025' },
+  town: { nofade: true, recon: true, src: PRESS26 }, govinda: { nofade: true, story: true, src: PRESS26 },
   howOld: { nofade: true }, stone1491: { recon: true, src: 'ఎ హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 2, 1941 · శాసనం 95' }, bundle: { recon: true, src: 'హిస్టరీ ఆఫ్ తిరుపతి, సంపుటి 2 · దేవస్థానం ప్రచురణ' },
   searching: { src: '1803, 1831: ది తిరుమల టెంపుల్ (దేవస్థానం, 1981) · 1871: ఇండియన్ యాంటిక్వరీ, 1872 · 1881: ఉత్తర ఆర్కాటు జిల్లా మాన్యువల్' }, collector: { recon: true, src: R1803A }, inBook: { src: R1803A },
   rivers: { src: R1803A }, manual1881: { src: M1881 }, years145: { src: M1881 },
-  notInPaper: { story: true, src: 'ది తిరుమల టెంపుల్ · దేవస్థానం ప్రచురణ, 1981' }, otherLoan: { src: HT254 }, nawab: { src: HT254 }, repay: { src: HT254 }, apart: {},
+  notInPaper: { story: true, src: 'ది తిరుమల టెంపుల్ · దేవస్థానం ప్రచురణ, 1981' }, otherLoan: { src: HT254 }, nawab: { nofade: true, src: HT254 }, repay: { src: HT254 }, apart: {},
 };

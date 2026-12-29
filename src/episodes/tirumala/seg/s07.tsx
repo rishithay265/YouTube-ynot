@@ -84,11 +84,12 @@ const website: Scene = ({ t, T, on }) => {
   const stamp = on('sfx_stamp', 0.3), hit = Math.sin(clamp(stamp) * Math.PI) * 7;
   const face: React.CSSProperties = { position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden', boxShadow: '0 34px 80px rgba(0,0,0,0.6)' };
   const row = [['58%', 0], ['82%', 1], ['70%', 2]] as const;
+  const words = clamp((t - 1.15) / 0.35); // the card comes in blank, its words when the narrator turns to it
   return <>
     <Ground t={T} tone="desk" lx={0.6} ly={0.35} />
     <YearRibbon at={1821} from={2026} appear={t / 0.5} p={clamp((t - 0.35) / 1.5)} y={136} />
     <div style={{ position: 'absolute', left: 290, top: 300, width: 1340, height: 640, perspective: 2400, transform: `translateY(${hit}px)` }}>
-      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - easeOut((t - 1.15) / 0.6)) * 120}px) rotateY(${ang}deg) rotate(${0.5 * Math.sin(T * 0.4)}deg) scale(${1 + 0.0035 * t - 0.05 * Math.sin(flip * Math.PI)})`, opacity: clamp((t - 1.15) / 0.35) }}>
+      <div style={{ position: 'absolute', inset: 0, transform: `translateY(${(1 - easeOut((t - 0.3) / 0.7)) * 120}px) rotateY(${ang}deg) rotate(${0.5 * Math.sin(T * 0.4)}deg) scale(${1 + 0.0035 * t - 0.05 * Math.sin(flip * Math.PI)})`, opacity: clamp((t - 0.3) / 0.35) }}>
         {!back ? (
           <div style={{ ...face, background: '#f4f1ea' }}>
             <div style={{ height: 84, background: '#cfc9bd', display: 'flex', alignItems: 'center', gap: 18, padding: '0 30px' }}>
@@ -97,7 +98,7 @@ const website: Scene = ({ t, T, on }) => {
                 <div style={{ width: 20, height: 20, border: '4px solid #a39b8c', borderRadius: '50%' }} /><div style={{ width: 330, height: 10, borderRadius: 5, background: '#c9c3b6' }} />
               </div>
             </div>
-            <div style={{ padding: '34px 64px' }}>
+            <div style={{ padding: '34px 64px', opacity: words }}>
               <Ui s={56} c={C.red} w={800}><Mark p={on('site', 0.8)}>ఒక ప్రైవేటు వెబ్ సైట్ మాట</Mark></Ui>
               <div style={{ position: 'relative', height: 200, marginTop: 6 }}>
                 <Rv p={on('sfx_paper', 0.5)} hold><Hd s={142} c={C.ink}>1821 జూలై 25</Hd></Rv>
@@ -250,14 +251,13 @@ const manual: Scene = (sp) => {
 // ── p49-A: the jewels, quiet ──────────────────────────────────────────────────────────────────────────────────────────
 const FLAMES: P2[] = [[0.103, 0.35], [0.186, 0.4], [0.304, 0.335], [0.331, 0.33], [0.068, 0.65], [0.454, 0.395], [0.535, 0.28]];
 const jewels: Scene = ({ t, d, T, on }) => {
-  const a: V3 = [0.52, 0.52, 1.04], b: V3 = [0.42, 0.41, 1.3], cam = camMix(a, b, smooth((t + 0.8) / (d + 1.6)));
-  const gone = clamp((3.0 - t) / 0.5), bundle = artAt(cam, [0.52, 0.41]);
+  const a: V3 = [0.52, 0.44, 1.04], b: V3 = [0.42, 0.41, 1.3], cam = camMix(a, b, smooth((t + 0.8) / (d + 1.6)));
+  const bundle = artAt(cam, [0.52, 0.41]);
   return <>
     <Art id="11_jewel_bundle" from={cam} to={cam} scrim="L" scrimK={0.64} dim={0.04} vig={0.45} />
     {FLAMES.map((f, i) => { const p = artAt(cam, f), k = 0.75 + 0.25 * Math.sin(T * 7.3 + i * 2.1) * Math.sin(T * 3.1 + i); return <div key={i} style={{ position: 'absolute', left: p[0] - 150, top: p[1] - 150, width: 300, height: 300, background: 'radial-gradient(circle, rgba(255,150,50,0.5), rgba(255,120,30,0.16) 40%, rgba(255,110,20,0) 70%)', mixBlendMode: 'screen', opacity: k }} />; })}
     <div style={{ position: 'absolute', left: bundle[0] - 330, top: bundle[1] - 330, width: 660, height: 660, background: 'radial-gradient(circle, rgba(255,214,120,0.5), rgba(255,200,100,0) 66%)', mixBlendMode: 'screen', opacity: on('l1', 2.5) * (0.6 + 0.12 * Math.sin(T * 1.4)) }} />
     <Motes T={T} n={24} seed={8} o={0.8} />
-    {gone > 0 && <YearRibbon at={1953} from={1881} appear={Math.min(t / 0.5, gone)} p={clamp((t - 0.35) / 1.4)} y={136} />}
     <Box x={110} y={320} w={900}>
       <Rv p={on('women', 0.5)} hold><div style={{ marginBottom: 34 }}><Tag k="rec" p={on('women', 0.5)} s={40} /></div></Rv>
       <Rv p={on('l1', 0.9)} dy={14} hold><Hd s={88} style={light}>“ఎంతో ఇష్టంగా వేసుకున్న</Hd></Rv>
@@ -346,8 +346,9 @@ const y2022: Scene = (sp) => {
       <Rv p={on('gifts', 0.5)} hold><Hd s={76} c={C.maroonDeep}>2022 · హుండీ కానుకలు</Hd></Rv>
       {n > 0 && <div style={{ marginTop: 34, opacity: clamp(n * 2), transform: `scale(${0.92 + 0.08 * backOut(n)})` }}>
         <span style={{ fontFamily: FONT.head, fontSize: 84, color: C.maroonDeep, marginRight: 34 }}>సుమారు</span>
-        <span style={{ fontFamily: FONT.head, fontSize: 190, color: C.maroonDeep, marginRight: 12 }}>₹</span><Counter to={1450} p={on('sfx_coin', 1.2)} s={226} c={C.maroonDeep} />
-        <span style={{ fontFamily: FONT.head, fontSize: 110, color: C.maroonDeep, marginLeft: 34 }}>కోట్లు</span>
+        {/* no amount is shown before the count begins; it starts at four digits, so the line keeps its place */}
+        <span style={{ opacity: on('sfx_coin', 0.2) }}><span style={{ fontFamily: FONT.head, fontSize: 190, color: C.maroonDeep, marginRight: 12 }}>₹</span><Counter from={1000} to={1450} p={on('sfx_coin', 1.2)} s={226} c={C.maroonDeep} />
+          <span style={{ fontFamily: FONT.head, fontSize: 110, color: C.maroonDeep, marginLeft: 34 }}>కోట్లు</span></span>
       </div>}
     </Box>
     {lift < 1 && <div style={{ position: 'absolute', inset: 0, perspective: 2200 }}><div style={{ position: 'absolute', inset: 0, transformOrigin: '50% 0', transform: `translateY(${-1150 * lift}px) rotateX(${38 * Math.sin(lift * Math.PI * 0.8)}deg)` }}>
@@ -404,9 +405,10 @@ const ran: Scene = (sp) => {
   const i = Math.min(1, Math.floor(pos)), f = pos - i, cx = (k: number) => STEPS[k].x + SW / 2, x = lerp(cx(i), cx(i + 1), f), y = lerp(STEPS[i].y, STEPS[i + 1].y, f) - 330 - (i ? 50 : 85) * Math.sin(f * Math.PI);
   const land = (c: string, dl: number) => { const s = since(sp, c) - dl; return s > 0 ? ringDown(s, 16, 0.9, 0.9) : 0; };
   const sw = 26 * Math.sin(f * Math.PI) + land('that', 1.25) + land('ninety', 1.2) + 1.6 * Math.sin(T * 1.7) + ringDown(t - 0.5, 14, 0.9, 0.9);
+  const words = 1 - clamp((t - (d - 0.42)) / 0.3); // the words leave before the law page fades in
   const lit = (k: number) => clamp(1 - Math.abs(pos - k)) * 0.75 + (pos >= k ? 0.25 : 0);
   const Face: React.FC<{ k: number; p: number; a: string; b: string; c?: string }> = ({ k, p, a, b, c }) => (
-    <div style={{ position: 'absolute', left: STEPS[k].x, top: STEPS[k].y + 36, width: SW, textAlign: 'center' }}>
+    <div style={{ position: 'absolute', left: STEPS[k].x, top: STEPS[k].y + 36, width: SW, textAlign: 'center', opacity: words }}>
       <Rv p={p} hold dy={16}><Ui s={50} w={800} c={C.goldHi} style={{ textShadow: shadow, lineHeight: 1.25 }}>{a}</Ui><Hd s={62} style={{ ...light, lineHeight: 1.28, whiteSpace: 'nowrap' }}>{b}</Hd>{c && <Hd s={62} style={{ ...light, lineHeight: 1.28 }}>{c}</Hd>}</Rv>
     </div>);
   return <>
@@ -419,8 +421,8 @@ const ran: Scene = (sp) => {
     <Face k={0} p={on('co', 0.5, -0.5)} a="1843 వరకు" b="కంపెనీ ప్రభుత్వం" />
     <Face k={1} p={on('math', 0.5)} a="1843" b="హాథీరాంజీ మఠం" c="మహంతు" />
     <Face k={2} p={on('ninety', 0.5)} a="90 ఏళ్ల తర్వాత" b="" />
-    <Box x={STEPS[2].x} y={STEPS[2].y + 106} w={SW} style={{ textAlign: 'center' }}><Rv p={on('comm', 0.5)} hold dy={16}><Hd s={72} style={light}>ఒక కమిటీ</Hd></Rv></Box>
-    <Box x={120} y={300}><Tag k="rec" p={on('co', 0.4)} s={42} /></Box>
+    <Box x={STEPS[2].x} y={STEPS[2].y + 106} w={SW} style={{ textAlign: 'center', opacity: words }}><Rv p={on('comm', 0.5)} hold dy={16}><Hd s={72} style={light}>ఒక కమిటీ</Hd></Rv></Box>
+    <Box x={120} y={300} style={{ opacity: words }}><Tag k="rec" p={on('co', 0.4)} s={42} /></Box>
   </>;
 };
 
@@ -457,18 +459,21 @@ const act: Scene = ({ t, T, on }) => <>
   <KeysBehind T={T} u={t / 13.4} />
   <div style={{ opacity: clamp(t / 0.4), transform: `translateY(${(1 - easeOut(clamp(t / 0.7))) * 160}px)`, position: 'absolute', inset: 0 }}><LawPage T={T} name={on('name', 0.45)} line={on('line', 0.6)} part={on('part', 0.8)} scroll={3 * t} beam={0} /></div>
   <YearRibbon at={1987} from={1933} appear={1} p={on('act', 1.4, -0.3)} y={136} />
+  <div style={{ position: 'absolute', left: 990, top: 240, width: 1000, height: 420, background: 'radial-gradient(closest-side, rgba(14,7,3,0.72), rgba(14,7,3,0.55) 55%, rgba(14,7,3,0))', opacity: Math.min(clamp((t - 0.3) / 0.5), 1 - on('name', 0.3, -0.35)) }} />
   <Box x={1100} y={330} w={760}><Rv p={Math.min(clamp((t - 0.3) / 0.5), 1 - on('name', 0.3, -0.35))}><Hd s={72} style={light}>ఇప్పుడు దేవస్థానం</Hd><Rv p={on('act', 0.5)} hold><Hd s={72} c={C.goldHi} style={light}>ఈ చట్టం కింద నడుస్తోంది</Hd></Rv></Rv></Box>
   <Row y={330} p={on('name', 0.5)} name="హుండీ పేరు" a={on('yes', 0.4)}><Chk p={on('yes', 0.5)} ok s={62}>చట్టంలో ఉంది</Chk></Row>
 </>;
 const search: Scene = ({ t, d, T, on }) => {
-  const k = smooth(clamp(t / 2.6));
+  const k = smooth(clamp(t / 2.6)), out = clamp((t - (d - 0.36)) / 0.29); // page and cards leave before the board of segment 08 fades in
   return <>
     <KeysBehind T={T} u={(t + 9.83) / 13.4} />
+    <div style={{ position: 'absolute', inset: 0, opacity: out > 0 ? 1 - out : undefined }}>
     <LawPage T={T} name={1} line={1} part={1} scroll={30 + 620 * k} beam={clamp(0.02 + 0.98 * (t / d))} />
     <YearRibbon at={1987} y={136} />
     <Row y={330} p={1} name="హుండీ పేరు" a={1}><Chk p={1} ok s={62}>చట్టంలో ఉంది</Chk></Row>
     <Row y={650} p={clamp((t - 0.1) / 0.45)} name="కుబేరుడి పేరు" a={on('we', 0.45)}><Bd s={50} w={700} c={C.ink} style={{ lineHeight: 1.5 }}>మేము వెతికిన చట్ట పాఠంలో<br />కనిపించలేదు</Bd></Row>
     <Box x={1430} y={620}><Tag k="unk" p={on('none', 0.35)} s={42} /></Box>
+    </div>
   </>;
 };
 

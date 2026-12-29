@@ -134,7 +134,8 @@ const kali: Scene = ({ t, T, on }) => {
     {place(176, 190, 0, on('word', 0.5, 0.35), <>“కలియుగం”<br />అన్న పదం ఉంది</>)}
     <Box x={1400} y={382} w={456} style={{ textAlign: 'center' }}><Tag k="rec" s={38} p={on('word', 0.4, 0.8)} /></Box>
     {place(478, 190, 0.25, clamp(on('sfx_draw', 0.5, 0.65)), <>అప్పు తీసుకున్న<br />కాలం</>, C.goldHi)}
-    {place(722, 130, 0.5, on('not', 0.5), 'తీరే గడువు కాదు')}
+    {/* the first two words come while the question is asked; కాదు waits for the narrator's own word */}
+    {place(722, 130, 0.5, on('due', 0.5, 0.57), <>తీరే గడువు <span style={{ opacity: on('not', 0.3) }}>కాదు</span></>)}
   </>}>
     <LoanPaper rot={0} extra={1} mp={[1, 1, 1]} np={[1, 1, on('not', 0.35, 0.1)]} />
     <RowMark k="date" word="కలియుగం" p={on('word', 0.6)} />
@@ -157,9 +158,10 @@ const leafWord: Scene = ({ t, d, T, on }) => {
       <div style={{ position: 'absolute', left: 0, top: 0, width: W, opacity: 0.34 * smooth((t - 0.15) / 0.5) * (1 - clamp(on('word', 0.35))), transform: `scale(${1.02 + 0.01 * t})` }}><Hd s={218} c="#D8A765" style={{ lineHeight: 1.18 }}>సహస్రాంతే</Hd></div>
       {on('word') > 0 && <div style={{ opacity: clamp(on('word', 0.7) * 1.4), transform: `scale(${lerp(1.05, 1, easeOut(on('word', 0.9))) + 0.012 * (t - 1.7) / 6})`, filter: `blur(${(1 - easeOut(on('word', 0.6))) * 7}px)` }}><Hd s={218} c={C.goldHi} style={{ lineHeight: 1.18, textShadow: `0 0 60px rgba(255,190,80,0.55), ${shadow}` }}>సహస్రాంతే</Hd></div>}
     </Box>
-    <Box x={0} y={414} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34 }}>
+    {/* the row has its full width from the start and only slides (no width changes): a changing width left stale strips of the box in the render */}
+    <Box x={0} y={414} w={W} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34, transform: `translateX(${247 * (1 - smooth(on('years', 0.5)))}px)`, willChange: 'transform' }}>
       <Rv p={on('means', 0.5)} hold><Cream s={98}>= వెయ్యి చివర</Cream></Rv>
-      {on('years') > 0 && <div style={{ width: 460 * smooth(on('years', 0.5)), flex: 'none' }}><div style={{ width: 440, transform: `translate(${(1 - easeOut(on('years', 0.9))) * 260}px, ${6 * Math.sin(T * 1.3)}px) rotate(${1.5 + 1.2 * Math.sin(T * 0.9)}deg)`, opacity: clamp(on('years', 0.6) * 1.5), border: '5px dashed rgba(255,246,226,0.85)', borderRadius: 20, textAlign: 'center', background: 'rgba(30,16,8,0.6)', padding: '14px 0 4px', boxSizing: 'border-box' }}><Hd s={78} c="#EADFC8" style={{ lineHeight: 1.35 }}>సంవత్సరాలు</Hd></div></div>}
+      <div style={{ width: 460, flex: 'none' }}><div style={{ width: 440, willChange: 'transform', transform: `translate(${(1 - easeOut(on('years', 0.9))) * 260}px, ${6 * Math.sin(T * 1.3)}px) rotate(${1.5 + 1.2 * Math.sin(T * 0.9)}deg)`, opacity: clamp(on('years', 0.6) * 1.5), border: '5px dashed rgba(255,246,226,0.85)', borderRadius: 20, textAlign: 'center', background: 'rgba(30,16,8,0.6)', padding: '14px 0 4px', boxSizing: 'border-box' }}><Hd s={78} c="#EADFC8" style={{ lineHeight: 1.35 }}>సంవత్సరాలు</Hd></div></div>
     </Box>
     <Box x={0} y={868} w={W} style={{ textAlign: 'center' }}><Chip p={on('added', 0.5)} s={50}>“సంవత్సరాలు” · అనువాదకులు చేర్చిన పదం</Chip></Box>
   </>;
@@ -279,7 +281,7 @@ const SixTable: React.FC<{ p?: number; cells: Partial<Record<Cid, number>> | 'al
       <div style={{ position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: `translate(${W / 2 - cx * z}px, ${H / 2 - cy * z}px) scale(${z})` }}>
         <BookTable p={p} x={TX} y={TY} rowH={RH} hlRow={hlRow} hlRowP={hlRowP} rows={[0, 1, 2].map(() => ({ h: '', cells: [] }))} />
         {CELL.map((row, r) => row.map((s, c) => { const id = `${r}${c}` as Cid, q = cells === 'all' ? 1 : cells[id] ?? 0; if (!s || q <= 0) return null; const tx = text?.[id] ?? s, three = tx.split('\n').length > 2;
-          return <div key={id} style={{ position: 'absolute', left: cx0(c), top: cy0(r), width: CW, height: RH, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(q * 1.8) * fade(r) * (c === 0 ? 1 - clamp((stick - 34) / 30) : 1), transform: `scale(${0.82 + 0.18 * backOut(q)})` }}><div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: three ? 36 : 38, lineHeight: three ? 1.16 : 1.24, color: C.ink, textAlign: 'center', whiteSpace: 'pre', paddingTop: 6 }}>{tx}</div></div>; }))}
+          return <div key={id} style={{ position: 'absolute', left: cx0(c), top: cy0(r), width: CW, height: RH, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: clamp(q * 1.8) * fade(r) * (c === 0 ? 1 - clamp((stick - 34) / 30) : 1), transform: `scale(${0.82 + 0.18 * backOut(q)})` }}><div style={{ fontFamily: FONT.ui, fontWeight: 800, fontSize: id === '22' ? 33 : three ? 36 : 38 /* కలియుగాంతం: one long word, kept clear of its frame */, lineHeight: three ? 1.16 : 1.24, color: C.ink, textAlign: 'center', whiteSpace: 'pre', paddingTop: 6 }}>{tx}</div></div>; }))}
         {over}
         {['హుండీ', 'వడ్డీ', 'గడువు'].map((h, r) => { const q = clamp(p * 2 - 0.8 - r * 0.15); return <div key={h} style={{ position: 'absolute', left: TX + stick, top: cy0(r) + 6, width: 200, height: RH - 12, display: 'flex', alignItems: 'center', borderRadius: 10, background: sk > 0 ? `linear-gradient(90deg, rgba(240,222,180,${sk}) 86%, rgba(240,222,180,0))` : undefined, boxShadow: sk > 0 ? `-30px 0 0 rgba(240,222,180,${sk})` : undefined, opacity: clamp(q * 1.6), transform: `translateX(${(1 - easeOut(q)) * -24}px)` }}><Hd s={44} c={C.maroon} style={{ marginLeft: 26, whiteSpace: 'nowrap', opacity: fade(r) }}>{h}</Hd></div>; })}
         {foot > 0 && <Ui s={34} w={700} c={C.cream} style={{ position: 'absolute', left: TX + 28, top: cy0(3) + 8, opacity: clamp(foot), whiteSpace: 'nowrap', textShadow: shadow }}>ఖాళీ గడి: ఈ వీడియోలో చెప్పని విషయం</Ui>}
@@ -459,10 +461,10 @@ const table: Scene = ({ t, d, T, on }) => {
   const second = on('rowT') > 0, i = [on('i1', 0.5), on('i2', 0.5), on('i3', 0.5)], g = [on('t1', 0.5), on('t2', 0.5), on('t3', 0.5)], n = (a: number[]) => a.filter((q) => q > 0).length;
   const o1 = 1 - 0.65 * on('rowT', 0.5);
   const fresh = (k: number) => clamp((t - 0.25 - k * 0.14) / 0.4);
-  // in to వడ్డీ and the books that speak about it, then back and down for గడువు, which needs every column
-  const inn = smooth((t - 1.5) / 2.2), back = smooth(on('rowT', 1.5, 0.1)), A: TCam = [1046, 510, 1.17], B: TCam = [960, 566, 1.055];
+  // a small step in to వడ్డీ (the first column, 1981, stays whole with its cells), then back and down for గడువు, which needs every column
+  const inn = smooth((t - 1.5) / 2.2), back = smooth(on('rowT', 1.5, 0.1)), A: TCam = [960, 510, 1.052], B: TCam = [960, 566, 1.055];
   const mixC = (a: TCam, b: TCam, k: number): TCam => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
-  const cam = mixC(mixC(FULL, [A[0] + 6 * clamp((t - 3.7) / 5), A[1], A[2] + 0.008 * clamp((t - 3.7) / 5)], inn), B, back);
+  const cam = mixC(mixC(FULL, [A[0], A[1], A[2] + 0.004 * clamp((t - 3.7) / 5)], inn), B, back);
   return <SixTable T={T} foot={Math.max(clamp((t - 0.4) / 0.4) * (1 - clamp(inn * 5)), clamp(back * 5 - 4))} hlRow={second ? 2 : 1} hlRowP={second ? on('rowT', 0.5) : on('rowI', 0.5, 0.4)} cam={cam}
     cells={{ '00': 1, '01': 1, '20': 1, '21': 1, '25': 1, '15': 1, '03': fresh(0), '13': fresh(1), '23': fresh(2), '04': fresh(2), '14': fresh(3), '24': fresh(4), '12': fresh(5), '22': fresh(6) }}
     over={<>
