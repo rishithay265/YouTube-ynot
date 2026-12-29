@@ -49,7 +49,7 @@ Tirumala Kubera Appu Patram lo Vaddi Rate Unda? 14 Lakh Nanelu, Hundi, TTD Budge
 23:12 నాలుగు జవాబులు
 
 In English
-Where is Lord Venkateswara's loan from Kubera written? The loan paper is in the Bhavishyottara Purana part of the Venkatachala Mahatmyam, chapter 11. It has no interest rate, no hundi and no "until the end of Kali Yuga". Those appear in other books printed by the temple body (TTD). No published head of its 2026-27 budget names the loan. The sacred scenes are computer-made illustrations, not photographs.
+Where is Lord Venkateswara's loan from Kubera written? The loan paper is in the Bhavishyottara Purana part of the Venkatachala Mahatmyam, chapter 11. It has no interest rate, no hundi and no "until the end of Kali Yuga". Those appear in other books printed by the temple body (TTD). No head of its 2026-27 budget reported in newspapers names the loan. The sacred scenes are computer-made illustrations, not photographs.
 
 ఆధారాలు (Sources)
 1. Venkatachala Mahatmyam, TTD Sanskrit-Hindi, 1991 (the loan paper, ch. 11):

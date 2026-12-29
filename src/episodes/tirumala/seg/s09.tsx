@@ -477,7 +477,7 @@ const atFeet: Scene = ({ t, d, T, on }) => { const out = on('feet', 0.4, -0.4);
 
 // ── p68 the story, and the morning ───────────────────────────────────────────────────────────────────────────────────
 const LordStory: React.FC<{ t: number; T: number }> = ({ t, T }) => { const c = cam2([0.56, 0.4, 1.13], [0.66, 0.35, 1.2], smooth((t + 0.8) / 5)), [fx, fy] = onArt(c, 0.705, 0.26);
-  return <><Art id="22_srinivasa" from={c} vig={0} /><div style={{ ...full, mixBlendMode: 'multiply', background: 'linear-gradient(90deg, rgb(150,96,62) 0%, rgb(214,160,110) 38%, #fff 66%)' }} /><Halo c={c} x={0.705} y={0.2} r={0.1} k={0.9} T={T} />
+  return <><Art id="22_srinivasa" from={c} vig={0} /><div style={{ ...full, mixBlendMode: 'multiply', background: 'linear-gradient(90deg, rgb(150,96,62) 0%, rgb(214,160,110) 38%, #fff 66%)' }} />{/* the halo stays off His figure: light laid over His dark skin turns it grey */}<div style={{ ...full, ...(() => { const [mx, my] = onArt(c, 0.705, 0.55), m = `radial-gradient(${0.165 * W * c[2]}px ${0.66 * H * c[2]}px at ${mx}px ${my}px, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 62%, rgba(0,0,0,1) 100%)`; return { maskImage: m, WebkitMaskImage: m }; })() }}><Halo c={c} x={0.705} y={0.2} r={0.2} k={0.9} T={T} /></div>
     {[[0.459, 0.712], [0.519, 0.712], [0.889, 0.712], [0.95, 0.712]].map(([x, y], i) => <Lit key={i} c={c} x={x} y={y} r={0.035} k={0.55 * flick(T, i * 2)} />)}<Petals T={T} n={13} seed={22} big={false} off={[[fx, fy, 430 * c[2]], ...[0.42, 0.6, 0.78, 0.95].map((y): [number, number, number] => [onArt(c, 0.705, y)[0], onArt(c, 0.705, y)[1], 430 * c[2]]), [300, 560, 330]]} /><Vig k={0.35} /></>; };
 const LINE = { x: 110, y: 400, w: 720, s: 66, lh: 1.55 };
 /** through a short dip to dark: the keys never lie over Him */
