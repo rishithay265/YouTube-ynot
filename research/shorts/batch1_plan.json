@@ -1,0 +1,506 @@
+[
+ {
+  "id": "tirumala-3",
+  "working_title": "Tirumala lo Prati Udayam Ninnati Lekka Swamike Chadivi Vinipistaru | Koluvu, 1803",
+  "hook_on_screen": "నిన్నటి లెక్క స్వామికే చదువుతారు",
+  "script": "తిరుమల ఆలయంలో ప్రతి ఉదయం నిన్నటి లెక్క స్వామికే చదివి వినిపిస్తారు.\n\nరెండు వేల పదిహేను నాటి దేవస్థానం పుస్తకం ఇలా చెబుతుంది. తెల్లవారుజామున, తోమాల సేవ తర్వాత, కొలువు శ్రీనివాస మూర్తి ముందు నిన్నటి జమా ఖర్చుల లెక్క చదువుతారు. లెక్క చదివాక అర్చకులు నిత్యైశ్వర్యో భవ అని మంగళం పలుకుతారు. ఇదంతా ఏకాంతంలో జరుగుతుంది.\n\nఈ ఆచారం ఈనాటిది కాదు. పద్దెనిమిది వందల మూడు నాటి నివేదికలోనూ ఉంది. లెక్కలన్నీ శ్రీనివాస మూర్తి సన్నిధిలో చదువుతారు అని. ఆ నివేదికను మేము దేవస్థానం చరిత్ర పుస్తకంలో చదివాం. అప్పట్లో గుమాస్తా ఇంకో సంగతి కూడా రాసేవాడు. యాత్రికుల్లో ఆ రోజు భక్తి ఎక్కువా, తక్కువా అని.\n\nఇంతకీ కుబేరుడి అప్పు పేరుతో దేవస్థానం బడ్జెటులో ఏదైనా పద్దు ఉందా?\n\nఆ లెక్క కూడా మా చానల్లోని పూర్తి వీడియోలో ఉంది.",
+  "one_fact": "Every morning after Tomala Seva the previous day's income and expenditure account is read out to the Lord (Koluvu Srinivasa Murthy), and the priests then say 'Nityaishvaryo bhava'; a Devasthanam book of 2015 describes it and says it takes place in solitude. A report of 1803, which we read in the Devasthanam's history book, already records the accounts being read in His presence, with the clerk noting how devout the day's pilgrims were.",
+  "open_question": "Is there any head in the Devasthanam's budget in the name of Kubera's loan? The long film answers within its limits (chapter 17:07 and the four answers at 23:12): among the 2026-27 heads printed in newspapers none carries that name, the full budget book and the audited accounts were not seen, and this is not a verdict on the story.",
+  "claims": [
+   {
+    "claim": "Every morning the previous day's account is read out to the Lord in the Tirumala temple (hook).",
+    "source": "FACTS.md E11: \"Each morning after Tomala Seva the day's almanac is read to Koluvu Srinivasa Murthy 'alongwith the income and expenditure statement of the earlier day' (p. 43)\" (TTD, Utsavas of Lord Sri Venkateswara, 2015); NARRATION.txt: \"నిన్నటి ఆదాయ వ్యయాల లెక్క చదువుతారు. స్వామికే.\"; YOUTUBE.md description: \"ముందు రోజు లెక్కను స్వామికే చదివి వినిపిస్తారు.\""
+   },
+   {
+    "claim": "A Devasthanam book of 2015 says: early in the morning, after Tomala Seva, yesterday's income and expenditure account is read before Koluvu Srinivasa Murthy.",
+    "source": "FACTS.md E11 (quote above). The script leaves out the almanac that is read with it; nothing is added."
+   },
+   {
+    "claim": "After the reading the priests pronounce 'Nityaishvaryo bhava'.",
+    "source": "FACTS.md E13: \"The priests then bless Him to be wealthy every day, 'Nityaishvaryo bhava'\" (p. 43); NARRATION.txt: \"లెక్క చదివాక అర్చకులు నిత్యైశ్వర్యో భవ అని మంగళం పలుకుతారు.\""
+   },
+   {
+    "claim": "The same 2015 book says all this takes place in solitude.",
+    "source": "FACTS.md E13: \"This takes place in complete solitude\" (p. 43); S13 asks for this with its date, which the paragraph's opening gives."
+   },
+   {
+    "claim": "Reading the accounts is not a new custom: a report of 1803 says all the accounts are read in the presence of Srinivasa Murthi.",
+    "source": "FACTS.md E15: \"The practice is at least as old as 1803. A report made that year for Colonel Mackenzie says: 'All the accounts are read in the presence of Sreenivass Moorthi' (p. 537)\"; NARRATION.txt: \"లెక్కలన్నీ శ్రీనివాస మూర్తి సన్నిధిలో చదువుతారు అని.\""
+   },
+   {
+    "claim": "We read that report in the Devasthanam's history book.",
+    "source": "FACTS.md E15 source line (N. Ramesan, The Tirumala Temple, TTD, 1981) and T12: the Mackenzie manuscript was \"read only in later books\"; NARRATION.txt: \"దీన్ని కూడా దేవస్థానం చరిత్ర గ్రంథంలోనే చదివాం.\""
+   },
+   {
+    "claim": "In those days the clerk also wrote down whether the day's pilgrims were more or less devout.",
+    "source": "FACTS.md E16: \"In 1803 the clerk also wrote down 'an account of the behaviour of the people noticing whether they were more or less devout' (p. 537)\"; NARRATION.txt: \"ఆ రోజు వచ్చిన యాత్రికుల్లో భక్తి ఎక్కువగా కనిపించిందా, తక్కువగా కనిపించిందా అని.\""
+   },
+   {
+    "claim": "(Question only, nothing asserted) whether any budget head carries the name of Kubera's loan.",
+    "source": "The long film's answer: FACTS.md L21 (\"No published head names Kubera's loan. The full budget book was not seen.\"), P8; NARRATION.txt: \"ఆ పద్దుల్లో ఏదీ కుబేరుడి అప్పు పేరుతో లేదు\" and \"పూర్తి బడ్జెట్ పుస్తకం, ఆడిట్ అయిన లెక్కలు మేము చూడలేదు.\""
+   }
+  ],
+  "shots": [
+   "1. Painting 18_golden_doors: the closed gold doors at first light, lamps on both sides, slow push-in while the hook text stands big over the dark upper stone. The doors never open. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "2. Painting 17_morning_reading cross-fading into painting 28_koluvu (vertical crop on the right half of each): the empty canopied seat gives way to the Lord's small silver image under the golden umbrella, one reader seen from behind in both. Then a slow rise from the open account book to the silver face, lamp flicker. On-screen, in the dark space at the left: తోమాల సేవ తర్వాత, then నిన్నటి జమా ఖర్చుల లెక్క. Source strip: దేవస్థానం పుస్తకం · 2015. Tag: గ్రంథంలో ఉంది. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "3. 3D model Ledger (kind 'old') on the floor of the PillaredHall set by one lamp: the book opens and a page turns as the camera cranes slowly down to the ruled lines (abstract strokes only). On-screen: నిన్నటి లెక్క. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "4. Painting 28_koluvu, tight on the tall lamp flame and the silver image: very slow drift. The words నిత్యైశ్వర్యో భవ in soft gold in the dark space among the pillars at the left, never over the Lord's image; then ఏకాంతంలో · 2015 పుస్తకం. Tag: గ్రంథంలో ఉంది. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "5. Painting 10_old_hundi_hall: vertical crop on the right half (the brass vessel with the hanging cloth bag between the granite pillars), slow sideways move between the pillars, with 1803 నివేదిక on screen and the quote లెక్కలన్నీ శ్రీనివాస మూర్తి సన్నిధిలో చదువుతారు; then దేవస్థానం చరిత్ర గ్రంథంలో చదివాం on those words. This is the picture the long film uses for this 1803 report. Tag: గ్రంథంలో ఉంది. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "6. 3D model Ledger (kind 'old', write 0 to 1) with a PalmBundle beside it by lamp light: macro dolly along one line as the strokes appear, on-screen: యాత్రికుల్లో భక్తి: ఎక్కువా? తక్కువా? · 1803 నివేదిక. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "7. Painting 24_kubera_bows: slow push-in on Kubera bowing with joined palms before the Lord under the peepal branches, hold for the question, then the end card pointing to the full film. Frame it so Kubera bows to the Lord; no rupee figure or budget number on this shot. Label: కథ · చిత్రకారుడి ఊహ."
+  ]
+ },
+ {
+  "id": "puri-1",
+  "working_title": "Puri Ratna Bhandar Lopali Gadi: 3 Taalalu 2 Chevulu. Okkati Kuda Saripoka Taalalane Kosaru",
+  "hook_on_screen": "తాళం చెవులు సరిపోక, తాళాలనే కోశారు",
+  "script": "తెచ్చిన తాళం చెవులు సరిపోక, పూరీ జగన్నాథ స్వామి ఖజానా లోపలి గది తాళాలనే కోశారు.\n\nఅది రెండు వేల ఇరవై నాలుగు జూలై పద్నాలుగు. రత్న భాండాగారం లోపలి గది తలుపుకు మూడు తాళాలు. జిల్లా యంత్రాంగం దగ్గర చెవులు రెండే. రెండూ ఏ తాళానికీ సరిపోలేదని పీ టీ ఐ వార్తా సంస్థ రాసింది. మేజిస్ట్రేట్ ఎదుట మూడింటినీ కోశారు.\n\nఆచరణలో లోపలి గదిలో ఉండేవి ఎప్పుడూ వాడని నగలు. వాటి తాళం చెవులు ప్రభుత్వ ట్రెజరీలో ఉండాలి. పంతొమ్మిది వందల అరవై నాటి ఆలయ నిబంధన అది. తెచ్చిన చెవులు తాళాల కంటే చాలా చిన్నవని న్యాయ శాఖ మంత్రి చెప్పారు. ఎందుకు సరిపోలేదో విచారిస్తామన్నారు. ఏం తేలిందో మాకు వార్తల్లో కనిపించలేదు.\n\nతాళాలు కోశాక ఆ గదిలో ఏం కనిపించింది?\n\nఅది పూర్తి వీడియోలో ఉంది, మా చానల్లో.",
+  "one_fact": "On 14 July 2024 the door of the inner room of the Puri Ratna Bhandar had three locks; the district administration had two keys, neither opened any lock (PTI), and all three locks were cut in front of a magistrate. Under the 1960 temple Rules the keys of the never-used ornaments, which in practice are the inner room's stock, belong in the Government Treasury.",
+  "open_question": "Once the locks were cut, what did the team see in the inner room? The long film answers it in the 2024 chapters (YOUTUBE.md chapters 10:44 and 13:08; NARRATION paragraph beginning 'తాళాలు కోశాక లోపలి గదిలో మట్టి ప్రమిద వెలిగించారు' and the ones after it: small idols seen first by lamp, some containers not locked, no snake by the officials' account, no tunnel seen). The Short stops at the door.",
+  "claims": [
+   {
+    "claim": "Hook: the keys brought for the inner room of Lord Jagannath's treasury at Puri did not fit, so the locks themselves were cut.",
+    "source": "FACTS.md H15: \"not one of them could be opened with the two 'duplicate' keys available with the Puri district administration\"; H16: \"we had to break those with a cutter\". NARRATION: 'ఆ రెండూ ఏ తాళానికీ సరిపోలేదు ... మేజిస్ట్రేట్ ఎదుట మూడు తాళాలనూ కోసి తీశారు'."
+   },
+   {
+    "claim": "The hook is limited to the inner room, because the outer room's three keys worked that day.",
+    "source": "FACTS.md B18: outer room opened with \"the keys kept with Gajapati Maharaj, the king of Puri, SJTA and the Bhandar Mekap servitor\"; NARRATION: 'అవి సరిగ్గా పని చేశాయి'."
+   },
+   {
+    "claim": "The date was 14 July 2024.",
+    "source": "FACTS.md H10 (\"the treasury was reopened at 1.28pm\" on Sunday 14 July 2024); H15."
+   },
+   {
+    "claim": "The treasury is called the Ratna Bhandar and the inner room's door had three locks.",
+    "source": "FACTS.md A1, A3; H15: \"Then the inner door. It had three locks.\"; H17 (of the three locks \"only one was sealed\")."
+   },
+   {
+    "claim": "The district administration had only two keys.",
+    "source": "FACTS.md H15 (\"the two 'duplicate' keys available with the Puri district administration\"); H31: \"we only found two keys\". Worded 'జిల్లా యంత్రాంగం దగ్గర' as in the long film, because N27 shows the sources differ on Collectorate versus treasury."
+   },
+   {
+    "claim": "Neither key fitted any lock, as the news agency PTI wrote.",
+    "source": "FACTS.md H15, PTI in OrissaPOST, 15 Jul 2024: \"not one of them could be opened\"."
+   },
+   {
+    "claim": "All three locks were cut in front of a magistrate.",
+    "source": "FACTS.md H16: \"The three locks were cut in front of a magistrate.\" Who held the cutter is not stated (Q20), so the script names nobody."
+   },
+   {
+    "claim": "In practice the inner room holds the never-used ornaments.",
+    "source": "FACTS.md A8 (\"In practice there are three stores: the inner room holds what is never used\"); B7: the Rules never say 'inner chamber'; that reading is the government magazine's and temple practice, 'say so once'. NARRATION: 'ఆచరణలో లోపలి గదిలో ఉండేవి ఇవే'."
+   },
+   {
+    "claim": "The 1960 temple Rules say the keys of the never-used articles must be in the Government Treasury.",
+    "source": "FACTS.md B5, Rule 6(1), Rules of 1960: \"the keys being deposited by the Administrator in the Government Treasury\"; B1 (Rules of 1960, read on the Legitquest copy)."
+   },
+   {
+    "claim": "The Law Minister said the keys brought were much smaller than the locks.",
+    "source": "FACTS.md H25 (OdishaBytes, 15 Jul 2024): the duplicate keys \"were quite small in size compared to the locks\". NARRATION: 'తాళాలతో పోలిస్తే ఆ చెవులు చాలా చిన్నవిగా ఉన్నాయని న్యాయ శాఖ మంత్రి మరుసటి రోజు చెప్పారు'."
+   },
+   {
+    "claim": "He said the reason they did not fit would be investigated.",
+    "source": "FACTS.md H25 (PTI, 15 Jul 2024), the Law Minister: \"This matter will definitely be investigated.\""
+   },
+   {
+    "claim": "We did not find the result of that inquiry in the news.",
+    "source": "FACTS.md H25: \"No result of that inquiry was found.\"; P6. NARRATION: 'ఆ విచారణ ఫలితం మాకు వార్తల్లో కనిపించలేదు'. RE-CHECK on the day of upload (YOUTUBE.md re-check item 3)."
+   }
+  ],
+  "shots": [
+   "1 (hook, 0 to 6 s). 3D Treasury set, outer room looking at the grille gate (near TREASURY.cams.outerToGate), three antique Padlocks one above the other at TREASURY.gateLocks filling the vertical frame. Slow push-in, lamp flicker, dust. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు. Big text exactly as spoken: 'తాళం చెవులు సరిపోక, తాళాలనే కోశారు'.",
+   "2. 3D KeyPair (two small steel keys on a ring with the paper tag) swings in front of the top Padlock; one Key (size small) goes to the keyhole and does not turn. Shallow rack from keys to lock. Date '14 జూలై 2024', counter '3 తాళాలు · 2 చెవులు'. Tag పత్రాల్లో ఉంది, source strip PTI, 15 జూలై 2024. Reconstruction label.",
+   "3. 3D Padlock with CutSparks: the shackle is cut and the lock drops; camera tilts down with it to the stone floor, the other two follow. Text 'మేజిస్ట్రేట్ ఎదుట'. Source strip Sambad English, 14 జూలై 2024. No hands, no person. Reconstruction label.",
+   "4. 3D Register (pages left blank, it is not the Rules document) with a LacSeal beside it, top-down crane slowly descending. Two lines in the spoken order: first 'ఆచరణలో లోపలి గదిలో: ఎప్పుడూ వాడని నగలు', then 'తాళం చెవులు ప్రభుత్వ ట్రెజరీలో ఉండాలి', year ribbon at 1960. Tag పత్రాల్లో ఉంది, source strip ఆలయ నిబంధనలు 1960, నిబంధన 6(1).",
+   "5. 3D Key (size small) laid beside an antique Padlock on stone, slow quarter orbit so the size difference reads at once; label that these are models, not the real keys. Card with office and date only: న్యాయ శాఖ మంత్రి, 15 జూలై 2024; source strip OdishaBytes and PTI, 15 జూలై 2024. Then a small card with the spoken words 'ఆ ఫలితం మాకు వార్తల్లో కనిపించలేదు', tag ఎవరికీ తెలియదు.",
+   "6 (question). 3D Treasury: the grille gate swings open (gate 0 to 1), camera dollies through (TREASURY.cams.throughGate) toward the single earthen Diya in the dark inner room and holds before any container is clearly seen. Reconstruction label.",
+   "7 (handoff). Painting 01_temple_dawn at fit-to-height only (a vertical crop is already at the 1.33x sharpness limit, so no zoom): slow sideways pan from the dawn sky to the spire with the Nila Chakra wheel and flags (0.65, 0.09); no close-up of the knobs at (0.65, 0.25). End text points to the full video."
+  ]
+ },
+ {
+  "id": "vaultb-1",
+  "working_title": "Vault B 7 sarlu terichara? Oka patrika rasina 7 dates | Padmanabhaswamy 6th Door",
+  "hook_on_screen": "ఆరో తలుపు: ఏడు తేదీలు",
+  "script": "ఎప్పుడూ తెరవలేదనే ఆరో తలుపును ఏడుసార్లు తెరిచారని ఒక పత్రిక తేదీలతో సహా రాసింది.\n\nపద్మనాభస్వామి ఆలయంలో బి గదినే ఆరో తలుపు అంటారు. ఆ పత్రిక రాసింది రెండు వేల పదిహేను మార్చిలో. ఆలయ లెక్కల ఆడిట్ నివేదికలో ఉన్న మాట అని చెప్పింది. బి గదిని పంతొమ్మిది వందల తొంభైలో రెండుసార్లు, రెండు వేల రెండులో ఐదుసార్లు తెరిచారట. ఈ తేదీలు ఆలయం సొంత రిజిస్టర్లలోనివని కూడా రాసింది.\n\nఅసలు నివేదికను మేము చూడలేదు. చదివింది ఆ వార్తనే. వేరే పత్రికలు మూడుసార్లు, ఆరుసార్లు అని రాశాయి.\n\nరాజ కుటుంబం ఆ సందర్భాలను కాదనలేదు. తెరిచింది ముందుగది మాత్రమేనని రెండు వేల పదిహేడులో ఒక పత్రికతో చెప్పింది. ప్రధాన గదిని ఎవరూ ముట్టుకోలేదంది.\n\nఆ ప్రధాన గదిలోకి మన కాలంలో ఎవరైనా వెళ్లారా?\n\nఆ సంగతి మా చానల్లోని పూర్తి వీడియోలో ఉంది.",
+  "one_fact": "One newspaper (DNA, March 2015), quoting the special audit of the temple's accounts, printed seven dates on which Vault B (the 'sixth door') was opened: two in 1990 and five in 2002, said to be taken from the temple's own registers. The channel has not seen the audit itself, only that report, and other papers gave three and six for the same audit. The royal family did not deny the occasions; in 2017 it told a newspaper only the ante-room was opened and the main chamber was untouched.",
+  "open_question": "Has anyone entered the inner (main) chamber in modern times, and so which door, if any, can be called 'never opened'? Answered in NARRATION.txt lines 110-112: no document found either way; the never-opened door, if there is one, is the inner one, and even that is not proven.",
+  "claims": [
+   {
+    "claim": "People say the sixth door was never opened (hook: 'తెరవలేదనే', said-to-be).",
+    "source": "NARRATION.txt line 30: \"ఆరో తలుపు ఎప్పుడూ తెరవలేదని మీరు ఎన్నోసార్లు విని ఉంటారు\""
+   },
+   {
+    "claim": "A newspaper wrote, with dates, that it was opened seven times (hook, attributed to the newspaper).",
+    "source": "NARRATION.txt line 96: \"ఆ ఆడిట్ నివేదికలోని ఒక భాగాన్ని ఒక పత్రిక ఉటంకించింది\"; line 98 (two in 1990, five in 2002); line 102: \"తేదీలతో సహా రాసిన కథనం మాత్రం ఏడు అంటోంది\"; header note 2 (DNA, 11 March 2015)"
+   },
+   {
+    "claim": "In this temple Vault B is what is called the sixth door.",
+    "source": "NARRATION.txt line 50: \"మనం ఆరో తలుపు అని పిలుచుకునేది ఈ బి గదినే\""
+   },
+   {
+    "claim": "The newspaper wrote in March 2015 that this is in the audit report on the temple's accounts.",
+    "source": "NARRATION.txt line 92: \"ఆలయ లెక్కలకు ప్రత్యేక ఆడిట్\"; line 96: \"రెండు వేల పదిహేను మార్చిలో ఆ ఆడిట్ నివేదికలోని ఒక భాగాన్ని ఒక పత్రిక ఉటంకించింది\"; YOUTUBE.md source 2"
+   },
+   {
+    "claim": "Vault B was opened twice in 1990 and five times in 2002 (as that report says).",
+    "source": "NARRATION.txt line 98: \"బి నేలమాళిగను పంతొమ్మిది వందల తొంభైలో రెండుసార్లు తెరిచారు ... రెండు వేల రెండులో ఐదుసార్లు తెరిచారు\""
+   },
+   {
+    "claim": "The report also says these dates come from the temple's own registers.",
+    "source": "NARRATION.txt line 100: \"ముదల్‌పడి నిర్వహించే మహజరు పుస్తకాలు, ఇతర రిజిస్టర్లు. అంటే ఆలయం సొంత రికార్డులు\"; line 32: \"ఆలయం సొంత రిజిస్టర్లలో ... ఏడు తేదీలు ఉన్నాయని ఒక ఆడిట్ నివేదిక చెప్పింది\""
+   },
+   {
+    "claim": "We have not seen the original audit report; we read only the newspaper report.",
+    "source": "NARRATION.txt line 102: \"ఆ ఆడిట్ నివేదిక అసలు పేజీ మా చేతికి రాలేదు. మేము చదివింది దాన్ని ఉటంకించిన పత్రికా వార్త\"; YOUTUBE.md: \"మేము ఆడిట్ నివేదిక అసలు ప్రతిని చూడలేదు\""
+   },
+   {
+    "claim": "Other newspapers wrote three times and six times.",
+    "source": "NARRATION.txt line 102: \"ఇదే నివేదిక గురించి వేర్వేరు పత్రికలు వేర్వేరు లెక్కలు రాశాయి. ఒకరు మూడుసార్లు అన్నారు. ఇంకొకరు ఆరుసార్లు అన్నారు\""
+   },
+   {
+    "claim": "The royal family did not deny those occasions.",
+    "source": "NARRATION.txt line 104: \"వాళ్లు ఆ తేదీలను కాదనలేదు\"; YOUTUBE.md: \"రాజ కుటుంబం 1990, 2002లో తెరిచిన సందర్భాలను కాదనలేదు\""
+   },
+   {
+    "claim": "In 2017 it told a newspaper that only the ante-room was opened and nobody touched the main chamber.",
+    "source": "NARRATION.txt line 104: \"రెండు వేల పదిహేడులో ఒక పత్రికతో వాళ్లు చెప్పిన మాట ఇది. ఆ సందర్భాల్లో తెరిచింది ముందుగది మాత్రమే. ప్రధాన గదిని ఎవరూ ముట్టుకోలేదు\"; YOUTUBE.md source 3 (The Week, 13 August 2017)"
+   },
+   {
+    "claim": "Closing question (asked, not answered): did anyone go into the main chamber in our time?",
+    "source": "NARRATION.txt line 110: \"లోపలి గదిలోకి మన కాలంలో ఎవరైనా వెళ్లారా? వెళ్లారని చెప్పే పత్రం మాకు దొరకలేదు. వెళ్లలేదని చెప్పే పత్రమూ దొరకలేదు\""
+   }
+  ],
+  "shots": [
+   "public/padmanabha/01_door.jpg: full-height vertical crop on the left third, where the door stands between the two lamps; slow push in to the three padlocks during the hook. Big hook text over the upper third. Small label from the first second: 'DNA, 11 March 2015', because the hook now cites a newspaper and the voice does not name it.",
+   "public/padmanabha/02_temple.jpg: vertical crop on the gopuram and its reflection in the tank; slow tilt up from the water to the tower on 'పద్మనాభస్వామి ఆలయంలో'.",
+   "public/padmanabha/10_registers.jpg: vertical crop on the open register at lower left; slow push in. Label 'DNA, 11 March 2015, quoting the special audit'. The seven dates come up one under another as an overlay card, two for 1990 and five for 2002 (8 June, 9 July 1990; 9 March, 17 April, 27 April, 16 December, 21 December 2002). Keep them as a text card, not painted into the page as if this were the real register.",
+   "public/padmanabha/10_registers.jpg: move up to the stack of tied registers at upper left, slight drift toward the brass lamp, on 'సొంత రిజిస్టర్లలోనివని' and 'అసలు నివేదికను మేము చూడలేదు'. Small label: 'We read the newspaper report, not the audit page. Other papers: three, six'.",
+   "public/padmanabha/11_inner_door.jpg: start in a vertical crop on the open outer door at left, then slow pan right across the ante-room on the royal family's reply. Label 'The Week, 13 August 2017'.",
+   "public/padmanabha/11_inner_door.jpg: end the pan on the closed inner door at right and push in slowly on its padlocks for the closing question; hold, then the end card pointing to the full video."
+  ]
+ },
+ {
+  "id": "tirumala-1",
+  "working_title": "Venkateswara Swamy Appu Patraniki Oka Sakshi Raavi Chettu | Tirumala Kubera Appu",
+  "hook_on_screen": "పత్రానికి ఒక సాక్షి: రావి చెట్టు",
+  "script": "వేంకటేశ్వర స్వామి కుబేరుడికి రాసిచ్చిన అప్పు పత్రానికి ఒక సాక్షి రావి చెట్టు.\n\nపద్మావతీ దేవితో పెళ్లి కోసం తీసుకున్న అప్పు అది. ఈ కథ స్వామి లీల. ఆ పత్రం వేంకటాచల మాహాత్మ్యంలో ఉంది. భవిష్యోత్తర పురాణ భాగంలో, పదకొండో అధ్యాయంలో. ఇది దేవస్థానమే అచ్చు వేసిన సంస్కృత పాఠం. సాక్షులు ముగ్గురు. ఇద్దరు బ్రహ్మదేవుడు, పరమశివుడు. మూడో సాక్షి అశ్వత్థ రాజం. అంటే రావి చెట్లకు రాజు.\n\nఅదే అధ్యాయంలో అప్పు మాటలు జరిగింది కూడా ఒక రావి చెట్టు దగ్గరే. స్వామి పుష్కరిణికి పడమర వైపు. తిరుమలలో ఆ పుష్కరిణి దగ్గర రావి చెట్టు ఉంది. సాక్షి చెట్టు అని యాత్రికులు ప్రదక్షిణ చేస్తారు. ఇప్పుడున్నది తర్వాతి తరం చెట్టు అని చెబుతారు.\n\nఆ పత్రంలో వడ్డీ ఎంతో రాసి ఉందా?\n\nపూర్తి వీడియో మా చానల్లో ఉంది.",
+  "one_fact": "The loan paper that Srinivasa wrote for Kubera, in the Venkatachala Mahatmya (Bhavishyottara Purana portion, chapter 11, Sanskrit text printed by the Devasthanam), names three witnesses: Brahma, Shiva and the king of ashvattha (peepal) trees. So one witness is a tree. Pilgrims circle a peepal at Swami Pushkarini as the witness tree, and the present tree is said to be of a later generation.",
+  "open_question": "Is the amount of interest written in that paper? The long film answers it in the passage on the three things the paper does not have (chapter 5:15: 'with interest' is there, no rate), and then shows which Devasthanam books print a rate (chapter 6:16: compound interest in the 2023 book, one per hundred a month in the 2024 book).",
+  "claims": [
+   {
+    "claim": "The Lord wrote the loan paper and gave it to Kubera (hook: రాసిచ్చిన).",
+    "source": "FACTS.md B11: \"Then Srinivasa writes it Himself and hands it over (vv. 120-126)\"; S4 \"अलिखत् स्वयम्\"; NARRATION.txt: \"శ్రీనివాసుడు స్వయంగా రాసి కుబేరుడికి ఇచ్చారు.\""
+   },
+   {
+    "claim": "One witness to the loan paper is a peepal tree (hook).",
+    "source": "FACTS.md C5: \"the king of ashvattha trees, 'तृतीयोऽश्वत्थराजस्तु' (vv. 124-125). One witness to the paper is a tree.\"; NARRATION.txt: \"మూడో సాక్షి ఒక చెట్టు. ఒక రావి చెట్టు.\""
+   },
+   {
+    "claim": "The loan was taken for the wedding with Padmavathi Devi.",
+    "source": "FACTS.md B5: \"how Srinivasa took a loan from Kubera for His own wedding\"; A2; NARRATION.txt: \"పద్మావతీ దేవితో పెళ్లి కోసం వేంకటేశ్వర స్వామి చేసిన అప్పు ఇది.\""
+   },
+   {
+    "claim": "This story is the Lord's leela.",
+    "source": "FACTS.md C16: \"All this is the Leela of God\" (TTD 2023 book, p. 202), \"This is the film's own footing\"; NARRATION.txt: \"ఈ కథ స్వామి లీల.\"; BRIEF.md film rule 4."
+   },
+   {
+    "claim": "The paper is in the Venkatachala Mahatmya, Bhavishyottara Purana portion, chapter 11, a Sanskrit text printed by the Devasthanam.",
+    "source": "FACTS.md B5 (TTD Sanskrit edition vol. 2, 1960, contents line) and C1 to C5 (TTD Sanskrit-Hindi edition, 1991); NARRATION.txt: \"అప్పు పత్రం ఉన్నది భవిష్యోత్తర పురాణ భాగంలో. పదకొండో అధ్యాయంలో. ఈ సంస్కృత పాఠాన్ని దేవస్థానమే ముద్రించింది.\""
+   },
+   {
+    "claim": "The witnesses are three: Brahma, Shiva, and the third is Ashvattha Raja, the king of peepal trees.",
+    "source": "FACTS.md C5: \"Three witnesses: four-faced Brahma, three-eyed Shiva and the king of ashvattha trees\"; NARRATION.txt: \"మూడో సాక్షి అశ్వత్థ రాజం. అంటే రావి చెట్లకు రాజు.\""
+   },
+   {
+    "claim": "In the same chapter the talk about the loan was held beside a peepal tree, west of Swami Pushkarini.",
+    "source": "FACTS.md B8: \"The talk is held apart from the guests, west of Swami Tirtha, beside the ashvattha tree: 'एकान्ते स्वामितीर्थस्य पश्चिमेऽश्वत्थसन्निधौ' (v. 108)\"; NARRATION.txt: \"స్వామి పుష్కరిణికి పడమర వైపు, ఒక రావి చెట్టు దగ్గర.\""
+   },
+   {
+    "claim": "There is a peepal at that Pushkarini in Tirumala and pilgrims circle it as the witness tree.",
+    "source": "FACTS.md F1 (TV9 Telugu, 3 Dec 2026): \"The ashvattha at Swami Pushkarini, Tirumala. Pilgrims circle it as the tree that stood witness.\"; NARRATION.txt: \"అప్పుకు సాక్షిగా నిలిచిన చెట్టు అని యాత్రికులు దాని చుట్టూ ప్రదక్షిణ చేస్తారు.\" One news report is the only source; the script keeps the narration's strength."
+   },
+   {
+    "claim": "The present tree is said to be a later-generation tree.",
+    "source": "FACTS.md F1: \"The same report says the present tree is said to be a later-generation tree, not the original.\"; R7; NARRATION.txt: \"ఇప్పుడున్నది ఆ చెట్టు తర్వాతి తరం చెట్టు అని చెబుతారు.\" Kept at 'అని చెబుతారు'."
+   }
+  ],
+  "shots": [
+   "1. Painting 03_tree_tank (public/tirumala/art/03_tree_tank.jpg): vertical crop on the left half, the old peepal on its stone platform. Slow tilt down from the crown to the small lamp at the trunk while the hook text sits over the misty sky. Label: కథ · చిత్రకారుడి ఊహ (the tree here is the story's witness, so it wears the story label).",
+   "2. Painting 23_loan_deed: start tight on the pale palm leaf with the stylus in the Lord's hand, then a slow tilt up to Srinivasa's serene face and crown, lamp-gold glow and a few drifting peepal leaves. The crop must keep the stylus in His hand so it can never read as Brahma writing. On the words ఈ కథ స్వామి లీల a small line ఈ కథ స్వామి లీల low in the frame, clear of His face and hands. Label: కథ · చిత్రకారుడి ఊహ.",
+   "3. 3D model PalmLeafDeed on the DeskTop set: top-down macro, slow dolly along the leaf. The stylus lies at rest beside the leaf; a small warm point of light travels and the strokes appear behind it (write 0 to 1). No hand and no self-moving stylus. Strokes stay abstract. Source strip: వేంకటాచల మాహాత్మ్యం · భవిష్యోత్తర పురాణ భాగం · 11వ అధ్యాయం, kicker ముద్రించింది: దేవస్థానం. Tag: గ్రంథంలో ఉంది. Label: కథ · చిత్రకారుడి ఊహ.",
+   "4. Painting 06_witnesses: vertical crop on the right half. Slow pan from Brahma to Shiva as each is named, then slide left and settle on the great peepal in the middle on the words మూడో సాక్షి. On-screen: అశ్వత్థ రాజం, placed over the tree and the ochre ground, not over the faces. Tag: గ్రంథంలో ఉంది. Label: కథ · చిత్రకారుడి ఊహ.",
+   "5. Painting 24_kubera_bows: tilt down from the peepal branches to Kubera bowing with joined palms before the Lord by the stepped tank, very slow push-in, for the line that the talk itself happened beside a peepal tree. Frame it so Kubera is bowing to the Lord, never as if the Lord is asking. On-screen: స్వామి పుష్కరిణికి పడమర వైపు. Label: కథ · చిత్రకారుడి ఊహ.",
+   "6. 3D set TreeTank (time 'day', light wind, nobody in the picture): eye-level slow quarter arc around the trunk platform, the way a pilgrim walks round it; leaves stir, water mirror below. On-screen: ఆ పుష్కరిణి దగ్గర రావి చెట్టు, then తర్వాతి తరం చెట్టు అని చెబుతారు on those words. Tag: జనం చెప్పుకునే మాట. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "7. Painting 04_palm_leaf_desk: close on the leaf strip with fallen peepal leaves and the small lamp, slow push-in and hold for the question about interest, then the end card pointing to the full film. Label: కథ · చిత్రకారుడి ఊహ."
+  ]
+ },
+ {
+  "id": "puri-3",
+  "working_title": "Puri Ratna Bhandar Bangaram: 1978 Lekkalo Seal Vesina Gadilo Unnadi Moodo Vanthe",
+  "hook_on_screen": "సీలు వేసిన గదిలో మూడో వంతే",
+  "script": "సీలు వేసిన గదిలో ఉన్నది, పూరీ ఖజానా పాత లెక్కలోని బంగారంలో సుమారు మూడో వంతే.\n\nఆ లెక్క పంతొమ్మిది వందల డెబ్బై ఎనిమిది నాటిది. చివరిసారి పూర్తయిన లెక్క అదే. జగన్నాథ స్వామి రత్న భాండాగారంలో తూకం వేసిన బంగారం ఎంతో శాసనసభకు చెప్పారు. పన్నెండు వేల ఎనిమిది వందల ముప్పై ఎనిమిది భరీలు. అంటే సుమారు నూట యాభై కిలోలు. ఒడిశా ప్రభుత్వ పత్రిక దాన్ని విడదీసి రాసింది. సీలు వేసిన లోపలి గదిలో ఉన్నది నాలుగు వేల మూడు వందల అరవై నాలుగు భరీలే.\n\nమిగతాదంతా పండుగలకు వాడే నగల్లో, రోజూ వాడే నగల్లో ఉంది. ఆ లెక్కలో ఏ నగకూ రూపాయల్లో విలువ కట్టలేదు.\n\nనలభై ఎనిమిదేళ్ల తర్వాత కొత్త లెక్క మొదలైంది. అందులో ఇప్పటివరకు ఏం తేలింది?\n\nఆ వివరాలు మా చానల్లో పూర్తి వీడియోలో ఉన్నాయి.",
+  "one_fact": "In the 1978 count, the last completed one, the sealed inner room held only 4,364 of the 12,838 bharis of weighed gold in the Puri Ratna Bhandar (about a third); the rest was in the festival and daily-use ornaments, and nothing was valued in rupees.",
+  "open_question": "A new count began 48 years later. What has it shown so far? The long film answers it in the chapter at 20:42 (YOUTUBE.md, '2026: కొత్త లెక్క'; NARRATION from 'రెండు వేల ఇరవై ఆరు, మార్చి ఇరవై ఐదు. నలభై ఎనిమిదేళ్ల తర్వాత లెక్క మొదలైంది' to 'కాబట్టి ఏమీ పోలేదు అని మేము చెప్పలేం. పోయింది అనీ చెప్పలేం', and the recap 'నగలు మాయమయ్యాయా?'), as of the end of December 2026.",
+  "claims": [
+   {
+    "claim": "Hook: in the old count of the Puri treasury, the gold in the sealed room was only about a third.",
+    "source": "FACTS.md F6 and F7: inner room 4,364 of 12,838 bharis; \"about two-thirds of the gold by weight, 8,474 of 12,838 bharis, was outside the sealed inner room in 1978. The sum is ours; the figures are the magazine's.\" NARRATION: 'అంటే సుమారు మూడో వంతు'."
+   },
+   {
+    "claim": "That count is of 1978 and is the last completed count.",
+    "source": "FACTS.md F1: \"The 1978 count is the last completed count.\"; F3 (13 May to 23 July 1978). TIME-SENSITIVE: stops being true the day the 2026 count is declared complete (L1, K26)."
+   },
+   {
+    "claim": "By the figure given to the Assembly, the weighed gold in Lord Jagannath's Ratna Bhandar is 12,838 bharis.",
+    "source": "FACTS.md F5: \"The total as given to the Assembly in 2018: 454 gold articles weighing 12,838 bharis\" (OdishaBytes, 9 Jul 2024). F10: \"eight golden statues and six silver statues/utensils excluding the above mentioned list of jewels those couldn't be measured\", hence 'తూకం వేసిన'. Read through the press, not the 1978 list (NARRATION re-check note 3)."
+   },
+   {
+    "claim": "That is about 150 kilograms.",
+    "source": "FACTS.md F9: Law Minister's written reply of 26 Nov 2019, \"One bhari is equal to 11.6637 gm\"; \"12,838 bharis of gold is 149.74 kg (the reply's own figure)\". NARRATION: 'సుమారు నూట యాభై కిలోలు'. The 128 kg press figure is not used (Q4)."
+   },
+   {
+    "claim": "The Odisha government magazine gives the gold store by store, and the sealed inner room held 4,364 bharis.",
+    "source": "FACTS.md F6 (Odisha Review, June-July 2022): \"inner room 367 kinds, 4,364 bharis; outer room 79 kinds, 8,175 bharis; daily-use store 8 kinds, 299 bharis\"; B5 (the never-used class is \"under double lock and sealed with the seal of the Committee\")."
+   },
+   {
+    "claim": "The rest was in the ornaments used at festivals and the ornaments used daily.",
+    "source": "FACTS.md F6 (outer room 8,175 and daily-use store 299 bharis); A8 and B4. NARRATION: 'మిగతాదంతా పండుగలకు వాడే నగల్లో, రోజూ వాడే నగల్లో ఉంది'."
+   },
+   {
+    "claim": "In that count no ornament was given a value in rupees.",
+    "source": "FACTS.md F11: \"Nothing was valued in rupees.\" (The Statesman, 26 Apr 2018: \"no evaluation of the listed jewellery and gem stones is available.\") NARRATION: 'ఏ నగకూ రూపాయల్లో విలువ కట్టలేదు'."
+   },
+   {
+    "claim": "A new count began 48 years later.",
+    "source": "FACTS.md K6 (count began 25 March 2026); NARRATION: 'నలభై ఎనిమిదేళ్ల తర్వాత లెక్క మొదలైంది'. RE-CHECK the count's status on the day of upload (L1; YOUTUBE.md re-check item 1)."
+   }
+  ],
+  "shots": [
+   "1 (hook, 0 to 6 s). 3D Treasury with cutaway 'top' (TREASURY.cams.top, TREASURY_CUT_STAGE): in the vertical frame the outer room below, the inner room above, the grille gate between; only the inner room glows as the camera cranes slowly down. Year ribbon already on 1978 in the first frame, small kicker '1978 లెక్క · బంగారం', big text 'సీలు వేసిన గదిలో మూడో వంతే'. Label నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "2. 3D Balance with a GoldStack on one pan and the WeightSet on the other, settling level; slow push-in. Counter runs to '12,838 భరీలు', small line 'తూకం వేసిన బంగారం', then 'సుమారు 150 కిలోలు'. Tag పత్రాల్లో ఉంది, source strip శాసనసభ సమాధానం (OdishaBytes, 9 జూలై 2024; OrissaPOST, 26 నవంబర్ 2019). No 128 anywhere.",
+   "3. 3D GoldStack split into three piles over the top cutaway of the Treasury, top-down: a small pile slides into the inner room (4,364), a large one into the outer room (8,175), a few bars beside it for the daily-use store (299). On-screen note that the bars are a picture of weight, not real bars. Source strip Odisha Review, జూన్-జూలై 2022.",
+   "4. Painting 09_rath at fit-to-height, crop centred near x 0.42 so the far spire (0.315, 0.16) and the three chariots stay wide and distant; slow sideways drift, no push-in. Text 'పండుగలకు వాడే నగలు · రోజూ వాడే నగలు'.",
+   "5. 3D Register closed or open on blank pages, top-down, a page turning; no columns and no writing, because nobody here has seen the 1978 list. Text 'రూపాయల్లో విలువ: కట్టలేదు'. Tag పత్రాల్లో ఉంది, source strip The Statesman, 26 ఏప్రిల్ 2018. No rupee figure on screen.",
+   "6 (question). Painting 13_count_table at fit-to-height: slow move from the bare table on the left to the brass balance (0.70, 0.67) and the yellow, white and red cloths; year ribbon jumps from 1978 to 2026; text '48 ఏళ్ల తర్వాత కొత్త లెక్క'. Hands only; the ornaments are generic.",
+   "7 (handoff). Painting 01_temple_dawn at fit-to-height: slow sideways pan from the sky to the spire with the Nila Chakra wheel and flags (0.65, 0.09), no zoom. End text points to the full video."
+  ]
+ },
+ {
+  "id": "vaultb-2",
+  "working_title": "Pamula katha rasina 1933 pustakame 'vaults malli tericharu' antondi | Padmanabhaswamy",
+  "hook_on_screen": "పాముల కథ రాసిన పుస్తకమే",
+  "script": "పాముల కాపలా కథ రాసిన పుస్తకమే, పద్మనాభస్వామి నేలమాళిగలు తర్వాత తెరిచారంటోంది.\n\nఈ కథకు మాకు దొరికిన ఒకే పాత ఆధారం ఒక గైడ్ పుస్తకం. ఎమిలీ హ్యాచ్ అనే ఆవిడ పంతొమ్మిది వందల ముప్పై మూడులో రాసింది. రాజ్యానికి డబ్బు అవసరమై కొందరు కాగడాలతో నేలమాళిగల్లోకి వెళ్లారట. నాగుపాములు కనిపించి బయటికి పరుగెత్తారని అందులో ఉంది.\n\nతర్వాతి వాక్యంలో ఆమె రాసింది ఇది. పుస్తకం రాయడానికి ఒకటి రెండేళ్ల ముందు ఆ నేలమాళిగలను మళ్లీ తెరిచారు. కరెంటు దీపాలు, ఫ్యాన్లు పెట్టి కొంత సంపదను భద్రంగా బయటికి తీశారు.\n\nపాముల సంగతిని కథకు అందం తెచ్చే ముచ్చట అని ఆమే అంది. ఆరో తలుపు అనే బి గది పేరు ఎక్కడా రాయలేదు.\n\nనాగబంధం, గరుడ మంత్రం మాటలకు ఆధారం ఏదైనా ఉందా?\n\nవాటి కథ మా చానల్లో పూర్తి వీడియోలో ఉంది.",
+  "one_fact": "The only old source the channel found for the cobra story is Emily Hatch's 1933 Travancore guide book, and the next sentence of that same book says the cellars were reopened a year or two before she wrote, with electric lights and fans, and some of the wealth was taken out safely. She herself called the snake part a touch that makes the story prettier, and she never wrote 'Vault B'.",
+  "open_question": "Is there any source at all for the snake seal (naga bandham) and the Garuda Mantra? Answered in NARRATION.txt line 120: no inscription, no text and no nameable witness was found; there may be Malayalam sources the channel could not reach; for now they are told as beliefs, not history.",
+  "claims": [
+   {
+    "claim": "The book that wrote the snakes-guarding-the-treasure story itself says the cellars were opened later (hook).",
+    "source": "NARRATION.txt line 62: \"పాముల కథకు ఆధారమైన పుస్తకమే, ఆ తర్వాత నేలమాళిగలు తెరిచారని చెబుతోంది\"; line 56: \"సంపదకు కాపలాగా దేవతలే ఆ పాములను పెట్టారని ... వాళ్లు చెప్పారు\""
+   },
+   {
+    "claim": "The only old source we found for this story is a guide book.",
+    "source": "NARRATION.txt line 54: \"మేము వెతికినంతలో దీనికి దొరికిన ఒకే ఒక పాత ఆధారం ఇందాక చెప్పిన గైడ్ పుస్తకమే\""
+   },
+   {
+    "claim": "Emily Hatch wrote it in 1933.",
+    "source": "NARRATION.txt line 54: \"ఎమిలీ హ్యాచ్ అనే ఆవిడ పంతొమ్మిది వందల ముప్పై మూడులో ... రాసిన పుస్తకం\"; YOUTUBE.md source 4 (Travancore: A Guide Book for the Visitor, 1933, pp. 172–174)"
+   },
+   {
+    "claim": "The book says the state needed money, some men went into the cellars with torches, saw cobras and ran out.",
+    "source": "NARRATION.txt line 56: \"రాజ్యానికి డబ్బు అవసరం పడింది ... కొందరు కాగడాలు పట్టుకుని లోపలికి వెళ్లారు. అక్కడ నాగుపాములు కనిపించాయి. ప్రాణభయంతో బయటికి పరుగెత్తారు\""
+   },
+   {
+    "claim": "In the next sentence she wrote that a year or two before, the cellars were opened again.",
+    "source": "NARRATION.txt line 58: \"ఆ తర్వాతి వాక్యం మాత్రం పెద్దగా వినిపించదు\"; line 60: \"ఆమె ఇంకా రాసింది. ఒకటి రెండేళ్ల క్రితం ఆ నేలమాళిగలను మళ్లీ తెరిచారు\""
+   },
+   {
+    "claim": "Electric lights and fans were put in and some wealth was taken out safely (her words).",
+    "source": "NARRATION.txt line 60: \"ఈసారి కరెంటు దీపాలు పెట్టారు. లోపలికి గాలి పంపడానికి ఫ్యాన్లు పెట్టారు. కొంత సంపదను క్షేమంగా బయటికి తీశారు\""
+   },
+   {
+    "claim": "She herself called the snake matter a touch that adds beauty to the story.",
+    "source": "NARRATION.txt line 62: \"పాముల సంగతిని ఆమె స్వయంగా కథకు అందం తెచ్చే ముచ్చట అని పిలిచింది\""
+   },
+   {
+    "claim": "She nowhere wrote the name of Vault B, the room called the sixth door.",
+    "source": "NARRATION.txt line 62: \"ఆమె ఎక్కడా బి గది అని రాయలేదు. నేలమాళిగలు అని మాత్రమే రాసింది\"; line 50: \"మనం ఆరో తలుపు అని పిలుచుకునేది ఈ బి గదినే\""
+   },
+   {
+    "claim": "Closing question (asked, not answered): is there any source for the talk of naga bandham and the Garuda Mantra?",
+    "source": "NARRATION.txt line 120: \"వీటికి ఏ శాసనమూ, ఏ గ్రంథమూ, పేరు చెప్పగలిగే ఏ సాక్షీ మాకు కనిపించలేదు ... ఇప్పటికి వీటిని నమ్మకాలుగానే చెప్పాలి, చరిత్రగా కాదు\""
+   }
+  ],
+  "shots": [
+   "public/padmanabha/06_torches.jpg: vertical crop on the three men going down the steps, seen from behind; slow push toward the torchlight during the hook. Big hook text across the top. Warm sepia, no jump, no sting.",
+   "public/padmanabha/08_guidebook.jpg: vertical crop on the lower left, the green cloth-bound book with the spectacles above it; slow push in. Label 'Emily Hatch, Travancore: A Guide Book for the Visitor, 1933, pp. 172–174'.",
+   "public/padmanabha/06_torches.jpg: slow pan left from the torches to the cobra shadows on the far wall on 'నాగుపాములు కనిపించి'. Label 'as the 1933 guide book tells it'.",
+   "public/padmanabha/07_floodlights.jpg: cut on 'మళ్లీ తెరిచారు'; vertical crop on the left floodlight stand, then slow tilt down to the open brass chests, the gold pots and the table fan at the bottom. Label '1933 guide book: reopened a year or two earlier. Artist's impression'. No vault letter on screen.",
+   "public/padmanabha/08_guidebook.jpg: closer crop on the book and the magnifying glass, slight drift, on 'కథకు అందం తెచ్చే ముచ్చట'. Text card: 'She wrote \"the cellars\", never \"Vault B\"'.",
+   "public/padmanabha/01_door.jpg: full-height vertical crop on the left third, the plain door with its three padlocks (the painting has no snake carving); slow push in for the closing question, then the end card pointing to the full video."
+  ]
+ },
+ {
+  "id": "tirumala-2",
+  "working_title": "Puranam loni Kubera Appu Patram lo Hundi Maata Ledu. Mari Emundi? | Tirumala",
+  "hook_on_screen": "పురాణంలోని అప్పు పత్రంలో హుండీ లేదు",
+  "script": "పురాణంలోని కుబేరుడి అప్పు పత్రంలో హుండీ మాట లేదు.\n\nహుండీ కానుకలతో స్వామి అప్పుకు వడ్డీ కడుతున్నారని ఇళ్లలో చెప్పుకుంటాం. అది కలియుగం ముగిసే వరకు సాగుతుందని కూడా. ఆ పత్రం వేంకటాచల మాహాత్మ్యంలో ఉంది. భవిష్యోత్తర పురాణ భాగం, పదకొండో అధ్యాయం. దేవస్థానమే అచ్చు వేసిన సంస్కృత పాఠం. అందులో రామ ముద్ర ఉన్న నిష్కాలు పద్నాలుగు లక్షలు. ఆ మొత్తాన్ని వడ్డీతో సహా తీర్చాలని ఉంది. హుండీ ఊసు మాత్రం లేదు.\n\nపత్రంలో కలియుగం అన్న మాట ఉంది. కానీ అది అప్పు ఎప్పుడు తీసుకున్నారో చెప్పడానికి. గడువు దగ్గర ఉన్న మాట సహస్రాంతే. అంటే వెయ్యి చివర.\n\nఈ కథ స్వామి లీల. ఏ మాట ఎక్కడ ఉందో మాత్రమే చూస్తున్నాం. మరి హుండీ, కలియుగాంతం మాటలు ఏ పుస్తకాల్లో ఉన్నాయి?\n\nఆ వెతుకులాట మా చానల్లో పూర్తి వీడియోలో ఉంది.",
+  "one_fact": "The Sanskrit loan paper in the Purana (Venkatachala Mahatmya, Bhavishyottara portion, chapter 11, printed by the Devasthanam) gives fourteen lakh Rama-stamped nishkas 'with interest', due 'at the end of a thousand' (sahasrante). It does not mention the hundi, and its word 'Kali Yuga' says when the loan was taken, not when it ends.",
+  "open_question": "Then in which books are the hundi and 'until the end of Kali Yuga' written? The long film answers it in the six-books passage (chapter 6:16): the hundi and compound interest in the Devasthanam's 2023 book, a monthly rate in the 2024 book, the end of Kali Yuga in the 2015 book.",
+  "claims": [
+   {
+    "claim": "The loan paper in the Purana does not mention the hundi (hook, and again in paragraph two).",
+    "source": "FACTS.md C6: \"The Sanskrit paper gives no rate of interest and does not mention a hundi.\"; D11; NARRATION.txt: \"పురాణంలోని అప్పు పత్రంలో హుండీ మాట లేదు.\" The word 'Purana' must stay: the Devasthanam's 2023 and 2024 retellings of the note do bring in the hundi and vows (C14, C19)."
+   },
+   {
+    "claim": "At home we say the interest on the loan is paid from hundi offerings and runs until Kali Yuga ends.",
+    "source": "FACTS.md A1, A3 (\"In the popular telling the interest runs until Kali Yuga ends\"); NARRATION.txt: \"మనం హుండీలో వేసే కానుకలతో ఆ అప్పుకు వడ్డీ కడుతున్నారని, కలియుగం ముగిసే వరకు ఆ వడ్డీ సాగుతుందని ఇళ్లలో చెప్పుకుంటాం.\" Told as what people say."
+   },
+   {
+    "claim": "The paper is in the Venkatachala Mahatmya, Bhavishyottara Purana portion, chapter 11, a Sanskrit text printed by the Devasthanam.",
+    "source": "FACTS.md B5 (TTD Sanskrit edition vol. 2, 1960) and C1 to C5 (TTD Sanskrit-Hindi edition, 1991); NARRATION.txt: \"ఈ సంస్కృత పాఠాన్ని దేవస్థానమే ముద్రించింది.\""
+   },
+   {
+    "claim": "The amount in the paper is fourteen lakh nishkas with the stamp of Rama.",
+    "source": "FACTS.md C3: \"निष्काणां राममुद्राणां लक्षाणि च चतुर्दश (v. 122)\"; NARRATION.txt: \"మొత్తం, రామ ముద్ర ఉన్న నిష్కాలు పద్నాలుగు లక్షలు.\""
+   },
+   {
+    "claim": "The paper says 'with interest'.",
+    "source": "FACTS.md C4: \"Terms: principal with interest, 'सहस्रान्ते', at the end of a thousand\"; NARRATION.txt: \"వడ్డీతో సహా అని ఉంది. ఎంత వడ్డీ అన్నది లేదు.\""
+   },
+   {
+    "claim": "The word Kali Yuga is in the paper, but it says when the loan was taken.",
+    "source": "FACTS.md C7: \"The paper says 'कलौ युगे', in Kali Yuga (v. 121). That tells when the loan was made, not when it ends.\"; NARRATION.txt: \"పత్రంలో కలియుగం అన్న పదం ఉంది. కానీ అది అప్పు ఎప్పుడు తీసుకున్నారో చెప్పడానికి.\""
+   },
+   {
+    "claim": "The word at the term is sahasrante, at the end of a thousand.",
+    "source": "FACTS.md C4 and D3: \"'सहस्रान्ते', at the end of a thousand ... The word 'years' is supplied by the translators\"; NARRATION.txt: \"గడువు దగ్గర ఉన్న పదం సహస్రాంతే. వెయ్యి చివర.\" The script does not add the word 'years'."
+   },
+   {
+    "claim": "The story is the Lord's leela; we only look at which word is where.",
+    "source": "FACTS.md C16 (\"All this is the Leela of God\", TTD 2023 book p. 202); NARRATION.txt: \"ఈ కథ స్వామి లీల ... ఏ మాట ఏ గ్రంథంలో ఉందో చూపిస్తాం.\""
+   },
+   {
+    "claim": "(Carried by the question) the hundi and the end-of-Kali-Yuga wording are found in books.",
+    "source": "FACTS.md C14 (hundi, TTD 2023 book p. 202), C23 (end of Kali Yuga, TTD 2015 book pp. 76-77); NARRATION.txt: \"దేవస్థానం ముద్రించిన కొన్ని పుస్తకాల్లో ఉన్నాయి.\""
+   }
+  ],
+  "shots": [
+   "1. 3D model PalmLeafDeed (fully written, write = 1) lying on the DeskTop set by lamp light, the stylus at rest beside it: slow macro push-in along the incised lines while the hook text stands big above it. Label: కథ · చిత్రకారుడి ఊహ (the loan paper belongs to the story).",
+   "2. 3D model OldHundi (brass vessel with the hanging cloth bag): eye-level slow orbit as one yellow-cloth Mudupu bundle drops in and the bag sways gently. On-screen: కానుకలతో వడ్డీ, then కలియుగం ముగిసే వరకు. Tag: జనం చెప్పుకునే మాట. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు. No arrow or diagram from the hundi to Kubera.",
+   "3. 3D model BookVolume: one plain cloth-bound volume with our own typeset label (1991 · సంస్కృతం · పురాణ పాఠం) opens (open 0 to 1) while the camera cranes down to the page of abstract strokes. Source strip: వేంకటాచల మాహాత్మ్యం · భవిష్యోత్తర పురాణ భాగం · 11వ అధ్యాయం. No logo or cover art. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు.",
+   "4. Painting 23_loan_deed: vertical crop on the centre, slow push on Srinivasa writing on the palm leaf, Kubera's open chests of coins entering at the right edge. The loan-paper card sits as a compact panel along the bottom, clear of all faces, hands and the leaf: మొత్తం · 14,00,000 నిష్కాలు (రామ ముద్ర), then వడ్డీతో సహా, then హుండీ · ఈ పత్రంలో లేదు on the narrator's words. Tag: గ్రంథంలో ఉంది. Label: కథ · చిత్రకారుడి ఊహ.",
+   "5. 3D model PalmLeafDeed, extreme close: the camera slides from one line (tag కలియుగం · అప్పు తీసుకున్న కాలం) to another (tag సహస్రాంతే · వెయ్యి చివర), the stylus resting beside the leaf, strokes abstract. Tag: గ్రంథంలో ఉంది. Label: కథ · చిత్రకారుడి ఊహ.",
+   "6. Painting 22_srinivasa: slow tilt up from the feet to the crown with lamp glow and drifting petals for ఈ కథ స్వామి లీల; those words stand in the calm sky at the left, never over Him. Label: కథ · చిత్రకారుడి ఊహ.",
+   "7. 3D model BookRow: six plain volumes on the shelf, labels left empty and in shadow, slow dolly past the spines for the question (the long film lays six books side by side), then the end card pointing to the full film. Label: నమూనా చిత్రం · నిజమైన ఫోటో కాదు."
+  ]
+ },
+ {
+  "id": "puri-2",
+  "working_title": "Puri Ratna Bhandar Paamula Busa Katha: 2018 ki Mundu Achulo Maaku Dorakaledu",
+  "hook_on_screen": "పాత ఆధారం మాకు దొరకలేదు",
+  "script": "పూరీ ఖజానాలో పాముల బుస వినిపించిందన్న కథకు పాత ఆధారం మాకు దొరకలేదు.\n\nరత్న భాండాగారాన్ని పాములు కాస్తాయన్నది భక్తుల నమ్మకం. దానికి తోడు ఒక కథ చెబుతారు. పంతొమ్మిది వందల ఎనభై నాలుగులో అధికారులు రెండు తలుపులు తెరిచారట. పాముల శబ్దం విని ఆగిపోయారట. ఇది అచ్చులో మాకు మొదట కనిపించింది రెండు వేల పద్దెనిమిదిలో, ఒక వార్తా సైట్లో. అందులో సాక్షి పేరు లేదు. ఎనభైల నాటి ఒడియా పత్రికలను మాత్రం మేము వెతకలేదు.\n\nఎనభై నాలుగు గురించి ఒడిశా ప్రభుత్వ పత్రిక రాసింది వేరు. మరమ్మతు కోసం కొన్ని నగలు బయటికి తీశారని మాత్రమే. రెండు వేల ఇరవై నాలుగులో లోపలి గది తెరిచినప్పుడు పాము కనిపించలేదని అధికారులు చెప్పారు.\n\nమరి ఖజానా కింద సొరంగం ఉందన్న మాట సంగతేంటి?\n\nదాని మీద పూర్తి వీడియో మా చానల్లో ఉంది.",
+  "one_fact": "The story that officials opened two doors of the Puri treasury in 1984, heard snakes and turned back has no printed source we could find older than a 2018 news-site article that names no witness (Odia papers of that time were not searched); the Odisha government magazine says of 1984 only that some jewellery was taken out for repair.",
+  "open_question": "What about the other thing people say, a tunnel under the treasury? The long film answers it in the chapter at 14:43 (YOUTUBE.md, 'సొరంగం ఉందా? రాడార్ సర్వే'; NARRATION from 'సొరంగం గురించి మాత్రం, బయటికి వచ్చాక ఆయన చెప్పిన మాట ఇది' to 'ఊరిలో సొరంగం ఉండటం వేరు', and the recap paragraph 'రహస్య సొరంగం, దాగిన గది ఉన్నాయా?').",
+  "claims": [
+   {
+    "claim": "Hook: we could not find an old source for the story that hissing was heard in the Puri treasury.",
+    "source": "FACTS.md M2: \"the earliest printed form found is from 2018 ... We found no older source; Odia newspapers of 1984-85 were not searched.\"; P21. NARRATION recap: 'బుస శబ్దం వినిపించిందన్న కథ మాత్రం, రెండు వేల పద్దెనిమిదికి ముందు అచ్చులో వచ్చినట్టు మాకు ఆధారం దొరకలేదు'."
+   },
+   {
+    "claim": "That snakes guard the Ratna Bhandar is a belief of devotees.",
+    "source": "FACTS.md M1: PTI wrote of \"snakes, believed by devotees to be guarding the valuables\"; Q45; BRIEF.md film rule 4."
+   },
+   {
+    "claim": "The story: in 1984 officials opened two doors, heard the sound of snakes and stopped (told as hearsay with 'అట').",
+    "source": "FACTS.md M2 (Sambad English, 24 Mar 2018): \"After opening two doors, they ASI officials came to hear frightening sound of poisonous snakes from inside the treasury. Finally, the ASI decided not to open the doors out of scare.\""
+   },
+   {
+    "claim": "The first place we saw it in print is 2018, on a news site.",
+    "source": "FACTS.md M2 (Sambad English, 24 Mar 2018); Part 6 no. 11: \"no source older than a 2018 news article that begins 'Reports said'\". NARRATION: 'పాముల కథ అచ్చులో మాకు మొదటిసారి కనిపించింది ... ఒక ఒడిశా వార్తా సైట్లో'."
+   },
+   {
+    "claim": "That article names no witness.",
+    "source": "FACTS.md M2: \"with no official named\"; NARRATION: 'సాక్షి పేరు లేదు. రికార్డు పేరు లేదు.'"
+   },
+   {
+    "claim": "We did not search the Odia newspapers of the 1980s.",
+    "source": "FACTS.md M2 and P21: \"Odia papers of 1984-85 were not searched.\" NARRATION: 'ఆనాటి ఒడియా పత్రికలను మాత్రం మేము వెతకలేదు'. 'ఎనభైల నాటి' is a wider admission than the source's two years, not a stronger claim."
+   },
+   {
+    "claim": "The Odisha government magazine says of 1984 only that some jewellery was taken out for repair.",
+    "source": "FACTS.md F17 (Odisha Review, June-July 2022): \"In 1984 some valuable jewellery of the deities were taken out from the inner Bhandar for repair.\" \"It mentions no snakes and no party turning back.\" NARRATION: 'మరమ్మతు కోసం కొన్ని నగలు బయటికి తీశారని మాత్రమే అందులో ఉంది'."
+   },
+   {
+    "claim": "When the inner room was opened in 2024, officials said no snake was seen.",
+    "source": "FACTS.md H19 (PTI, 14 Jul 2024): \"However, no snake was found there, officials said.\" Kept at 'అధికారులు చెప్పారు', as NARRATION: 'ఆ రోజు లోపల పాము కనిపించలేదన్నది అధికారుల మాట'."
+   },
+   {
+    "claim": "People say there is a tunnel under the treasury (asked, not asserted).",
+    "source": "FACTS.md M7: \"Many local people believe that there is a secret tunnel inside the inner chamber of temple's treasury.\" NARRATION: 'దాని కింద రహస్య సొరంగం ఉందని అంటారు'."
+   }
+  ],
+  "shots": [
+   "1 (hook, 0 to 5 s). Painting 03_snake_team at fit-to-height, no zoom: vertical crop centred at about x 0.42 so it runs from 0.26 to 0.57, holding the standing rescuers seen from behind (0.37, 0.50) and keeping the seated men at x 0.18 to 0.25 outside the frame; slow sideways drift. No year and no caption on this shot. Small kicker 'పాముల బుస కథ', big text on a panel 'పాత ఆధారం మాకు దొరకలేదు'. No snake anywhere in the Short.",
+   "2. Painting 01_temple_dawn at fit-to-height: slow pan from the sky to the spire and flags for the belief line, tag నమ్మకం, large line 'భక్తుల నమ్మకం'.",
+   "3. 3D Treasury passage (TREASURY.cams.corridor): closed outer door with three Padlocks at TREASURY.doorLocks, passage lamp flickering (corridorLamp about 0.5), slow dolly toward the door; year ribbon lands on 1984. Tag నమ్మకం. Label నమూనా చిత్రం · నిజమైన ఫోటో కాదు. Calm light, nothing moves in the dark.",
+   "4. Painting 02_towel_team at fit-to-height: slow pan from the stone wall to the search light (0.66, 0.53); year ribbon jumps to 2018. Card in the spoken words: 'అచ్చులో మాకు మొదట కనిపించింది: 2018' and 'సాక్షి పేరు లేదు'. Source strip Sambad English, 24 మార్చి 2018. Small card 'ఎనభైల నాటి ఒడియా పత్రికలు: మేము వెతకలేదు'. No translated quotation of the article.",
+   "5. 3D VelvetTray with a Necklace and a Bangle carried slowly away from the camera, top-down slow orbit; year ribbon back on 1984; text 'మరమ్మతు కోసం కొన్ని నగలు బయటికి'. Tag పత్రాల్లో ఉంది, source strip Odisha Review, జూన్-జూలై 2022. Label that the ornaments are models.",
+   "6. 3D Treasury inner room (TREASURY.cams.innerWide) lit by the earthen Diya, the seven containers in their slots, bare stone floor, dust in the lamplight; slow crane down; year ribbon 2024. Text 'పాము కనిపించలేదు: అధికారులు, 14 జూలై 2024', source strip PTI. Reconstruction label.",
+   "7 (question and handoff). 3D WallSection with the GprCart rolling along the floor and RadarWaves going down into the stone, camera tracking with the cart; text 'కింద సొరంగం?' with tag నమ్మకం; no depth or megahertz on screen. Cut to the end text pointing to the full video."
+  ]
+ },
+ {
+  "id": "vaultb-3",
+  "working_title": "Padmanabhaswamy sampada evaridi? Prabhutvam, dharmakarta Supreme Court ki rasichina maata",
+  "hook_on_screen": "రాజ కుటుంబానిదీ కాదు, ప్రభుత్వానిదీ కాదు",
+  "script": "పద్మనాభస్వామి ఆలయ సంపద రాజ కుటుంబానిదీ కాదు, ప్రభుత్వానిదీ కాదని సుప్రీంకోర్టుకు రాసిచ్చారు.\n\nరెండు వేల పదకొండులో కేరళ రాష్ట్ర ప్రభుత్వం ప్రమాణ పత్రం ఇచ్చింది. ఆలయ ధర్మకర్త తరఫున కూడా ఒకటి ఇచ్చారు. రెండింట్లోనూ ఒకే మాట ఉంది. ఈ వస్తువులు స్వామి వారివి. ప్రభుత్వానికి గానీ, మాజీ పాలకుల కుటుంబానికి గానీ వీటి మీద ఎలాంటి హక్కూ లేదు.\n\nఈ మాట కొత్తది కాదు. పదిహేడు వందల యాభైలో ట్రావెన్‌కోర్ రాజు మార్తాండ వర్మ దానపత్రం రాశారు. తన రాజ్యం మొత్తాన్ని స్వామికి సమర్పించారు. అప్పటి నుంచి రాజులు తమను పద్మనాభదాసులు అని పిలుచుకున్నారు. అంటే స్వామికి సేవకులు.\n\nయజమాని స్వామి వారే అయితే, ఎప్పుడూ తెరవలేదని చెప్పుకునే ఆరో తలుపును తెరవాలా వద్దా తేల్చేది ఎవరు?\n\nజవాబు మా చానల్లోని పూర్తి వీడియోలో ఉంది.",
+  "one_fact": "In 2011 the state government and the temple trustee's side each filed an affidavit in the Supreme Court saying the same thing: the articles belong to the deity, and neither the state nor the former ruling family has any right over them. This matches the 1750 deed by which Marthanda Varma gave his whole kingdom to Sri Padmanabha Swami, after which the kings called themselves Padmanabhadasa, servants of the Swami.",
+  "open_question": "If the Swami is the owner, who decides whether the sixth door (Vault B) is opened? Answered in NARRATION.txt lines 128-132 and 136-138: the 2020 judgment said neither yes nor no and left it to the two committees, guided by the chief tantri; as of late December 2026 no date had been announced.",
+  "claims": [
+   {
+    "claim": "It was given in writing to the Supreme Court that the temple's wealth belongs neither to the royal family nor to the government (hook, attributed).",
+    "source": "NARRATION.txt line 140: \"ఈ సంపద ఎవరిది? రాజ కుటుంబానిదా? ప్రభుత్వానిదా?\"; line 142: \"రాష్ట్ర ప్రభుత్వానికి గానీ, మాజీ పాలకుల కుటుంబానికి గానీ వీటి మీద ఎలాంటి హక్కూ లేదు\""
+   },
+   {
+    "claim": "In 2011 the Kerala state government gave an affidavit.",
+    "source": "NARRATION.txt line 142: \"రెండు వేల పదకొండులో రాష్ట్ర ప్రభుత్వం సుప్రీంకోర్టుకు ప్రమాణ పత్రం ఇచ్చింది\". The narration says only 'రాష్ట్ర ప్రభుత్వం'; 'కేరళ' rests on line 40: \"కేరళ రాజధాని తిరువనంతపురంలో ఉన్న ఈ ఆలయం\"."
+   },
+   {
+    "claim": "One was also given on behalf of the temple trustee.",
+    "source": "NARRATION.txt line 142: \"ఆలయ ధర్మకర్త తరఫున కూడా ప్రమాణ పత్రం ఇచ్చారు\""
+   },
+   {
+    "claim": "Both say the same thing: these articles are the Swami's; neither the government nor the former rulers' family has any right over them.",
+    "source": "NARRATION.txt line 142: \"రెండింట్లోనూ ఒకే మాట ఉంది. ఈ వస్తువులు దేవుడివి. రాష్ట్ర ప్రభుత్వానికి గానీ, మాజీ పాలకుల కుటుంబానికి గానీ వీటి మీద ఎలాంటి హక్కూ లేదు\""
+   },
+   {
+    "claim": "This is not a new idea: in 1750 the Travancore king Marthanda Varma wrote a deed and offered his whole kingdom to the Swami.",
+    "source": "NARRATION.txt line 46: \"పదిహేడు వందల యాభై జనవరిలో ... మార్తాండ వర్మ తన రాజ్యం మొత్తాన్ని దానపత్రం రాసి శ్రీ పద్మనాభస్వామికి సమర్పించాడు\"; line 146: \"రాజ్యం స్వామిది, రాజు సేవకుడు ... సుప్రీంకోర్టు ముందు నిలబడింది కూడా అదే మాట\""
+   },
+   {
+    "claim": "From then the kings called themselves Padmanabhadasa, meaning servants of the Swami.",
+    "source": "NARRATION.txt line 46: \"రాజులు తమను పద్మనాభదాసులు అని పిలుచుకున్నారు. అంటే స్వామికి సేవకులు\""
+   },
+   {
+    "claim": "The Swami is the owner (premise of the closing question).",
+    "source": "NARRATION.txt line 46: \"ఆ రోజు నుంచి రాజ్యానికి యజమాని స్వామి\"; line 144: \"ఆస్తి ఆయన పేరు మీదే ఉంటుంది\""
+   },
+   {
+    "claim": "People say the sixth door was never opened (in the closing question, as hearsay).",
+    "source": "NARRATION.txt line 30: \"ఆరో తలుపు ఎప్పుడూ తెరవలేదని మీరు ఎన్నోసార్లు విని ఉంటారు\""
+   },
+   {
+    "claim": "Closing question (asked, not answered): who decides whether the sixth door is opened?",
+    "source": "NARRATION.txt line 132: \"కోర్టు అవునూ అనలేదు, కాదూ అనలేదు. నిర్ణయం కమిటీలది\"; line 160: \"తంత్రి, కమిటీలు తేల్చాల్సిన విషయం\""
+   }
+  ],
+  "shots": [
+   "public/padmanabha/15_treasure.jpg: vertical crop on the tipped brass pot with the coins spilling out; slow slide down to the gold chains on the red cloth during the hook. Big hook text in two lines over the dark cloth at the top.",
+   "public/padmanabha/09_court.jpg: vertical crop on the central dome; slow tilt up from the lawn to the dome and the flag. Label '2011: affidavits filed in the Supreme Court by the State and on behalf of the temple trustee'.",
+   "public/padmanabha/03_anantha.jpg: slow pan left to right across the three doorways (head and chest, hands, feet) on 'ఈ వస్తువులు స్వామి వారివి'; reverent, no text over the Swami.",
+   "public/padmanabha/04_dedication.jpg: vertical crop on the kneeling king seen from behind; slow push down to the sword and the rolled deed on the stone step. Label 'January 1750, Thrippadidanam'.",
+   "public/padmanabha/04_dedication.jpg: hold wider on the lamp-lit sanctum doorway above the king on 'పద్మనాభదాసులు ... స్వామికి సేవకులు'; slight upward drift.",
+   "public/padmanabha/16_meeting.jpg: vertical crop on the long table with its empty chairs and the brass lamp; slow push in toward the chair at the far head of the table for the closing question, then the end card pointing to the full video."
+  ]
+ }
+]

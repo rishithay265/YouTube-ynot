@@ -1,0 +1,207 @@
+GODMANFILES SHORTS, BATCH 1: NARRATION (TELUGU)
+Nine Shorts: three each for the Vault B, Puri Ratna Bhandar and Tirumala films. Each is its own small film, 45 to 50 seconds.
+Voice: the same calm Telugu male narrator as the three long films.
+
+HOW HE SHOULD SOUND
+The same well-read elder cousin as in the long films, but standing at the door about to leave: a little brisker, still warm, never a news anchor and never a horror-video voice.
+The first sentence of every Short is the whole reason someone stops scrolling. He says it plainly and clearly, at normal speed, with a small pause after it. He does not shout it or make it mysterious.
+Where a line says "a newspaper wrote", "people say", "we did not find it" or "we have not seen it", he says it openly and without apology. That honesty is the character of the channel.
+Words that end in "ట" (వెళ్లారట, తెరిచారట) mark a story being retold. The "ట" is light.
+Numbers and years are read like entries in a register, a shade slower than the rest.
+The question near the end is asked simply, like a real question. The last line is said lightly, almost in passing.
+He speaks of the Lord, of Padmavathi Devi, of Jagannatha Swami and Padmanabha Swami, of the temples, their staff and the royal family with respect throughout.
+
+SETTINGS TO START FROM
+Stability: middle of the slider (or "Natural"). Similarity: about 75%. Style exaggeration: 0 or very low. Speaker boost: on. Speed: 1.0.
+Generate each Short as its own audio file. If one sentence comes out flat, rushed or mispronounced, regenerate only that Short.
+If a take runs past 55 seconds, tell me and I will trim the script; do not speed the voice up.
+
+HOW TO USE THIS FILE
+Each Short has a label, a title and an on-screen line (for me, not for the voice), then the text between two dashed lines.
+Paste only the text between the dashed lines. There are no headings, tags or digits in it, so the voice reads only the story.
+Name the audio files by the label: tirumala-3, puri-1 and so on.
+The Shorts are listed in the order I suggest publishing them: strongest first, films alternating.
+
+======================================================================
+SHORT 1   label: tirumala-3   leads to: Tirumala Kubera Appu film   94 words, about 49 seconds
+Working title: Tirumala lo Prati Udayam Ninnati Lekka Swamike Chadivi Vinipistaru | Koluvu, 1803
+On screen in the first two seconds: నిన్నటి లెక్క స్వామికే చదువుతారు
+Words to listen for: తోమాల సేవ (tO-maa-la sE-va) · కొలువు శ్రీనివాస మూర్తి (ko-lu-vu shree-ni-vaa-sa moor-ti) · జమా ఖర్చుల (ja-maa khar-chu-la) · నిత్యైశ్వర్యో భవ (nit-yai-shvar-yO bha-va) · ఏకాంతంలో (E-kaan-tam-lO) · ఈనాటిది (ee-naa-Ti-di) · పద్దెనిమిది వందల మూడు (pad-de-ni-mi-di van-da-la moo-Du)
+----------------------------------------------------------------------
+
+తిరుమల ఆలయంలో ప్రతి ఉదయం నిన్నటి లెక్క స్వామికే చదివి వినిపిస్తారు.
+
+రెండు వేల పదిహేను నాటి దేవస్థానం పుస్తకం ఇలా చెబుతుంది. తెల్లవారుజామున, తోమాల సేవ తర్వాత, కొలువు శ్రీనివాస మూర్తి ముందు నిన్నటి జమా ఖర్చుల లెక్క చదువుతారు. లెక్క చదివాక అర్చకులు నిత్యైశ్వర్యో భవ అని మంగళం పలుకుతారు. ఇదంతా ఏకాంతంలో జరుగుతుంది.
+
+ఈ ఆచారం ఈనాటిది కాదు. పద్దెనిమిది వందల మూడు నాటి నివేదికలోనూ ఉంది. లెక్కలన్నీ శ్రీనివాస మూర్తి సన్నిధిలో చదువుతారు అని. ఆ నివేదికను మేము దేవస్థానం చరిత్ర పుస్తకంలో చదివాం. అప్పట్లో గుమాస్తా ఇంకో సంగతి కూడా రాసేవాడు. యాత్రికుల్లో ఆ రోజు భక్తి ఎక్కువా, తక్కువా అని.
+
+ఇంతకీ కుబేరుడి అప్పు పేరుతో దేవస్థానం బడ్జెటులో ఏదైనా పద్దు ఉందా?
+
+ఆ లెక్క కూడా మా చానల్లోని పూర్తి వీడియోలో ఉంది.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 2   label: puri-1   leads to: Puri Ratna Bhandar film   95 words, about 49 seconds
+Working title: Puri Ratna Bhandar Lopali Gadi: 3 Taalalu 2 Chevulu. Okkati Kuda Saripoka Taalalane Kosaru
+On screen in the first two seconds: తాళం చెవులు సరిపోక, తాళాలనే కోశారు
+Words to listen for: తాళం చెవులు (taa-lam che-vu-lu; say the two words together so చెవులు is not heard as ears) · రత్న భాండాగారం (rat-na bhaan-daa-gaa-ram) · పీ టీ ఐ (letter names P-T-I, said quickly, no long gaps; regenerate if it pauses between letters) · మేజిస్ట్రేట్ ఎదుట (mey-jis-treyt e-du-ta) · మూడింటినీ (moo-din-ti-nee) · ఆనవాయితీగా (aa-na-vaa-yi-tee-gaa) · ట్రెజరీలో (tre-ja-ree-lo)
+----------------------------------------------------------------------
+
+తెచ్చిన తాళం చెవులు సరిపోక, పూరీ జగన్నాథ స్వామి ఖజానా లోపలి గది తాళాలనే కోశారు.
+
+అది రెండు వేల ఇరవై నాలుగు జూలై పద్నాలుగు. రత్న భాండాగారం లోపలి గది తలుపుకు మూడు తాళాలు. జిల్లా యంత్రాంగం దగ్గర చెవులు రెండే. రెండూ ఏ తాళానికీ సరిపోలేదని పీ టీ ఐ వార్తా సంస్థ రాసింది. మేజిస్ట్రేట్ ఎదుట మూడింటినీ కోశారు.
+
+ఆచరణలో లోపలి గదిలో ఉండేవి ఎప్పుడూ వాడని నగలు. వాటి తాళం చెవులు ప్రభుత్వ ట్రెజరీలో ఉండాలి. పంతొమ్మిది వందల అరవై నాటి ఆలయ నిబంధన అది. తెచ్చిన చెవులు తాళాల కంటే చాలా చిన్నవని న్యాయ శాఖ మంత్రి చెప్పారు. ఎందుకు సరిపోలేదో విచారిస్తామన్నారు. ఏం తేలిందో మాకు వార్తల్లో కనిపించలేదు.
+
+తాళాలు కోశాక ఆ గదిలో ఏం కనిపించింది?
+
+అది పూర్తి వీడియోలో ఉంది, మా చానల్లో.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 3   label: vaultb-1   leads to: Vault B film   96 words, about 50 seconds
+Working title: Vault B 7 sarlu terichara? Oka patrika rasina 7 dates | Padmanabhaswamy 6th Door
+On screen in the first two seconds: ఆరో తలుపు: ఏడు తేదీలు
+Words to listen for: తెరవలేదనే (te-ra-va-le-da-ne) · తేదీలతో సహా (tay-dee-la-to sa-haa) · బి గదినే (bi ga-di-nay; the letter B, short) · ఆడిట్ (aa-dit, the English word audit) · నివేదికలో (ni-vay-di-ka-lo) · పంతొమ్మిది వందల తొంభైలో (pan-tom-mi-di van-da-la tom-bhai-lo) · తెరిచారని. (falls at the end of a sentence; it must sound like the paper's words continuing, not a new claim)
+----------------------------------------------------------------------
+
+ఎప్పుడూ తెరవలేదనే ఆరో తలుపును ఏడుసార్లు తెరిచారని ఒక పత్రిక తేదీలతో సహా రాసింది.
+
+పద్మనాభస్వామి ఆలయంలో బి గదినే ఆరో తలుపు అంటారు. ఆ పత్రిక రాసింది రెండు వేల పదిహేను మార్చిలో. ఆలయ లెక్కల ఆడిట్ నివేదికలో ఉన్న మాట అని చెప్పింది. బి గదిని పంతొమ్మిది వందల తొంభైలో రెండుసార్లు, రెండు వేల రెండులో ఐదుసార్లు తెరిచారట. ఈ తేదీలు ఆలయం సొంత రిజిస్టర్లలోనివని కూడా రాసింది.
+
+అసలు నివేదికను మేము చూడలేదు. చదివింది ఆ వార్తనే. వేరే పత్రికలు మూడుసార్లు, ఆరుసార్లు అని రాశాయి.
+
+రాజ కుటుంబం ఆ సందర్భాలను కాదనలేదు. తెరిచింది ముందుగది మాత్రమేనని రెండు వేల పదిహేడులో ఒక పత్రికతో చెప్పింది. ప్రధాన గదిని ఎవరూ ముట్టుకోలేదంది.
+
+ఆ ప్రధాన గదిలోకి మన కాలంలో ఎవరైనా వెళ్లారా?
+
+ఆ సంగతి మా చానల్లోని పూర్తి వీడియోలో ఉంది.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 4   label: tirumala-1   leads to: Tirumala Kubera Appu film   94 words, about 49 seconds
+Working title: Venkateswara Swamy Appu Patraniki Oka Sakshi Raavi Chettu | Tirumala Kubera Appu
+On screen in the first two seconds: పత్రానికి ఒక సాక్షి: రావి చెట్టు
+Words to listen for: వేంకటేశ్వర (vEn-ka-TEsh-wa-ra) · రాసిచ్చిన (raa-sich-chi-na, one word) · పద్మావతీ దేవితో (pad-maa-va-tee dE-vi-tO) · వేంకటాచల మాహాత్మ్యంలో (vEn-ka-Taa-cha-la maa-haat-myam-lO) · భవిష్యోత్తర (bha-vish-yOt-ta-ra) · అచ్చు వేసిన (ach-chu vE-si-na) · పాఠం (paa-Tham; here it means the text, not a lesson)
+----------------------------------------------------------------------
+
+వేంకటేశ్వర స్వామి కుబేరుడికి రాసిచ్చిన అప్పు పత్రానికి ఒక సాక్షి రావి చెట్టు.
+
+పద్మావతీ దేవితో పెళ్లి కోసం తీసుకున్న అప్పు అది. ఈ కథ స్వామి లీల. ఆ పత్రం వేంకటాచల మాహాత్మ్యంలో ఉంది. భవిష్యోత్తర పురాణ భాగంలో, పదకొండో అధ్యాయంలో. ఇది దేవస్థానమే అచ్చు వేసిన సంస్కృత పాఠం. సాక్షులు ముగ్గురు. ఇద్దరు బ్రహ్మదేవుడు, పరమశివుడు. మూడో సాక్షి అశ్వత్థ రాజం. అంటే రావి చెట్లకు రాజు.
+
+అదే అధ్యాయంలో అప్పు మాటలు జరిగింది కూడా ఒక రావి చెట్టు దగ్గరే. స్వామి పుష్కరిణికి పడమర వైపు. తిరుమలలో ఆ పుష్కరిణి దగ్గర రావి చెట్టు ఉంది. సాక్షి చెట్టు అని యాత్రికులు ప్రదక్షిణ చేస్తారు. ఇప్పుడున్నది తర్వాతి తరం చెట్టు అని చెబుతారు.
+
+ఆ పత్రంలో వడ్డీ ఎంతో రాసి ఉందా?
+
+పూర్తి వీడియో మా చానల్లో ఉంది.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 5   label: puri-3   leads to: Puri Ratna Bhandar film   95 words, about 49 seconds
+Working title: Puri Ratna Bhandar Bangaram: 1978 Lekkalo Seal Vesina Gadilo Unnadi Moodo Vanthe
+On screen in the first two seconds: సీలు వేసిన గదిలో మూడో వంతే
+Words to listen for: భరీలు / భరీలే (bha-ree-lu, bha-ree-ley; long ree, not bhaari) · మూడో వంతే (moo-do van-tey) · సీలు (see-lu) · లెక్కలోని (lek-ka-lo-ni) · శాసనసభకు (shaa-sa-na-sa-bha-ku) · రత్న భాండాగారంలో (rat-na bhaan-daa-gaa-ram-lo) · తూకం (too-kam)
+----------------------------------------------------------------------
+
+సీలు వేసిన గదిలో ఉన్నది, పూరీ ఖజానా పాత లెక్కలోని బంగారంలో సుమారు మూడో వంతే.
+
+ఆ లెక్క పంతొమ్మిది వందల డెబ్బై ఎనిమిది నాటిది. చివరిసారి పూర్తయిన లెక్క అదే. జగన్నాథ స్వామి రత్న భాండాగారంలో తూకం వేసిన బంగారం ఎంతో శాసనసభకు చెప్పారు. పన్నెండు వేల ఎనిమిది వందల ముప్పై ఎనిమిది భరీలు. అంటే సుమారు నూట యాభై కిలోలు. ఒడిశా ప్రభుత్వ పత్రిక దాన్ని విడదీసి రాసింది. సీలు వేసిన లోపలి గదిలో ఉన్నది నాలుగు వేల మూడు వందల అరవై నాలుగు భరీలే.
+
+మిగతాదంతా పండుగలకు వాడే నగల్లో, రోజూ వాడే నగల్లో ఉంది. ఆ లెక్కలో ఏ నగకూ రూపాయల్లో విలువ కట్టలేదు.
+
+నలభై ఎనిమిదేళ్ల తర్వాత కొత్త లెక్క మొదలైంది. అందులో ఇప్పటివరకు ఏం తేలింది?
+
+ఆ వివరాలు మా చానల్లో పూర్తి వీడియోలో ఉన్నాయి.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 6   label: vaultb-2   leads to: Vault B film   95 words, about 49 seconds
+Working title: Pamula katha rasina 1933 pustakame 'vaults malli tericharu' antondi | Padmanabhaswamy
+On screen in the first two seconds: పాముల కథ రాసిన పుస్తకమే
+Words to listen for: నేలమాళిగలు / నేలమాళిగల్లోకి (nay-la-maa-li-ga-lu / nay-la-maa-li-gal-lo-ki) · తెరిచారంటోంది (te-ri-chaa-ran-ton-di) · ఎమిలీ హ్యాచ్ (E-mi-lee Hatch, English name) · కాగడాలతో (kaa-ga-daa-la-to) · వెళ్లారట (vel-laa-ra-ta; the last ట is light, it marks a story being retold) · పరుగెత్తారని (pa-ru-get-taa-ra-ni) · ఒకటి రెండేళ్ల (o-ka-ti ren-dayl-la)
+----------------------------------------------------------------------
+
+పాముల కాపలా కథ రాసిన పుస్తకమే, పద్మనాభస్వామి నేలమాళిగలు తర్వాత తెరిచారంటోంది.
+
+ఈ కథకు మాకు దొరికిన ఒకే పాత ఆధారం ఒక గైడ్ పుస్తకం. ఎమిలీ హ్యాచ్ అనే ఆవిడ పంతొమ్మిది వందల ముప్పై మూడులో రాసింది. రాజ్యానికి డబ్బు అవసరమై కొందరు కాగడాలతో నేలమాళిగల్లోకి వెళ్లారట. నాగుపాములు కనిపించి బయటికి పరుగెత్తారని అందులో ఉంది.
+
+తర్వాతి వాక్యంలో ఆమె రాసింది ఇది. పుస్తకం రాయడానికి ఒకటి రెండేళ్ల ముందు ఆ నేలమాళిగలను మళ్లీ తెరిచారు. కరెంటు దీపాలు, ఫ్యాన్లు పెట్టి కొంత సంపదను భద్రంగా బయటికి తీశారు.
+
+పాముల సంగతిని కథకు అందం తెచ్చే ముచ్చట అని ఆమే అంది. ఆరో తలుపు అనే బి గది పేరు ఎక్కడా రాయలేదు.
+
+నాగబంధం, గరుడ మంత్రం మాటలకు ఆధారం ఏదైనా ఉందా?
+
+వాటి కథ మా చానల్లో పూర్తి వీడియోలో ఉంది.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 7   label: tirumala-2   leads to: Tirumala Kubera Appu film   96 words, about 50 seconds
+Working title: Puranam loni Kubera Appu Patram lo Hundi Maata Ledu. Mari Emundi? | Tirumala
+On screen in the first two seconds: పురాణంలోని అప్పు పత్రంలో హుండీ లేదు
+Words to listen for: పురాణంలోని (pu-raa-Nam-lO-ni) · కానుకలతో (kaa-nu-ka-la-tO) · చెప్పుకుంటాం (chep-pu-kun-Taam) · వేంకటాచల మాహాత్మ్యంలో (vEn-ka-Taa-cha-la maa-haat-myam-lO) · భవిష్యోత్తర (bha-vish-yOt-ta-ra) · రామ ముద్ర (raa-ma mud-ra) · నిష్కాలు (nish-kaa-lu)
+----------------------------------------------------------------------
+
+పురాణంలోని కుబేరుడి అప్పు పత్రంలో హుండీ మాట లేదు.
+
+హుండీ కానుకలతో స్వామి అప్పుకు వడ్డీ కడుతున్నారని ఇళ్లలో చెప్పుకుంటాం. అది కలియుగం ముగిసే వరకు సాగుతుందని కూడా. ఆ పత్రం వేంకటాచల మాహాత్మ్యంలో ఉంది. భవిష్యోత్తర పురాణ భాగం, పదకొండో అధ్యాయం. దేవస్థానమే అచ్చు వేసిన సంస్కృత పాఠం. అందులో రామ ముద్ర ఉన్న నిష్కాలు పద్నాలుగు లక్షలు. ఆ మొత్తాన్ని వడ్డీతో సహా తీర్చాలని ఉంది. హుండీ ఊసు మాత్రం లేదు.
+
+పత్రంలో కలియుగం అన్న మాట ఉంది. కానీ అది అప్పు ఎప్పుడు తీసుకున్నారో చెప్పడానికి. గడువు దగ్గర ఉన్న మాట సహస్రాంతే. అంటే వెయ్యి చివర.
+
+ఈ కథ స్వామి లీల. ఏ మాట ఎక్కడ ఉందో మాత్రమే చూస్తున్నాం. మరి హుండీ, కలియుగాంతం మాటలు ఏ పుస్తకాల్లో ఉన్నాయి?
+
+ఆ వెతుకులాట మా చానల్లో పూర్తి వీడియోలో ఉంది.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 8   label: puri-2   leads to: Puri Ratna Bhandar film   95 words, about 49 seconds
+Working title: Puri Ratna Bhandar Paamula Busa Katha: 2018 ki Mundu Achulo Maaku Dorakaledu
+On screen in the first two seconds: పాత ఆధారం మాకు దొరకలేదు
+Words to listen for: బుస (bu-sa, short u) · వినిపించిందన్న (vi-ni-pin-chin-dan-na, one word) · రత్న భాండాగారాన్ని (rat-na bhaan-daa-gaa-raan-ni) · కాస్తాయన్నది (kaas-taa-yan-na-di, one word) · తెరిచారట / ఆగిపోయారట (the last ట is light on both, it marks hearsay) · అచ్చులో (ach-chu-lo) · సైట్లో (sait-lo)
+----------------------------------------------------------------------
+
+పూరీ ఖజానాలో పాముల బుస వినిపించిందన్న కథకు పాత ఆధారం మాకు దొరకలేదు.
+
+రత్న భాండాగారాన్ని పాములు కాస్తాయన్నది భక్తుల నమ్మకం. దానికి తోడు ఒక కథ చెబుతారు. పంతొమ్మిది వందల ఎనభై నాలుగులో అధికారులు రెండు తలుపులు తెరిచారట. పాముల శబ్దం విని ఆగిపోయారట. ఇది అచ్చులో మాకు మొదట కనిపించింది రెండు వేల పద్దెనిమిదిలో, ఒక వార్తా సైట్లో. అందులో సాక్షి పేరు లేదు. ఎనభైల నాటి ఒడియా పత్రికలను మాత్రం మేము వెతకలేదు.
+
+ఎనభై నాలుగు గురించి ఒడిశా ప్రభుత్వ పత్రిక రాసింది వేరు. మరమ్మతు కోసం కొన్ని నగలు బయటికి తీశారని మాత్రమే. రెండు వేల ఇరవై నాలుగులో లోపలి గది తెరిచినప్పుడు పాము కనిపించలేదని అధికారులు చెప్పారు.
+
+మరి ఖజానా కింద సొరంగం ఉందన్న మాట సంగతేంటి?
+
+దాని మీద పూర్తి వీడియో మా చానల్లో ఉంది.
+
+----------------------------------------------------------------------
+
+======================================================================
+SHORT 9   label: vaultb-3   leads to: Vault B film   91 words, about 47 seconds
+Working title: Padmanabhaswamy sampada evaridi? Prabhutvam, dharmakarta Supreme Court ki rasichina maata
+On screen in the first two seconds: రాజ కుటుంబానిదీ కాదు, ప్రభుత్వానిదీ కాదు
+Words to listen for: కుటుంబానిదీ, ప్రభుత్వానిదీ (long final -dee on both, said as a pair) · రాసిచ్చారు (raa-sich-chaa-ru) · ప్రమాణ పత్రం (pra-maa-na pat-ram, affidavit) · ధర్మకర్త (dhar-ma-kar-ta) · రెండింట్లోనూ (ren-din-tlo-noo) · హక్కూ (hak-koo, long final vowel) · ట్రావెన్‌కోర్ (Tra-van-core; the word contains a hidden joiner character, see doubts)
+----------------------------------------------------------------------
+
+పద్మనాభస్వామి ఆలయ సంపద రాజ కుటుంబానిదీ కాదు, ప్రభుత్వానిదీ కాదని సుప్రీంకోర్టుకు రాసిచ్చారు.
+
+రెండు వేల పదకొండులో కేరళ రాష్ట్ర ప్రభుత్వం ప్రమాణ పత్రం ఇచ్చింది. ఆలయ ధర్మకర్త తరఫున కూడా ఒకటి ఇచ్చారు. రెండింట్లోనూ ఒకే మాట ఉంది. ఈ వస్తువులు స్వామి వారివి. ప్రభుత్వానికి గానీ, మాజీ పాలకుల కుటుంబానికి గానీ వీటి మీద ఎలాంటి హక్కూ లేదు.
+
+ఈ మాట కొత్తది కాదు. పదిహేడు వందల యాభైలో ట్రావెన్‌కోర్ రాజు మార్తాండ వర్మ దానపత్రం రాశారు. తన రాజ్యం మొత్తాన్ని స్వామికి సమర్పించారు. అప్పటి నుంచి రాజులు తమను పద్మనాభదాసులు అని పిలుచుకున్నారు. అంటే స్వామికి సేవకులు.
+
+యజమాని స్వామి వారే అయితే, ఎప్పుడూ తెరవలేదని చెప్పుకునే ఆరో తలుపును తెరవాలా వద్దా తేల్చేది ఎవరు?
+
+జవాబు మా చానల్లోని పూర్తి వీడియోలో ఉంది.
+
+----------------------------------------------------------------------
+
+======================================================================
+BEFORE RECORDING OR PUBLISHING, PLEASE CHECK THESE
+1. tirumala-1: the Sanskrit name అశ్వత్థ రాజం should be heard as one name. tirumala-2: సహస్రాంతే and its plain meaning "at the end of a thousand" (the Short does not say a thousand of what, on purpose). tirumala-3: నిత్యైశ్వర్యో భవ. A Sanskrit reader should hear all three once.
+2. tirumala-3 says the morning reading in the present tense, as the long film does, on the strength of the temple body's 2015 book. If you know the practice has changed, tell me.
+3. puri-3 ends by asking what the new count has found. The long film answers as of its own date; if the count has finished since, the Short still works but the long film's description should say so.
+4. vaultb-1: the voice says only "a newspaper". The Short will name it on screen (DNA, 11 March 2015; and The Week, 13 August 2017 for the family's reply).
+5. vaultb-3: ట్రావెన్‌కోర్ has a hidden joining character in the middle. If the voice stumbles on it, type ట్రావన్కోర్ instead and listen.
+6. Every fact here comes from the three long films' checked scripts and fact files. Nothing new was researched for the Shorts, and nothing was checked again on the web.
